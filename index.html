@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1526">
-<title>El Reino de la Última Aurora</title>
+<meta name="theme-color" content="#070e1a">
+<title>El Reino de la Última Aurora · Edición Runaterra</title>
 
 <style>
 :root{
- --bg-profundo:#08101e;
- --bg-panel:#112034;
- --bg-tarjeta:#182b44;
- --bg-oscuro:#091322;
- --oro:#e5c783;
- --oro-medio:#d6ad62;
- --oro-oscuro:#8f6934;
- --aurora-verde:#7ef0c1;
- --aurora-azul:#7cc6fe;
- --texto:#edf2f8;
- --texto-suave:#b6c6d8;
- --borde:#4a6078;
+ --lol-abismo:#060c16;
+ --lol-noche:#0b1526;
+ --lol-panel:#101f36;
+ --lol-tarjeta:#162945;
+ --lol-borde:#334d6e;
+ --lol-oro:#e2be76;
+ --lol-oro-brillo:#f7df9c;
+ --lol-oro-oscuro:#7e5b27;
+ --lol-arcano:#4cc3ff;
+ --lol-arcano-suave:#8be0ff;
+ --lol-texto:#eef4fa;
+ --lol-texto-muted:#a9bdd3;
 }
 
 *{box-sizing:border-box}
@@ -27,16 +27,17 @@
 body{
  margin:0;
  background:
-  radial-gradient(ellipse at 50% -10%,#1d3658 0%,transparent 55%),
-  radial-gradient(circle at 85% 20%,#16333c 0%,transparent 40%),
-  linear-gradient(180deg,#0c182b 0%,#08101e 100%);
- color:var(--texto);
+  radial-gradient(ellipse at 50% -8%,#1b3c63 0%,transparent 52%),
+  radial-gradient(circle at 12% 28%,#10334d 0%,transparent 38%),
+  radial-gradient(circle at 88% 22%,#26203d 0%,transparent 38%),
+  linear-gradient(180deg,#091220 0%,var(--lol-abismo) 100%);
+ color:var(--lol-texto);
  font-family:Georgia,"Times New Roman",serif;
  min-height:100vh;
  overflow-x:hidden;
 }
 
-/* ESTRELLAS DE FONDO GLOBAL */
+/* MALLA ARCANO / ESTELAR */
 body::before{
  content:"";
  position:fixed;
@@ -44,33 +45,31 @@ body::before{
  pointer-events:none;
  z-index:0;
  background-image:
-  radial-gradient(1.5px 1.5px at 12% 18%,#fff8dc 90%,transparent),
-  radial-gradient(1px 1px at 34% 9%,#ffffff 90%,transparent),
-  radial-gradient(2px 2px at 68% 14%,#ffe9a7 90%,transparent),
-  radial-gradient(1.5px 1.5px at 88% 25%,#ffffff 90%,transparent),
-  radial-gradient(1px 1px at 22% 62%,#cfe8ff 90%,transparent),
-  radial-gradient(1.5px 1.5px at 78% 74%,#ffe9a7 90%,transparent);
- background-size:420px 420px;
- opacity:.45;
- animation:cieloEstrellado 14s ease-in-out infinite alternate;
+  radial-gradient(1.5px 1.5px at 15% 20%,#8be0ff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 78% 15%,#f7df9c 90%,transparent),
+  radial-gradient(1px 1px at 42% 65%,#ffffff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 88% 72%,#4cc3ff 90%,transparent);
+ background-size:460px 460px;
+ opacity:.35;
+ animation:derivaArcana 16s ease-in-out infinite alternate;
 }
 
-@keyframes cieloEstrellado{
- from{opacity:.3;transform:translateY(0)}
- to{opacity:.65;transform:translateY(-6px)}
+@keyframes derivaArcana{
+ from{opacity:.25;transform:translateY(0)}
+ to{opacity:.55;transform:translateY(-8px)}
 }
 
-/* ENCABEZADO */
+/* ENCABEZADO ESTILO RUNATERRA */
 header{
  position:relative;
  z-index:1;
  text-align:center;
  padding:34px 16px 28px;
  background:
-  radial-gradient(ellipse at 50% 0%,#7ef0c11f 0%,transparent 65%),
-  linear-gradient(180deg,#070e1a 0%,#0d1b30 100%);
- border-bottom:1px solid var(--oro-medio);
- box-shadow:0 10px 30px #03070e88;
+  radial-gradient(ellipse at 50% 0%,#4cc3ff22 0%,transparent 62%),
+  linear-gradient(180deg,#050a12 0%,#0d1b30 100%);
+ border-bottom:2px solid var(--lol-oro);
+ box-shadow:0 12px 32px #02050c99;
  overflow:hidden;
 }
 
@@ -78,39 +77,42 @@ header::after{
  content:"";
  position:absolute;
  bottom:0;
- left:15%;
- width:70%;
- height:1px;
- background:linear-gradient(90deg,transparent,var(--oro),transparent);
+ left:10%;
+ width:80%;
+ height:2px;
+ background:linear-gradient(90deg,transparent,var(--lol-arcano),var(--lol-oro-brillo),var(--lol-arcano),transparent);
+ opacity:.8;
 }
 
 header small{
  display:inline-block;
- color:var(--oro-medio);
- letter-spacing:4px;
+ color:var(--lol-arcano-suave);
+ letter-spacing:3.5px;
  font-size:11px;
- padding:4px 12px;
- border:1px solid #d6ad6244;
- border-radius:20px;
- background:#101f35aa;
+ padding:4px 14px;
+ border:1px solid #4cc3ff55;
+ border-radius:4px;
+ background:#091629cc;
+ box-shadow:0 0 14px #4cc3ff22;
 }
 
 h1{
- color:var(--oro);
- font-size:clamp(26px,5.2vw,44px);
+ color:var(--lol-oro-brillo);
+ font-size:clamp(25px,5.2vw,44px);
  margin:14px 0 8px;
- letter-spacing:1.5px;
- text-shadow:0 2px 16px #d6ad6244,0 0 35px #7ef0c11a;
- animation:tituloResplandor 4s ease-in-out infinite alternate;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ text-shadow:0 2px 18px #e2be7644,0 0 28px #4cc3ff22;
+ animation:pulsoTitulo 4s ease-in-out infinite alternate;
 }
 
-@keyframes tituloResplandor{
- from{text-shadow:0 2px 14px #d6ad6233}
- to{text-shadow:0 2px 24px #e5c78377,0 0 32px #7ef0c133}
+@keyframes pulsoTitulo{
+ from{text-shadow:0 2px 14px #e2be7633}
+ to{text-shadow:0 2px 24px #f7df9c77,0 0 34px #4cc3ff33}
 }
 
 header p{
- color:var(--texto-suave);
+ color:var(--lol-texto-muted);
  margin:4px 0 0;
  font-style:italic;
 }
@@ -125,42 +127,42 @@ header p{
  justify-content:center;
  gap:10px;
  padding:12px 14px;
- background:#091322e6;
+ background:#070f1ce8;
  backdrop-filter:blur(8px);
- border-bottom:1px solid #4a607888;
- box-shadow:0 6px 20px #03070e66;
+ border-bottom:1px solid #3c587a;
+ box-shadow:0 8px 22px #02050c88;
 }
 
 .recurso{
- background:linear-gradient(180deg,#1c314d 0%,#132338 100%);
- border:1px solid #58728f;
- border-radius:10px;
+ background:linear-gradient(180deg,#182d4a 0%,#0e1b2e 100%);
+ border:1px solid #47658a;
+ border-radius:8px;
  padding:9px 14px;
- min-width:108px;
+ min-width:110px;
  text-align:center;
- box-shadow:inset 0 1px 0 #ffffff1a,0 4px 10px #050b1455;
- transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;
+ box-shadow:inset 0 1px 0 #8be0ff22,0 4px 12px #03070f66;
+ transition:transform .25s ease,border-color .25s,box-shadow .25s;
 }
 
 .recurso:hover{
  transform:translateY(-2px);
- border-color:var(--oro);
- box-shadow:0 6px 16px #d6ad6226;
+ border-color:var(--lol-oro);
+ box-shadow:0 6px 16px #4cc3ff26;
 }
 
 .recurso.pulso-recurso{
- animation:pulsoDorado .45s ease;
+ animation:pulsoArcano .45s ease;
 }
 
-@keyframes pulsoDorado{
- 0%{transform:scale(1);border-color:var(--oro)}
- 50%{transform:scale(1.09);border-color:#fff;box-shadow:0 0 18px #e5c78388}
+@keyframes pulsoArcano{
+ 0%{transform:scale(1);border-color:var(--lol-arcano)}
+ 50%{transform:scale(1.09);border-color:var(--lol-oro-brillo);box-shadow:0 0 20px #4cc3ff88}
  100%{transform:scale(1)}
 }
 
 .recurso span{
  display:block;
- color:var(--oro-medio);
+ color:var(--lol-oro);
  font-size:10px;
  letter-spacing:1.2px;
  margin-bottom:3px;
@@ -182,88 +184,195 @@ main{
 
 .panel{
  position:relative;
- background:linear-gradient(180deg,#152840 0%,#101f33 100%);
- border:1px solid #4c647e;
- border-radius:14px;
+ background:linear-gradient(180deg,#12223a 0%,#0c1728 100%);
+ border:1px solid var(--lol-borde);
+ border-top:2px solid #59799e;
+ border-radius:10px;
  padding:22px;
  margin-top:20px;
- box-shadow:inset 0 1px 0 #ffffff14,0 10px 28px #04091366;
- animation:aparecerPanel .5s cubic-bezier(.2,.8,.2,1) both;
+ box-shadow:inset 0 1px 0 #8be0ff14,0 12px 28px #02060e88;
+ animation:aparecerPanel .45s ease both;
 }
 
 @keyframes aparecerPanel{
- from{opacity:0;transform:translateY(14px)}
+ from{opacity:0;transform:translateY(12px)}
  to{opacity:1;transform:translateY(0)}
 }
 
 h2{
- color:var(--oro);
- font-size:21px;
+ color:var(--lol-oro-brillo);
+ font-size:20px;
  margin:0 0 10px;
  padding-bottom:8px;
- border-bottom:1px solid #d6ad6233;
- letter-spacing:.5px;
+ border-bottom:1px solid #4cc3ff33;
+ letter-spacing:1px;
+ text-transform:uppercase;
 }
 
 p{
- color:var(--texto-suave);
+ color:var(--lol-texto-muted);
  line-height:1.68;
+}
+
+/* FORJA DE LA RELIQUIA (ARMAR EL ARTEFACTO) */
+.forja-reliquia{
+ background:radial-gradient(circle at top,#183659 0%,#070e1a 82%);
+ border:1px solid var(--lol-oro);
+ border-radius:10px;
+ padding:18px;
+ margin-top:12px;
+ box-shadow:0 0 24px #4cc3ff1f,inset 0 0 18px #e2be7614;
+}
+
+.encabezado-reliquia{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:12px;
+}
+
+.encabezado-reliquia h3{
+ margin:0;
+ color:var(--lol-oro-brillo);
+ font-size:19px;
+}
+
+.badge-reliquia{
+ font-size:12px;
+ padding:5px 11px;
+ border-radius:20px;
+ background:#0b1c30;
+ border:1px solid var(--lol-arcano);
+ color:var(--lol-arcano-suave);
+ letter-spacing:.6px;
+}
+
+.piezas-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:10px;
+ margin-top:12px;
+}
+
+.pieza-card{
+ background:linear-gradient(180deg,#162a46 0%,#0d192b 100%);
+ border:1px solid #3c5778;
+ border-radius:8px;
+ padding:13px;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+
+.pieza-card.forjada{
+ border-color:var(--lol-oro);
+ background:linear-gradient(160deg,#1f3c5e 0%,#12253d 100%);
+ box-shadow:0 0 16px #e2be762e,inset 0 0 10px #4cc3ff1c;
+}
+
+.pieza-card:hover{
+ transform:translateY(-2px);
+}
+
+.pieza-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:6px;
+ margin-bottom:6px;
+}
+
+.pieza-top strong{
+ color:var(--lol-oro-brillo);
+ font-size:14px;
+}
+
+.pieza-estado{
+ font-size:11px;
+ padding:2px 7px;
+ border-radius:8px;
+ background:#070e1a;
+ border:1px solid #47658a;
+ color:var(--lol-texto-muted);
+}
+
+.pieza-card.forjada .pieza-estado{
+ border-color:var(--lol-arcano);
+ color:var(--lol-arcano-suave);
+}
+
+.pieza-card p{
+ font-size:12px;
+ margin:4px 0 6px;
+}
+
+.pieza-bonus{
+ font-size:11px;
+ color:var(--lol-oro);
+}
+
+.resumen-armado{
+ margin-top:14px;
+ padding:10px 14px;
+ border-radius:8px;
+ background:#081220;
+ border-left:3px solid var(--lol-arcano);
+ font-size:13px;
+ color:var(--lol-texto);
 }
 
 /* BARRA DE EXPERIENCIA */
 .barra-xp-contenedor{
- background:var(--bg-oscuro);
- border:1px solid #526982;
- border-radius:20px;
- height:20px;
+ background:var(--lol-abismo);
+ border:1px solid #47658a;
+ border-radius:6px;
+ height:18px;
  padding:2px;
  overflow:hidden;
- box-shadow:inset 0 2px 6px #00000088;
 }
 
 .barra-xp-relleno{
  height:100%;
  width:0%;
- border-radius:16px;
- background:linear-gradient(90deg,#b98b45,#e5c783,#fff1c1,#e5c783);
+ border-radius:4px;
+ background:linear-gradient(90deg,#1f8ec4,#4cc3ff,#f7df9c);
  background-size:200% 100%;
- animation:brilloBarra 3s linear infinite;
- transition:width .45s cubic-bezier(.2,.8,.2,1);
+ animation:flujoXP 3.2s linear infinite;
+ transition:width .45s ease;
 }
 
-@keyframes brilloBarra{
+@keyframes flujoXP{
  0%{background-position:200% 0}
  100%{background-position:0% 0}
 }
 
-/* CAMPAÑA DE 7 CAPÍTULOS */
+/* CAMPAÑA */
 .capitulo-actual{
- background:radial-gradient(circle at top right,#1b3552 0%,#091322 75%);
- border:1px solid var(--oro-medio);
- border-radius:12px;
+ background:radial-gradient(circle at top right,#19385c 0%,#08111f 78%);
+ border:1px solid var(--lol-oro);
+ border-radius:10px;
  padding:18px;
  margin:14px 0;
- box-shadow:0 6px 20px #04091366;
 }
 
 .capitulo-actual .etiqueta-cap{
  display:inline-block;
  font-size:11px;
  letter-spacing:2px;
- color:var(--oro-medio);
+ color:var(--lol-arcano-suave);
  text-transform:uppercase;
  margin-bottom:6px;
 }
 
 .capitulo-actual h3{
- color:var(--oro);
+ color:var(--lol-oro-brillo);
  margin:4px 0 8px;
  font-size:20px;
 }
 
 .objetivo-cap{
- background:#13263e;
- border-left:3px solid var(--oro-medio);
+ background:#11233b;
+ border-left:3px solid var(--lol-oro);
  padding:10px 14px;
  border-radius:6px;
  font-size:13px;
@@ -279,44 +388,42 @@ p{
 }
 
 .item-capitulo{
- background:var(--bg-tarjeta);
- border:1px solid #4d647d;
- border-radius:10px;
+ background:var(--lol-tarjeta);
+ border:1px solid #3c5778;
+ border-radius:8px;
  padding:12px;
  font-size:13px;
- transition:transform .25s,border-color .25s;
 }
 
 .item-capitulo.completado{
- border-color:var(--oro-medio);
- background:linear-gradient(160deg,#233e54,#192d40);
+ border-color:var(--lol-oro);
+ background:linear-gradient(160deg,#1d3957,#12243b);
 }
 
 .item-capitulo.activo{
- border:2px solid var(--oro);
- box-shadow:0 0 16px #d6ad6233;
- transform:translateY(-2px);
+ border:2px solid var(--lol-arcano);
+ box-shadow:0 0 14px #4cc3ff33;
 }
 
 .item-capitulo strong{
  display:block;
- color:var(--oro);
+ color:var(--lol-oro-brillo);
  margin-bottom:4px;
 }
 
-/* MAPA INTERACTIVO */
+/* MAPA */
 .mapa{
  position:relative;
  overflow:hidden;
  min-height:650px;
- border:2px solid #758da6;
- border-radius:14px;
+ border:2px solid #59799e;
+ border-radius:12px;
  background:
-  radial-gradient(ellipse at 20% 20%,#5d8469 0%,transparent 35%),
-  radial-gradient(ellipse at 80% 72%,#4b7157 0%,transparent 38%),
-  radial-gradient(circle at 50% 45%,#698870 0%,transparent 50%),
-  linear-gradient(135deg,#395946,#5b7a62 48%,#314e3d);
- box-shadow:inset 0 0 60px #0c1829cc,0 10px 25px #04091388;
+  radial-gradient(ellipse at 20% 20%,#3c6858 0%,transparent 35%),
+  radial-gradient(ellipse at 80% 72%,#2b4f63 0%,transparent 38%),
+  radial-gradient(circle at 50% 45%,#4b6d61 0%,transparent 52%),
+  linear-gradient(135deg,#25423c,#3b5e58 48%,#1d3438);
+ box-shadow:inset 0 0 60px #060d18cc,0 10px 25px #02060e88;
 }
 
 .mapa::before{
@@ -325,18 +432,17 @@ p{
  inset:0;
  background:radial-gradient(circle,#ffffff 1px,transparent 2px);
  background-size:34px 34px;
- opacity:.3;
+ opacity:.28;
  pointer-events:none;
 }
 
-/* DOBLE AURORA BOREAL EN EL MAPA */
 .aurora{
  position:absolute;
  top:-10px;
  left:5%;
  width:90%;
  height:125px;
- background:linear-gradient(90deg,transparent,#7ef0c166,#d6ad6266,#7cc6fe66,transparent);
+ background:linear-gradient(90deg,transparent,#4cc3ff66,#e2be7666,#7ef0c155,transparent);
  filter:blur(22px);
  animation:brilloAurora 6s ease-in-out infinite alternate;
  pointer-events:none;
@@ -347,7 +453,7 @@ p{
  left:15%;
  width:70%;
  height:85px;
- background:linear-gradient(90deg,transparent,#a6f7d655,#ffe49e55,transparent);
+ background:linear-gradient(90deg,transparent,#8be0ff55,#f7df9c55,transparent);
  filter:blur(18px);
  animation:brilloAurora 8s ease-in-out infinite alternate-reverse;
 }
@@ -358,7 +464,6 @@ p{
  100%{opacity:.45;transform:translateX(24px) scaleY(.98)}
 }
 
-/* NIEVE CON PROFUNDIDAD */
 .nieve{
  position:absolute;
  inset:-30px 0 0;
@@ -368,11 +473,10 @@ p{
   radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),
   radial-gradient(2px 2px at 80px 100px,#fff 98%,transparent),
   radial-gradient(3.5px 3.5px at 150px 60px,#fff 98%,transparent),
-  radial-gradient(2px 2px at 220px 150px,#fff 98%,transparent),
-  radial-gradient(2.5px 2.5px at 45px 180px,#e6f4ff 98%,transparent);
+  radial-gradient(2px 2px at 220px 150px,#fff 98%,transparent);
  background-size:260px 210px;
  animation:nevar 8.5s linear infinite;
- opacity:.78;
+ opacity:.75;
 }
 
 @keyframes nevar{
@@ -386,14 +490,13 @@ p{
  left:15px;
  z-index:4;
  color:#fff;
- background:#0b1526cc;
+ background:#07101ecc;
  backdrop-filter:blur(4px);
  padding:9px 14px;
- border:1px solid var(--oro-medio);
- border-radius:8px;
+ border:1px solid var(--lol-oro);
+ border-radius:6px;
  font-size:12px;
  letter-spacing:2px;
- box-shadow:0 4px 12px #00000066;
 }
 
 .camino{
@@ -402,10 +505,10 @@ p{
  right:0;
  top:47%;
  height:62px;
- background:linear-gradient(180deg,#d4ceb4,#bdb699);
+ background:linear-gradient(180deg,#cfc8ad,#b5ad90);
  transform:rotate(-12deg);
- box-shadow:0 0 0 5px #ece6cca8;
- opacity:.92;
+ box-shadow:0 0 0 5px #e7e1c899;
+ opacity:.9;
 }
 
 .camino.vertical{
@@ -429,62 +532,36 @@ p{
  flex-direction:column;
  text-align:center;
  border:1px solid #dce5ed88;
- border-radius:14px;
- background:linear-gradient(180deg,#253e38dd,#1a2d29dd);
+ border-radius:12px;
+ background:linear-gradient(180deg,#1d3338dd,#132229dd);
  backdrop-filter:blur(3px);
- box-shadow:0 6px 16px #0b162288;
- transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+ box-shadow:0 6px 16px #060d1888;
+ transition:transform .25s ease,box-shadow .25s,border-color .25s;
 }
 
-.casilla .emoji{
- font-size:42px;
- filter:drop-shadow(0 4px 4px #101b16);
- transition:transform .3s ease;
-}
-
+.casilla .emoji{font-size:42px;filter:drop-shadow(0 4px 4px #081014)}
 .casilla small{
  font-size:10px;
  color:#fff;
- background:#0b1526d9;
+ background:#07101ed9;
  padding:3px 6px;
  border-radius:5px;
  margin-top:5px;
- letter-spacing:.4px;
 }
 
 .casilla.construido{
- background:linear-gradient(180deg,#3d3b2cdd,#273534dd);
- border:2px solid var(--oro);
- box-shadow:0 0 22px #e5c78366,inset 0 0 12px #e5c78333;
- animation:latidoEdificio 3.5s ease-in-out infinite alternate;
+ background:linear-gradient(180deg,#393728dd,#1c303bdd);
+ border:2px solid var(--lol-oro);
+ box-shadow:0 0 22px #e2be7655,inset 0 0 12px #4cc3ff22;
 }
 
-@keyframes latidoEdificio{
- from{box-shadow:0 0 14px #e5c78344}
- to{box-shadow:0 0 24px #e5c78388}
-}
+.casilla:hover{transform:translateY(-4px) scale(1.07);z-index:5}
 
-.casilla:hover{
- transform:translateY(-4px) scale(1.07);
- z-index:5;
-}
-
-.casilla:hover .emoji{
- transform:scale(1.12);
-}
-
-.castillo{
- left:39%;
- top:34%;
- width:126px;
- height:136px;
-}
-
+.castillo{left:39%;top:34%;width:126px;height:136px}
 .aserradero{left:9%;top:17%}
 .cantera{right:9%;top:17%}
 .granja{left:9%;bottom:12%}
 .mina{right:9%;bottom:12%}
-
 .cuartel{left:39%;top:4%}
 .academia{left:39%;bottom:3%}
 .torre{left:2%;top:42%}
@@ -494,7 +571,7 @@ p{
  position:absolute;
  font-size:34px;
  z-index:2;
- filter:drop-shadow(0 4px 3px #142019);
+ filter:drop-shadow(0 4px 3px #101a16);
  animation:mecidaArbol 5s ease-in-out infinite alternate;
 }
 
@@ -512,7 +589,7 @@ p{
 
 .estrella{
  position:absolute;
- color:#ffe9a7;
+ color:#8be0ff;
  z-index:2;
  font-size:16px;
  animation:parpadeo 2.2s infinite alternate;
@@ -529,13 +606,13 @@ p{
 
 .estado-mapa{
  text-align:center;
- color:var(--oro);
+ color:var(--lol-oro-brillo);
  margin-top:12px;
  font-size:13px;
  font-style:italic;
 }
 
-/* BOTONES CON BRILLO METÁLICO */
+/* BOTONES */
 .botones{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -546,17 +623,17 @@ p{
 button{
  position:relative;
  overflow:hidden;
- border:1px solid #ebd091;
- background:linear-gradient(135deg,#e2be76 0%,#b88b48 55%,#966d34 100%);
- color:#0d1726;
+ border:1px solid var(--lol-oro-brillo);
+ background:linear-gradient(135deg,#e2be76 0%,#b58742 58%,#8d652b 100%);
+ color:#070e1a;
  padding:13px 12px;
  font-family:Georgia,serif;
  font-weight:bold;
- letter-spacing:.4px;
+ letter-spacing:.5px;
  cursor:pointer;
- border-radius:8px;
- box-shadow:0 4px 12px #050b1466,inset 0 1px 0 #fff5d688;
- transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .2s;
+ border-radius:6px;
+ box-shadow:0 4px 12px #02050c88,inset 0 1px 0 #fff7db88;
+ transition:transform .2s ease,filter .2s,box-shadow .2s;
 }
 
 button::after{
@@ -571,36 +648,29 @@ button::after{
  transition:left .55s ease;
 }
 
-button:hover:not(:disabled)::after{
- left:140%;
-}
-
+button:hover:not(:disabled)::after{left:140%}
 button:hover:not(:disabled){
  filter:brightness(1.08);
  transform:translateY(-2px);
- box-shadow:0 7px 18px #d6ad6244;
-}
-
-button:active:not(:disabled){
- transform:translateY(0) scale(.98);
+ box-shadow:0 7px 18px #4cc3ff33;
 }
 
 button.jefe-btn{
- background:linear-gradient(135deg,#d65353 0%,#8f2929 60%,#691b1b 100%);
+ background:linear-gradient(135deg,#d64b4b 0%,#8c2424 60%,#631717 100%);
  border-color:#f59b93;
  color:#fff;
 }
 
 button.secundario-btn{
- background:linear-gradient(135deg,#2a445e,#1a2c3e);
- border-color:#7c97b3;
- color:#e8edf4;
+ background:linear-gradient(135deg,#1d3654,#112034);
+ border-color:var(--lol-arcano);
+ color:var(--lol-arcano-suave);
 }
 
 button:disabled{
- background:#465464;
- border-color:#697a8c;
- color:#c9d4df;
+ background:#3c4b5e;
+ border-color:#5b6e85;
+ color:#b9c7d6;
  cursor:not-allowed;
  transform:none;
  filter:none;
@@ -608,502 +678,149 @@ button:disabled{
 }
 
 #mensaje{
- color:var(--oro);
+ color:var(--lol-oro-brillo);
  text-align:center;
  min-height:32px;
  margin-top:15px;
  padding:8px 12px;
- background:#091322aa;
+ background:#081220cc;
  border-radius:8px;
- border:1px solid #d6ad6233;
+ border:1px solid #4cc3ff33;
 }
 
-/* TARJETAS DE EDIFICIOS */
-.edificios{
+/* TARJETAS */
+.edificios,.territorios,.finales-grid,.edificios-especiales,.unidades{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
- gap:12px;
- margin-top:15px;
-}
-
-.edificio{
- text-align:center;
- background:linear-gradient(180deg,#1f354e 0%,#17283d 100%);
- border:1px solid #59728d;
- border-radius:12px;
- padding:16px;
- box-shadow:0 6px 14px #060c1755;
- transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-
-.edificio:hover:not(.bloqueado){
- transform:translateY(-3px);
- border-color:var(--oro);
- box-shadow:0 10px 22px #d6ad6226;
-}
-
-.edificio.bloqueado{
- opacity:.62;
- border-style:dashed;
-}
-
-.edificio .imagen{
- font-size:42px;
- filter:drop-shadow(0 4px 6px #070e18);
-}
-
-.edificio h3{
- color:var(--oro);
- margin:8px 0 6px;
-}
-
-.edificio p{font-size:13px;margin:6px 0}
-
-.nivel{
- color:var(--oro-medio);
- font-size:13px;
- font-weight:bold;
- margin:10px 0;
-}
-
-/* CUARTEL Y EJÉRCITO */
-.resumen-ejercito{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin:15px 0;
-}
-
-.tropa-badge{
- flex:1;
- min-width:130px;
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- border-radius:10px;
- padding:11px;
- text-align:center;
-}
-
-.tropa-badge span{
- display:block;
- font-size:11px;
- color:var(--oro-medio);
- letter-spacing:1px;
- margin-bottom:4px;
-}
-
-.tropa-badge strong{
- font-size:21px;
- color:#fff;
-}
-
-.aviso-cuartel{
- background:var(--bg-oscuro);
- border:1px dashed #65798b;
- border-radius:10px;
- padding:14px;
- text-align:center;
- color:var(--texto-suave);
- font-size:14px;
-}
-
-.unidades{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(225px,1fr));
- gap:12px;
- margin-top:15px;
-}
-
-.unidad{
- background:linear-gradient(180deg,#1f354e 0%,#17283d 100%);
- border:1px solid #59728d;
- border-radius:12px;
- padding:16px;
- text-align:center;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- transition:transform .25s ease,border-color .25s ease;
-}
-
-.unidad:hover{
- transform:translateY(-3px);
- border-color:var(--oro);
-}
-
-.unidad .rol{
- display:inline-block;
- font-size:10px;
- letter-spacing:1.5px;
- text-transform:uppercase;
- color:var(--oro-medio);
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- padding:3px 9px;
- border-radius:12px;
- margin-bottom:8px;
-}
-
-.unidad .imagen{
- font-size:44px;
- margin:4px 0;
-}
-
-.unidad h3{
- color:var(--oro);
- margin:6px 0;
-}
-
-.unidad p{
- font-size:13px;
- margin:6px 0;
-}
-
-.stats-unidad{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:6px;
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- border-radius:8px;
- padding:8px;
- margin:10px 0;
- font-size:12px;
-}
-
-.stats-unidad div span{
- display:block;
- color:var(--oro-medio);
- font-size:10px;
-}
-
-.stats-unidad div strong{
- color:#fff;
- font-size:14px;
-}
-
-.habilidad-unidad{
- background:#0f1d30;
- border-left:3px solid var(--oro-medio);
- border-radius:6px;
- padding:8px 10px;
- text-align:left;
- font-size:12px;
- color:#dce5ed;
- margin:8px 0;
-}
-
-.habilidad-unidad strong{
- color:var(--oro);
- display:block;
- margin-bottom:2px;
-}
-
-.unidad .costo-unidad{
- color:#edf2f8;
- font-size:13px;
- background:#122236;
- border-radius:8px;
- padding:8px;
- margin:10px 0;
-}
-
-.unidad button{width:100%}
-
-/* EDIFICIOS AVANZADOS */
-.edificios-especiales{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
  gap:12px;
  margin-top:14px;
 }
 
-.modulo-especial{
- background:linear-gradient(180deg,#1f354e 0%,#17283d 100%);
- border:1px solid #59728d;
- border-radius:12px;
- padding:16px;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- transition:transform .25s,border-color .25s;
-}
-
-.modulo-especial.activo{
- border-color:var(--oro-medio);
-}
-
-.modulo-especial.activo:hover{
- transform:translateY(-3px);
-}
-
-.modulo-especial.bloqueado{
- opacity:.62;
- border-style:dashed;
-}
-
-.modulo-especial h3{
- color:var(--oro);
- margin:0 0 6px;
- font-size:17px;
-}
-
-.modulo-especial p{font-size:13px;margin:6px 0}
-
-.bonus-actual{
- background:var(--bg-oscuro);
- border-left:3px solid var(--oro-medio);
- border-radius:6px;
- padding:8px 10px;
- font-size:12px;
- color:#dce5ed;
- margin:10px 0;
-}
-
-.modulo-especial button{width:100%;margin-top:6px}
-
-/* COMBATE TÁCTICO Y ANIMACIÓN DE GOLPE */
-.subtitulo-combate{
- color:var(--oro-medio);
- font-size:12px;
- letter-spacing:1.5px;
- text-transform:uppercase;
- margin:14px 0 6px;
-}
-
-.arena-combate{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
- gap:14px;
- margin-top:14px;
-}
-
-.ficha-bando{
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- border-radius:12px;
+.edificio,.territorio,.final-card,.modulo-especial,.unidad{
+ background:linear-gradient(180deg,#172b47 0%,#0f1c30 100%);
+ border:1px solid #3f5c7e;
+ border-radius:10px;
  padding:15px;
- transition:transform .2s,box-shadow .2s,border-color .2s;
+ box-shadow:0 6px 16px #03070f66;
+ transition:transform .25s ease,border-color .25s,box-shadow .25s;
 }
 
-.ficha-bando.ficha-jefe{
- border-color:#c94a4a;
- box-shadow:0 0 18px #c94a4a44;
+.edificio:hover:not(.bloqueado),.territorio:hover,.modulo-especial.activo:hover,.unidad:hover,.final-card.desbloqueado:hover{
+ transform:translateY(-3px);
+ border-color:var(--lol-oro);
+ box-shadow:0 10px 22px #4cc3ff22;
 }
 
-.ficha-bando.sacudida{
- animation:sacudidaCombate .35s ease;
-}
+.edificio{text-align:center}
+.edificio.bloqueado,.modulo-especial.bloqueado{opacity:.62;border-style:dashed}
+.edificio .imagen{font-size:42px}
+.edificio h3,.territorio h3,.final-card h3,.modulo-especial h3,.unidad h3{color:var(--lol-oro-brillo);margin:6px 0}
+.edificio p,.territorio p,.final-card p,.modulo-especial p,.unidad p{font-size:13px;margin:6px 0}
+.nivel{color:var(--lol-arcano-suave);font-size:13px;font-weight:bold;margin:10px 0}
 
+/* CUARTEL */
+.resumen-ejercito{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.tropa-badge{
+ flex:1;min-width:130px;background:var(--lol-abismo);border:1px solid #3f5c7e;
+ border-radius:8px;padding:11px;text-align:center;
+}
+.tropa-badge span{display:block;font-size:11px;color:var(--lol-oro);letter-spacing:1px;margin-bottom:4px}
+.tropa-badge strong{font-size:21px;color:#fff}
+.aviso-cuartel{
+ background:var(--lol-abismo);border:1px dashed #4d6b8f;border-radius:8px;
+ padding:14px;text-align:center;color:var(--lol-texto-muted);font-size:14px;
+}
+.unidad{text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.unidad .rol{
+ display:inline-block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+ color:var(--lol-arcano-suave);background:#081220;border:1px solid #3f5c7e;
+ padding:3px 9px;border-radius:12px;margin-bottom:8px;
+}
+.unidad .imagen{font-size:44px;margin:4px 0}
+.stats-unidad{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--lol-abismo);
+ border:1px solid #3f5c7e;border-radius:8px;padding:8px;margin:10px 0;font-size:12px;
+}
+.stats-unidad div span{display:block;color:var(--lol-oro);font-size:10px}
+.stats-unidad div strong{color:#fff;font-size:14px}
+.habilidad-unidad{
+ background:#0b1729;border-left:3px solid var(--lol-arcano);border-radius:6px;
+ padding:8px 10px;text-align:left;font-size:12px;color:#dce5ed;margin:8px 0;
+}
+.habilidad-unidad strong{color:var(--lol-oro-brillo);display:block;margin-bottom:2px}
+.unidad .costo-unidad{
+ color:#edf2f8;font-size:13px;background:#0b1729;border-radius:8px;padding:8px;margin:10px 0;
+}
+.unidad button,.modulo-especial button,.territorio button,.final-card button{width:100%}
+
+/* COMBATE */
+.subtitulo-combate{
+ color:var(--lol-arcano-suave);font-size:12px;letter-spacing:1.5px;
+ text-transform:uppercase;margin:14px 0 6px;
+}
+.arena-combate{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.ficha-bando{
+ background:var(--lol-abismo);border:1px solid #3f5c7e;border-radius:10px;padding:15px;
+}
+.ficha-bando.ficha-jefe{border-color:#d64b4b;box-shadow:0 0 18px #d64b4b44}
+.ficha-bando.sacudida{animation:sacudidaCombate .35s ease}
 @keyframes sacudidaCombate{
  0%,100%{transform:translateX(0)}
  25%{transform:translateX(-6px)}
  50%{transform:translateX(6px)}
  75%{transform:translateX(-4px)}
 }
-
-.ficha-bando h3{
- color:var(--oro);
- margin:0 0 8px;
- font-size:17px;
-}
-
+.ficha-bando h3{color:var(--lol-oro-brillo);margin:0 0 8px;font-size:17px}
 .barra-hp-fondo{
- background:#14263b;
- border:1px solid #52677b;
- border-radius:12px;
- height:15px;
- overflow:hidden;
- margin:8px 0;
+ background:#112238;border:1px solid #3f5c7e;border-radius:12px;height:15px;overflow:hidden;margin:8px 0;
 }
-
 .barra-hp-aliado{
- height:100%;
- width:100%;
- background:linear-gradient(90deg,#2fa374,#7ef0c1);
- transition:width .35s cubic-bezier(.2,.8,.2,1);
+ height:100%;width:100%;background:linear-gradient(90deg,#1f9ec4,#4cc3ff);transition:width .35s ease;
 }
-
 .barra-hp-enemigo{
- height:100%;
- width:100%;
- background:linear-gradient(90deg,#b83b3b,#f28b82);
- transition:width .35s cubic-bezier(.2,.8,.2,1);
+ height:100%;width:100%;background:linear-gradient(90deg,#b83b3b,#f28b82);transition:width .35s ease;
 }
-
 .registro-combate{
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- border-radius:10px;
- padding:12px;
- margin-top:14px;
- max-height:180px;
- overflow-y:auto;
- font-size:13px;
- color:#dce5ed;
+ background:var(--lol-abismo);border:1px solid #3f5c7e;border-radius:8px;
+ padding:12px;margin-top:14px;max-height:180px;overflow-y:auto;font-size:13px;color:#dce5ed;
 }
+.registro-combate p{margin:4px 0;line-height:1.45;font-size:13px}
 
-.registro-combate p{
- margin:4px 0;
- line-height:1.45;
- font-size:13px;
- animation:aparecerLinea .25s ease;
+/* EXPLORACIÓN & FINALES */
+.territorio,.final-card,.modulo-especial{display:flex;flex-direction:column;justify-content:space-between}
+.territorio.explorado,.final-card.desbloqueado,.modulo-especial.activo{
+ border-color:var(--lol-oro);box-shadow:0 0 16px #e2be7629;
 }
-
-@keyframes aparecerLinea{
- from{opacity:0;transform:translateX(-6px)}
- to{opacity:1;transform:translateX(0)}
-}
-
-/* EXPLORACIÓN DE TERRITORIOS */
-.territorios{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:12px;
- margin-top:14px;
-}
-
-.territorio{
- background:linear-gradient(180deg,#1f354e 0%,#17283d 100%);
- border:1px solid #59728d;
- border-radius:12px;
- padding:15px;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- transition:transform .25s,border-color .25s,box-shadow .25s;
-}
-
-.territorio:hover{
- transform:translateY(-3px);
- border-color:var(--oro);
-}
-
-.territorio.explorado{
- border-color:var(--oro-medio);
- box-shadow:0 0 14px #d6ad6226;
-}
-
-.territorio-encabezado{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin-bottom:6px;
-}
-
-.territorio h3{
- color:var(--oro);
- margin:0;
- font-size:16px;
-}
-
+.territorio-encabezado{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .estado-zona{
- font-size:11px;
- padding:2px 8px;
- border-radius:10px;
- background:var(--bg-oscuro);
- border:1px solid #52677b;
- color:var(--texto-suave);
- white-space:nowrap;
+ font-size:11px;padding:2px 8px;border-radius:10px;background:var(--lol-abismo);
+ border:1px solid #3f5c7e;color:var(--lol-texto-muted);white-space:nowrap;
 }
-
-.territorio.explorado .estado-zona{
- border-color:var(--oro-medio);
- color:var(--oro);
+.territorio.explorado .estado-zona{border-color:var(--lol-oro);color:var(--lol-oro-brillo)}
+.botin-zona,.bonus-actual{
+ background:var(--lol-abismo);border-radius:6px;padding:8px 10px;font-size:12px;
+ color:#dce5ed;margin:10px 0;border-left:3px solid var(--lol-arcano);
 }
-
-.territorio p{font-size:13px;margin:6px 0}
-
-.botin-zona{
- background:var(--bg-oscuro);
- border-radius:8px;
- padding:8px;
- font-size:12px;
- color:#dce5ed;
- margin:10px 0;
-}
-
-.territorio button{width:100%}
-
-/* FINALES */
-.finales-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:12px;
- margin-top:14px;
-}
-
-.final-card{
- background:linear-gradient(180deg,#1f354e 0%,#17283d 100%);
- border:1px solid #52677b;
- border-radius:12px;
- padding:16px;
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- transition:transform .25s,box-shadow .25s,border-color .25s;
-}
-
-.final-card.desbloqueado{
- border-color:var(--oro);
- background:linear-gradient(160deg,#28445e,#1a2f44);
- box-shadow:0 0 20px #e5c78333;
-}
-
-.final-card.desbloqueado:hover{
- transform:translateY(-3px);
-}
-
-.final-card h3{
- color:var(--oro);
- margin:0 0 6px;
- font-size:17px;
-}
-
-.final-card p{font-size:13px;margin:6px 0}
-.final-card button{width:100%;margin-top:10px}
-
 .vitrinas-final{
- margin-top:16px;
- background:radial-gradient(circle at top,#1c3552 0%,#091322 80%);
- border:1px solid var(--oro);
- border-radius:12px;
- padding:18px;
+ margin-top:16px;background:radial-gradient(circle at top,#19385c 0%,#070e1a 82%);
+ border:1px solid var(--lol-oro);border-radius:10px;padding:18px;
  animation:destelloFinal .8s ease;
 }
-
 @keyframes destelloFinal{
- 0%{box-shadow:0 0 0 #e5c78300;transform:scale(.98)}
- 50%{box-shadow:0 0 32px #e5c78388;transform:scale(1.01)}
- 100%{box-shadow:0 0 14px #e5c78333;transform:scale(1)}
+ 0%{box-shadow:0 0 0 #e2be7600;transform:scale(.98)}
+ 50%{box-shadow:0 0 32px #4cc3ff66;transform:scale(1.01)}
+ 100%{box-shadow:0 0 14px #e2be7633;transform:scale(1)}
 }
+.vitrinas-final h3{color:var(--lol-oro-brillo);margin:0 0 8px;font-size:19px}
 
-.vitrinas-final h3{
- color:var(--oro);
- margin:0 0 8px;
- font-size:19px;
-}
-
-/* TEXTO FLOTANTE ANIMADO */
+/* FLOTANTE */
 .flotante-fx{
- position:fixed;
- left:50%;
- top:48%;
- transform:translate(-50%,-50%);
- z-index:999;
- pointer-events:none;
- font-weight:bold;
- font-size:16px;
- color:#fff5d6;
- background:#0b1526e6;
- border:1px solid var(--oro);
- padding:7px 14px;
- border-radius:20px;
- box-shadow:0 6px 20px #00000088,0 0 16px #e5c78355;
- animation:subirFlotante 1.15s cubic-bezier(.2,.8,.2,1) forwards;
+ position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);z-index:999;pointer-events:none;
+ font-weight:bold;font-size:15px;color:#fff7db;background:#071222f0;
+ border:1px solid var(--lol-arcano);padding:7px 14px;border-radius:20px;
+ box-shadow:0 6px 20px #00000099,0 0 16px #4cc3ff55;
+ animation:subirFlotante 1.15s ease forwards;
 }
-
 @keyframes subirFlotante{
  0%{opacity:0;transform:translate(-50%,10px) scale(.9)}
  20%{opacity:1;transform:translate(-50%,-10px) scale(1.04)}
@@ -1111,24 +828,10 @@ button:disabled{
 }
 
 footer{
- position:relative;
- z-index:1;
- text-align:center;
- color:#8c9daf;
- padding:28px 15px 38px;
- font-size:12px;
+ position:relative;z-index:1;text-align:center;color:#8c9daf;padding:28px 15px 38px;font-size:12px;
 }
-
-.footer-acciones{
- margin-top:12px;
- display:flex;
- justify-content:center;
-}
-
-.footer-acciones button{
- padding:9px 14px;
- font-size:12px;
-}
+.footer-acciones{margin-top:12px;display:flex;justify-content:center}
+.footer-acciones button{padding:9px 14px;font-size:12px}
 
 @media(max-width:520px){
  .mapa{min-height:620px}
@@ -1148,9 +851,9 @@ footer{
 <body>
 
 <header>
- <small>EDICIÓN ESPECIAL · NAVIDAD 2026</small>
+ <small>FORJA DE RUNATERRA · EDICIÓN AURORA 2026</small>
  <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
- <p>Reconstruí tu reino bajo la nieve</p>
+ <p>Forjá la reliquia, levantá la ciudadela y conquistá el invierno</p>
 </header>
 
 <section class="recursos">
@@ -1174,9 +877,31 @@ footer{
 
 <main>
 
+<section class="panel" id="panel-reliquia">
+ <h2>⚙️ Forja de la Corona Hextech · Artefacto en Construcción</h2>
+ <p>Cada hito que cumplís va <strong>armando pieza por pieza</strong> la Corona de la Última Aurora y otorga poder real a tu ejército y tu reino.</p>
+
+ <div class="forja-reliquia">
+  <div class="encabezado-reliquia">
+   <h3 id="tituloReliquia">👑 Corona de la Última Aurora (En Forja)</h3>
+   <span class="badge-reliquia" id="contadorPiezas">0 / 6 PIEZAS ENCASTRADAS</span>
+  </div>
+
+  <div class="barra-xp-contenedor">
+   <div id="barraReliquia" class="barra-xp-relleno" style="width:0%"></div>
+  </div>
+
+  <div class="piezas-grid" id="piezasReliquia"></div>
+
+  <div class="resumen-armado" id="resumenReliquia">
+   Bonus activo de la reliquia: +0 ATK · +0 DEF · +0 producción extra.
+  </div>
+ </div>
+</section>
+
 <section class="panel" id="panel-campana">
- <h2>📖 Campaña Navideña · Siete Capítulos</h2>
- <p>Recuperá la corona que protegía la Última Aurora a lo largo de siete capítulos bajo la nieve.</p>
+ <h2>📖 Crónica de Runaterra · Siete Capítulos</h2>
+ <p>Seguí el hilo de la historia y completá cada capítulo para forjar la leyenda de la Última Aurora.</p>
 
  <div class="capitulo-actual">
   <span class="etiqueta-cap" id="etiquetaCapitulo">CAPÍTULO 1 DE 7</span>
@@ -1209,7 +934,7 @@ footer{
 
 <section class="panel">
  <h2>🗺️ Territorios de la Aurora</h2>
- <p>Este es tu reino. Cada edificio que construyas aparecerá en el mapa.</p>
+ <p>Cada estructura que levantás queda marcada en el mapa del reino.</p>
 
  <div class="mapa">
 
@@ -1290,7 +1015,7 @@ footer{
 
 <section class="panel" id="panel-exploracion">
  <h2>🧭 Exploración de Territorios</h2>
- <p>Enviá partidas de reconocimiento más allá de los muros para reunir botín, pistas de la corona perdida y experiencia.</p>
+ <p>Enviá partidas de reconocimiento más allá de los muros para reunir botín, pistas y experiencia.</p>
 
  <div class="territorios">
 
@@ -1357,7 +1082,7 @@ footer{
  <h2>🏰 Fortaleza de la Aurora</h2>
  <p>El corazón del reino. Restaurala para devolverle su antiguo esplendor.</p>
 
- <div id="estadoFortaleza" style="margin-bottom:12px;color:#e5c783">Fortaleza dañada · Nivel 1</div>
+ <div id="estadoFortaleza" style="margin-bottom:12px;color:#e2be76">Fortaleza dañada · Nivel 1</div>
 
  <button onclick="construirFortaleza()" id="botonFortaleza">
   REPARAR · 10 🪵 + 10 🪨
@@ -1366,7 +1091,7 @@ footer{
 
 <section class="panel">
  <h2>🏘️ Construcciones</h2>
- <p>Desarrollá tu aldea y aumentá la producción de recursos. Algunos edificios se desbloquean al subir el nivel general del reino.</p>
+ <p>Desarrollá tu aldea y aumentá la producción de recursos.</p>
 
  <div class="edificios">
 
@@ -1695,7 +1420,7 @@ footer{
 </main>
 
 <footer>
- <div>EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026</div>
+ <div>EL REINO DE LA ÚLTIMA AURORA · FORJA DE RUNATERRA 2026</div>
  <div class="footer-acciones">
   <button class="secundario-btn" onclick="reiniciarPartida()">🔄 REINICIAR PARTIDA</button>
  </div>
@@ -1770,36 +1495,16 @@ const inicial={
  }
 };
 
-/* CARGAR PARTIDA GUARDADA */
-
 let datos;
 
 function cargarDatos(){
  try{
   const anterior=JSON.parse(localStorage.getItem("auroraPartida"));
-
   datos={...inicial,...(anterior||{})};
-
-  datos.edificios={
-   ...inicial.edificios,
-   ...((anterior||{}).edificios||{})
-  };
-
-  datos.ejercito={
-   ...inicial.ejercito,
-   ...((anterior||{}).ejercito||{})
-  };
-
-  datos.exploracion={
-   ...inicial.exploracion,
-   ...((anterior||{}).exploracion||{})
-  };
-
-  datos.mejorasAvanzadas={
-   ...inicial.mejorasAvanzadas,
-   ...((anterior||{}).mejorasAvanzadas||{})
-  };
-
+  datos.edificios={...inicial.edificios,...((anterior||{}).edificios||{})};
+  datos.ejercito={...inicial.ejercito,...((anterior||{}).ejercito||{})};
+  datos.exploracion={...inicial.exploracion,...((anterior||{}).exploracion||{})};
+  datos.mejorasAvanzadas={...inicial.mejorasAvanzadas,...((anterior||{}).mejorasAvanzadas||{})};
  }catch(e){
   datos={
    ...inicial,
@@ -1812,6 +1517,125 @@ function cargarDatos(){
 }
 
 cargarDatos();
+
+/* 6 PIEZAS DE LA CORONA HEXTECH PARA ARMAR */
+
+const piezasReliquiaConfig=[
+ {
+  id:"aroRunico",
+  nombre:"1. Aro de Piedra Rúnica",
+  desc:"Base forjada al restaurar la fortaleza.",
+  bonus:"Bonus: +2 DEF al pelotón",
+  atk:0,
+  def:2,
+  prodExtra:0,
+  cumplido:()=>datos.nivel>=2
+ },
+ {
+  id:"engasteBosque",
+  nombre:"2. Engaste de Madera Ancestral",
+  desc:"Tallado al explorar el Bosque de los Susurros.",
+  bonus:"Bonus: +2 producción al recoger",
+  atk:0,
+  def:0,
+  prodExtra:2,
+  cumplido:()=>(datos.exploracion&&datos.exploracion.bosqueSusurros||0)>0
+ },
+ {
+  id:"cristalAurora",
+  nombre:"3. Núcleo de Cristal de Aurora",
+  desc:"Energía arcana obtenida en las Minas Perdidas.",
+  bonus:"Bonus: +4 ATK al pelotón",
+  atk:4,
+  def:0,
+  prodExtra:0,
+  cumplido:()=>(datos.exploracion&&datos.exploracion.minasPerdidas||0)>0
+ },
+ {
+  id:"filoVanguardia",
+  nombre:"4. Emblema de Vanguardia",
+  desc:"Consagrado al formar un ejército de 2 o más tropas.",
+  bonus:"Bonus: +4 ATK y +2 DEF",
+  atk:4,
+  def:2,
+  prodExtra:0,
+  cumplido:()=>{
+   const total=(datos.ejercito.guardian||0)+(datos.ejercito.exploradora||0)+(datos.ejercito.arcanista||0);
+   return total>=2;
+  }
+ },
+ {
+  id:"selloRuinas",
+  nombre:"5. Sello de las Ruinas",
+  desc:"Descifrado al explorar las Ruinas Olvidadas.",
+  bonus:"Bonus: +3 producción al recoger",
+  atk:0,
+  def:0,
+  prodExtra:3,
+  cumplido:()=>(datos.exploracion&&datos.exploracion.ruinasOlvidadas||0)>0
+ },
+ {
+  id:"gemaSuprema",
+  nombre:"6. Gema Suprema de la Aurora",
+  desc:"Encastrada al derrotar un enemigo o avanzar en campaña.",
+  bonus:"Bonus: +6 ATK y +4 DEF",
+  atk:6,
+  def:4,
+  prodExtra:0,
+  cumplido:()=>(datos.victoriasCombate||0)>=1 || datos.capituloActual>=3
+ }
+];
+
+function calcularBonusReliquia(){
+ let atk=0;
+ let def=0;
+ let prodExtra=0;
+ let forjadas=0;
+
+ piezasReliquiaConfig.forEach(p=>{
+  if(p.cumplido()){
+   forjadas++;
+   atk+=p.atk;
+   def+=p.def;
+   prodExtra+=p.prodExtra;
+  }
+ });
+
+ return{atk,def,prodExtra,forjadas,total:piezasReliquiaConfig.length};
+}
+
+function actualizarReliquia(){
+ const info=calcularBonusReliquia();
+ const pct=Math.round((info.forjadas/info.total)*100);
+
+ document.getElementById("contadorPiezas").textContent=
+  info.forjadas+" / "+info.total+" PIEZAS ENCASTRADAS";
+
+ document.getElementById("barraReliquia").style.width=pct+"%";
+
+ document.getElementById("tituloReliquia").textContent=
+  info.forjadas===info.total
+  ?"👑 Corona de la Última Aurora · ¡FORJADA COMPLETA!"
+  :"⚙️ Corona de la Última Aurora ("+pct+"% armada)";
+
+ const grid=document.getElementById("piezasReliquia");
+ grid.innerHTML="";
+
+ piezasReliquiaConfig.forEach(p=>{
+  const lista=p.cumplido();
+  const card=document.createElement("article");
+  card.className="pieza-card"+(lista?" forjada":"");
+  card.innerHTML=
+   "<div class='pieza-top'><strong>"+p.nombre+"</strong>"+
+   "<span class='pieza-estado'>"+(lista?"✅ Encastrada":"⚙️ Pendiente")+"</span></div>"+
+   "<p>"+p.desc+"</p>"+
+   "<div class='pieza-bonus'>"+p.bonus+"</div>";
+  grid.appendChild(card);
+ });
+
+ document.getElementById("resumenReliquia").textContent=
+  "Poder de la Corona equipada: +"+info.atk+" ATK · +"+info.def+" DEF · +"+info.prodExtra+" recursos extra al recoger.";
+}
 
 /* CAMPAÑA DE 7 CAPÍTULOS */
 
@@ -1887,7 +1711,7 @@ const capitulosConfig=[
  }
 ];
 
-/* FINALES DE LA HISTORIA */
+/* FINALES */
 
 const finalesConfig={
  reino:{
@@ -1919,244 +1743,65 @@ const finalesConfig={
 /* CONFIGURACIÓN DE EDIFICIOS */
 
 const config={
- aserradero:{
-  nombre:"Aserradero",
-  madera:10,
-  piedra:5,
-  cristales:0,
-  recurso:"madera",
-  desbloqueo:1,
-  icono:"🪵"
- },
- cantera:{
-  nombre:"Cantera",
-  madera:10,
-  piedra:5,
-  cristales:0,
-  recurso:"piedra",
-  desbloqueo:1,
-  icono:"⛏️"
- },
- granja:{
-  nombre:"Granja",
-  madera:8,
-  piedra:4,
-  cristales:0,
-  recurso:"alimentos",
-  desbloqueo:1,
-  icono:"🌾"
- },
- mina:{
-  nombre:"Mina de cristales",
-  madera:10,
-  piedra:6,
-  cristales:2,
-  recurso:"cristales",
-  desbloqueo:1,
-  icono:"💎"
- },
- cuartel:{
-  nombre:"Cuartel",
-  madera:25,
-  piedra:20,
-  cristales:0,
-  recurso:null,
-  desbloqueo:2,
-  icono:"⚔️"
- },
- academia:{
-  nombre:"Academia",
-  madera:30,
-  piedra:20,
-  cristales:5,
-  recurso:null,
-  desbloqueo:3,
-  icono:"📜"
- },
- torre:{
-  nombre:"Torre de exploración",
-  madera:35,
-  piedra:25,
-  cristales:8,
-  recurso:null,
-  desbloqueo:4,
-  icono:"🔭"
- },
- puesto:{
-  nombre:"Puesto avanzado",
-  madera:45,
-  piedra:35,
-  cristales:10,
-  recurso:null,
-  desbloqueo:5,
-  icono:"🏕️"
- }
+ aserradero:{nombre:"Aserradero",madera:10,piedra:5,cristales:0,recurso:"madera",desbloqueo:1,icono:"🪵"},
+ cantera:{nombre:"Cantera",madera:10,piedra:5,cristales:0,recurso:"piedra",desbloqueo:1,icono:"⛏️"},
+ granja:{nombre:"Granja",madera:8,piedra:4,cristales:0,recurso:"alimentos",desbloqueo:1,icono:"🌾"},
+ mina:{nombre:"Mina de cristales",madera:10,piedra:6,cristales:2,recurso:"cristales",desbloqueo:1,icono:"💎"},
+ cuartel:{nombre:"Cuartel",madera:25,piedra:20,cristales:0,recurso:null,desbloqueo:2,icono:"⚔️"},
+ academia:{nombre:"Academia",madera:30,piedra:20,cristales:5,recurso:null,desbloqueo:3,icono:"📜"},
+ torre:{nombre:"Torre de exploración",madera:35,piedra:25,cristales:8,recurso:null,desbloqueo:4,icono:"🔭"},
+ puesto:{nombre:"Puesto avanzado",madera:45,piedra:35,cristales:10,recurso:null,desbloqueo:5,icono:"🏕️"}
 };
 
-/* CONFIGURACIÓN Y ESTADÍSTICAS DE UNIDADES */
+/* UNIDADES */
 
 const unidadesConfig={
  guardian:{
-  nombre:"Guardián",
-  rol:"Vanguardia",
-  hp:140,
-  atk:14,
-  def:12,
-  habilidad:{
-   nombre:"Muralla de Escarcha",
-   descripcion:"Reduce el daño recibido por el pelotón en el siguiente turno."
-  },
-  madera:5,
-  piedra:0,
-  alimentos:10,
-  cristales:0,
-  xp:5
+  nombre:"Guardián",rol:"Vanguardia",hp:140,atk:14,def:12,
+  habilidad:{nombre:"Muralla de Escarcha",descripcion:"Reduce el daño recibido por el pelotón en el siguiente turno."},
+  madera:5,piedra:0,alimentos:10,cristales:0,xp:5
  },
  exploradora:{
-  nombre:"Exploradora",
-  rol:"Distancia",
-  hp:85,
-  atk:24,
-  def:5,
-  habilidad:{
-   nombre:"Tiro Certero",
-   descripcion:"Aumenta la probabilidad de golpe crítico contra objetivos marcados."
-  },
-  madera:8,
-  piedra:0,
-  alimentos:12,
-  cristales:0,
-  xp:5
+  nombre:"Exploradora",rol:"Distancia",hp:85,atk:24,def:5,
+  habilidad:{nombre:"Tiro Certero",descripcion:"Aumenta la probabilidad de golpe crítico contra objetivos marcados."},
+  madera:8,piedra:0,alimentos:12,cristales:0,xp:5
  },
  arcanista:{
-  nombre:"Arcanista",
-  rol:"Magia Antigua",
-  hp:75,
-  atk:28,
-  def:4,
-  habilidad:{
-   nombre:"Lanza de Aurora",
-   descripcion:"Dispara energía mágica que ignora parte de la defensa enemiga."
-  },
-  madera:0,
-  piedra:0,
-  alimentos:15,
-  cristales:3,
-  xp:5
+  nombre:"Arcanista",rol:"Magia Antigua",hp:75,atk:28,def:4,
+  habilidad:{nombre:"Lanza de Aurora",descripcion:"Dispara energía mágica que ignora parte de la defensa enemiga."},
+  madera:0,piedra:0,alimentos:15,cristales:3,xp:5
  }
 };
 
-/* TERRITORIOS EXPLORABLES */
+/* TERRITORIOS */
 
 const territoriosConfig={
- bosqueSusurros:{
-  nombre:"Bosque de los Susurros",
-  madera:12,
-  piedra:0,
-  alimentos:8,
-  cristales:0,
-  xp:15
- },
- minasPerdidas:{
-  nombre:"Minas Perdidas",
-  madera:0,
-  piedra:14,
-  alimentos:0,
-  cristales:3,
-  xp:20
- },
- ruinasOlvidadas:{
-  nombre:"Ruinas Olvidadas",
-  madera:15,
-  piedra:12,
-  alimentos:0,
-  cristales:4,
-  xp:25
- },
- fortalezaSombras:{
-  nombre:"Fortaleza de las Sombras",
-  madera:0,
-  piedra:0,
-  alimentos:20,
-  cristales:6,
-  xp:35
- }
+ bosqueSusurros:{nombre:"Bosque de los Susurros",madera:12,piedra:0,alimentos:8,cristales:0,xp:15},
+ minasPerdidas:{nombre:"Minas Perdidas",madera:0,piedra:14,alimentos:0,cristales:3,xp:20},
+ ruinasOlvidadas:{nombre:"Ruinas Olvidadas",madera:15,piedra:12,alimentos:0,cristales:4,xp:25},
+ fortalezaSombras:{nombre:"Fortaleza de las Sombras",madera:0,piedra:0,alimentos:20,cristales:6,xp:35}
 };
 
 /* ENEMIGOS Y JEFES */
 
 const enemigosConfig={
- centinela:{
-  nombre:"❄️ Centinela de Escarcha",
-  rol:"Guardián helado de los senderos · Enemigo",
-  esJefe:false,
-  hpMax:150,
-  atk:18,
-  def:8,
-  recompensa:{madera:10,alimentos:10,xp:25}
- },
- merodeador:{
-  nombre:"🐺 Merodeador de la Nieve",
-  rol:"Cazador veloz del bosque · Enemigo",
-  esJefe:false,
-  hpMax:210,
-  atk:24,
-  def:12,
-  recompensa:{madera:15,piedra:10,cristales:2,xp:35}
- },
- espectro:{
-  nombre:"👻 Espectro de los Susurros",
-  rol:"Aparición gélida del bosque · Enemigo",
-  esJefe:false,
-  hpMax:250,
-  atk:29,
-  def:14,
-  recompensa:{madera:12,alimentos:15,cristales:3,xp:45}
- },
- coloso:{
-  nombre:"👑 Coloso de Hielo del Norte",
-  rol:"Jefe de las cumbres heladas · Golpe sísmico cada 3 turnos",
-  esJefe:true,
-  hpMax:440,
-  atk:36,
-  def:20,
-  recompensa:{madera:30,piedra:25,alimentos:20,cristales:6,xp:85}
- },
- senorSombras:{
-  nombre:"👑 Señor de las Sombras Boreales",
-  rol:"Jefe supremo de la noche eterna · Golpe sombrío cada 3 turnos",
-  esJefe:true,
-  hpMax:620,
-  atk:44,
-  def:25,
-  recompensa:{madera:40,piedra:35,alimentos:30,cristales:10,xp:120}
- }
+ centinela:{nombre:"❄️ Centinela de Escarcha",rol:"Guardián helado de los senderos · Enemigo",esJefe:false,hpMax:150,atk:18,def:8,recompensa:{madera:10,alimentos:10,xp:25}},
+ merodeador:{nombre:"🐺 Merodeador de la Nieve",rol:"Cazador veloz del bosque · Enemigo",esJefe:false,hpMax:210,atk:24,def:12,recompensa:{madera:15,piedra:10,cristales:2,xp:35}},
+ espectro:{nombre:"👻 Espectro de los Susurros",rol:"Aparición gélida del bosque · Enemigo",esJefe:false,hpMax:250,atk:29,def:14,recompensa:{madera:12,alimentos:15,cristales:3,xp:45}},
+ coloso:{nombre:"👑 Coloso de Hielo del Norte",rol:"Jefe de las cumbres heladas · Golpe sísmico cada 3 turnos",esJefe:true,hpMax:440,atk:36,def:20,recompensa:{madera:30,piedra:25,alimentos:20,cristales:6,xp:85}},
+ senorSombras:{nombre:"👑 Señor de las Sombras Boreales",rol:"Jefe supremo de la noche eterna · Golpe sombrío cada 3 turnos",esJefe:true,hpMax:620,atk:44,def:25,recompensa:{madera:40,piedra:35,alimentos:30,cristales:10,xp:120}}
 };
-
-/* ESTADO DE COMBATE */
 
 let batalla={
- activa:false,
- enemigoId:null,
- turno:1,
- hpAliado:0,
- hpAliadoMax:0,
- atkAliado:0,
- defAliado:0,
- hpEnemigo:0,
- hpEnemigoMax:0,
- atkEnemigo:0,
- defEnemigo:0,
+ activa:false,enemigoId:null,turno:1,
+ hpAliado:0,hpAliadoMax:0,atkAliado:0,defAliado:0,
+ hpEnemigo:0,hpEnemigoMax:0,atkEnemigo:0,defEnemigo:0,
  murallaActiva:false
 };
-
-/* GUARDAR PARTIDA */
 
 function guardar(){
  localStorage.setItem("auroraPartida",JSON.stringify(datos));
 }
-
-/* REINICIAR PARTIDA */
 
 function reiniciarPartida(){
  localStorage.removeItem("auroraPartida");
@@ -2169,8 +1814,6 @@ function reiniciarPartida(){
  avisar("Partida reiniciada. ¡Comienza una nueva aventura bajo la aurora!");
 }
 
-/* MENSAJES */
-
 function avisar(texto){
  document.getElementById("mensaje").textContent=texto;
 }
@@ -2181,8 +1824,6 @@ function logBatalla(texto){
  linea.textContent=texto;
  caja.prepend(linea);
 }
-
-/* FINALES */
 
 function verFinal(tipo){
  const f=finalesConfig[tipo];
@@ -2222,35 +1863,28 @@ function actualizarFinales(){
  }
 }
 
-/* CAMPAÑA */
-
 function avanzarCapitulo(){
  if(datos.capituloActual>capitulosConfig.length){
   avisar("¡Ya completaste los 7 capítulos de la campaña de la Última Aurora!");
   return;
  }
-
  const cap=capitulosConfig[datos.capituloActual-1];
  if(!cap.cumplido()){
   avisar("Todavía no cumpliste el objetivo de este capítulo: "+cap.objetivo);
   return;
  }
-
  if(cap.recompensa){
   if(cap.recompensa.madera){datos.madera+=cap.recompensa.madera;animarRecurso("madera");}
   if(cap.recompensa.piedra){datos.piedra+=cap.recompensa.piedra;animarRecurso("piedra");}
   if(cap.recompensa.alimentos){datos.alimentos+=cap.recompensa.alimentos;animarRecurso("alimentos");}
   if(cap.recompensa.cristales){datos.cristales+=cap.recompensa.cristales;animarRecurso("cristales");}
  }
-
  const nivelAnterior=datos.reinoNivel;
  ganarExperiencia(cap.xp);
  datos.capituloActual++;
-
  guardar();
  actualizar();
  mostrarFlotante("📖 Capítulo completado · +"+cap.xp+" XP");
-
  if(datos.reinoNivel===nivelAnterior){
   avisar("¡Capítulo completado: "+cap.titulo+"! Ganaste +"+cap.xp+" XP y recompensas.");
  }
@@ -2259,24 +1893,18 @@ function avanzarCapitulo(){
 function actualizarCampana(){
  const lista=document.getElementById("listaCapitulos");
  lista.innerHTML="";
-
  capitulosConfig.forEach(cap=>{
   const box=document.createElement("div");
   box.className="item-capitulo";
   if(cap.numero<datos.capituloActual)box.classList.add("completado");
   if(cap.numero===datos.capituloActual)box.classList.add("activo");
-
   const estadoTexto=
-   cap.numero<datos.capituloActual
-   ?"✅ Completado"
-   :(cap.numero===datos.capituloActual?"✨ En curso":"🔒 Pendiente");
-
+   cap.numero<datos.capituloActual?"✅ Completado":(cap.numero===datos.capituloActual?"✨ En curso":"🔒 Pendiente");
   box.innerHTML="<strong>"+cap.titulo+"</strong><span>"+estadoTexto+"</span>";
   lista.appendChild(box);
  });
 
  const btn=document.getElementById("btnAvanzarCapitulo");
-
  if(datos.capituloActual>capitulosConfig.length){
   document.getElementById("etiquetaCapitulo").textContent="CAMPAÑA COMPLETADA · 7 DE 7";
   document.getElementById("tituloCapitulo").textContent="✨ La Última Aurora Resplandece";
@@ -2296,152 +1924,80 @@ function actualizarCampana(){
  }
 }
 
-/* EXPLORAR TERRITORIO */
-
 function explorarTerritorio(zonaId){
  const z=territoriosConfig[zonaId];
  if(!z)return;
-
  const bonusTorre=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.reconocimientos)||0;
-
  if(z.madera){datos.madera+=z.madera+bonusTorre*3;animarRecurso("madera");}
  if(z.piedra){datos.piedra+=z.piedra+bonusTorre*3;animarRecurso("piedra");}
  if(z.alimentos){datos.alimentos+=z.alimentos+bonusTorre*3;animarRecurso("alimentos");}
  if(z.cristales){datos.cristales+=z.cristales+bonusTorre;animarRecurso("cristales");}
-
  datos.exploracion[zonaId]=(datos.exploracion[zonaId]||0)+1;
-
  const nivelAnterior=datos.reinoNivel;
  ganarExperiencia(z.xp);
-
  guardar();
  actualizar();
  mostrarFlotante("🧭 "+z.nombre+" · +"+z.xp+" XP");
-
  if(datos.reinoNivel===nivelAnterior){
-  avisar(
-   "¡Exploraste "+z.nombre+"! Ganaste +"+z.xp+" XP"+
-   (bonusTorre>0?" (incluye bonus de Torre de exploración).":".")
-  );
+  avisar("¡Exploraste "+z.nombre+"! Ganaste +"+z.xp+" XP"+(bonusTorre>0?" (incluye bonus de Torre de exploración).":"."));
  }
 }
 
-/* FUNCIONES DE ACADEMIA, TORRE Y PUESTO AVANZADO */
-
 function investigarAcademia(){
- if((datos.edificios.academia||0)===0){
-  avisar("Primero construí la Academia en Construcciones.");
-  return;
- }
- if(datos.alimentos<10 || datos.cristales<3){
-  avisar("Necesitás 10 de alimentos y 3 cristales para investigar en la Academia.");
-  return;
- }
-
- datos.alimentos-=10;
- datos.cristales-=3;
+ if((datos.edificios.academia||0)===0){avisar("Primero construí la Academia en Construcciones.");return;}
+ if(datos.alimentos<10 || datos.cristales<3){avisar("Necesitás 10 de alimentos y 3 cristales para investigar en la Academia.");return;}
+ datos.alimentos-=10;datos.cristales-=3;
  datos.mejorasAvanzadas.investigaciones=(datos.mejorasAvanzadas.investigaciones||0)+1;
-
  const nivelAnterior=datos.reinoNivel;
- ganarExperiencia(20);
- guardar();
- actualizar();
+ ganarExperiencia(20);guardar();actualizar();
  mostrarFlotante("📜 +6 ATK / +4 DEF · +20 XP");
-
- if(datos.reinoNivel===nivelAnterior){
-  avisar("¡Investigación arcana completada! Tu ejército ganó +6 ATK y +4 DEF (+20 XP).");
- }
+ if(datos.reinoNivel===nivelAnterior){avisar("¡Investigación arcana completada! Tu ejército ganó +6 ATK y +4 DEF (+20 XP).");}
 }
 
 function usarTorreExploracion(){
- if((datos.edificios.torre||0)===0){
-  avisar("Primero construí la Torre de exploración en Construcciones.");
-  return;
- }
- if(datos.madera<8 || datos.alimentos<8){
-  avisar("Necesitás 8 de madera y 8 de alimentos para enviar reconocimiento desde la Torre.");
-  return;
- }
-
- datos.madera-=8;
- datos.alimentos-=8;
+ if((datos.edificios.torre||0)===0){avisar("Primero construí la Torre de exploración en Construcciones.");return;}
+ if(datos.madera<8 || datos.alimentos<8){avisar("Necesitás 8 de madera y 8 de alimentos para enviar reconocimiento desde la Torre.");return;}
+ datos.madera-=8;datos.alimentos-=8;
  datos.mejorasAvanzadas.reconocimientos=(datos.mejorasAvanzadas.reconocimientos||0)+1;
-
  const hallazgoPiedra=8+datos.mejorasAvanzadas.reconocimientos*2;
  const hallazgoCristales=2;
- datos.piedra+=hallazgoPiedra;
- datos.cristales+=hallazgoCristales;
- animarRecurso("piedra");
- animarRecurso("cristales");
-
+ datos.piedra+=hallazgoPiedra;datos.cristales+=hallazgoCristales;
+ animarRecurso("piedra");animarRecurso("cristales");
  const nivelAnterior=datos.reinoNivel;
- ganarExperiencia(20);
- guardar();
- actualizar();
+ ganarExperiencia(20);guardar();actualizar();
  mostrarFlotante("🔭 +"+hallazgoPiedra+" 🪨 +"+hallazgoCristales+" 💎");
-
- if(datos.reinoNivel===nivelAnterior){
-  avisar("¡Reconocimiento exitoso! Hallaste +"+hallazgoPiedra+" 🪨 y +"+hallazgoCristales+" 💎 (+20 XP).");
- }
+ if(datos.reinoNivel===nivelAnterior){avisar("¡Reconocimiento exitoso! Hallaste +"+hallazgoPiedra+" 🪨 y +"+hallazgoCristales+" 💎 (+20 XP).");}
 }
 
 function usarPuestoAvanzado(){
- if((datos.edificios.puesto||0)===0){
-  avisar("Primero construí el Puesto avanzado en Construcciones.");
-  return;
- }
- if(datos.madera<10 || datos.piedra<10){
-  avisar("Necesitás 10 de madera y 10 de piedra para asegurar suministros en el Puesto avanzado.");
-  return;
- }
-
- datos.madera-=10;
- datos.piedra-=10;
+ if((datos.edificios.puesto||0)===0){avisar("Primero construí el Puesto avanzado en Construcciones.");return;}
+ if(datos.madera<10 || datos.piedra<10){avisar("Necesitás 10 de madera y 10 de piedra para asegurar suministros en el Puesto avanzado.");return;}
+ datos.madera-=10;datos.piedra-=10;
  datos.mejorasAvanzadas.suministros=(datos.mejorasAvanzadas.suministros||0)+1;
-
- datos.alimentos+=12;
- datos.cristales+=2;
- animarRecurso("alimentos");
- animarRecurso("cristales");
-
+ datos.alimentos+=12;datos.cristales+=2;
+ animarRecurso("alimentos");animarRecurso("cristales");
  const nivelAnterior=datos.reinoNivel;
- ganarExperiencia(25);
- guardar();
- actualizar();
+ ganarExperiencia(25);guardar();actualizar();
  mostrarFlotante("🏕️ +5 DEF · +12 🍞 +2 💎");
-
- if(datos.reinoNivel===nivelAnterior){
-  avisar("¡Suministros asegurados! Recibiste +12 🍞, +2 💎 y +5 DEF al pelotón (+25 XP).");
- }
+ if(datos.reinoNivel===nivelAnterior){avisar("¡Suministros asegurados! Recibiste +12 🍞, +2 💎 y +5 DEF al pelotón (+25 XP).");}
 }
 
-/* CALCULAR PODER DEL PELOTÓN */
-
 function calcularPeloton(){
- let hpMax=0;
- let atk=0;
- let def=0;
-
+ let hpMax=0,atk=0,def=0;
  Object.keys(unidadesConfig).forEach(tipo=>{
   const cant=datos.ejercito[tipo]||0;
   const u=unidadesConfig[tipo];
-  hpMax+=cant*u.hp;
-  atk+=cant*u.atk;
-  def+=cant*u.def;
+  hpMax+=cant*u.hp;atk+=cant*u.atk;def+=cant*u.def;
  });
-
  const inv=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.investigaciones)||0;
  const sum=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.suministros)||0;
-
+ const reliquia=calcularBonusReliquia();
  if(hpMax>0){
-  atk+=inv*6;
-  def+=inv*4+sum*5;
+  atk+=inv*6+reliquia.atk;
+  def+=inv*4+sum*5+reliquia.def;
  }
-
  return{hpMax,atk,def};
 }
-
-/* INICIAR COMBATE */
 
 function iniciarCombate(enemigoId){
  const peloton=calcularPeloton();
@@ -2450,42 +2006,26 @@ function iniciarCombate(enemigoId){
   mostrarFlotante("⚠️ Reclutá tropas primero");
   return;
  }
-
  const e=enemigosConfig[enemigoId];
  if(!e)return;
-
  batalla={
-  activa:true,
-  enemigoId:enemigoId,
-  turno:1,
-  hpAliado:peloton.hpMax,
-  hpAliadoMax:peloton.hpMax,
-  atkAliado:peloton.atk,
-  defAliado:peloton.def,
-  hpEnemigo:e.hpMax,
-  hpEnemigoMax:e.hpMax,
-  atkEnemigo:e.atk,
-  defEnemigo:e.def,
+  activa:true,enemigoId:enemigoId,turno:1,
+  hpAliado:peloton.hpMax,hpAliadoMax:peloton.hpMax,
+  atkAliado:peloton.atk,defAliado:peloton.def,
+  hpEnemigo:e.hpMax,hpEnemigoMax:e.hpMax,
+  atkEnemigo:e.atk,defEnemigo:e.def,
   murallaActiva:false
  };
-
  document.getElementById("registroCombate").innerHTML="";
- logBatalla(
-  (e.esJefe?"👑 ¡ALERTA DE JEFE! ":"⚔️ ")+
-  "Comienza el combate contra "+e.nombre+"."
- );
+ logBatalla((e.esJefe?"👑 ¡ALERTA DE JEFE! ":"⚔️ ")+"Comienza el combate contra "+e.nombre+".");
  mostrarFlotante("⚔️ ¡Batalla iniciada!");
  actualizarCombate();
 }
 
-/* EJECUTAR TURNO */
-
 function ejecutarTurno(accion){
  if(!batalla.activa)return;
-
  const e=enemigosConfig[batalla.enemigoId];
  let danoHecho=0;
-
  if(accion==="ataque"){
   danoHecho=Math.max(5,batalla.atkAliado-Math.floor(batalla.defEnemigo*0.5));
   batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
@@ -2493,10 +2033,9 @@ function ejecutarTurno(accion){
   mostrarFlotante("⚔️ -"+danoHecho+" HP");
   logBatalla("🛡️ [Turno "+batalla.turno+"] Tu ejército ataca y causa "+danoHecho+" de daño a "+e.nombre+".");
  }else if(accion==="habilidad"){
-  const tieneGuardian=(datos.ejercito.guardian||0)>0;
-  const tieneExploradora=(datos.ejercito.exploradora||0)>0;
   const tieneArcanista=(datos.ejercito.arcanista||0)>0;
-
+  const tieneExploradora=(datos.ejercito.exploradora||0)>0;
+  const tieneGuardian=(datos.ejercito.guardian||0)>0;
   if(tieneArcanista){
    danoHecho=Math.max(10,Math.round(batalla.atkAliado*1.35)-Math.floor(batalla.defEnemigo*0.2));
    batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
@@ -2518,7 +2057,6 @@ function ejecutarTurno(accion){
    logBatalla("❄️ [Turno "+batalla.turno+"] ¡Muralla de Escarcha! Golpea por "+danoHecho+" y reduce el daño enemigo de este turno.");
   }
  }
-
  if(batalla.hpEnemigo<=0){
   batalla.activa=false;
   const r=e.recompensa;
@@ -2526,85 +2064,43 @@ function ejecutarTurno(accion){
   if(r.piedra){datos.piedra+=r.piedra;animarRecurso("piedra");}
   if(r.alimentos){datos.alimentos+=r.alimentos;animarRecurso("alimentos");}
   if(r.cristales){datos.cristales+=r.cristales;animarRecurso("cristales");}
-
   datos.victoriasCombate=(datos.victoriasCombate||0)+1;
-
   const nivelAnterior=datos.reinoNivel;
-  ganarExperiencia(r.xp);
-  guardar();
-  actualizar();
+  ganarExperiencia(r.xp);guardar();actualizar();
   mostrarFlotante("🏆 ¡Victoria! +"+r.xp+" XP");
-
-  logBatalla(
-   (e.esJefe?"👑 ¡JEFE DERROTADO! ":"🏆 ¡Victoria! ")+
-   "Ganaste +"+r.xp+" XP y recursos extra."
-  );
-  if(datos.reinoNivel===nivelAnterior){
-   avisar("¡Victoria contra "+e.nombre+"! Obtuviste +"+r.xp+" XP.");
-  }
+  logBatalla((e.esJefe?"👑 ¡JEFE DERROTADO! ":"🏆 ¡Victoria! ")+"Ganaste +"+r.xp+" XP y recursos extra.");
+  if(datos.reinoNivel===nivelAnterior){avisar("¡Victoria contra "+e.nombre+"! Obtuviste +"+r.xp+" XP.");}
   actualizarCombate();
   return;
  }
-
- /* TURNO DEL ENEMIGO / JEFE */
  const ataquePesadoJefe=e.esJefe && (batalla.turno%3===0);
  const multiplicadorEnemigo=ataquePesadoJefe?1.45:1;
  const reduccionDefensa=ataquePesadoJefe?0.25:0.4;
-
- let danoEnemigo=Math.max(
-  3,
-  Math.round(batalla.atkEnemigo*multiplicadorEnemigo)-Math.floor(batalla.defAliado*reduccionDefensa)
- );
-
- if(batalla.murallaActiva){
-  danoEnemigo=Math.max(1,Math.floor(danoEnemigo*0.5));
-  batalla.murallaActiva=false;
- }
-
+ let danoEnemigo=Math.max(3,Math.round(batalla.atkEnemigo*multiplicadorEnemigo)-Math.floor(batalla.defAliado*reduccionDefensa));
+ if(batalla.murallaActiva){danoEnemigo=Math.max(1,Math.floor(danoEnemigo*0.5));batalla.murallaActiva=false;}
  batalla.hpAliado=Math.max(0,batalla.hpAliado-danoEnemigo);
  animarGolpe("fichaAliado");
- logBatalla(
-  (ataquePesadoJefe?"🔥 ¡ATAQUE PESADO DE JEFE! ":"💢 ")+
-  e.nombre+" contraataca e inflige "+danoEnemigo+" de daño a tu pelotón."
- );
-
+ logBatalla((ataquePesadoJefe?"🔥 ¡ATAQUE PESADO DE JEFE! ":"💢 ")+e.nombre+" contraataca e inflige "+danoEnemigo+" de daño a tu pelotón.");
  batalla.turno++;
-
  if(batalla.hpAliado<=0){
   batalla.activa=false;
   logBatalla("❄️ Tu pelotón retrocedió para reagruparse. Podés reclutar más tropas o activar la Muralla de Escarcha.");
  }
-
  actualizarCombate();
 }
 
-/* ACTUALIZAR PANEL DE COMBATE */
-
 function actualizarCombate(){
  const peloton=calcularPeloton();
- const g=datos.ejercito.guardian||0;
- const ex=datos.ejercito.exploradora||0;
- const ar=datos.ejercito.arcanista||0;
-
- document.getElementById("resumenPelotonAliado").textContent=
-  peloton.hpMax>0
-  ?"🛡️ "+g+" · 🏹 "+ex+" · 🔮 "+ar
-  :"Sin tropas reclutadas aún.";
-
+ const g=datos.ejercito.guardian||0,ex=datos.ejercito.exploradora||0,ar=datos.ejercito.arcanista||0;
+ document.getElementById("resumenPelotonAliado").textContent=peloton.hpMax>0?"🛡️ "+g+" · 🏹 "+ex+" · 🔮 "+ar:"Sin tropas reclutadas aún.";
  const hpAliadoActual=batalla.activa?batalla.hpAliado:peloton.hpMax;
  const hpAliadoTotal=batalla.activa?batalla.hpAliadoMax:peloton.hpMax;
  const pctAliado=hpAliadoTotal>0?Math.max(0,Math.min(100,(hpAliadoActual/hpAliadoTotal)*100)):0;
-
  document.getElementById("hpAliadoTexto").textContent=hpAliadoActual+" / "+hpAliadoTotal;
  document.getElementById("barraHpAliado").style.width=pctAliado+"%";
- document.getElementById("estadoDefensaAliada").textContent=
-  "ATK: "+(batalla.activa?batalla.atkAliado:peloton.atk)+
-  " · DEF: "+(batalla.activa?batalla.defAliado:peloton.def)+
-  (batalla.murallaActiva?" · 🛡️ Muralla activa":"");
-
+ document.getElementById("estadoDefensaAliada").textContent="ATK: "+(batalla.activa?batalla.atkAliado:peloton.atk)+" · DEF: "+(batalla.activa?batalla.defAliado:peloton.def)+(batalla.murallaActiva?" · 🛡️ Muralla activa":"");
  const fichaEnemigo=document.getElementById("fichaEnemigo");
  const e=batalla.enemigoId?enemigosConfig[batalla.enemigoId]:null;
-
  if(e){
   const pctEnemigo=Math.max(0,Math.min(100,(batalla.hpEnemigo/batalla.hpEnemigoMax)*100));
   fichaEnemigo.classList.toggle("ficha-jefe",Boolean(e.esJefe));
@@ -2621,186 +2117,88 @@ function actualizarCombate(){
   document.getElementById("barraHpEnemigo").style.width="0%";
   document.getElementById("statsEnemigoTexto").textContent="ATK: 0 · DEF: 0";
  }
-
  const tieneHabilidad=(g+ex+ar)>0;
  document.getElementById("btnAtacarTurno").disabled=!batalla.activa;
  document.getElementById("btnHabilidadTurno").disabled=!batalla.activa || !tieneHabilidad;
 }
 
-/* EXPERIENCIA */
-
 function ganarExperiencia(cantidad){
-
  datos.experiencia+=cantidad;
-
  let necesario=100+(datos.reinoNivel-1)*50;
-
  while(datos.experiencia>=necesario){
-
   datos.experiencia-=necesario;
   datos.reinoNivel++;
-
   necesario=100+(datos.reinoNivel-1)*50;
-
   avisar("¡Tu reino ha alcanzado el nivel "+datos.reinoNivel+"!");
   mostrarFlotante("⭐ ¡Nivel "+datos.reinoNivel+" del Reino!");
  }
-
 }
 
-/* ACTUALIZAR PANTALLA */
-
 function actualizar(){
-
  ["madera","piedra","alimentos","cristales"].forEach(r=>{
   document.getElementById(r).textContent=datos[r];
  });
-
  document.getElementById("nivelMapa").textContent=datos.nivel;
-
  const necesario=100+(datos.reinoNivel-1)*50;
-
  document.getElementById("nivelReino").textContent=datos.reinoNivel;
  document.getElementById("experiencia").textContent=datos.experiencia;
  document.getElementById("experienciaNecesaria").textContent=necesario;
-
- document.getElementById("barraExperiencia").style.width=
-  Math.min(100,datos.experiencia/necesario*100)+"%";
-
- document.getElementById("mensajeNivel").textContent=
-  "Faltan "+(necesario-datos.experiencia)+" XP para el siguiente nivel.";
-
- /* FORTALEZA */
+ document.getElementById("barraExperiencia").style.width=Math.min(100,datos.experiencia/necesario*100)+"%";
+ document.getElementById("mensajeNivel").textContent="Faltan "+(necesario-datos.experiencia)+" XP para el siguiente nivel.";
 
  const castillo=document.getElementById("imagen-castillo");
-
  castillo.textContent=datos.nivel>=2?"🏰":"🏚️";
-
- document.getElementById("mapa-castillo").classList.toggle(
-  "construido",
-  datos.nivel>=2
- );
-
- document.getElementById("estadoFortaleza").textContent=
-  datos.nivel>=2
-  ?"Fortaleza restaurada · Nivel "+datos.nivel
-  :"Fortaleza dañada · Nivel 1";
-
- document.getElementById("estadoMapa").textContent=
-  datos.nivel>=2
-  ?"¡La fortaleza vuelve a brillar! El reino comienza a renacer."
-  :"Tu fortaleza espera ser restaurada.";
-
- document.getElementById("botonFortaleza").textContent=
-  datos.nivel>=2
-  ?"FORTALEZA RESTAURADA"
-  :"REPARAR · 10 🪵 + 10 🪨";
-
- document.getElementById("botonFortaleza").disabled=
-  datos.nivel>=2;
-
- /* EDIFICIOS */
+ document.getElementById("mapa-castillo").classList.toggle("construido",datos.nivel>=2);
+ document.getElementById("estadoFortaleza").textContent=datos.nivel>=2?"Fortaleza restaurada · Nivel "+datos.nivel:"Fortaleza dañada · Nivel 1";
+ document.getElementById("estadoMapa").textContent=datos.nivel>=2?"¡La fortaleza vuelve a brillar! El reino comienza a renacer.":"Tu fortaleza espera ser restaurada.";
+ document.getElementById("botonFortaleza").textContent=datos.nivel>=2?"FORTALEZA RESTAURADA":"REPARAR · 10 🪵 + 10 🪨";
+ document.getElementById("botonFortaleza").disabled=datos.nivel>=2;
 
  Object.keys(config).forEach(id=>{
-
   const c=config[id];
   const nivel=datos.edificios[id]||0;
   const mult=nivel+1;
   const desbloqueado=datos.reinoNivel>=c.desbloqueo;
-
-  const cm=c.madera*mult;
-  const cp=c.piedra*mult;
-  const cc=c.cristales*mult;
-
+  const cm=c.madera*mult,cp=c.piedra*mult,cc=c.cristales*mult;
   const tarjeta=document.getElementById("panel-"+id);
   const boton=document.getElementById("boton-"+id);
-
   tarjeta.classList.toggle("bloqueado",!desbloqueado);
-
   if(!desbloqueado){
-
-   document.getElementById("nivel-"+id).textContent=
-    "Bloqueado · Se desbloquea en nivel "+c.desbloqueo;
-
+   document.getElementById("nivel-"+id).textContent="Bloqueado · Se desbloquea en nivel "+c.desbloqueo;
    boton.textContent="BLOQUEADO · NIVEL "+c.desbloqueo;
    boton.disabled=true;
-
   }else{
-
-   document.getElementById("nivel-"+id).textContent=
-    nivel===0
-    ?"Sin construir"
-    :"Nivel "+nivel+
-     (c.recurso?" · "+(nivel*5)+" "+c.recurso:"");
-
-   boton.textContent=
-    nivel===0?"CONSTRUIR":"MEJORAR · NIVEL "+(nivel+1);
-
+   document.getElementById("nivel-"+id).textContent=nivel===0?"Sin construir":"Nivel "+nivel+(c.recurso?" · "+(nivel*5)+" "+c.recurso:"");
+   boton.textContent=nivel===0?"CONSTRUIR":"MEJORAR · NIVEL "+(nivel+1);
    boton.disabled=false;
-
   }
-
-  document.getElementById("costo-"+id).textContent=
-   "Costo: "+cm+" 🪵 · "+cp+" 🪨"+
-   (cc?" · "+cc+" 💎":"");
-
-  /* MAPA */
-
+  document.getElementById("costo-"+id).textContent="Costo: "+cm+" 🪵 · "+cp+" 🪨"+(cc?" · "+cc+" 💎":"");
   const casilla=document.getElementById("mapa-"+id);
-
-  casilla.classList.toggle(
-   "construido",
-   nivel>0
-  );
-
-  document.getElementById("imagen-"+id).textContent=
-   !desbloqueado
-   ?"🔒"
-   :(nivel>0?c.icono:"🌲");
-
-  document.querySelector("#mapa-"+id+" small").textContent=
-   !desbloqueado
-   ?"BLOQUEADO"
-   :(nivel>0?c.nombre+" · N"+nivel:c.nombre);
-
+  casilla.classList.toggle("construido",nivel>0);
+  document.getElementById("imagen-"+id).textContent=!desbloqueado?"🔒":(nivel>0?c.icono:"🌲");
+  document.querySelector("#mapa-"+id+" small").textContent=!desbloqueado?"BLOQUEADO":(nivel>0?c.nombre+" · N"+nivel:c.nombre);
  });
-
- /* ACADEMIA, TORRE Y PUESTO AVANZADO */
 
  const academiaActiva=(datos.edificios.academia||0)>0;
  const invCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.investigaciones)||0;
- const modAcademia=document.getElementById("modulo-academia");
- modAcademia.classList.toggle("bloqueado",!academiaActiva);
- modAcademia.classList.toggle("activo",academiaActiva);
- document.getElementById("estado-academia").textContent=
-  academiaActiva
-  ?"Investigaciones: "+invCount+" · Bonus ejército: +"+(invCount*6)+" ATK / +"+(invCount*4)+" DEF"
-  :"Requiere construir la Academia (Nivel 3).";
+ document.getElementById("modulo-academia").classList.toggle("bloqueado",!academiaActiva);
+ document.getElementById("modulo-academia").classList.toggle("activo",academiaActiva);
+ document.getElementById("estado-academia").textContent=academiaActiva?"Investigaciones: "+invCount+" · Bonus ejército: +"+(invCount*6)+" ATK / +"+(invCount*4)+" DEF":"Requiere construir la Academia (Nivel 3).";
  document.getElementById("btn-investigar-academia").disabled=!academiaActiva;
 
  const torreActiva=(datos.edificios.torre||0)>0;
  const recCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.reconocimientos)||0;
- const modTorre=document.getElementById("modulo-torre");
- modTorre.classList.toggle("bloqueado",!torreActiva);
- modTorre.classList.toggle("activo",torreActiva);
- document.getElementById("estado-torre").textContent=
-  torreActiva
-  ?"Reconocimientos: "+recCount+" · Bonus botín exploración: +"+(recCount*3)+" recursos"
-  :"Requiere construir la Torre de exploración (Nivel 4).";
+ document.getElementById("modulo-torre").classList.toggle("bloqueado",!torreActiva);
+ document.getElementById("modulo-torre").classList.toggle("activo",torreActiva);
+ document.getElementById("estado-torre").textContent=torreActiva?"Reconocimientos: "+recCount+" · Bonus botín exploración: +"+(recCount*3)+" recursos":"Requiere construir la Torre de exploración (Nivel 4).";
  document.getElementById("btn-explorar-torre").disabled=!torreActiva;
 
  const puestoActivo=(datos.edificios.puesto||0)>0;
  const sumCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.suministros)||0;
- const modPuesto=document.getElementById("modulo-puesto");
- modPuesto.classList.toggle("bloqueado",!puestoActivo);
- modPuesto.classList.toggle("activo",puestoActivo);
- document.getElementById("estado-puesto").textContent=
-  puestoActivo
-  ?"Suministros: "+sumCount+" · Bonus defensa pelotón: +"+(sumCount*5)+" DEF"
-  :"Requiere construir el Puesto avanzado (Nivel 5).";
+ document.getElementById("modulo-puesto").classList.toggle("bloqueado",!puestoActivo);
+ document.getElementById("modulo-puesto").classList.toggle("activo",puestoActivo);
+ document.getElementById("estado-puesto").textContent=puestoActivo?"Suministros: "+sumCount+" · Bonus defensa pelotón: +"+(sumCount*5)+" DEF":"Requiere construir el Puesto avanzado (Nivel 5).";
  document.getElementById("btn-suministrar-puesto").disabled=!puestoActivo;
-
- /* EXPLORACIÓN */
 
  Object.keys(territoriosConfig).forEach(zonaId=>{
   const veces=(datos.exploracion&&datos.exploracion[zonaId])||0;
@@ -2812,23 +2210,15 @@ function actualizar(){
   }
  });
 
- /* CUARTEL Y EJÉRCITO */
-
  const cuartelNivel=datos.edificios.cuartel||0;
  const avisoCuartel=document.getElementById("avisoCuartel");
-
  if(datos.reinoNivel<2){
   avisoCuartel.textContent="🔒 El Cuartel está bloqueado. Alcanzá el Nivel 2 del reino para desbloquearlo.";
  }else if(cuartelNivel===0){
   avisoCuartel.textContent="⚔️ Ya desbloqueaste el Cuartel. Construilo en la sección de Construcciones para empezar a reclutar.";
  }else{
-  const totalTropas=
-   (datos.ejercito.guardian||0)+
-   (datos.ejercito.exploradora||0)+
-   (datos.ejercito.arcanista||0);
-
-  avisoCuartel.textContent=
-   "🏰 Cuartel Nivel "+cuartelNivel+" operativo · Fuerza total del ejército: "+totalTropas+" unidades.";
+  const totalTropas=(datos.ejercito.guardian||0)+(datos.ejercito.exploradora||0)+(datos.ejercito.arcanista||0);
+  avisoCuartel.textContent="🏰 Cuartel Nivel "+cuartelNivel+" operativo · Fuerza total del ejército: "+totalTropas+" unidades.";
  }
 
  Object.keys(unidadesConfig).forEach(tipo=>{
@@ -2838,212 +2228,85 @@ function actualizar(){
   document.getElementById("stat-hp-"+tipo).textContent=u.hp;
   document.getElementById("stat-atk-"+tipo).textContent=u.atk;
   document.getElementById("stat-def-"+tipo).textContent=u.def;
-
   const btn=document.getElementById("btn-reclutar-"+tipo);
-  const alcanza=
-   datos.madera>=u.madera &&
-   datos.piedra>=u.piedra &&
-   datos.alimentos>=u.alimentos &&
-   datos.cristales>=u.cristales;
-
+  const alcanza=datos.madera>=u.madera && datos.piedra>=u.piedra && datos.alimentos>=u.alimentos && datos.cristales>=u.cristales;
   if(cuartelNivel===0){
-   btn.disabled=true;
-   btn.textContent="REQUIERE CUARTEL";
+   btn.disabled=true;btn.textContent="REQUIERE CUARTEL";
   }else{
-   btn.disabled=!alcanza;
-   btn.textContent="RECLUTAR "+u.nombre.toUpperCase()+" (+"+u.xp+" XP)";
+   btn.disabled=!alcanza;btn.textContent="RECLUTAR "+u.nombre.toUpperCase()+" (+"+u.xp+" XP)";
   }
  });
 
+ actualizarReliquia();
  actualizarCombate();
  actualizarCampana();
  actualizarFinales();
-
 }
-
-/* RECOLECCIÓN MANUAL */
 
 function recolectar(tipo){
-
- datos[tipo]+=5;
- animarRecurso(tipo);
-
- guardar();
- actualizar();
-
- mostrarFlotante("+5 "+tipo);
- avisar("¡Conseguiste 5 unidades de "+tipo+"!");
-
+ datos[tipo]+=5;animarRecurso(tipo);
+ guardar();actualizar();
+ mostrarFlotante("+5 "+tipo);avisar("¡Conseguiste 5 unidades de "+tipo+"!");
 }
-
-/* RESTAURAR FORTALEZA */
 
 function construirFortaleza(){
-
- if(datos.nivel>=2){
-  avisar("La fortaleza ya está restaurada.");
-  return;
- }
-
- if(datos.madera<10||datos.piedra<10){
-  avisar("Necesitás 10 de madera y 10 de piedra.");
-  return;
- }
-
- datos.madera-=10;
- datos.piedra-=10;
- datos.nivel=2;
-
- ganarExperiencia(30);
-
- guardar();
- actualizar();
-
+ if(datos.nivel>=2){avisar("La fortaleza ya está restaurada.");return;}
+ if(datos.madera<10||datos.piedra<10){avisar("Necesitás 10 de madera y 10 de piedra.");return;}
+ datos.madera-=10;datos.piedra-=10;datos.nivel=2;
+ ganarExperiencia(30);guardar();actualizar();
  mostrarFlotante("🏰 ¡Fortaleza restaurada! +30 XP");
  avisar("¡Fortaleza restaurada! El castillo ha cambiado en el mapa.");
-
 }
-
-/* CONSTRUIR O MEJORAR EDIFICIOS */
 
 function construirEdificio(id){
-
  const c=config[id];
-
- if(!c){
-  avisar("No se encontró ese edificio.");
-  return;
+ if(!c){avisar("No se encontró ese edificio.");return;}
+ if(datos.reinoNivel<c.desbloqueo){avisar("Necesitás alcanzar el nivel "+c.desbloqueo+" del reino.");return;}
+ const nivel=datos.edificios[id]||0,mult=nivel+1;
+ const cm=c.madera*mult,cp=c.piedra*mult,cc=c.cristales*mult;
+ if(datos.madera<cm||datos.piedra<cp||datos.cristales<cc){
+  avisar("No tenés suficientes recursos para construir o mejorar "+c.nombre+".");return;
  }
-
- if(datos.reinoNivel<c.desbloqueo){
-  avisar("Necesitás alcanzar el nivel "+c.desbloqueo+" del reino.");
-  return;
- }
-
- const nivel=datos.edificios[id]||0;
- const mult=nivel+1;
-
- const cm=c.madera*mult;
- const cp=c.piedra*mult;
- const cc=c.cristales*mult;
-
- if(
-  datos.madera<cm||
-  datos.piedra<cp||
-  datos.cristales<cc
- ){
-
-  avisar(
-   "No tenés suficientes recursos para construir o mejorar "+c.nombre+"."
-  );
-
-  return;
- }
-
- datos.madera-=cm;
- datos.piedra-=cp;
- datos.cristales-=cc;
-
+ datos.madera-=cm;datos.piedra-=cp;datos.cristales-=cc;
  datos.edificios[id]++;
-
- ganarExperiencia(20);
-
- guardar();
- actualizar();
-
+ ganarExperiencia(20);guardar();actualizar();
  mostrarFlotante(c.icono+" "+c.nombre+" N"+datos.edificios[id]+" (+20 XP)");
- avisar(
-  "¡"+c.nombre+" mejorado! Ahora es nivel "+
-  datos.edificios[id]+"."
- );
-
+ avisar("¡"+c.nombre+" mejorado! Ahora es nivel "+datos.edificios[id]+".");
 }
-
-/* RECLUTAR UNIDADES */
 
 function reclutarUnidad(tipo){
-
- if((datos.edificios.cuartel||0)===0){
-  avisar("Primero tenés que construir el Cuartel.");
-  return;
- }
-
+ if((datos.edificios.cuartel||0)===0){avisar("Primero tenés que construir el Cuartel.");return;}
  const u=unidadesConfig[tipo];
  if(!u)return;
-
- if(
-  datos.madera<u.madera ||
-  datos.piedra<u.piedra ||
-  datos.alimentos<u.alimentos ||
-  datos.cristales<u.cristales
- ){
-  avisar("No tenés suficientes recursos para reclutar un/a "+u.nombre+".");
-  return;
+ if(datos.madera<u.madera||datos.piedra<u.piedra||datos.alimentos<u.alimentos||datos.cristales<u.cristales){
+  avisar("No tenés suficientes recursos para reclutar un/a "+u.nombre+".");return;
  }
-
- datos.madera-=u.madera;
- datos.piedra-=u.piedra;
- datos.alimentos-=u.alimentos;
- datos.cristales-=u.cristales;
-
+ datos.madera-=u.madera;datos.piedra-=u.piedra;datos.alimentos-=u.alimentos;datos.cristales-=u.cristales;
  datos.ejercito[tipo]=(datos.ejercito[tipo]||0)+1;
-
  const nivelAnterior=datos.reinoNivel;
- ganarExperiencia(u.xp);
-
- guardar();
- actualizar();
-
+ ganarExperiencia(u.xp);guardar();actualizar();
  mostrarFlotante("⚔️ +1 "+u.nombre+" (+"+u.xp+" XP)");
- if(datos.reinoNivel===nivelAnterior){
-  avisar("¡Reclutaste 1 "+u.nombre+"! (+"+u.xp+" XP)");
- }
-
+ if(datos.reinoNivel===nivelAnterior){avisar("¡Reclutaste 1 "+u.nombre+"! (+"+u.xp+" XP)");}
 }
 
-/* RECOGER PRODUCCIÓN */
-
 function recogerProduccion(){
-
  let total=0;
-
+ const reliquia=calcularBonusReliquia();
  Object.keys(config).forEach(id=>{
-
   const nivel=datos.edificios[id];
   const recurso=config[id].recurso;
-
   if(nivel>0&&recurso){
-
-   const cantidad=nivel*5;
-
+   const cantidad=nivel*5+reliquia.prodExtra;
    datos[recurso]+=cantidad;
    total+=cantidad;
    animarRecurso(recurso);
-
   }
-
  });
-
- if(total===0){
-
-  avisar("Construí algún edificio productor para comenzar a recoger recursos.");
-
-  return;
-
- }
-
- guardar();
- actualizar();
-
+ if(total===0){avisar("Construí algún edificio productor para comenzar a recoger recursos.");return;}
+ guardar();actualizar();
  mostrarFlotante("📦 +"+total+" recursos producidos");
- avisar(
-  "¡Producción recogida! Tu aldea ha generado "+
-  total+" recursos en total."
- );
-
+ avisar("¡Producción recogida! Tu aldea ha generado "+total+" recursos en total.");
 }
-
-/* INICIAR */
 
 actualizar();
 
