@@ -3,532 +3,446 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101b30">
 <title>El Reino de la Última Aurora</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- color:#e8edf4;
- font-family:Georgia,serif;
- background:linear-gradient(145deg,#0c1729,#1d3447,#101b30);
- min-height:100vh;
+ margin:0;background:#101b30;color:#e8edf4;
+ font-family:Georgia,serif
 }
-
 header{
- text-align:center;
- padding:28px 15px;
- background:#091321;
- border-bottom:1px solid #b99555;
+ text-align:center;padding:25px 12px;
+ background:#091321;border-bottom:1px solid #b99555
 }
-
-header small{
- color:#d6ad62;
- letter-spacing:4px;
- font-size:11px;
-}
-
-h1{
- color:#e5c783;
- font-size:clamp(25px,5vw,43px);
- margin:12px 0;
-}
-
+header small{color:#d6ad62;letter-spacing:4px}
+h1{color:#e5c783;font-size:clamp(24px,5vw,40px);margin:12px 0}
 header p{color:#b8c8d8}
-
 .recursos{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:10px;
- padding:18px;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:10px;padding:16px
 }
-
 .recurso{
- background:#1d3045;
- border:1px solid #52677b;
- border-radius:8px;
- padding:12px;
- min-width:110px;
- text-align:center;
+ background:#1d3045;border:1px solid #52677b;
+ border-radius:8px;padding:12px;min-width:105px;text-align:center
 }
-
-.recurso span{
- display:block;
- color:#d6ad62;
- font-size:11px;
- margin-bottom:6px;
-}
-
+.recurso span{display:block;color:#d6ad62;font-size:11px;margin-bottom:5px}
 .recurso strong{font-size:21px}
-
-main{
- max-width:1050px;
- margin:auto;
- padding:15px;
+main{max-width:1050px;margin:auto;padding:15px}
+.panel{
+ background:#14263b;border:1px solid #52677b;
+ border-radius:10px;padding:20px;margin-top:18px
 }
+h2{color:#e5c783;font-size:21px}
+p{color:#c1cedb;line-height:1.7}
 
-.escenario{
- overflow:hidden;
- min-height:350px;
- border:1px solid #71869b;
+/* MAPA DEL REINO */
+.mapa{
+ position:relative;overflow:hidden;
+ min-height:510px;border:3px solid #71869b;
  border-radius:12px;
  background:
- radial-gradient(ellipse at 50% 0%,#6689a2 0%,transparent 55%),
- linear-gradient(#243e56 0%,#526b7c 55%,#dce5ed 56%,#aabaca 100%);
- text-align:center;
- padding:25px 12px;
- position:relative;
+ radial-gradient(ellipse at 20% 20%,#63856b 0%,transparent 30%),
+ radial-gradient(ellipse at 80% 70%,#52765c 0%,transparent 35%),
+ linear-gradient(135deg,#42634f,#66816a 45%,#3c5c49);
+ box-shadow:inset 0 0 50px #14263b;
 }
-
-.estrellas{
- color:#fff4c8;
- letter-spacing:12px;
+.mapa:before{
+ content:"";position:absolute;inset:0;
+ background:
+ radial-gradient(circle,#ffffff 1px,transparent 2px);
+ background-size:35px 35px;opacity:.35;pointer-events:none
 }
-
-.luna{font-size:48px;margin:12px}
-
-.castillo{
- font-size:90px;
- line-height:1.2;
- filter:drop-shadow(0 8px 5px #172333);
-}
-
-.nombre-castillo{
- color:white;
- font-size:22px;
- text-shadow:0 2px 5px #15243a;
-}
-
-.aldea{
- margin-top:16px;
- font-size:35px;
- letter-spacing:8px;
-}
-
 .nieve{
- color:white;
- letter-spacing:12px;
- margin-top:20px;
+ position:absolute;inset:-30px 0 0;
+ pointer-events:none;z-index:10;
+ background-image:
+ radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),
+ radial-gradient(2px 2px at 80px 100px,#fff 98%,transparent),
+ radial-gradient(3px 3px at 150px 60px,#fff 98%,transparent),
+ radial-gradient(2px 2px at 220px 150px,#fff 98%,transparent);
+ background-size:250px 200px;
+ animation:nevar 9s linear infinite;
+ opacity:.7
 }
-
-.panel{
- background:#14263b;
- border:1px solid #52677b;
- border-radius:10px;
- padding:22px;
- margin-top:18px;
+@keyframes nevar{
+ from{transform:translateY(-20px)}
+ to{transform:translateY(220px)}
 }
-
-h2{
- color:#e5c783;
- font-size:21px;
+.aurora{
+ position:absolute;top:0;left:10%;width:80%;height:100px;
+ background:linear-gradient(90deg,transparent,#9be6c055,#d6ad6255,transparent);
+ filter:blur(25px);animation:brillo 5s ease-in-out infinite alternate
 }
-
-.panel p{
- color:#c1cedb;
- line-height:1.7;
+@keyframes brillo{
+ from{opacity:.25;transform:translateX(-15px)}
+ to{opacity:.8;transform:translateX(15px)}
 }
-
-.edificios{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:14px;
- margin-top:18px;
+.etiqueta-mapa{
+ position:absolute;top:15px;left:15px;z-index:3;
+ color:#fff;background:#101b30bb;padding:9px 13px;
+ border:1px solid #d6ad62;border-radius:5px;font-size:12px;
+ letter-spacing:2px
 }
-
-.edificio{
- background:linear-gradient(145deg,#263e55,#17283d);
- border:1px solid #65798b;
- border-radius:9px;
- padding:17px;
- text-align:center;
+.camino{
+ position:absolute;left:0;right:0;top:47%;height:65px;
+ background:#c6c0a4;transform:rotate(-12deg);
+ box-shadow:0 0 0 5px #e6e0c4aa;
+ opacity:.9
 }
-
-.edificio .imagen{
- font-size:48px;
- margin:8px;
+.camino.vertical{
+ left:48%;top:0;bottom:0;right:auto;width:45px;height:auto;
+ transform:rotate(8deg)
 }
-
-.edificio h3{
- color:#e5c783;
- margin:8px 0;
+.casilla{
+ position:absolute;z-index:2;width:105px;height:105px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ border:1px solid #dce5ed88;border-radius:12px;
+ background:#243b35cc;box-shadow:0 5px 12px #10203066;
+ transition:.3s
 }
-
-.edificio p{
- font-size:13px;
- min-height:42px;
+.casilla .emoji{font-size:43px;filter:drop-shadow(0 4px 3px #18251e)}
+.casilla small{
+ font-size:10px;color:#fff;background:#101b30cc;
+ padding:3px 5px;border-radius:4px;margin-top:4px
 }
-
-.nivel{
- color:#d6ad62;
- font-size:13px;
- margin:12px 0;
+.casilla.construido{
+ background:#d6ad6233;border:2px solid #e5c783;
+ box-shadow:0 0 18px #e5c78355
 }
-
+.casilla:hover{transform:scale(1.07)}
+.castillo{left:39%;top:34%;width:125px;height:135px}
+.aserradero{left:9%;top:17%}
+.cantera{right:9%;top:17%}
+.granja{left:9%;bottom:12%}
+.mina{right:9%;bottom:12%}
+.arbol{
+ position:absolute;font-size:34px;z-index:1;
+ filter:drop-shadow(0 4px 3px #18251e)
+}
+.a1{left:3%;top:55%}.a2{left:28%;top:7%}
+.a3{right:28%;top:65%}.a4{right:3%;top:53%}
+.a5{left:28%;bottom:4%}.a6{right:29%;top:5%}
+.estrella{
+ position:absolute;color:#ffe9a7;z-index:2;
+ animation:parpadeo 2s infinite alternate
+}
+.e1{left:48%;top:15%}.e2{right:20%;top:40%}
+.e3{left:20%;bottom:30%}
+@keyframes parpadeo{from{opacity:.3}to{opacity:1}}
+.estado-mapa{
+ text-align:center;color:#e5c783;margin-top:12px;font-size:13px
+}
+.botones{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:10px;margin-top:15px
+}
 button{
  border:1px solid #e0c17d;
  background:linear-gradient(135deg,#d6ad62,#98703b);
- color:#101b30;
- padding:13px 12px;
- font-family:Georgia,serif;
- font-weight:bold;
- cursor:pointer;
- border-radius:5px;
- transition:.2s;
+ color:#101b30;padding:13px 10px;
+ font-family:Georgia,serif;font-weight:bold;
+ cursor:pointer;border-radius:5px
 }
-
-button:hover{
- transform:translateY(-2px);
- filter:brightness(1.12);
+button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+#mensaje{color:#e5c783;text-align:center;min-height:30px;margin-top:15px}
+.edificios{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:12px;margin-top:15px
 }
-
-button:active{transform:scale(.98)}
-
-button:disabled{
- opacity:.45;
- cursor:not-allowed;
- transform:none;
+.edificio{
+ text-align:center;background:#20364b;
+ border:1px solid #65798b;border-radius:8px;padding:15px
 }
-
-.boton-principal{
- width:100%;
- margin-top:15px;
-}
-
-#mensaje{
- text-align:center;
- color:#e5c783;
- min-height:30px;
- margin-top:18px;
- line-height:1.6;
-}
-
-footer{
- text-align:center;
- color:#8c9daf;
- padding:30px 10px;
- font-size:11px;
- letter-spacing:2px;
-}
-
-@media(max-width:480px){
- .recurso{min-width:calc(50% - 10px)}
- .panel{padding:16px}
+.edificio .imagen{font-size:42px}
+.edificio h3{color:#e5c783;margin:8px}
+.edificio p{font-size:13px}
+.nivel{color:#d6ad62;font-size:13px;margin:10px}
+footer{text-align:center;color:#8c9daf;padding:25px;font-size:11px}
+@media(max-width:520px){
+ .mapa{min-height:450px}
+ .casilla{width:82px;height:85px}
+ .casilla .emoji{font-size:32px}
+ .castillo{width:100px;height:115px;left:37%}
+ .camino{top:48%}
+ .casilla small{font-size:9px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <small>EDICIÓN ESPECIAL · NAVIDAD 2026</small>
  <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
- <p>Una aventura comienza bajo la nieve...</p>
+ <p>Reconstruí tu reino bajo la nieve</p>
 </header>
 
 <section class="recursos">
- <div class="recurso">
-  <span>🪵 MADERA</span>
-  <strong id="madera">20</strong>
- </div>
- <div class="recurso">
-  <span>🪨 PIEDRA</span>
-  <strong id="piedra">15</strong>
- </div>
- <div class="recurso">
-  <span>🍞 ALIMENTOS</span>
-  <strong id="alimentos">20</strong>
- </div>
- <div class="recurso">
-  <span>💎 CRISTALES</span>
-  <strong id="cristales">5</strong>
- </div>
+ <div class="recurso"><span>🪵 MADERA</span><strong id="madera">20</strong></div>
+ <div class="recurso"><span>🪨 PIEDRA</span><strong id="piedra">15</strong></div>
+ <div class="recurso"><span>🍞 ALIMENTOS</span><strong id="alimentos">20</strong></div>
+ <div class="recurso"><span>💎 CRISTALES</span><strong id="cristales">5</strong></div>
 </section>
 
 <main>
-
- <section class="escenario">
-  <div class="estrellas">✦ · ✧ · ✦ · ✧ · ✦</div>
-  <div class="luna">🌙</div>
-  <div class="castillo">🏰</div>
-  <div class="nombre-castillo">Fortaleza de la Aurora</div>
-  <div class="aldea">🎄 🏠 🏡 🎄</div>
-  <div class="nieve">❄ ❄ ❄ ❄ ❄ ❄ ❄</div>
- </section>
-
  <section class="panel">
-  <h2>❄ El reino despierta</h2>
-  <p>
-   Una antigua fortaleza permanece en pie entre las montañas
-   nevadas. Sus murallas necesitan reparaciones y las aldeas
-   esperan un nuevo gobernante.
-  </p>
-  <p>
-   La Navidad se acerca, pero una sombra amenaza con apagar
-   la Última Aurora. Deberás reconstruir el reino y descubrir
-   el misterio que se oculta en el norte.
-  </p>
+  <h2>🗺️ Territorios de la Aurora</h2>
+  <p>Este es tu reino. Cada edificio que construyas aparecerá en el mapa.</p>
+
+  <div class="mapa">
+   <div class="aurora"></div>
+   <div class="etiqueta-mapa">REINO DE LA AURORA · NIVEL <span id="nivelMapa">1</span></div>
+   <div class="camino"></div>
+   <div class="camino vertical"></div>
+
+   <div class="arbol a1">🌲</div>
+   <div class="arbol a2">🎄</div>
+   <div class="arbol a3">🌲</div>
+   <div class="arbol a4">🎄</div>
+   <div class="arbol a5">🌲</div>
+   <div class="arbol a6">🌲</div>
+
+   <div class="estrella e1">✦</div>
+   <div class="estrella e2">✧</div>
+   <div class="estrella e3">✦</div>
+
+   <div class="casilla castillo" id="mapa-castillo">
+    <div class="emoji" id="imagen-castillo">🏚️</div>
+    <small>FORTALEZA</small>
+   </div>
+
+   <div class="casilla aserradero" id="mapa-aserradero">
+    <div class="emoji" id="imagen-aserradero">🌲</div>
+    <small>ASERRADERO</small>
+   </div>
+
+   <div class="casilla cantera" id="mapa-cantera">
+    <div class="emoji" id="imagen-cantera">⛰️</div>
+    <small>CANTERA</small>
+   </div>
+
+   <div class="casilla granja" id="mapa-granja">
+    <div class="emoji" id="imagen-granja">🌾</div>
+    <small>GRANJA</small>
+   </div>
+
+   <div class="casilla mina" id="mapa-mina">
+    <div class="emoji" id="imagen-mina">💎</div>
+    <small>MINA</small>
+   </div>
+
+   <div class="nieve"></div>
+  </div>
+  <div class="estado-mapa" id="estadoMapa">Tu fortaleza espera ser restaurada.</div>
  </section>
 
  <section class="panel">
   <h2>🏰 Fortaleza de la Aurora</h2>
-  <p>El corazón de tu reino. Su reconstrucción es el primer paso.</p>
-  <p id="estadoFortaleza">Fortaleza dañada · Nivel 1</p>
-  <button onclick="construirFortaleza()">
-   REPARAR FORTALEZA · 10 🪵 + 10 🪨
+  <p>El corazón del reino. Restaurala para devolverle su antiguo esplendor.</p>
+  <div id="estadoFortaleza">Fortaleza dañada · Nivel 1</div>
+  <button onclick="construirFortaleza()" id="botonFortaleza">
+   REPARAR · 10 🪵 + 10 🪨
   </button>
  </section>
 
  <section class="panel">
-  <h2>🏘 Desarrollo de la aldea</h2>
-  <p>
-   Construí edificios para producir los materiales que tu reino
-   necesita. Cada nivel aumenta su producción.
-  </p>
-
+  <h2>🏘️ Construcciones</h2>
+  <p>Desarrollá tu aldea y aumentá la producción de recursos.</p>
   <div class="edificios">
 
    <article class="edificio">
-    <div class="imagen">🪵</div>
-    <h3>Aserradero</h3>
-    <p>Los leñadores trabajan entre los bosques nevados.</p>
+    <div class="imagen">🪵</div><h3>Aserradero</h3>
+    <p>Produce madera para las construcciones.</p>
     <div class="nivel" id="nivel-aserradero">Sin construir</div>
     <p id="costo-aserradero"></p>
-    <button onclick="construirEdificio('aserradero')" id="boton-aserradero">
-     CONSTRUIR
-    </button>
+    <button onclick="construirEdificio('aserradero')">CONSTRUIR / MEJORAR</button>
    </article>
 
    <article class="edificio">
-    <div class="imagen">⛏️</div>
-    <h3>Cantera</h3>
-    <p>Extraé piedra de las montañas para fortalecer el reino.</p>
+    <div class="imagen">⛏️</div><h3>Cantera</h3>
+    <p>Extrae piedra de las montañas.</p>
     <div class="nivel" id="nivel-cantera">Sin construir</div>
     <p id="costo-cantera"></p>
-    <button onclick="construirEdificio('cantera')" id="boton-cantera">
-     CONSTRUIR
-    </button>
+    <button onclick="construirEdificio('cantera')">CONSTRUIR / MEJORAR</button>
    </article>
 
    <article class="edificio">
-    <div class="imagen">🌾</div>
-    <h3>Granja</h3>
-    <p>Producí alimentos para abastecer a los habitantes.</p>
+    <div class="imagen">🌾</div><h3>Granja</h3>
+    <p>Abastece de alimentos a los habitantes.</p>
     <div class="nivel" id="nivel-granja">Sin construir</div>
     <p id="costo-granja"></p>
-    <button onclick="construirEdificio('granja')" id="boton-granja">
-     CONSTRUIR
-    </button>
+    <button onclick="construirEdificio('granja')">CONSTRUIR / MEJORAR</button>
    </article>
 
    <article class="edificio">
-    <div class="imagen">💎</div>
-    <h3>Mina de cristales</h3>
-    <p>Buscá cristales mágicos ocultos bajo el hielo.</p>
+    <div class="imagen">💎</div><h3>Mina de cristales</h3>
+    <p>Extrae cristales mágicos bajo el hielo.</p>
     <div class="nivel" id="nivel-mina">Sin construir</div>
     <p id="costo-mina"></p>
-    <button onclick="construirEdificio('mina')" id="boton-mina">
-     CONSTRUIR
-    </button>
+    <button onclick="construirEdificio('mina')">CONSTRUIR / MEJORAR</button>
    </article>
-
   </div>
 
-  <button class="boton-principal" onclick="recogerProduccion()">
-   📦 RECOGER PRODUCCIÓN DE LA ALDEA
+  <button style="width:100%;margin-top:18px" onclick="recogerProduccion()">
+   📦 RECOGER PRODUCCIÓN
   </button>
-
-  <div id="mensaje">Tu reino está listo para comenzar.</div>
+  <div id="mensaje">La aldea está esperando a su gobernante.</div>
  </section>
 
+ <section class="panel">
+  <h2>🌲 Recolección manual</h2>
+  <p>También podés reunir materiales explorando los alrededores.</p>
+  <div class="botones">
+   <button onclick="recolectar('madera')">🪵 BUSCAR MADERA</button>
+   <button onclick="recolectar('piedra')">🪨 BUSCAR PIEDRA</button>
+   <button onclick="recolectar('alimentos')">🍞 BUSCAR ALIMENTOS</button>
+   <button onclick="recolectar('cristales')">💎 BUSCAR CRISTALES</button>
+  </div>
+ </section>
 </main>
 
-<footer>
- EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026
-</footer>
+<footer>EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026</footer>
 
 <script>
-const inicial = {
- madera:20,
- piedra:15,
- alimentos:20,
- cristales:5,
- nivel:1,
- edificios:{
-  aserradero:0,
-  cantera:0,
-  granja:0,
-  mina:0
- }
+const inicial={
+ madera:20,piedra:15,alimentos:20,cristales:5,nivel:1,
+ edificios:{aserradero:0,cantera:0,granja:0,mina:0}
 };
 
 let datos;
-
-try {
- const guardado=JSON.parse(localStorage.getItem("auroraPartida"));
- datos={...inicial,...(guardado||{})};
- datos.edificios={
-  ...inicial.edificios,
-  ...((guardado||{}).edificios||{})
- };
-} catch(error) {
+try{
+ const anterior=JSON.parse(localStorage.getItem("auroraPartida"));
+ datos={...inicial,...(anterior||{})};
+ datos.edificios={...inicial.edificios,...((anterior||{}).edificios||{})};
+}catch(e){
  datos={...inicial,edificios:{...inicial.edificios}};
 }
 
-const configuracion={
- aserradero:{
-  nombre:"Aserradero",
-  madera:10,
-  piedra:5,
-  cristales:0,
-  recurso:"madera"
- },
- cantera:{
-  nombre:"Cantera",
-  madera:10,
-  piedra:5,
-  cristales:0,
-  recurso:"piedra"
- },
- granja:{
-  nombre:"Granja",
-  madera:8,
-  piedra:4,
-  cristales:0,
-  recurso:"alimentos"
- },
- mina:{
-  nombre:"Mina de cristales",
-  madera:10,
-  piedra:6,
-  cristales:2,
-  recurso:"cristales"
- }
+const config={
+ aserradero:{nombre:"Aserradero",madera:10,piedra:5,cristales:0,recurso:"madera"},
+ cantera:{nombre:"Cantera",madera:10,piedra:5,cristales:0,recurso:"piedra"},
+ granja:{nombre:"Granja",madera:8,piedra:4,cristales:0,recurso:"alimentos"},
+ mina:{nombre:"Mina de cristales",madera:10,piedra:6,cristales:2,recurso:"cristales"}
 };
 
 function guardar(){
  localStorage.setItem("auroraPartida",JSON.stringify(datos));
 }
 
-function actualizar(){
- ["madera","piedra","alimentos","cristales"].forEach(tipo=>{
-  document.getElementById(tipo).textContent=datos[tipo];
- });
-
- document.getElementById("estadoFortaleza").textContent=
- datos.nivel===1
- ? "Fortaleza dañada · Nivel 1"
- : "Fortaleza restaurada · Nivel "+datos.nivel;
-
- Object.keys(configuracion).forEach(id=>{
-  const edificio=configuracion[id];
-  const nivel=datos.edificios[id];
-  const costo=1+nivel;
-
-  document.getElementById("nivel-"+id).textContent=
-   nivel===0?"Sin construir":"Nivel "+nivel+" · Produce "+(nivel*5)+" "+edificio.recurso;
-
-  document.getElementById("costo-"+id).textContent=
-   "Costo: "+(edificio.madera*costo)+" 🪵 · "+
-   (edificio.piedra*costo)+" 🪨"+
-   (edificio.cristales*costo?" · "+(edificio.cristales*costo)+" 💎":"");
-
-  document.getElementById("boton-"+id).textContent=
-   nivel===0?"CONSTRUIR":"MEJORAR NIVEL "+(nivel+1);
- });
-}
-
 function avisar(texto){
  document.getElementById("mensaje").textContent=texto;
 }
 
+function actualizar(){
+ ["madera","piedra","alimentos","cristales"].forEach(r=>{
+  document.getElementById(r).textContent=datos[r];
+ });
+
+ document.getElementById("nivelMapa").textContent=datos.nivel;
+
+ const castillo=document.getElementById("imagen-castillo");
+ castillo.textContent=datos.nivel>=2?"🏰":"🏚️";
+ document.getElementById("mapa-castillo").classList.toggle("construido",datos.nivel>=2);
+
+ document.getElementById("estadoFortaleza").textContent=
+ datos.nivel>=2?"Fortaleza restaurada · Nivel "+datos.nivel:"Fortaleza dañada · Nivel 1";
+
+ document.getElementById("estadoMapa").textContent=
+ datos.nivel>=2?"¡La fortaleza vuelve a brillar! El reino comienza a renacer.":"Tu fortaleza espera ser restaurada.";
+
+ document.getElementById("botonFortaleza").textContent=
+ datos.nivel>=2?"FORTALEZA RESTAURADA":"REPARAR · 10 🪵 + 10 🪨";
+
+ const iconos={
+  aserradero:"🪵",cantera:"⛏️",granja:"🌾",mina:"💎"
+ };
+
+ Object.keys(config).forEach(id=>{
+  const nivel=datos.edificios[id];
+  const c=config[id];
+  const mult=nivel+1;
+
+  document.getElementById("nivel-"+id).textContent=
+   nivel===0?"Sin construir":"Nivel "+nivel+" · "+(nivel*5)+" "+c.recurso;
+
+  document.getElementById("costo-"+id).textContent=
+   "Costo: "+(c.madera*mult)+" 🪵 · "+(c.piedra*mult)+" 🪨"+
+   (c.cristales*mult?" · "+(c.cristales*mult)+" 💎":"");
+
+  document.getElementById("mapa-"+id).classList.toggle("construido",nivel>0);
+  document.getElementById("imagen-"+id).textContent=
+   nivel>0?iconos[id]:"🌲";
+
+  document.querySelector("#mapa-"+id+" small").textContent=
+   nivel>0?c.nombre+" · N"+nivel:c.nombre;
+ });
+}
+
 function recolectar(tipo){
  datos[tipo]+=5;
- guardar();
- actualizar();
+ guardar();actualizar();
  avisar("¡Conseguiste 5 unidades de "+tipo+"!");
 }
 
 function construirFortaleza(){
- if(datos.nivel>1){
+ if(datos.nivel>=2){
   avisar("La fortaleza ya está restaurada.");
   return;
  }
-
- if(datos.madera<10 || datos.piedra<10){
+ if(datos.madera<10||datos.piedra<10){
   avisar("Necesitás 10 de madera y 10 de piedra.");
   return;
  }
-
  datos.madera-=10;
  datos.piedra-=10;
  datos.nivel=2;
- guardar();
- actualizar();
- avisar("¡La Fortaleza de la Aurora ha sido restaurada!");
+ guardar();actualizar();
+ avisar("¡Fortaleza restaurada! El castillo ha cambiado en el mapa.");
 }
 
 function construirEdificio(id){
- const edificio=configuracion[id];
+ const c=config[id];
  const nivel=datos.edificios[id];
- const multiplicador=nivel+1;
+ const mult=nivel+1;
+ const cm=c.madera*mult;
+ const cp=c.piedra*mult;
+ const cc=c.cristales*mult;
 
- const costoMadera=edificio.madera*multiplicador;
- const costoPiedra=edificio.piedra*multiplicador;
- const costoCristales=edificio.cristales*multiplicador;
-
- if(datos.madera<costoMadera ||
-    datos.piedra<costoPiedra ||
-    datos.cristales<costoCristales){
-  avisar("No tenés suficientes recursos para construir o mejorar "+edificio.nombre+".");
+ if(datos.madera<cm||datos.piedra<cp||datos.cristales<cc){
+  avisar("No tenés suficientes recursos para construir o mejorar "+c.nombre+".");
   return;
  }
 
- datos.madera-=costoMadera;
- datos.piedra-=costoPiedra;
- datos.cristales-=costoCristales;
+ datos.madera-=cm;
+ datos.piedra-=cp;
+ datos.cristales-=cc;
  datos.edificios[id]++;
-
- guardar();
- actualizar();
-
- avisar("¡"+edificio.nombre+" construido o mejorado! Ahora es nivel "+datos.edificios[id]+".");
+ guardar();actualizar();
+ avisar("¡"+c.nombre+" mejorado! Ahora es nivel "+datos.edificios[id]+". Ya aparece en tu mapa.");
 }
 
 function recogerProduccion(){
  let total=0;
-
- Object.keys(configuracion).forEach(id=>{
+ Object.keys(config).forEach(id=>{
   const nivel=datos.edificios[id];
   if(nivel>0){
-   const recurso=configuracion[id].recurso;
-   const cantidad=nivel*5;
-   datos[recurso]+=cantidad;
-   total+=cantidad;
+   const recurso=config[id].recurso;
+   datos[recurso]+=nivel*5;
+   total+=nivel*5;
   }
  });
-
  if(total===0){
-  avisar("Todavía no hay edificios produciendo. Construí el primero.");
+  avisar("Construí algún edificio para comenzar a producir.");
   return;
  }
-
- guardar();
- actualizar();
- avisar("¡Producción recogida! Los recursos de tu aldea han aumentado.");
+ guardar();actualizar();
+ avisar("¡Producción recogida! Tu aldea ha generado "+total+" recursos en total.");
 }
 
 actualizar();
 </script>
-
 </body>
 </html>
-
-
-
-
-
