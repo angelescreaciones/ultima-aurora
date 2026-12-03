@@ -491,6 +491,69 @@ button:disabled{
  width:100%;
 }
 
+/* COMBATE POR TURNOS */
+
+.arena-combate{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:14px;
+ margin-top:14px;
+}
+
+.ficha-bando{
+ background:#091321;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:14px;
+}
+
+.ficha-bando h3{
+ color:#e5c783;
+ margin:0 0 8px;
+ font-size:17px;
+}
+
+.barra-hp-fondo{
+ background:#14263b;
+ border:1px solid #52677b;
+ border-radius:12px;
+ height:14px;
+ overflow:hidden;
+ margin:8px 0;
+}
+
+.barra-hp-aliado{
+ height:100%;
+ width:100%;
+ background:linear-gradient(90deg,#3ca67b,#8ce0bd);
+ transition:width .3s;
+}
+
+.barra-hp-enemigo{
+ height:100%;
+ width:100%;
+ background:linear-gradient(90deg,#c94a4a,#f28b82);
+ transition:width .3s;
+}
+
+.registro-combate{
+ background:#091321;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:12px;
+ margin-top:14px;
+ max-height:170px;
+ overflow-y:auto;
+ font-size:13px;
+ color:#dce5ed;
+}
+
+.registro-combate p{
+ margin:4px 0;
+ line-height:1.45;
+ font-size:13px;
+}
+
 footer{
  text-align:center;
  color:#8c9daf;
@@ -838,6 +901,47 @@ footer{
  </div>
 </section>
 
+<section class="panel" id="panel-combate">
+ <h2>🗡️ Combate Táctico por Turnos</h2>
+ <p>Poné a prueba a tu ejército en la nieve. Elegí un objetivo y dirigí el turno.</p>
+
+ <div class="botones">
+  <button onclick="iniciarCombate('centinela')">❄️ ENFRENTAR CENTINELA DE ESCARCHA</button>
+  <button onclick="iniciarCombate('merodeador')">🐺 ENFRENTAR MERODEADOR DE LA NIEVE</button>
+ </div>
+
+ <div class="arena-combate">
+  <div class="ficha-bando">
+   <h3>🛡️ Tu Ejército</h3>
+   <p id="resumenPelotonAliado">Sin tropas reclutadas aún.</p>
+   <p>HP del Pelotón: <strong id="hpAliadoTexto">0 / 0</strong></p>
+   <div class="barra-hp-fondo">
+    <div class="barra-hp-aliado" id="barraHpAliado"></div>
+   </div>
+   <p style="font-size:12px" id="estadoDefensaAliada">ATK: 0 · DEF: 0</p>
+  </div>
+
+  <div class="ficha-bando">
+   <h3 id="nombreEnemigo">❄️ Sin combate activo</h3>
+   <p id="rolEnemigo">Seleccioná un enemigo para comenzar una batalla.</p>
+   <p>HP Enemigo: <strong id="hpEnemigoTexto">0 / 0</strong></p>
+   <div class="barra-hp-fondo">
+    <div class="barra-hp-enemigo" id="barraHpEnemigo"></div>
+   </div>
+   <p style="font-size:12px" id="statsEnemigoTexto">ATK: 0 · DEF: 0</p>
+  </div>
+ </div>
+
+ <div class="botones">
+  <button id="btnAtacarTurno" onclick="ejecutarTurno('ataque')" disabled>⚔️ ATACAR</button>
+  <button id="btnHabilidadTurno" onclick="ejecutarTurno('habilidad')" disabled>✨ HABILIDAD ESPECIAL</button>
+ </div>
+
+ <div class="registro-combate" id="registroCombate">
+  <p>El campo de batalla aguarda tus órdenes.</p>
+ </div>
+</section>
+
 <section class="panel">
  <h2>🌲 Recolección manual</h2>
  <p>También podés reunir materiales explorando los alrededores.</p>
@@ -1049,6 +1153,43 @@ const unidadesConfig={
  }
 };
 
+/* ENEMIGOS DE PRUEBA */
+
+const enemigosConfig={
+ centinela:{
+  nombre:"❄️ Centinela de Escarcha",
+  rol:"Guardián helado de los senderos",
+  hpMax:150,
+  atk:18,
+  def:8,
+  recompensa:{madera:10,alimentos:10,xp:25}
+ },
+ merodeador:{
+  nombre:"🐺 Merodeador de la Nieve",
+  rol:"Cazador veloz del bosque",
+  hpMax:210,
+  atk:24,
+  def:12,
+  recompensa:{madera:15,piedra:10,cristales:2,xp:35}
+ }
+};
+
+/* ESTADO DE COMBATE */
+
+let batalla={
+ activa:false,
+ enemigoId:null,
+ hpAliado:0,
+ hpAliadoMax:0,
+ atkAliado:0,
+ defAliado:0,
+ hpEnemigo:0,
+ hpEnemigoMax:0,
+ atkEnemigo:0,
+ defEnemigo:0,
+ murallaActiva:false
+};
+
 /* GUARDAR PARTIDA */
 
 function guardar(){
@@ -1059,6 +1200,179 @@ function guardar(){
 
 function avisar(texto){
  document.getElementById("mensaje").textContent=texto;
+}
+
+function logBatalla(texto){
+ const caja=document.getElementById("registroCombate");
+ const linea=document.createElement("p");
+ linea.textContent=texto;
+ caja.prepend(linea);
+}
+
+/* CALCULAR PODER DEL PELOTÓN */
+
+function calcularPeloton(){
+ let hpMax=0;
+ let atk=0;
+ let def=0;
+
+ Object.keys(unidadesConfig).forEach(tipo=>{
+  const cant=datos.ejercito[tipo]||0;
+  const u=unidadesConfig[tipo];
+  hpMax+=cant*u.hp;
+  atk+=cant*u.atk;
+  def+=cant*u.def;
+ });
+
+ return{hpMax,atk,def};
+}
+
+/* INICIAR COMBATE */
+
+function iniciarCombate(enemigoId){
+ const peloton=calcularPeloton();
+ if(peloton.hpMax<=0){
+  logBatalla("⚠️ Necesitás reclutar al menos una unidad en el Cuartel antes de combatir.");
+  return;
+ }
+
+ const e=enemigosConfig[enemigoId];
+ if(!e)return;
+
+ batalla={
+  activa:true,
+  enemigoId:enemigoId,
+  hpAliado:peloton.hpMax,
+  hpAliadoMax:peloton.hpMax,
+  atkAliado:peloton.atk,
+  defAliado:peloton.def,
+  hpEnemigo:e.hpMax,
+  hpEnemigoMax:e.hpMax,
+  atkEnemigo:e.atk,
+  defEnemigo:e.def,
+  murallaActiva:false
+ };
+
+ document.getElementById("registroCombate").innerHTML="";
+ logBatalla("⚔️ Comienza el combate contra "+e.nombre+".");
+ actualizarCombate();
+}
+
+/* EJECUTAR TURNO */
+
+function ejecutarTurno(accion){
+ if(!batalla.activa)return;
+
+ const e=enemigosConfig[batalla.enemigoId];
+ let danoHecho=0;
+
+ if(accion==="ataque"){
+  danoHecho=Math.max(5,batalla.atkAliado-Math.floor(batalla.defEnemigo*0.5));
+  batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
+  logBatalla("🛡️ Tu ejército ataca y causa "+danoHecho+" de daño a "+e.nombre+".");
+ }else if(accion==="habilidad"){
+  const tieneGuardian=(datos.ejercito.guardian||0)>0;
+  const tieneExploradora=(datos.ejercito.exploradora||0)>0;
+  const tieneArcanista=(datos.ejercito.arcanista||0)>0;
+
+  if(tieneArcanista){
+   danoHecho=Math.max(10,Math.round(batalla.atkAliado*1.35)-Math.floor(batalla.defEnemigo*0.2));
+   batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
+   logBatalla("✨ ¡Lanza de Aurora! Inflige "+danoHecho+" de daño mágico perforando defensa.");
+  }else if(tieneExploradora){
+   danoHecho=Math.max(8,Math.round(batalla.atkAliado*1.25)-Math.floor(batalla.defEnemigo*0.4));
+   batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
+   logBatalla("🎯 ¡Tiro Certero! Golpe crítico de "+danoHecho+" de daño.");
+  }else if(tieneGuardian){
+   batalla.murallaActiva=true;
+   danoHecho=Math.max(5,Math.floor(batalla.atkAliado*0.8)-Math.floor(batalla.defEnemigo*0.5));
+   batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
+   logBatalla("❄️ ¡Muralla de Escarcha! Golpea por "+danoHecho+" y reduce el daño enemigo de este turno.");
+  }
+ }
+
+ if(batalla.hpEnemigo<=0){
+  batalla.activa=false;
+  const r=e.recompensa;
+  if(r.madera)datos.madera+=r.madera;
+  if(r.piedra)datos.piedra+=r.piedra;
+  if(r.alimentos)datos.alimentos+=r.alimentos;
+  if(r.cristales)datos.cristales+=r.cristales;
+
+  const nivelAnterior=datos.reinoNivel;
+  ganarExperiencia(r.xp);
+  guardar();
+  actualizar();
+
+  logBatalla("🏆 ¡Victoria! Ganaste +"+r.xp+" XP y recursos extra.");
+  if(datos.reinoNivel===nivelAnterior){
+   avisar("¡Victoria en combate! Obtuviste +"+r.xp+" XP.");
+  }
+  actualizarCombate();
+  return;
+ }
+
+ /* TURNO DEL ENEMIGO */
+ let danoEnemigo=Math.max(3,batalla.atkEnemigo-Math.floor(batalla.defAliado*0.4));
+ if(batalla.murallaActiva){
+  danoEnemigo=Math.max(1,Math.floor(danoEnemigo*0.5));
+  batalla.murallaActiva=false;
+ }
+
+ batalla.hpAliado=Math.max(0,batalla.hpAliado-danoEnemigo);
+ logBatalla("💢 "+e.nombre+" contraataca e inflige "+danoEnemigo+" de daño a tu pelotón.");
+
+ if(batalla.hpAliado<=0){
+  batalla.activa=false;
+  logBatalla("❄️ Tu pelotón retrocedió para reagruparse. Podés reclutar más tropas o intentar otra estrategia.");
+ }
+
+ actualizarCombate();
+}
+
+/* ACTUALIZAR PANEL DE COMBATE */
+
+function actualizarCombate(){
+ const peloton=calcularPeloton();
+ const g=datos.ejercito.guardian||0;
+ const ex=datos.ejercito.exploradora||0;
+ const ar=datos.ejercito.arcanista||0;
+
+ document.getElementById("resumenPelotonAliado").textContent=
+  peloton.hpMax>0
+  ?"🛡️ "+g+" · 🏹 "+ex+" · 🔮 "+ar
+  :"Sin tropas reclutadas aún.";
+
+ const hpAliadoActual=batalla.activa?batalla.hpAliado:peloton.hpMax;
+ const hpAliadoTotal=batalla.activa?batalla.hpAliadoMax:peloton.hpMax;
+ const pctAliado=hpAliadoTotal>0?Math.max(0,Math.min(100,(hpAliadoActual/hpAliadoTotal)*100)):0;
+
+ document.getElementById("hpAliadoTexto").textContent=hpAliadoActual+" / "+hpAliadoTotal;
+ document.getElementById("barraHpAliado").style.width=pctAliado+"%";
+ document.getElementById("estadoDefensaAliada").textContent=
+  "ATK: "+(batalla.activa?batalla.atkAliado:peloton.atk)+
+  " · DEF: "+(batalla.activa?batalla.defAliado:peloton.def)+
+  (batalla.murallaActiva?" · 🛡️ Muralla activa":"");
+
+ const e=batalla.enemigoId?enemigosConfig[batalla.enemigoId]:null;
+ if(e){
+  const pctEnemigo=Math.max(0,Math.min(100,(batalla.hpEnemigo/batalla.hpEnemigoMax)*100));
+  document.getElementById("nombreEnemigo").textContent=e.nombre;
+  document.getElementById("rolEnemigo").textContent=e.rol;
+  document.getElementById("hpEnemigoTexto").textContent=batalla.hpEnemigo+" / "+batalla.hpEnemigoMax;
+  document.getElementById("barraHpEnemigo").style.width=pctEnemigo+"%";
+  document.getElementById("statsEnemigoTexto").textContent="ATK: "+e.atk+" · DEF: "+e.def;
+ }else{
+  document.getElementById("nombreEnemigo").textContent="❄️ Sin combate activo";
+  document.getElementById("rolEnemigo").textContent="Seleccioná un enemigo para comenzar una batalla.";
+  document.getElementById("hpEnemigoTexto").textContent="0 / 0";
+  document.getElementById("barraHpEnemigo").style.width="0%";
+  document.getElementById("statsEnemigoTexto").textContent="ATK: 0 · DEF: 0";
+ }
+
+ const tieneHabilidad=(g+ex+ar)>0;
+ document.getElementById("btnAtacarTurno").disabled=!batalla.activa;
+ document.getElementById("btnHabilidadTurno").disabled=!batalla.activa || !tieneHabilidad;
 }
 
 /* EXPERIENCIA */
@@ -1240,6 +1554,8 @@ function actualizar(){
    btn.textContent="RECLUTAR "+u.nombre.toUpperCase()+" (+"+u.xp+" XP)";
   }
  });
+
+ actualizarCombate();
 
 }
 
