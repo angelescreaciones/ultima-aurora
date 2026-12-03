@@ -189,6 +189,15 @@ footer{text-align:center;color:#8c9daf;padding:25px;font-size:11px}
 
 <main>
  <section class="panel">
+  <h2>⭐ Progreso del reino</h2>
+  <p>Nivel general: <strong id="nivelReino">1</strong></p>
+  <p>Experiencia: <strong id="experiencia">0</strong> / <span id="experienciaNecesaria">100</span> XP</p>
+  <div style="background:#091321;border:1px solid #52677b;border-radius:20px;height:18px;overflow:hidden">
+    <div id="barraExperiencia" style="height:100%;width:0%;background:linear-gradient(90deg,#d6ad62,#f5df9b);transition:width .4s"></div>
+  </div>
+  <p id="mensajeNivel">Tu aventura acaba de comenzar.</p>
+</section>
+ <section class="panel">
   <h2>🗺️ Territorios de la Aurora</h2>
   <p>Este es tu reino. Cada edificio que construyas aparecerá en el mapa.</p>
 
@@ -309,6 +318,7 @@ footer{text-align:center;color:#8c9daf;padding:25px;font-size:11px}
 <script>
 const inicial={
  madera:20,piedra:15,alimentos:20,cristales:5,nivel:1,
+ reinoNivel:1,experiencia:0,
  edificios:{aserradero:0,cantera:0,granja:0,mina:0}
 };
 
@@ -342,6 +352,14 @@ function actualizar(){
  });
 
  document.getElementById("nivelMapa").textContent=datos.nivel;
+ const necesario=100+(datos.reinoNivel-1)*50;
+document.getElementById("nivelReino").textContent=datos.reinoNivel;
+document.getElementById("experiencia").textContent=datos.experiencia;
+document.getElementById("experienciaNecesaria").textContent=necesario;
+document.getElementById("barraExperiencia").style.width=
+ Math.min(100,datos.experiencia/necesario*100)+"%";
+document.getElementById("mensajeNivel").textContent=
+ "Faltan "+(necesario-datos.experiencia)+" XP para el siguiente nivel.";
 
  const castillo=document.getElementById("imagen-castillo");
  castillo.textContent=datos.nivel>=2?"🏰":"🏚️";
@@ -386,9 +404,21 @@ function recolectar(tipo){
  guardar();actualizar();
  avisar("¡Conseguiste 5 unidades de "+tipo+"!");
 }
+function ganarExperiencia(cantidad){
+ datos.experiencia+=cantidad;
+ let necesario=100+(datos.reinoNivel-1)*50;
+
+ while(datos.experiencia>=necesario){
+  datos.experiencia-=necesario;
+  datos.reinoNivel++;
+  necesario=100+(datos.reinoNivel-1)*50;
+  avisar("¡Tu reino ha alcanzado el nivel "+datos.reinoNivel+"!");
+ }
+}
 
 function construirFortaleza(){
  if(datos.nivel>=2){
+  ganarExperiencia(30);
   avisar("La fortaleza ya está restaurada.");
   return;
  }
@@ -420,6 +450,7 @@ function construirEdificio(id){
  datos.piedra-=cp;
  datos.cristales-=cc;
  datos.edificios[id]++;
+ ganarExperiencia(20);
  guardar();actualizar();
  avisar("¡"+c.nombre+" mejorado! Ahora es nivel "+datos.edificios[id]+". Ya aparece en tu mapa.");
 }
