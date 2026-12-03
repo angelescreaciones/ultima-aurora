@@ -558,7 +558,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .barra-hp-llena.aliado{background:linear-gradient(90deg,#2fa374,#69d9a4)}
 .barra-hp-llena.enemigo{background:linear-gradient(90deg,#c94a4a,#ff9b9b)}
 
-.botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
 
 button{
  border:1px solid var(--oro-luz);
@@ -631,7 +631,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <small>NAVIDAD · ÁNGELES CREACIONES</small>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
-   Elegí a tu personaje principal para entrar al pueblo navideño nevado, avanzar día a día en la historia, buscar recursos, activar edificios y enfrentar a las bestias de invierno.
+   Elegí a tu personaje principal para entrar al pueblo navideño nevado, avanzar día a día en la historia, activar edificios y derrotar a la bestia de cada capítulo para ganar cartas y regalos.
   </p>
 
   <div class="grid-eleccion">
@@ -691,14 +691,14 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="hud-item"><span>🪨 PIEDRA</span><strong id="hudPiedra">20</strong></div>
   <div class="hud-item"><span>🍞 ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
   <div class="hud-item"><span>💎 CRISTALES</span><strong id="hudCristales">8</strong></div>
-  <div class="hud-item"><span>🧩 RELIQUIA</span><strong id="hudPiezas">0/5</strong></div>
+  <div class="hud-item"><span>🎁 REGALOS</span><strong id="hudRegalos">1/4</strong></div>
  </section>
 
  <nav class="nav-secciones">
   <button class="btn-seccion activa" id="tab-reino" onclick="irSeccion('reino')">🎄 Reino y Mapa</button>
   <button class="btn-seccion" id="tab-reinado" onclick="irSeccion('reinado')">👑 Reinado y Edificios</button>
-  <button class="btn-seccion" id="tab-recuerdos" onclick="irSeccion('recuerdos')">🎁 Cartas y Fotos</button>
-  <button class="btn-seccion" id="tab-combate" onclick="irSeccion('combate')">⚔️ Desafíos</button>
+  <button class="btn-seccion" id="tab-recuerdos" onclick="irSeccion('recuerdos')">🎁 Cartas y Regalos</button>
+  <button class="btn-seccion" id="tab-combate" onclick="irSeccion('combate')">⚔️ Cierre de Capítulo</button>
  </nav>
 
  <main>
@@ -852,33 +852,30 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    </div>
   </section>
 
-  <!-- SECCIÓN 3: CARTAS Y FOTOS -->
+  <!-- SECCIÓN 3: CARTAS Y REGALOS GANADOS AL FINAL DE CADA CAPÍTULO -->
   <section class="seccion-juego" id="sec-recuerdos">
    <div class="panel">
-    <h2>🎁 Cartas y Recuerdos Navideños</h2>
-    <p>Abrí cartas de Navidad y espacios listos para tus fotos (<code>foto2.jpg</code>, <code>foto3.jpg</code>, <code>foto4.jpg</code>).</p>
+    <h2>🎁 Cartas y Regalos de Cada Capítulo</h2>
+    <p>Derrotá a la bestia invernal al final de cada capítulo para ganarte su carta y su regalo/foto (<code>foto2.jpg</code>, <code>foto3.jpg</code>, <code>foto4.jpg</code>).</p>
     <div class="grid-tarjetas" id="gridRecuerdos"></div>
 
     <div class="cofre-regalo">
      <h3 id="recuerdoTitulo" style="margin:0 0 6px;color:var(--oro-luz)"></h3>
+     <p id="recuerdoRegaloEtiqueta" style="font-size:12px;color:var(--pino);font-weight:bold"></p>
      <p id="recuerdoCarta" style="font-style:italic;color:#f5efe0"></p>
      <p id="recuerdoFotoNota" style="font-size:12px"></p>
-     <img id="recuerdoImg" alt="Recuerdo navideño">
+     <img id="recuerdoImg" alt="Regalo navideño">
     </div>
    </div>
   </section>
 
-  <!-- SECCIÓN 4: DESAFÍOS CON PELEA ANIMADA -->
+  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON PELEA ANIMADA -->
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
-    <h2>⚔️ Desafíos del Invierno · Bestias de Navidad</h2>
-    <p>Elegí una bestia invernal con adornos navideños para entrar a la arena y ver cada ataque en vivo.</p>
+    <h2>⚔️ Cierre de Capítulo · Bestias Invernales</h2>
+    <p>Cada capítulo tiene su bestia invernal con adornos navideños. Vencela para ganarte la carta y el regalo del capítulo.</p>
 
-    <div class="botones">
-     <button onclick="iniciarPelea('oso')">🐻 OSO GIGANTE DE LA ESCARCHA</button>
-     <button onclick="iniciarPelea('muneco')">⛄ MUÑECO DE NIEVE TERRORÍFICO</button>
-     <button class="jefe-btn" onclick="iniciarPelea('jefeBestia')">👑 JEFE · COLOSO DE LA BESTIA INVERNAL</button>
-    </div>
+    <div class="botones" id="botonesBestiasCapitulo"></div>
 
     <div class="escena-combate" id="escenaCombate">
      <div class="bando-visual" id="bandoAliado">
@@ -909,7 +906,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ HABILIDAD ESPECIAL</button>
     </div>
 
-    <div class="log-box" id="logBatalla"><p>Elegí una bestia arriba para comenzar la batalla animada.</p></div>
+    <div class="log-box" id="logBatalla"><p>Elegí la bestia de cierre del capítulo para reclamar su carta y regalo.</p></div>
    </div>
   </section>
 
@@ -944,23 +941,29 @@ const estadoInicial={
   torre:false,
   taller:false
  },
+ bestiasVencidas:{
+  oso:false,
+  muneco:false,
+  jefeBestia:false
+ },
  recuerdoActual:"r1"
 };
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoHistoria")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoCapitulos")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
+ juego.bestiasVencidas={...estadoInicial.bestiasVencidas,...(juego.bestiasVencidas||{})};
 }catch(e){
  juego=JSON.parse(JSON.stringify(estadoInicial));
 }
 
 const capitulosHistoria=[
- {diaMin:1,titulo:"Capítulo I · La Primera Escarcha",texto:"La nieve cubre la plaza navideña y el reino necesita juntar recursos para encender sus edificios."},
- {diaMin:2,titulo:"Capítulo II · Luces en el Bosque",texto:"Los caminos de invierno se abren: construí edificios, promulgá decretos y fortalecé a tu equipo."},
- {diaMin:3,titulo:"Capítulo III · Sombras con Cascabeles",texto:"Bestias invernales envueltas en adornos navideños merodean cerca de la frontera. ¡Es hora de enfrentarlas!"},
- {diaMin:4,titulo:"Capítulo IV · La Última Aurora",texto:"La aurora ilumina la noche decisiva del reino: reuní la reliquia y plantale cara al coloso invernal."}
+ {diaMin:1,titulo:"Capítulo I · La Primera Escarcha",texto:"La nieve cubre la plaza navideña: reuní recursos, activá edificios y pasá al Día 2 para enfrentar al Oso Gigante."},
+ {diaMin:2,titulo:"Capítulo II · Luces en el Bosque",texto:"El Oso Gigante de la Escarcha aguarda al final del capítulo. Derrotalo para ganar su carta y su regalo."},
+ {diaMin:3,titulo:"Capítulo III · Sombras con Cascabeles",texto:"El Muñeco de Nieve Terrorífico cierra este capítulo con luces enredadas. Vencelo para reclamar su recompensa."},
+ {diaMin:4,titulo:"Capítulo IV · La Última Aurora",texto:"El Coloso de la Bestia Invernal custodia el cierre final de la historia bajo la aurora navideña."}
 ];
 
 const catalogoEdificios=[
@@ -976,11 +979,48 @@ const datosPersonajes={
  arquero:{nombre:"Arquero",img:"pj-arquero.png",emoji:"🏹",fx:"🏹",especial:"Flecha de Aurora"}
 };
 
-const rivales={
- oso:{nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.png",emoji:"🐻",hp:115,atk:16,xp:25,cristales:2,madera:10},
- muneco:{nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.png",emoji:"⛄",hp:155,atk:21,xp:35,cristales:3,madera:12},
- jefeBestia:{nombre:"Coloso de la Bestia Invernal",img:"jefe-bestia.png",emoji:"👑",hp:230,atk:28,xp:55,cristales:5,madera:18}
-};
+/* CADA BESTIA CIERRA UN CAPÍTULO Y DESBLOQUEA UN RECUERDO / REGALO */
+const rivales=[
+ {
+  key:"oso",
+  diaRequerido:2,
+  capituloEtiqueta:"Final del Capítulo II",
+  recuerdoId:"r2",
+  regaloNombre:"Regalo del Bosque Nevado",
+  botonTexto:"🐻 CIERRE CAP. II · OSO GIGANTE",
+  claseBtn:"",
+  nombre:"Oso Gigante de la Escarcha",
+  img:"bestia-oso.png",
+  emoji:"🐻",
+  hp:115,atk:16,xp:25,cristales:2,madera:10
+ },
+ {
+  key:"muneco",
+  diaRequerido:3,
+  capituloEtiqueta:"Final del Capítulo III",
+  recuerdoId:"r3",
+  regaloNombre:"Regalo de Luces y Escarcha",
+  botonTexto:"⛄ CIERRE CAP. III · MUÑECO TERRORÍFICO",
+  claseBtn:"",
+  nombre:"Muñeco de Nieve Terrorífico",
+  img:"bestia-muneco.png",
+  emoji:"⛄",
+  hp:155,atk:21,xp:35,cristales:3,madera:12
+ },
+ {
+  key:"jefeBestia",
+  diaRequerido:4,
+  capituloEtiqueta:"Final del Capítulo IV",
+  recuerdoId:"r4",
+  regaloNombre:"Regalo Corona de la Aurora",
+  botonTexto:"👑 CIERRE CAP. IV · COLOSO INVERNAL",
+  claseBtn:"jefe-btn",
+  nombre:"Coloso de la Bestia Invernal",
+  img:"jefe-bestia.png",
+  emoji:"👑",
+  hp:230,atk:28,xp:55,cristales:5,madera:18
+ }
+];
 
 let pelea={
  activa:false,
@@ -997,15 +1037,43 @@ const piezas=[
  {id:"p1",nombre:"1. Cimiento del Reino",desc:"Alcanzá Nivel de Reinado 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
  {id:"p2",nombre:"2. Sendero Nevado",desc:"Caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
  {id:"p3",nombre:"3. Luz del Árbol",desc:"Construí el Árbol de la Aurora o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
- {id:"p4",nombre:"4. Filo y Escudo",desc:"Construí al menos 1 edificio o ganá 1 combate.",bonus:"+5 ATK / +4 DEF",ok:()=>Object.values(juego.edificios).some(Boolean) || juego.victorias>=1},
- {id:"p5",nombre:"5. Estrella de la Aurora",desc:"Avanzá hasta el Día 3+ o alcanzá Nivel de Reinado 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=3 || juego.reinadoNivel>=3}
+ {id:"p4",nombre:"4. Filo y Escudo",desc:"Vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
+ {id:"p5",nombre:"5. Estrella de la Aurora",desc:"Avanzá hasta el Día 4+ o alcanzá Nivel de Reinado 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
 ];
 
 const recuerdos=[
- {id:"r1",titulo:"💌 Carta 1 · Nuestra Navidad",resumen:"Disponible desde el Día 1",carta:"Feliz Navidad. Este reino es un rincón especial para celebrar lo que compartimos, nuestras charlas y todo lo lindo que vamos construyendo.",foto:""},
- {id:"r2",titulo:"📸 Recuerdo 2 · Paseo en la Nieve",resumen:"Se abre al Día 2 o con 12 pasos",carta:"Cada paso por el pueblo nevado con luces cálidas me recuerda lo valioso de avanzar juntos paso a paso.",foto:"foto2.jpg"},
- {id:"r3",titulo:"📸 Recuerdo 3 · Brillo de Aurora",resumen:"Se abre al Día 3 o 60% de Prosperidad",carta:"Cuando la luz ilumina la noche de invierno, todo se siente más cálido y cercano.",foto:"foto3.jpg"},
- {id:"r4",titulo:"📸 Recuerdo 4 · Corona de Navidad",resumen:"Se abre al Día 4 o con 1 victoria",carta:"Que esta Navidad nos encuentre con alegría, paz y muchos momentos más para guardar.",foto:"foto4.jpg"}
+ {
+  id:"r1",
+  titulo:"💌 Carta 1 · Bienvenida del Reino",
+  regalo:"Regalo Inicial · Día 1",
+  resumen:"Disponible desde el inicio del viaje",
+  carta:"Feliz Navidad. Este reino nace para recorrer días de historia, encender luces en el invierno y guardar momentos especiales.",
+  foto:""
+ },
+ {
+  id:"r2",
+  titulo:"🎁 Carta y Regalo 2 · Paseo en la Nieve",
+  regalo:"Regalo del Capítulo II",
+  resumen:"Se gana derrotando al Oso Gigante (Capítulo II)",
+  carta:"Venciste al Oso Gigante de la Escarcha y abriste su cofre navideño con un recuerdo de paseo invernal.",
+  foto:"foto2.jpg"
+ },
+ {
+  id:"r3",
+  titulo:"🎁 Carta y Regalo 3 · Brillo de Aurora",
+  regalo:"Regalo del Capítulo III",
+  resumen:"Se gana derrotando al Muñeco Terrorífico (Capítulo III)",
+  carta:"El Muñeco de Nieve quedó atrás y las luces de la aurora iluminan este nuevo regalo del capítulo.",
+  foto:"foto3.jpg"
+ },
+ {
+  id:"r4",
+  titulo:"🎁 Carta y Regalo 4 · Corona de Navidad",
+  regalo:"Regalo del Capítulo IV",
+  resumen:"Se gana derrotando al Coloso Invernal (Capítulo IV)",
+  carta:"Con el Coloso Invernal vencido, se abre el regalo mayor de la historia navideña.",
+  foto:"foto4.jpg"
+ }
 ];
 
 let animFrame=null;
@@ -1016,7 +1084,7 @@ function mostrarRespaldo(imgEl){
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoHistoria",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoCapitulos",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1310,9 +1378,30 @@ function calcularPoder(){
  return{atk,def};
 }
 
+function renderizarBotonesBestias(){
+ const cont=document.getElementById("botonesBestiasCapitulo");
+ cont.innerHTML="";
+ rivales.forEach(r=>{
+  const disponible=juego.dia>=r.diaRequerido;
+  const vencida=!!juego.bestiasVencidas[r.key];
+  const btn=document.createElement("button");
+  if(r.claseBtn)btn.className=r.claseBtn;
+  btn.disabled=!disponible || pelea.ocupada;
+  if(!disponible){
+   btn.textContent="🔒 DÍA "+r.diaRequerido+" · "+r.nombre;
+  }else if(vencida){
+   btn.textContent="✅ "+r.botonTexto+" (GANADA)";
+  }else{
+   btn.textContent=r.botonTexto;
+  }
+  btn.onclick=()=>iniciarPelea(r.key);
+  cont.appendChild(btn);
+ });
+}
+
 function iniciarPelea(rivalKey){
- const r=rivales[rivalKey];
- if(!r)return;
+ const r=rivales.find(item=>item.key===rivalKey);
+ if(!r || juego.dia<r.diaRequerido)return;
  const poder=calcularPoder();
  const hpMax=110+poder.def*2;
  pelea={
@@ -1326,8 +1415,9 @@ function iniciarPelea(rivalKey){
   escudoTurno:false
  };
  document.getElementById("logBatalla").innerHTML="";
- logBatalla("⚔️ ¡Comienza el combate contra "+r.nombre+"!");
+ logBatalla("⚔️ "+r.capituloEtiqueta+": ¡Comienza el combate contra "+r.nombre+"!");
  actualizarPeleaUI();
+ renderizarBotonesBestias();
 }
 
 function animarProyectil(simbolo,direccion){
@@ -1350,9 +1440,10 @@ function turnoAtaque(modo){
  if(!pelea.activa || pelea.ocupada)return;
  pelea.ocupada=true;
  actualizarPeleaUI();
+ renderizarBotonesBestias();
 
  const pj=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
- const r=rivales[pelea.rivalKey];
+ const r=rivales.find(item=>item.key===pelea.rivalKey);
  const poder=calcularPoder();
 
  const mult=modo==="especial"?1.45:1;
@@ -1375,14 +1466,17 @@ function turnoAtaque(modo){
    pelea.activa=false;
    pelea.ocupada=false;
    juego.victorias++;
+   juego.bestiasVencidas[r.key]=true;
+   juego.recuerdoActual=r.recuerdoId;
    juego.cristales+=r.cristales;
    juego.madera+=r.madera;
    ganarXP(r.xp);
    guardarJuego();
    actualizarHUD();
-   logBatalla("🏆 ¡Victoria contra "+r.nombre+"! Ganaste +"+r.xp+" XP, +"+r.cristales+" 💎 y +"+r.madera+" 🪵.");
-   flotar("🏆 ¡Victoria! +"+r.xp+" XP");
+   logBatalla("🏆 ¡Derrotaste a "+r.nombre+"! Ganaste +"+r.xp+" XP y desbloqueaste: "+r.regaloNombre+" en Cartas y Regalos.");
+   flotar("🎁 ¡Carta y Regalo ganados!");
    actualizarPeleaUI();
+   renderizarBotonesBestias();
    return;
   }
 
@@ -1403,10 +1497,11 @@ function turnoAtaque(modo){
 
     if(pelea.hpAliado<=0){
      pelea.activa=false;
-     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Pasá de día, construí edificios o decretá y volvé a intentarlo!");
+     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Subí edificios, decretá o avanzá de día y volvé a intentarlo!");
     }
     pelea.ocupada=false;
     actualizarPeleaUI();
+    renderizarBotonesBestias();
    },260);
   },360);
  },260);
@@ -1423,7 +1518,7 @@ function actualizarPeleaUI(){
  emojiAliado.textContent=pj.emoji;
  document.getElementById("nombreBatallaAliado").textContent=pj.nombre;
 
- const r=pelea.rivalKey?rivales[pelea.rivalKey]:null;
+ const r=pelea.rivalKey?rivales.find(item=>item.key===pelea.rivalKey):null;
  const imgEnemigo=document.getElementById("imgBatallaEnemigo");
  const emojiEnemigo=document.getElementById("emojiBatallaEnemigo");
 
@@ -1457,7 +1552,16 @@ function actualizarPeleaUI(){
  document.getElementById("btnGolpeEspecial").disabled=!habilitado;
 }
 
+function recuerdoDesbloqueado(id){
+ if(id==="r1")return true;
+ if(id==="r2")return !!juego.bestiasVencidas.oso;
+ if(id==="r3")return !!juego.bestiasVencidas.muneco;
+ if(id==="r4")return !!juego.bestiasVencidas.jefeBestia;
+ return false;
+}
+
 function abrirRecuerdo(id){
+ if(!recuerdoDesbloqueado(id))return;
  juego.recuerdoActual=id;
  guardarJuego();
  actualizarRecuerdos();
@@ -1466,52 +1570,49 @@ function abrirRecuerdo(id){
 function actualizarRecuerdos(){
  const grid=document.getElementById("gridRecuerdos");
  grid.innerHTML="";
+ let ganados=0;
  recuerdos.forEach(r=>{
-  const ok=
-   r.id==="r1" ||
-   (r.id==="r2" && (juego.dia>=2 || juego.pasos>=12 || juego.decretos>=1)) ||
-   (r.id==="r3" && (juego.dia>=3 || juego.prosperidad>=60)) ||
-   (r.id==="r4" && (juego.dia>=4 || juego.victorias>=1 || juego.reinadoNivel>=2));
+  const ok=recuerdoDesbloqueado(r.id);
+  if(ok)ganados++;
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
   card.innerHTML="<div><h3>"+r.titulo+"</h3><p>"+r.resumen+"</p></div>"+
-   "<button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"LEER / VER":"BLOQUEADO")+"</button>";
+   "<button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"ABRIR CARTA / REGALO":"BLOQUEADO")+"</button>";
   grid.appendChild(card);
  });
+ document.getElementById("hudRegalos").textContent=ganados+"/"+recuerdos.length;
 
- const actual=recuerdos.find(r=>r.id===juego.recuerdoActual)||recuerdos[0];
+ const actual=recuerdos.find(r=>r.id===juego.recuerdoActual && recuerdoDesbloqueado(r.id))||recuerdos[0];
  document.getElementById("recuerdoTitulo").textContent=actual.titulo;
+ document.getElementById("recuerdoRegaloEtiqueta").textContent="🎁 "+actual.regalo;
  document.getElementById("recuerdoCarta").textContent="“"+actual.carta+"”";
  const img=document.getElementById("recuerdoImg");
  const nota=document.getElementById("recuerdoFotoNota");
  if(actual.foto){
   img.style.display="block";
   img.src=actual.foto;
-  nota.textContent="Foto vinculada: "+actual.foto+" (subila a tu repo en GitHub para mostrarla).";
+  nota.textContent="Foto del regalo: "+actual.foto+" (subila a tu repo en GitHub para mostrarla).";
   img.onerror=function(){
    this.style.display="none";
    nota.textContent="Aún no subiste '"+actual.foto+"' a GitHub. Cuando la agregues, aparecerá aquí.";
   };
  }else{
   img.style.display="none";
-  nota.textContent="Carta navideña especial.";
+  nota.textContent="Carta navideña especial del reino.";
  }
 }
 
 function actualizarPiezas(){
  const grid=document.getElementById("gridPiezas");
  grid.innerHTML="";
- let count=0;
  piezas.forEach(p=>{
   const ok=p.ok();
-  if(ok)count++;
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
   card.innerHTML="<div><h3>"+p.nombre+"</h3><p>"+p.desc+"</p><p style='color:var(--oro)'>"+p.bonus+"</p></div>"+
    "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"✅ Encastrada":"⚙️ Pendiente")+"</div>";
   grid.appendChild(card);
  });
- document.getElementById("hudPiezas").textContent=count+"/"+piezas.length;
 }
 
 function actualizarHUD(){
@@ -1551,10 +1652,11 @@ function actualizarHUD(){
  actualizarPiezas();
  actualizarRecuerdos();
  actualizarPeleaUI();
+ renderizarBotonesBestias();
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoHistoria");
+ localStorage.removeItem("auroraReinoCapitulos");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
  aplicarVista();
