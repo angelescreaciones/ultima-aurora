@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070e1a">
-<title>El Reino de la Última Aurora · Navidad</title>
+<title>El Reino de la Última Aurora · Historia Navideña</title>
 
 <style>
 :root{
@@ -197,12 +197,12 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:14px}
  border:1px solid #48688f;
  border-radius:8px;
  padding:6px 11px;
- min-width:92px;
+ min-width:90px;
  text-align:center;
 }
 
 .hud-item span{display:block;font-size:10px;color:var(--oro);letter-spacing:1px}
-.hud-item strong{font-size:16px;color:#fff}
+.hud-item strong{font-size:15px;color:#fff}
 
 /* NAVEGACIÓN POR SECCIONES CLICABLES */
 .nav-secciones{
@@ -263,6 +263,22 @@ h2{
 }
 
 p{color:var(--muted);line-height:1.6;margin:6px 0}
+
+.banner-historia{
+ background:linear-gradient(90deg,#152a47,#0d1b30);
+ border:1px solid #e6c27866;
+ border-radius:12px;
+ padding:12px 14px;
+ margin-top:12px;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.banner-historia strong{color:var(--oro-luz);font-size:15px}
+.banner-historia p{margin:2px 0 0;font-size:13px}
 
 /* ESCENA DEL REINO + EDIFICIOS ACTIVABLES */
 .selector-personajes{
@@ -326,7 +342,6 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  to{opacity:1;transform:scale(1.25)}
 }
 
-/* EDIFICIOS VISIBLES EN EL MAPA DEL REINO */
 .edificio-mapa{
  position:absolute;
  z-index:5;
@@ -616,7 +631,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <small>NAVIDAD · ÁNGELES CREACIONES</small>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
-   Elegí a tu personaje principal para entrar al pueblo navideño nevado, buscar recursos, activar edificios, armar la reliquia y enfrentar a las bestias de invierno.
+   Elegí a tu personaje principal para entrar al pueblo navideño nevado, avanzar día a día en la historia, buscar recursos, activar edificios y enfrentar a las bestias de invierno.
   </p>
 
   <div class="grid-eleccion">
@@ -665,10 +680,11 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 <div class="app-juego" id="appJuego">
  <header>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
-  <p>Pueblo navideño bajo la aurora · Seleccioná una sección para explorar</p>
+  <p>Pueblo navideño bajo la aurora · Viví la historia día a día</p>
  </header>
 
  <section class="hud-top">
+  <div class="hud-item"><span>📅 DÍA</span><strong id="hudDia">Día 1</strong></div>
   <div class="hud-item"><span>👑 REINADO</span><strong id="hudReinado">Nv. 1</strong></div>
   <div class="hud-item"><span>✨ PROSPERIDAD</span><strong id="hudProsperidad">50%</strong></div>
   <div class="hud-item"><span>🪵 MADERA</span><strong id="hudMadera">25</strong></div>
@@ -687,11 +703,18 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
  <main>
 
-  <!-- SECCIÓN 1: REINO, EDIFICIOS ACTIVABLES Y MAPA -->
+  <!-- SECCIÓN 1: REINO, HISTORIA DIARIA, EDIFICIOS ACTIVABLES Y MAPA -->
   <section class="seccion-juego visible" id="sec-reino">
    <div class="panel">
-    <h2>🎄 Plaza del Reino · Edificios y Movimiento</h2>
-    <p>Observá cómo se van encendiendo los edificios en el reino a medida que los construís, mové a tus personajes o salí a <strong>buscar recursos</strong>.</p>
+    <h2>🎄 Plaza del Reino · Historia y Movimiento</h2>
+
+    <div class="banner-historia">
+     <div>
+      <strong id="tituloHistoria">Capítulo I · La Primera Escarcha</strong>
+      <p id="textoHistoria">La nieve cubre la plaza navideña y el reino necesita juntar recursos para encender sus edificios.</p>
+     </div>
+     <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
+    </div>
 
     <div class="selector-personajes">
      <button class="btn-pj activo" id="sel-guardian" onclick="seleccionarPersonaje('guardian')">🛡️ Guardián</button>
@@ -775,7 +798,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p>🎄 Bienvenida al Reino de la Última Aurora. Mové a tus personajes o buscá recursos para activar los edificios.</p>
+     <p>🎄 Día 1 · Bienvenida al Reino de la Última Aurora. Explorá, buscá recursos y pasá de día para avanzar en la historia.</p>
     </div>
    </div>
   </section>
@@ -818,7 +841,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
    <div class="panel">
     <h2>🏰 Edificios del Reino</h2>
-    <p>Construí cada edificio para que se active en el mapa del reino y potencie tus estadísticas.</p>
+    <p>Construí cada edificio para que se active en el mapa del reino y potencie tus estadísticas y aportes diarios.</p>
     <div class="grid-tarjetas" id="gridEdificios"></div>
    </div>
 
@@ -893,7 +916,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  </main>
 
  <footer>
-  <div>EL REINO DE LA ÚLTIMA AURORA · NAVIDAD</div>
+  <div>EL REINO DE LA ÚLTIMA AURORA · HISTORIA NAVIDEÑA</div>
   <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
    <button class="secundario-btn" style="padding:8px 14px;font-size:12px" onclick="volverEntrada()">🎭 CAMBIAR PERSONAJE / PORTADA</button>
    <button class="secundario-btn" style="padding:8px 14px;font-size:12px" onclick="reiniciarJuego()">🔄 REINICIAR REINO</button>
@@ -905,6 +928,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 const estadoInicial={
  entradaCompletada:false,
  seccionActiva:"reino",
+ dia:1,
  madera:25,piedra:20,alimentos:25,cristales:8,
  reinadoNivel:1,xp:0,prosperidad:50,
  pasos:0,decretos:0,victorias:0,
@@ -925,16 +949,23 @@ const estadoInicial={
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoEdificios")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoHistoria")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
 }catch(e){
  juego=JSON.parse(JSON.stringify(estadoInicial));
 }
 
+const capitulosHistoria=[
+ {diaMin:1,titulo:"Capítulo I · La Primera Escarcha",texto:"La nieve cubre la plaza navideña y el reino necesita juntar recursos para encender sus edificios."},
+ {diaMin:2,titulo:"Capítulo II · Luces en el Bosque",texto:"Los caminos de invierno se abren: construí edificios, promulgá decretos y fortalecé a tu equipo."},
+ {diaMin:3,titulo:"Capítulo III · Sombras con Cascabeles",texto:"Bestias invernales envueltas en adornos navideños merodean cerca de la frontera. ¡Es hora de enfrentarlas!"},
+ {diaMin:4,titulo:"Capítulo IV · La Última Aurora",texto:"La aurora ilumina la noche decisiva del reino: reuní la reliquia y plantale cara al coloso invernal."}
+];
+
 const catalogoEdificios=[
- {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Árbol de la Aurora",desc:"Ilumina la plaza y aumenta Prosperidad +10% y +20 XP.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
- {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres navideños (+12 🍞 y +20 XP).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
+ {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Árbol de la Aurora",desc:"Ilumina la plaza, suma Prosperidad +10%, +20 XP y +1 💎 cada nuevo día.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
+ {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres navideños (+12 🍞, +20 XP y +6 🍞 cada nuevo día).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
  {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Refuerza la defensa del reino (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{ganarXP(25);}},
  {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Impulsa el poder de ataque (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{ganarXP(30);}}
 ];
@@ -967,14 +998,14 @@ const piezas=[
  {id:"p2",nombre:"2. Sendero Nevado",desc:"Caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
  {id:"p3",nombre:"3. Luz del Árbol",desc:"Construí el Árbol de la Aurora o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
  {id:"p4",nombre:"4. Filo y Escudo",desc:"Construí al menos 1 edificio o ganá 1 combate.",bonus:"+5 ATK / +4 DEF",ok:()=>Object.values(juego.edificios).some(Boolean) || juego.victorias>=1},
- {id:"p5",nombre:"5. Estrella de la Aurora",desc:"Alcanzá Nivel de Reinado 3 o 45 pasos.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.reinadoNivel>=3 || juego.pasos>=45}
+ {id:"p5",nombre:"5. Estrella de la Aurora",desc:"Avanzá hasta el Día 3+ o alcanzá Nivel de Reinado 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=3 || juego.reinadoNivel>=3}
 ];
 
 const recuerdos=[
- {id:"r1",titulo:"💌 Carta 1 · Nuestra Navidad",resumen:"Disponible desde el inicio",carta:"Feliz Navidad. Este reino es un rincón especial para celebrar lo que compartimos, nuestras charlas y todo lo lindo que vamos construyendo.",foto:""},
- {id:"r2",titulo:"📸 Recuerdo 2 · Paseo en la Nieve",resumen:"Se abre con 12 pasos o 1 decreto",carta:"Cada paso por el pueblo nevado con luces cálidas me recuerda lo valioso de avanzar juntos paso a paso.",foto:"foto2.jpg"},
- {id:"r3",titulo:"📸 Recuerdo 3 · Brillo de Aurora",resumen:"Se abre al llegar a 60% de Prosperidad",carta:"Cuando la luz ilumina la noche de invierno, todo se siente más cálido y cercano.",foto:"foto3.jpg"},
- {id:"r4",titulo:"📸 Recuerdo 4 · Corona de Navidad",resumen:"Se abre con 1 victoria o Reinado Nv. 2",carta:"Que esta Navidad nos encuentre con alegría, paz y muchos momentos más para guardar.",foto:"foto4.jpg"}
+ {id:"r1",titulo:"💌 Carta 1 · Nuestra Navidad",resumen:"Disponible desde el Día 1",carta:"Feliz Navidad. Este reino es un rincón especial para celebrar lo que compartimos, nuestras charlas y todo lo lindo que vamos construyendo.",foto:""},
+ {id:"r2",titulo:"📸 Recuerdo 2 · Paseo en la Nieve",resumen:"Se abre al Día 2 o con 12 pasos",carta:"Cada paso por el pueblo nevado con luces cálidas me recuerda lo valioso de avanzar juntos paso a paso.",foto:"foto2.jpg"},
+ {id:"r3",titulo:"📸 Recuerdo 3 · Brillo de Aurora",resumen:"Se abre al Día 3 o 60% de Prosperidad",carta:"Cuando la luz ilumina la noche de invierno, todo se siente más cálido y cercano.",foto:"foto3.jpg"},
+ {id:"r4",titulo:"📸 Recuerdo 4 · Corona de Navidad",resumen:"Se abre al Día 4 o con 1 victoria",carta:"Que esta Navidad nos encuentre con alegría, paz y muchos momentos más para guardar.",foto:"foto4.jpg"}
 ];
 
 let animFrame=null;
@@ -985,7 +1016,7 @@ function mostrarRespaldo(imgEl){
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoEdificios",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoHistoria",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1053,6 +1084,36 @@ function aplicarVista(){
   app.style.display="none";
   elegirEntrada(juego.pjActivo||"guardian");
  }
+}
+
+function obtenerCapituloActual(){
+ let cap=capitulosHistoria[0];
+ capitulosHistoria.forEach(c=>{
+  if(juego.dia>=c.diaMin)cap=c;
+ });
+ return cap;
+}
+
+function avanzarDia(){
+ juego.dia++;
+ const ganMadera=5;
+ const ganPiedra=4;
+ const ganAlim=5+(juego.edificios.cabana?6:0);
+ const ganCristal=juego.edificios.arbol?1:0;
+
+ juego.madera+=ganMadera;
+ juego.piedra+=ganPiedra;
+ juego.alimentos+=ganAlim;
+ juego.cristales+=ganCristal;
+ ganarXP(15);
+
+ const cap=obtenerCapituloActual();
+ guardarJuego();
+ actualizarHUD();
+
+ const extra=ganCristal?" +"+ganCristal+" 💎":"";
+ flotar("🌅 Día "+juego.dia+" · +"+ganMadera+" 🪵 +"+ganPiedra+" 🪨 +"+ganAlim+" 🍞"+extra);
+ logJuego("🌅 Amanece el Día "+juego.dia+": recibiste +"+ganMadera+" 🪵, +"+ganPiedra+" 🪨, +"+ganAlim+" 🍞"+extra+" · "+cap.titulo+".");
 }
 
 function seleccionarPersonaje(id){
@@ -1342,7 +1403,7 @@ function turnoAtaque(modo){
 
     if(pelea.hpAliado<=0){
      pelea.activa=false;
-     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Subí edificios, decretos o piezas y volvé a intentarlo!");
+     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Pasá de día, construí edificios o decretá y volvé a intentarlo!");
     }
     pelea.ocupada=false;
     actualizarPeleaUI();
@@ -1408,9 +1469,9 @@ function actualizarRecuerdos(){
  recuerdos.forEach(r=>{
   const ok=
    r.id==="r1" ||
-   (r.id==="r2" && (juego.pasos>=12 || juego.decretos>=1)) ||
-   (r.id==="r3" && juego.prosperidad>=60) ||
-   (r.id==="r4" && (juego.victorias>=1 || juego.reinadoNivel>=2));
+   (r.id==="r2" && (juego.dia>=2 || juego.pasos>=12 || juego.decretos>=1)) ||
+   (r.id==="r3" && (juego.dia>=3 || juego.prosperidad>=60)) ||
+   (r.id==="r4" && (juego.dia>=4 || juego.victorias>=1 || juego.reinadoNivel>=2));
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
   card.innerHTML="<div><h3>"+r.titulo+"</h3><p>"+r.resumen+"</p></div>"+
@@ -1454,6 +1515,7 @@ function actualizarPiezas(){
 }
 
 function actualizarHUD(){
+ document.getElementById("hudDia").textContent="Día "+juego.dia;
  document.getElementById("hudReinado").textContent="Nv. "+juego.reinadoNivel;
  document.getElementById("hudProsperidad").textContent=juego.prosperidad+"%";
  document.getElementById("hudMadera").textContent=juego.madera;
@@ -1461,6 +1523,10 @@ function actualizarHUD(){
  document.getElementById("hudAlimentos").textContent=juego.alimentos;
  document.getElementById("hudCristales").textContent=juego.cristales;
  document.getElementById("pasosDados").textContent=juego.pasos;
+
+ const cap=obtenerCapituloActual();
+ document.getElementById("tituloHistoria").textContent=cap.titulo;
+ document.getElementById("textoHistoria").textContent=cap.texto;
 
  const req=100+(juego.reinadoNivel-1)*50;
  document.getElementById("barraReinado").style.width=Math.min(100,(juego.xp/req)*100)+"%";
@@ -1488,7 +1554,7 @@ function actualizarHUD(){
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoEdificios");
+ localStorage.removeItem("auroraReinoHistoria");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
  aplicarVista();
