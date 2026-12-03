@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,138 +7,329 @@
 <title>El Reino de la Última Aurora</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ color:#e8edf4;
+ font-family:Georgia,serif;
+ background:linear-gradient(#101e35,#172c3c,#101b30);
+ min-height:100vh;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 35%, #405b78 0%, transparent 45%),
-    linear-gradient(145deg, #101b30, #080e19 75%);
-  color: #dce5ed;
-  font-family: Georgia, serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
+header{
+ text-align:center;
+ padding:28px 15px 15px;
+ background:#0a1425;
+ border-bottom:1px solid #b99555;
 }
 
-.contenedor {
-  width: 100%;
-  max-width: 760px;
-  padding: 55px 25px;
-  border: 1px solid #806c48;
-  background: rgba(9, 17, 30, 0.72);
-  box-shadow: 0 0 60px #0008;
+header small{
+ color:#d6ad62;
+ letter-spacing:4px;
 }
 
-.etiqueta {
-  color: #d6ad62;
-  letter-spacing: 5px;
-  font-size: 12px;
-  text-transform: uppercase;
+h1{
+ color:#e5c783;
+ font-size:clamp(25px,5vw,43px);
+ margin:12px 0;
 }
 
-h1 {
-  color: #e5c783;
-  font-size: clamp(34px, 7vw, 65px);
-  line-height: 1.12;
-  letter-spacing: 3px;
-  margin: 35px 0 20px;
-  text-shadow: 0 4px 25px #000;
+header p{color:#b8c8d8}
+
+.recursos{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ padding:18px;
 }
 
-.separador {
-  width: 100px;
-  height: 1px;
-  background: #d6ad62;
-  margin: 30px auto;
+.recurso{
+ background:#1d3045;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:12px 18px;
+ min-width:115px;
+ text-align:center;
 }
 
-.historia {
-  max-width: 520px;
-  margin: auto;
-  color: #c1cbd7;
-  line-height: 1.9;
-  font-size: 16px;
+.recurso span{
+ display:block;
+ color:#d6ad62;
+ font-size:12px;
+ margin-bottom:6px;
 }
 
-button {
-  margin-top: 40px;
-  padding: 17px 38px;
-  background: linear-gradient(135deg, #d6ad62, #a77b39);
-  border: 1px solid #f0d69c;
-  color: #101b30;
-  font-family: Georgia, serif;
-  font-weight: bold;
-  letter-spacing: 3px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.3s;
+.recurso strong{font-size:21px}
+
+main{
+ max-width:1000px;
+ margin:auto;
+ padding:15px;
 }
 
-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 25px #d6ad6280;
+.escenario{
+ position:relative;
+ overflow:hidden;
+ min-height:360px;
+ border:1px solid #71869b;
+ border-radius:12px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#6486a0 0%,transparent 55%),
+ linear-gradient(#243e56 0%,#526b7c 55%,#dce5ed 56%,#aabaca 100%);
+ text-align:center;
+ padding:25px 12px;
 }
 
-#mensaje {
-  display: none;
-  margin-top: 25px;
-  color: #e5c783;
-  line-height: 1.8;
+.estrellas{
+ color:#fff4c8;
+ letter-spacing:12px;
+ font-size:17px;
 }
 
-footer {
-  margin-top: 55px;
-  color: #718096;
-  font-size: 11px;
-  letter-spacing: 3px;
+.luna{
+ font-size:55px;
+ margin:10px;
+}
+
+.castillo{
+ font-size:100px;
+ line-height:1.3;
+ filter:drop-shadow(0 8px 5px #172333);
+}
+
+.nombre-castillo{
+ color:#fff;
+ font-size:22px;
+ text-shadow:0 2px 5px #15243a;
+}
+
+.arboles{
+ font-size:38px;
+ margin-top:18px;
+ letter-spacing:12px;
+}
+
+.nieve{
+ position:absolute;
+ bottom:10px;
+ left:0;
+ right:0;
+ color:#fff;
+ letter-spacing:10px;
+ font-size:17px;
+}
+
+.panel{
+ background:#14263b;
+ border:1px solid #52677b;
+ border-radius:10px;
+ padding:22px;
+ margin-top:18px;
+}
+
+h2{
+ color:#e5c783;
+ font-size:21px;
+}
+
+.panel p{
+ color:#c1cedb;
+ line-height:1.7;
+}
+
+.botones{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+ margin-top:18px;
+}
+
+button{
+ border:1px solid #d6ad62;
+ background:linear-gradient(135deg,#d6ad62,#98703b);
+ color:#101b30;
+ padding:16px 10px;
+ font-family:Georgia,serif;
+ font-weight:bold;
+ cursor:pointer;
+ border-radius:5px;
+ transition:.2s;
+}
+
+button:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.12);
+}
+
+button:active{transform:scale(.98)}
+
+#mensaje{
+ text-align:center;
+ color:#e5c783;
+ min-height:30px;
+ margin-top:18px;
+}
+
+footer{
+ text-align:center;
+ color:#8c9daf;
+ padding:30px 10px;
+ font-size:12px;
+ letter-spacing:2px;
 }
 </style>
 </head>
 
 <body>
 
-<main class="contenedor">
+<header>
+ <small>EDICIÓN ESPECIAL · NAVIDAD 2026</small>
+ <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
+ <p>Una aventura comienza bajo la nieve...</p>
+</header>
 
-  <div class="etiqueta">Una aventura de estrategia y fantasía</div>
+<section class="recursos">
+ <div class="recurso">
+  <span>🪵 MADERA</span>
+  <strong id="madera">20</strong>
+ </div>
+ <div class="recurso">
+  <span>🪨 PIEDRA</span>
+  <strong id="piedra">15</strong>
+ </div>
+ <div class="recurso">
+  <span>🍞 ALIMENTOS</span>
+  <strong id="alimentos">20</strong>
+ </div>
+ <div class="recurso">
+  <span>💎 CRISTALES</span>
+  <strong id="cristales">5</strong>
+ </div>
+</section>
 
-  <h1>EL REINO DE<br>LA ÚLTIMA AURORA</h1>
+<main>
 
-  <div class="separador"></div>
+ <section class="escenario">
+  <div class="estrellas">✦ · ✧ · ✦ · ✧ · ✦</div>
+  <div class="luna">🌙</div>
+  <div class="castillo">🏰</div>
+  <div class="nombre-castillo">Fortaleza de la Aurora</div>
+  <div class="arboles">🎄 🏠 🎄</div>
+  <div class="nieve">❄ ❄ ❄ ❄ ❄ ❄ ❄</div>
+ </section>
 
-  <p class="historia">
-    Durante siglos, la Última Aurora protegió estas tierras.
-    Pero la corona desapareció y el reino cayó en las sombras.
-    <br><br>
-    Ahora solo queda una fortaleza abandonada,
-    un territorio por reconstruir y una antigua amenaza
-    que despierta en el norte.
-    <br><br>
-    Tu historia comienza aquí.
+ <section class="panel">
+  <h2>❄ El reino despierta</h2>
+  <p>
+   Una antigua fortaleza permanece en pie entre las montañas
+   nevadas. Sus murallas necesitan reparaciones y las aldeas
+   esperan un nuevo gobernante.
   </p>
+  <p>
+   La Navidad se acerca, pero una sombra amenaza con apagar
+   la Última Aurora. Deberás reconstruir el reino y descubrir
+   el misterio que se oculta en el norte.
+  </p>
+ </section>
 
-  <button onclick="comenzar()">COMENZAR AVENTURA</button>
+ <section class="panel">
+  <h2>Recursos del reino</h2>
+  <p>Comenzá a reunir materiales para reconstruir tu territorio.</p>
 
-  <div id="mensaje">
-    <h2>El reino te espera...</h2>
-    <p>Próximamente comenzará tu primera misión.</p>
+  <div class="botones">
+   <button onclick="recolectar('madera')">🪵 RECOLECTAR MADERA</button>
+   <button onclick="recolectar('piedra')">🪨 EXTRAER PIEDRA</button>
+   <button onclick="recolectar('alimentos')">🍞 RECOGER ALIMENTOS</button>
+   <button onclick="recolectar('cristales')">💎 BUSCAR CRISTALES</button>
   </div>
 
-  <footer>EL REINO DE LA ÚLTIMA AURORA · 2026</footer>
+  <div id="mensaje">Tu reino está listo para comenzar.</div>
+ </section>
+
+ <section class="panel">
+  <h2>🏗 Construcción</h2>
+  <p>Próximamente podrás levantar edificios y ampliar tu reino.</p>
+  <button onclick="construir()">REPARAR LA FORTALEZA · 10 🪵 + 10 🪨</button>
+  <p id="estadoFortaleza">Fortaleza dañada · Nivel 1</p>
+ </section>
 
 </main>
 
+<footer>
+ EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026
+</footer>
+
 <script>
-function comenzar() {
-  document.getElementById("mensaje").style.display = "block";
+let datos = JSON.parse(localStorage.getItem("auroraPartida")) || {
+ madera:20,
+ piedra:15,
+ alimentos:20,
+ cristales:5,
+ nivel:1
+};
+
+function guardar(){
+ localStorage.setItem("auroraPartida",JSON.stringify(datos));
 }
+
+function actualizar(){
+ document.getElementById("madera").textContent=datos.madera;
+ document.getElementById("piedra").textContent=datos.piedra;
+ document.getElementById("alimentos").textContent=datos.alimentos;
+ document.getElementById("cristales").textContent=datos.cristales;
+
+ document.getElementById("estadoFortaleza").textContent=
+ datos.nivel===1
+ ? "Fortaleza dañada · Nivel 1"
+ : "Fortaleza restaurada · Nivel "+datos.nivel;
+}
+
+function recolectar(tipo){
+ datos[tipo]+=5;
+ guardar();
+ actualizar();
+
+ const nombres={
+  madera:"madera",
+  piedra:"piedra",
+  alimentos:"alimentos",
+  cristales:"cristales"
+ };
+
+ document.getElementById("mensaje").textContent=
+ "¡Has conseguido 5 unidades de "+nombres[tipo]+"!";
+}
+
+function construir(){
+ if(datos.nivel>1){
+  document.getElementById("mensaje").textContent=
+  "La fortaleza ya está restaurada.";
+  return;
+ }
+
+ if(datos.madera<10 || datos.piedra<10){
+  document.getElementById("mensaje").textContent=
+  "Necesitás 10 de madera y 10 de piedra.";
+  return;
+ }
+
+ datos.madera-=10;
+ datos.piedra-=10;
+ datos.nivel=2;
+
+ guardar();
+ actualizar();
+
+ document.getElementById("mensaje").textContent=
+ "¡La fortaleza ha sido restaurada! Tu reino comienza a renacer.";
+}
+
+actualizar();
 </script>
 
 </body>
 </html>
+
 
