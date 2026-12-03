@@ -86,6 +86,72 @@ p{
  line-height:1.7;
 }
 
+/* CAMPAÑA DE 7 CAPÍTULOS */
+
+.capitulo-actual{
+ background:#091321;
+ border:1px solid #d6ad62;
+ border-radius:8px;
+ padding:16px;
+ margin:12px 0;
+}
+
+.capitulo-actual .etiqueta-cap{
+ display:inline-block;
+ font-size:11px;
+ letter-spacing:2px;
+ color:#d6ad62;
+ text-transform:uppercase;
+ margin-bottom:6px;
+}
+
+.capitulo-actual h3{
+ color:#e5c783;
+ margin:4px 0 8px;
+ font-size:19px;
+}
+
+.objetivo-cap{
+ background:#14263b;
+ border-left:3px solid #d6ad62;
+ padding:8px 12px;
+ border-radius:4px;
+ font-size:13px;
+ color:#dce5ed;
+ margin:10px 0;
+}
+
+.lista-capitulos{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:10px;
+ margin-top:14px;
+}
+
+.item-capitulo{
+ background:#20364b;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:12px;
+ font-size:13px;
+}
+
+.item-capitulo.completado{
+ border-color:#d6ad62;
+ background:#243d47;
+}
+
+.item-capitulo.activo{
+ border:2px solid #e5c783;
+ box-shadow:0 0 12px #d6ad6233;
+}
+
+.item-capitulo strong{
+ display:block;
+ color:#e5c783;
+ margin-bottom:4px;
+}
+
 /* MAPA */
 
 .mapa{
@@ -497,6 +563,60 @@ button:disabled{
  width:100%;
 }
 
+/* EDIFICIOS AVANZADOS: ACADEMIA, TORRE Y PUESTO */
+
+.edificios-especiales{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:12px;
+ margin-top:14px;
+}
+
+.modulo-especial{
+ background:#20364b;
+ border:1px solid #65798b;
+ border-radius:8px;
+ padding:16px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+.modulo-especial.activo{
+ border-color:#d6ad62;
+}
+
+.modulo-especial.bloqueado{
+ opacity:.65;
+ border-style:dashed;
+}
+
+.modulo-especial h3{
+ color:#e5c783;
+ margin:0 0 6px;
+ font-size:17px;
+}
+
+.modulo-especial p{
+ font-size:13px;
+ margin:6px 0;
+}
+
+.bonus-actual{
+ background:#091321;
+ border-left:3px solid #d6ad62;
+ border-radius:4px;
+ padding:8px 10px;
+ font-size:12px;
+ color:#dce5ed;
+ margin:10px 0;
+}
+
+.modulo-especial button{
+ width:100%;
+ margin-top:6px;
+}
+
 /* COMBATE POR TURNOS */
 
 .subtitulo-combate{
@@ -694,6 +814,21 @@ footer{
 </section>
 
 <main>
+
+<section class="panel" id="panel-campana">
+ <h2>📖 Campaña Navideña · Siete Capítulos</h2>
+ <p>Recuperá la corona que protegía la Última Aurora a lo largo de siete capítulos bajo la nieve.</p>
+
+ <div class="capitulo-actual">
+  <span class="etiqueta-cap" id="etiquetaCapitulo">CAPÍTULO 1 DE 7</span>
+  <h3 id="tituloCapitulo">1. El reino abandonado</h3>
+  <p id="relatoCapitulo">El invierno cayó sobre la fortaleza y la luz de la aurora se apagó. Levantá los primeros cimientos para devolver la esperanza.</p>
+  <div class="objetivo-cap" id="objetivoCapitulo">Objetivo: restaurar la fortaleza o construir al menos 1 edificio.</div>
+  <button id="btnAvanzarCapitulo" onclick="avanzarCapitulo()">COMPLETAR CAPÍTULO (+30 XP)</button>
+ </div>
+
+ <div class="lista-capitulos" id="listaCapitulos"></div>
+</section>
 
 <section class="panel">
  <h2>⭐ Progreso del reino</h2>
@@ -956,6 +1091,48 @@ footer{
  <div id="mensaje">La aldea está esperando a su gobernante.</div>
 </section>
 
+<section class="panel" id="panel-avanzado">
+ <h2>🏛️ Funciones de la Academia, Torre y Puesto Avanzado</h2>
+ <p>Activá las funciones estratégicas de tus edificios desbloqueados para potenciar al ejército y las expediciones.</p>
+
+ <div class="edificios-especiales">
+
+  <article class="modulo-especial bloqueado" id="modulo-academia">
+   <div>
+    <h3>📜 Academia (Nivel 3+)</h3>
+    <p>Estudiá runas antiguas para aumentar el ATK y la DEF de todo tu ejército.</p>
+    <div class="bonus-actual" id="estado-academia">Requiere construir la Academia.</div>
+   </div>
+   <button id="btn-investigar-academia" onclick="investigarAcademia()" disabled>
+    INVESTIGAR RUNAS · 10 🍞 + 3 💎 (+20 XP)
+   </button>
+  </article>
+
+  <article class="modulo-especial bloqueado" id="modulo-torre">
+   <div>
+    <h3>🔭 Torre de Exploración (Nivel 4+)</h3>
+    <p>Explorá rutas nevadas para obtener recursos y aumentar el botín de las zonas.</p>
+    <div class="bonus-actual" id="estado-torre">Requiere construir la Torre de exploración.</div>
+   </div>
+   <button id="btn-explorar-torre" onclick="usarTorreExploracion()" disabled>
+    RECONOCER FRONTERA · 8 🪵 + 8 🍞 (+20 XP)
+   </button>
+  </article>
+
+  <article class="modulo-especial bloqueado" id="modulo-puesto">
+   <div>
+    <h3>🏕️ Puesto Avanzado (Nivel 5+)</h3>
+    <p>Asegurá líneas de suministro para sumar recursos y reforzar la defensa del pelotón.</p>
+    <div class="bonus-actual" id="estado-puesto">Requiere construir el Puesto avanzado.</div>
+   </div>
+   <button id="btn-suministrar-puesto" onclick="usarPuestoAvanzado()" disabled>
+    ASEGURAR SUMINISTROS · 10 🪵 + 10 🪨 (+25 XP)
+   </button>
+  </article>
+
+ </div>
+</section>
+
 <section class="panel" id="panel-ejercito">
  <h2>⚔️ Cuartel y Reclutamiento</h2>
  <p>Formá el ejército de la Última Aurora. Cada unidad reclutada otorga <strong>+5 XP</strong> al reino.</p>
@@ -1133,6 +1310,7 @@ const inicial={
  nivel:1,
  reinoNivel:1,
  experiencia:0,
+ capituloActual:1,
  edificios:{
   aserradero:0,
   cantera:0,
@@ -1153,6 +1331,11 @@ const inicial={
   minasPerdidas:0,
   ruinasOlvidadas:0,
   fortalezaSombras:0
+ },
+ mejorasAvanzadas:{
+  investigaciones:0,
+  reconocimientos:0,
+  suministros:0
  }
 };
 
@@ -1180,14 +1363,94 @@ try{
   ...((anterior||{}).exploracion||{})
  };
 
+ datos.mejorasAvanzadas={
+  ...inicial.mejorasAvanzadas,
+  ...((anterior||{}).mejorasAvanzadas||{})
+ };
+
 }catch(e){
  datos={
   ...inicial,
   edificios:{...inicial.edificios},
   ejercito:{...inicial.ejercito},
-  exploracion:{...inicial.exploracion}
+  exploracion:{...inicial.exploracion},
+  mejorasAvanzadas:{...inicial.mejorasAvanzadas}
  };
 }
+
+/* CAMPAÑA DE 7 CAPÍTULOS */
+
+const capitulosConfig=[
+ {
+  numero:1,
+  titulo:"1. El reino abandonado",
+  relato:"El invierno cayó sobre la fortaleza y la luz de la aurora se apagó. Levantá los primeros cimientos para devolver la esperanza.",
+  objetivo:"Restaurá la fortaleza o construí al menos 1 edificio.",
+  xp:30,
+  recompensa:{madera:10,alimentos:10},
+  cumplido:()=>datos.nivel>=2 || Object.values(datos.edificios).some(n=>n>0)
+ },
+ {
+  numero:2,
+  titulo:"2. Bosque de los Susurros",
+  relato:"Entre los pinos nevados resuenan viejos cantos del reino. Explorá el bosque para reunir madera, provisiones y pistas.",
+  objetivo:"Explorá el Bosque de los Susurros al menos 1 vez.",
+  xp:35,
+  recompensa:{madera:15,alimentos:10},
+  cumplido:()=>(datos.exploracion&&datos.exploracion.bosqueSusurros||0)>0
+ },
+ {
+  numero:3,
+  titulo:"3. Minas perdidas",
+  relato:"Bajo el hielo dormitan vetas de piedra y cristales de aurora capaces de despertar la magia antigua.",
+  objetivo:"Explorá las Minas Perdidas o reuní al menos 8 cristales.",
+  xp:40,
+  recompensa:{piedra:15,cristales:4},
+  cumplido:()=>(datos.exploracion&&datos.exploracion.minasPerdidas||0)>0 || datos.cristales>=8
+ },
+ {
+  numero:4,
+  titulo:"4. Guerra del Norte",
+  relato:"Las patrullas gélidas avanzan por los caminos. Formá un ejército en el Cuartel y demostrá fuerza en batalla.",
+  objetivo:"Reclutá al menos 2 unidades en el Cuartel.",
+  xp:45,
+  recompensa:{madera:15,alimentos:15,cristales:3},
+  cumplido:()=>{
+   const total=(datos.ejercito.guardian||0)+(datos.ejercito.exploradora||0)+(datos.ejercito.arcanista||0);
+   return total>=2;
+  }
+ },
+ {
+  numero:5,
+  titulo:"5. Ruinas olvidadas",
+  relato:"Los antiguos monumentos guardan secretos olvidados sobre el guardián de la Última Aurora.",
+  objetivo:"Explorá las Ruinas Olvidadas al menos 1 vez.",
+  xp:50,
+  recompensa:{madera:20,piedra:15,cristales:5},
+  cumplido:()=>(datos.exploracion&&datos.exploracion.ruinasOlvidadas||0)>0
+ },
+ {
+  numero:6,
+  titulo:"6. Fortaleza de las Sombras",
+  relato:"El bastión oscuro protege los fragmentos de la corona. Enfrentá los peligros y explorá las sombras.",
+  objetivo:"Explorá la Fortaleza de las Sombras o alcanzá el Nivel 3 del reino.",
+  xp:60,
+  recompensa:{madera:20,piedra:20,alimentos:20,cristales:6},
+  cumplido:()=>(datos.exploracion&&datos.exploracion.fortalezaSombras||0)>0 || datos.reinoNivel>=3
+ },
+ {
+  numero:7,
+  titulo:"7. La Última Aurora",
+  relato:"La aurora vuelve a encenderse sobre el horizonte invernal. La corona aguarda a quien unió el reino bajo la nieve.",
+  objetivo:"Alcanzá el Nivel 4 del reino o tené al menos 5 unidades en tu ejército.",
+  xp:80,
+  recompensa:{madera:30,piedra:30,alimentos:30,cristales:10},
+  cumplido:()=>{
+   const total=(datos.ejercito.guardian||0)+(datos.ejercito.exploradora||0)+(datos.ejercito.arcanista||0);
+   return datos.reinoNivel>=4 || total>=5;
+  }
+ }
+];
 
 /* CONFIGURACIÓN DE EDIFICIOS */
 
@@ -1451,16 +1714,91 @@ function logBatalla(texto){
  caja.prepend(linea);
 }
 
+/* CAMPAÑA */
+
+function avanzarCapitulo(){
+ if(datos.capituloActual>capitulosConfig.length){
+  avisar("¡Ya completaste los 7 capítulos de la campaña de la Última Aurora!");
+  return;
+ }
+
+ const cap=capitulosConfig[datos.capituloActual-1];
+ if(!cap.cumplido()){
+  avisar("Todavía no cumpliste el objetivo de este capítulo: "+cap.objetivo);
+  return;
+ }
+
+ if(cap.recompensa){
+  if(cap.recompensa.madera)datos.madera+=cap.recompensa.madera;
+  if(cap.recompensa.piedra)datos.piedra+=cap.recompensa.piedra;
+  if(cap.recompensa.alimentos)datos.alimentos+=cap.recompensa.alimentos;
+  if(cap.recompensa.cristales)datos.cristales+=cap.recompensa.cristales;
+ }
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(cap.xp);
+ datos.capituloActual++;
+
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Capítulo completado: "+cap.titulo+"! Ganaste +"+cap.xp+" XP y recompensas.");
+ }
+}
+
+function actualizarCampana(){
+ const lista=document.getElementById("listaCapitulos");
+ lista.innerHTML="";
+
+ capitulosConfig.forEach(cap=>{
+  const box=document.createElement("div");
+  box.className="item-capitulo";
+  if(cap.numero<datos.capituloActual)box.classList.add("completado");
+  if(cap.numero===datos.capituloActual)box.classList.add("activo");
+
+  const estadoTexto=
+   cap.numero<datos.capituloActual
+   ?"✅ Completado"
+   :(cap.numero===datos.capituloActual?"✨ En curso":"🔒 Pendiente");
+
+  box.innerHTML="<strong>"+cap.titulo+"</strong><span>"+estadoTexto+"</span>";
+  lista.appendChild(box);
+ });
+
+ const btn=document.getElementById("btnAvanzarCapitulo");
+
+ if(datos.capituloActual>capitulosConfig.length){
+  document.getElementById("etiquetaCapitulo").textContent="CAMPAÑA COMPLETADA · 7 DE 7";
+  document.getElementById("tituloCapitulo").textContent="✨ La Última Aurora Resplandece";
+  document.getElementById("relatoCapitulo").textContent="Has reconstruido el reino, superado las sombras y devuelto la luz invernal a la Última Aurora.";
+  document.getElementById("objetivoCapitulo").textContent="Campaña principal completada. Podés seguir explorando, combatiendo y mejorando el reino.";
+  btn.textContent="CAMPAÑA COMPLETADA";
+  btn.disabled=true;
+ }else{
+  const cap=capitulosConfig[datos.capituloActual-1];
+  const listo=cap.cumplido();
+  document.getElementById("etiquetaCapitulo").textContent="CAPÍTULO "+cap.numero+" DE 7";
+  document.getElementById("tituloCapitulo").textContent=cap.titulo;
+  document.getElementById("relatoCapitulo").textContent=cap.relato;
+  document.getElementById("objetivoCapitulo").textContent="Objetivo: "+cap.objetivo;
+  btn.textContent=listo?"COMPLETAR CAPÍTULO (+"+cap.xp+" XP)":"OBJETIVO PENDIENTE";
+  btn.disabled=!listo;
+ }
+}
+
 /* EXPLORAR TERRITORIO */
 
 function explorarTerritorio(zonaId){
  const z=territoriosConfig[zonaId];
  if(!z)return;
 
- if(z.madera)datos.madera+=z.madera;
- if(z.piedra)datos.piedra+=z.piedra;
- if(z.alimentos)datos.alimentos+=z.alimentos;
- if(z.cristales)datos.cristales+=z.cristales;
+ const bonusTorre=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.reconocimientos)||0;
+
+ if(z.madera)datos.madera+=z.madera+bonusTorre*3;
+ if(z.piedra)datos.piedra+=z.piedra+bonusTorre*3;
+ if(z.alimentos)datos.alimentos+=z.alimentos+bonusTorre*3;
+ if(z.cristales)datos.cristales+=z.cristales+bonusTorre;
 
  datos.exploracion[zonaId]=(datos.exploracion[zonaId]||0)+1;
 
@@ -1471,7 +1809,92 @@ function explorarTerritorio(zonaId){
  actualizar();
 
  if(datos.reinoNivel===nivelAnterior){
-  avisar("¡Exploraste "+z.nombre+"! Ganaste +"+z.xp+" XP y botín del territorio.");
+  avisar(
+   "¡Exploraste "+z.nombre+"! Ganaste +"+z.xp+" XP"+
+   (bonusTorre>0?" (incluye bonus de Torre de exploración).":".")
+  );
+ }
+}
+
+/* FUNCIONES DE ACADEMIA, TORRE Y PUESTO AVANZADO */
+
+function investigarAcademia(){
+ if((datos.edificios.academia||0)===0){
+  avisar("Primero construí la Academia en Construcciones.");
+  return;
+ }
+ if(datos.alimentos<10 || datos.cristales<3){
+  avisar("Necesitás 10 de alimentos y 3 cristales para investigar en la Academia.");
+  return;
+ }
+
+ datos.alimentos-=10;
+ datos.cristales-=3;
+ datos.mejorasAvanzadas.investigaciones=(datos.mejorasAvanzadas.investigaciones||0)+1;
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(20);
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Investigación arcana completada! Tu ejército ganó +6 ATK y +4 DEF (+20 XP).");
+ }
+}
+
+function usarTorreExploracion(){
+ if((datos.edificios.torre||0)===0){
+  avisar("Primero construí la Torre de exploración en Construcciones.");
+  return;
+ }
+ if(datos.madera<8 || datos.alimentos<8){
+  avisar("Necesitás 8 de madera y 8 de alimentos para enviar reconocimiento desde la Torre.");
+  return;
+ }
+
+ datos.madera-=8;
+ datos.alimentos-=8;
+ datos.mejorasAvanzadas.reconocimientos=(datos.mejorasAvanzadas.reconocimientos||0)+1;
+
+ const hallazgoPiedra=8+datos.mejorasAvanzadas.reconocimientos*2;
+ const hallazgoCristales=2;
+ datos.piedra+=hallazgoPiedra;
+ datos.cristales+=hallazgoCristales;
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(20);
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Reconocimiento exitoso! Hallaste +"+hallazgoPiedra+" 🪨 y +"+hallazgoCristales+" 💎 (+20 XP).");
+ }
+}
+
+function usarPuestoAvanzado(){
+ if((datos.edificios.puesto||0)===0){
+  avisar("Primero construí el Puesto avanzado en Construcciones.");
+  return;
+ }
+ if(datos.madera<10 || datos.piedra<10){
+  avisar("Necesitás 10 de madera y 10 de piedra para asegurar suministros en el Puesto avanzado.");
+  return;
+ }
+
+ datos.madera-=10;
+ datos.piedra-=10;
+ datos.mejorasAvanzadas.suministros=(datos.mejorasAvanzadas.suministros||0)+1;
+
+ datos.alimentos+=12;
+ datos.cristales+=2;
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(25);
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Suministros asegurados! Recibiste +12 🍞, +2 💎 y +5 DEF al pelotón (+25 XP).");
  }
 }
 
@@ -1489,6 +1912,14 @@ function calcularPeloton(){
   atk+=cant*u.atk;
   def+=cant*u.def;
  });
+
+ const inv=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.investigaciones)||0;
+ const sum=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.suministros)||0;
+
+ if(hpMax>0){
+  atk+=inv*6;
+  def+=inv*4+sum*5;
+ }
 
  return{hpMax,atk,def};
 }
@@ -1802,6 +2233,41 @@ function actualizar(){
 
  });
 
+ /* ACADEMIA, TORRE Y PUESTO AVANZADO */
+
+ const academiaActiva=(datos.edificios.academia||0)>0;
+ const invCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.investigaciones)||0;
+ const modAcademia=document.getElementById("modulo-academia");
+ modAcademia.classList.toggle("bloqueado",!academiaActiva);
+ modAcademia.classList.toggle("activo",academiaActiva);
+ document.getElementById("estado-academia").textContent=
+  academiaActiva
+  ?"Investigaciones: "+invCount+" · Bonus ejército: +"+(invCount*6)+" ATK / +"+(invCount*4)+" DEF"
+  :"Requiere construir la Academia (Nivel 3).";
+ document.getElementById("btn-investigar-academia").disabled=!academiaActiva;
+
+ const torreActiva=(datos.edificios.torre||0)>0;
+ const recCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.reconocimientos)||0;
+ const modTorre=document.getElementById("modulo-torre");
+ modTorre.classList.toggle("bloqueado",!torreActiva);
+ modTorre.classList.toggle("activo",torreActiva);
+ document.getElementById("estado-torre").textContent=
+  torreActiva
+  ?"Reconocimientos: "+recCount+" · Bonus botín exploración: +"+(recCount*3)+" recursos"
+  :"Requiere construir la Torre de exploración (Nivel 4).";
+ document.getElementById("btn-explorar-torre").disabled=!torreActiva;
+
+ const puestoActivo=(datos.edificios.puesto||0)>0;
+ const sumCount=(datos.mejorasAvanzadas&&datos.mejorasAvanzadas.suministros)||0;
+ const modPuesto=document.getElementById("modulo-puesto");
+ modPuesto.classList.toggle("bloqueado",!puestoActivo);
+ modPuesto.classList.toggle("activo",puestoActivo);
+ document.getElementById("estado-puesto").textContent=
+  puestoActivo
+  ?"Suministros: "+sumCount+" · Bonus defensa pelotón: +"+(sumCount*5)+" DEF"
+  :"Requiere construir el Puesto avanzado (Nivel 5).";
+ document.getElementById("btn-suministrar-puesto").disabled=!puestoActivo;
+
  /* EXPLORACIÓN */
 
  Object.keys(territoriosConfig).forEach(zonaId=>{
@@ -1858,6 +2324,7 @@ function actualizar(){
  });
 
  actualizarCombate();
+ actualizarCampana();
 
 }
 
