@@ -11,16 +11,18 @@
 
 body{
  margin:0;
- background:#101b30;
+ background:radial-gradient(circle at top,#172944 0%,#101b30 55%,#091220 100%);
  color:#e8edf4;
  font-family:Georgia,serif;
+ min-height:100vh;
 }
 
 header{
  text-align:center;
- padding:25px 12px;
- background:#091321;
+ padding:28px 14px;
+ background:linear-gradient(180deg,#0b1729 0%,#091321 100%);
  border-bottom:1px solid #b99555;
+ box-shadow:0 8px 24px #04091266;
 }
 
 header small{
@@ -30,11 +32,12 @@ header small{
 
 h1{
  color:#e5c783;
- font-size:clamp(24px,5vw,40px);
+ font-size:clamp(24px,5vw,42px);
  margin:12px 0;
+ text-shadow:0 0 18px #d6ad6233;
 }
 
-header p{color:#b8c8d8}
+header p{color:#b8c8d8;margin:6px 0 0}
 
 .recursos{
  display:flex;
@@ -49,8 +52,14 @@ header p{color:#b8c8d8}
  border:1px solid #52677b;
  border-radius:8px;
  padding:12px;
- min-width:105px;
+ min-width:110px;
  text-align:center;
+ transition:transform .25s,border-color .25s;
+}
+
+.recurso:hover{
+ transform:translateY(-2px);
+ border-color:#d6ad62;
 }
 
 .recurso span{
@@ -74,16 +83,87 @@ main{
  border-radius:10px;
  padding:20px;
  margin-top:18px;
+ box-shadow:0 6px 18px #070e1a44;
+ animation:aparecerPanel .45s ease both;
+}
+
+@keyframes aparecerPanel{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 h2{
  color:#e5c783;
  font-size:21px;
+ margin-top:0;
 }
 
 p{
  color:#c1cedb;
  line-height:1.7;
+}
+
+/* FINALES DE LA HISTORIA */
+
+.finales-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:12px;
+ margin-top:14px;
+}
+
+.final-card{
+ background:#20364b;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:16px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+
+.final-card.desbloqueado{
+ border-color:#e5c783;
+ background:linear-gradient(160deg,#264057,#1d3144);
+ box-shadow:0 0 18px #e5c7832b;
+}
+
+.final-card h3{
+ color:#e5c783;
+ margin:0 0 6px;
+ font-size:17px;
+}
+
+.final-card p{
+ font-size:13px;
+ margin:6px 0;
+}
+
+.final-card button{
+ width:100%;
+ margin-top:10px;
+}
+
+.vitrinas-final{
+ margin-top:16px;
+ background:#091321;
+ border:1px solid #d6ad62;
+ border-radius:8px;
+ padding:16px;
+ animation:destelloFinal .7s ease;
+}
+
+@keyframes destelloFinal{
+ 0%{box-shadow:0 0 0 #e5c78300}
+ 50%{box-shadow:0 0 28px #e5c78388}
+ 100%{box-shadow:0 0 12px #e5c78333}
+}
+
+.vitrinas-final h3{
+ color:#e5c783;
+ margin:0 0 8px;
+ font-size:19px;
 }
 
 /* CAMPAÑA DE 7 CAPÍTULOS */
@@ -202,15 +282,15 @@ p{
  top:0;
  left:10%;
  width:80%;
- height:100px;
- background:linear-gradient(90deg,transparent,#9be6c055,#d6ad6255,transparent);
- filter:blur(25px);
+ height:105px;
+ background:linear-gradient(90deg,transparent,#9be6c066,#d6ad6266,#a3d8f455,transparent);
+ filter:blur(24px);
  animation:brillo 5s ease-in-out infinite alternate;
 }
 
 @keyframes brillo{
- from{opacity:.25;transform:translateX(-15px)}
- to{opacity:.8;transform:translateX(15px)}
+ from{opacity:.28;transform:translateX(-15px)}
+ to{opacity:.85;transform:translateX(15px)}
 }
 
 .etiqueta-mapa{
@@ -358,12 +438,19 @@ button{
  font-weight:bold;
  cursor:pointer;
  border-radius:5px;
+ transition:filter .2s,transform .2s;
 }
 
 button.jefe-btn{
  background:linear-gradient(135deg,#c94a4a,#7a2424);
  border-color:#f28b82;
  color:#fff;
+}
+
+button.secundario-btn{
+ background:linear-gradient(135deg,#2a445e,#1a2c3e);
+ border-color:#7c97b3;
+ color:#e8edf4;
 }
 
 button:hover{
@@ -767,8 +854,19 @@ button:disabled{
 footer{
  text-align:center;
  color:#8c9daf;
- padding:25px;
- font-size:11px;
+ padding:28px 15px 35px;
+ font-size:12px;
+}
+
+.footer-acciones{
+ margin-top:12px;
+ display:flex;
+ justify-content:center;
+}
+
+.footer-acciones button{
+ padding:9px 14px;
+ font-size:12px;
 }
 
 @media(max-width:520px){
@@ -1282,6 +1380,44 @@ footer{
  </div>
 </section>
 
+<section class="panel" id="panel-finales">
+ <h2>👑 Finales de la Última Aurora</h2>
+ <p>Descubrí los tres desenlaces de la historia según tu camino como gobernante, guerrero y explorador de la aurora.</p>
+
+ <div class="finales-grid">
+
+  <article class="final-card" id="card-final-reino">
+   <div>
+    <h3>🏰 Final del Reino</h3>
+    <p id="req-final-reino">Requisito: restaurar la fortaleza y construir al menos 2 edificios.</p>
+   </div>
+   <button id="btn-final-reino" onclick="verFinal('reino')" disabled>BLOQUEADO</button>
+  </article>
+
+  <article class="final-card" id="card-final-guerrero">
+   <div>
+    <h3>⚔️ Final del Guerrero</h3>
+    <p id="req-final-guerrero">Requisito: reclutar al menos 3 unidades y ganar 1 combate.</p>
+   </div>
+   <button id="btn-final-guerrero" onclick="verFinal('guerrero')" disabled>BLOQUEADO</button>
+  </article>
+
+  <article class="final-card" id="card-final-secreto">
+   <div>
+    <h3>✨ Final Secreto</h3>
+    <p id="req-final-secreto">Requisito: completar los 7 capítulos o explorar las 4 zonas.</p>
+   </div>
+   <button id="btn-final-secreto" onclick="verFinal('secreto')" disabled>BLOQUEADO</button>
+  </article>
+
+ </div>
+
+ <div class="vitrinas-final" id="vitrinasFinal" style="display:none">
+  <h3 id="tituloFinalActivo"></h3>
+  <p id="textoFinalActivo"></p>
+ </div>
+</section>
+
 <section class="panel">
  <h2>🌲 Recolección manual</h2>
  <p>También podés reunir materiales explorando los alrededores.</p>
@@ -1296,7 +1432,12 @@ footer{
 
 </main>
 
-<footer>EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026</footer>
+<footer>
+ <div>EL REINO DE LA ÚLTIMA AURORA · NAVIDAD 2026</div>
+ <div class="footer-acciones">
+  <button class="secundario-btn" onclick="reiniciarPartida()">🔄 REINICIAR PARTIDA</button>
+ </div>
+</footer>
 
 <script>
 
@@ -1311,6 +1452,8 @@ const inicial={
  reinoNivel:1,
  experiencia:0,
  capituloActual:1,
+ victoriasCombate:0,
+ finalMostrado:null,
  edificios:{
   aserradero:0,
   cantera:0,
@@ -1343,40 +1486,44 @@ const inicial={
 
 let datos;
 
-try{
- const anterior=JSON.parse(localStorage.getItem("auroraPartida"));
+function cargarDatos(){
+ try{
+  const anterior=JSON.parse(localStorage.getItem("auroraPartida"));
 
- datos={...inicial,...(anterior||{})};
+  datos={...inicial,...(anterior||{})};
 
- datos.edificios={
-  ...inicial.edificios,
-  ...((anterior||{}).edificios||{})
- };
+  datos.edificios={
+   ...inicial.edificios,
+   ...((anterior||{}).edificios||{})
+  };
 
- datos.ejercito={
-  ...inicial.ejercito,
-  ...((anterior||{}).ejercito||{})
- };
+  datos.ejercito={
+   ...inicial.ejercito,
+   ...((anterior||{}).ejercito||{})
+  };
 
- datos.exploracion={
-  ...inicial.exploracion,
-  ...((anterior||{}).exploracion||{})
- };
+  datos.exploracion={
+   ...inicial.exploracion,
+   ...((anterior||{}).exploracion||{})
+  };
 
- datos.mejorasAvanzadas={
-  ...inicial.mejorasAvanzadas,
-  ...((anterior||{}).mejorasAvanzadas||{})
- };
+  datos.mejorasAvanzadas={
+   ...inicial.mejorasAvanzadas,
+   ...((anterior||{}).mejorasAvanzadas||{})
+  };
 
-}catch(e){
- datos={
-  ...inicial,
-  edificios:{...inicial.edificios},
-  ejercito:{...inicial.ejercito},
-  exploracion:{...inicial.exploracion},
-  mejorasAvanzadas:{...inicial.mejorasAvanzadas}
- };
+ }catch(e){
+  datos={
+   ...inicial,
+   edificios:{...inicial.edificios},
+   ejercito:{...inicial.ejercito},
+   exploracion:{...inicial.exploracion},
+   mejorasAvanzadas:{...inicial.mejorasAvanzadas}
+  };
+ }
 }
+
+cargarDatos();
 
 /* CAMPAÑA DE 7 CAPÍTULOS */
 
@@ -1451,6 +1598,35 @@ const capitulosConfig=[
   }
  }
 ];
+
+/* FINALES DE LA HISTORIA */
+
+const finalesConfig={
+ reino:{
+  titulo:"🏰 Final del Reino · La Ciudadela Renacida",
+  texto:"Las chimeneas humean con calor navideño, los caminos nevados brillan bajo la aurora y la fortaleza vuelve a ser el refugio de todos. El reino ha renacido de verdad.",
+  cumplido:()=>{
+   const edificiosConstruidos=Object.values(datos.edificios).filter(n=>n>0).length;
+   return datos.nivel>=2 && edificiosConstruidos>=2;
+  }
+ },
+ guerrero:{
+  titulo:"⚔️ Final del Guerrero · Guardián del Invierno",
+  texto:"Con el pelotón en formación y el filo templado contra el hielo, ninguna sombra pudo doblegar las fronteras del norte. Tu nombre queda grabado en la historia de la Última Aurora.",
+  cumplido:()=>{
+   const totalTropas=(datos.ejercito.guardian||0)+(datos.ejercito.exploradora||0)+(datos.ejercito.arcanista||0);
+   return totalTropas>=3 && (datos.victoriasCombate||0)>=1;
+  }
+ },
+ secreto:{
+  titulo:"✨ Final Secreto · La Corona de la Última Aurora",
+  texto:"Bajo el cielo estrellado de Navidad 2026, la Última Aurora despliega su luz dorada y esmeralda sobre todo el mapa. Descubriste el verdadero tesoro de este viaje: construir juntos algo único, brillante y para siempre.",
+  cumplido:()=>{
+   const zonasExploradas=Object.values(datos.exploracion||{}).filter(v=>v>0).length;
+   return datos.capituloActual>capitulosConfig.length || zonasExploradas>=4;
+  }
+ }
+};
 
 /* CONFIGURACIÓN DE EDIFICIOS */
 
@@ -1701,6 +1877,18 @@ function guardar(){
  localStorage.setItem("auroraPartida",JSON.stringify(datos));
 }
 
+/* REINICIAR PARTIDA */
+
+function reiniciarPartida(){
+ localStorage.removeItem("auroraPartida");
+ cargarDatos();
+ batalla.activa=false;
+ batalla.enemigoId=null;
+ document.getElementById("registroCombate").innerHTML="<p>El campo de batalla aguarda tus órdenes.</p>";
+ actualizar();
+ avisar("Partida reiniciada. ¡Comienza una nueva aventura bajo la aurora!");
+}
+
 /* MENSAJES */
 
 function avisar(texto){
@@ -1712,6 +1900,45 @@ function logBatalla(texto){
  const linea=document.createElement("p");
  linea.textContent=texto;
  caja.prepend(linea);
+}
+
+/* FINALES */
+
+function verFinal(tipo){
+ const f=finalesConfig[tipo];
+ if(!f || !f.cumplido()){
+  avisar("Todavía no cumpliste los requisitos para desbloquear este final.");
+  return;
+ }
+ datos.finalMostrado=tipo;
+ guardar();
+ actualizarFinales();
+ avisar("¡Desbloqueaste "+f.titulo+"!");
+}
+
+function actualizarFinales(){
+ Object.keys(finalesConfig).forEach(tipo=>{
+  const f=finalesConfig[tipo];
+  const desbloqueado=f.cumplido();
+  const card=document.getElementById("card-final-"+tipo);
+  const btn=document.getElementById("btn-final-"+tipo);
+  card.classList.toggle("desbloqueado",desbloqueado);
+  btn.disabled=!desbloqueado;
+  btn.textContent=desbloqueado?"VER FINAL":"BLOQUEADO";
+ });
+
+ const vitrina=document.getElementById("vitrinasFinal");
+ const seleccionado=datos.finalMostrado && finalesConfig[datos.finalMostrado] && finalesConfig[datos.finalMostrado].cumplido()
+  ?datos.finalMostrado
+  :Object.keys(finalesConfig).find(k=>finalesConfig[k].cumplido());
+
+ if(seleccionado){
+  vitrina.style.display="block";
+  document.getElementById("tituloFinalActivo").textContent=finalesConfig[seleccionado].titulo;
+  document.getElementById("textoFinalActivo").textContent=finalesConfig[seleccionado].texto;
+ }else{
+  vitrina.style.display="none";
+ }
 }
 
 /* CAMPAÑA */
@@ -1999,6 +2226,8 @@ function ejecutarTurno(accion){
   if(r.piedra)datos.piedra+=r.piedra;
   if(r.alimentos)datos.alimentos+=r.alimentos;
   if(r.cristales)datos.cristales+=r.cristales;
+
+  datos.victoriasCombate=(datos.victoriasCombate||0)+1;
 
   const nivelAnterior=datos.reinoNivel;
   ganarExperiencia(r.xp);
@@ -2325,6 +2554,7 @@ function actualizar(){
 
  actualizarCombate();
  actualizarCampana();
+ actualizarFinales();
 
 }
 
