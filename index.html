@@ -294,6 +294,12 @@ button{
  border-radius:5px;
 }
 
+button.jefe-btn{
+ background:linear-gradient(135deg,#c94a4a,#7a2424);
+ border-color:#f28b82;
+ color:#fff;
+}
+
 button:hover{
  filter:brightness(1.12);
  transform:translateY(-2px);
@@ -493,6 +499,14 @@ button:disabled{
 
 /* COMBATE POR TURNOS */
 
+.subtitulo-combate{
+ color:#d6ad62;
+ font-size:12px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ margin:14px 0 6px;
+}
+
 .arena-combate{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
@@ -505,6 +519,11 @@ button:disabled{
  border:1px solid #52677b;
  border-radius:8px;
  padding:14px;
+}
+
+.ficha-bando.ficha-jefe{
+ border-color:#c94a4a;
+ box-shadow:0 0 14px #c94a4a33;
 }
 
 .ficha-bando h3{
@@ -542,7 +561,7 @@ button:disabled{
  border-radius:8px;
  padding:12px;
  margin-top:14px;
- max-height:170px;
+ max-height:175px;
  overflow-y:auto;
  font-size:13px;
  color:#dce5ed;
@@ -902,12 +921,20 @@ footer{
 </section>
 
 <section class="panel" id="panel-combate">
- <h2>🗡️ Combate Táctico por Turnos</h2>
- <p>Poné a prueba a tu ejército en la nieve. Elegí un objetivo y dirigí el turno.</p>
+ <h2>🗡️ Combate Táctico · Enemigos y Jefes</h2>
+ <p>Enfrentá a las amenazas del invierno o desafiá a los jefes guardianes de la Última Aurora.</p>
 
+ <div class="subtitulo-combate">Enemigos de ruta y bosque</div>
  <div class="botones">
-  <button onclick="iniciarCombate('centinela')">❄️ ENFRENTAR CENTINELA DE ESCARCHA</button>
-  <button onclick="iniciarCombate('merodeador')">🐺 ENFRENTAR MERODEADOR DE LA NIEVE</button>
+  <button onclick="iniciarCombate('centinela')">❄️ CENTINELA DE ESCARCHA</button>
+  <button onclick="iniciarCombate('merodeador')">🐺 MERODEADOR DE LA NIEVE</button>
+  <button onclick="iniciarCombate('espectro')">👻 ESPECTRO DE LOS SUSURROS</button>
+ </div>
+
+ <div class="subtitulo-combate">Jefes de la campaña</div>
+ <div class="botones">
+  <button class="jefe-btn" onclick="iniciarCombate('coloso')">👑 JEFE · COLOSO DE HIELO</button>
+  <button class="jefe-btn" onclick="iniciarCombate('senorSombras')">👑 JEFE · SEÑOR DE LAS SOMBRAS</button>
  </div>
 
  <div class="arena-combate">
@@ -921,9 +948,9 @@ footer{
    <p style="font-size:12px" id="estadoDefensaAliada">ATK: 0 · DEF: 0</p>
   </div>
 
-  <div class="ficha-bando">
+  <div class="ficha-bando" id="fichaEnemigo">
    <h3 id="nombreEnemigo">❄️ Sin combate activo</h3>
-   <p id="rolEnemigo">Seleccioná un enemigo para comenzar una batalla.</p>
+   <p id="rolEnemigo">Seleccioná un enemigo o jefe para comenzar una batalla.</p>
    <p>HP Enemigo: <strong id="hpEnemigoTexto">0 / 0</strong></p>
    <div class="barra-hp-fondo">
     <div class="barra-hp-enemigo" id="barraHpEnemigo"></div>
@@ -1153,12 +1180,13 @@ const unidadesConfig={
  }
 };
 
-/* ENEMIGOS DE PRUEBA */
+/* ENEMIGOS Y JEFES */
 
 const enemigosConfig={
  centinela:{
   nombre:"❄️ Centinela de Escarcha",
-  rol:"Guardián helado de los senderos",
+  rol:"Guardián helado de los senderos · Enemigo",
+  esJefe:false,
   hpMax:150,
   atk:18,
   def:8,
@@ -1166,11 +1194,39 @@ const enemigosConfig={
  },
  merodeador:{
   nombre:"🐺 Merodeador de la Nieve",
-  rol:"Cazador veloz del bosque",
+  rol:"Cazador veloz del bosque · Enemigo",
+  esJefe:false,
   hpMax:210,
   atk:24,
   def:12,
   recompensa:{madera:15,piedra:10,cristales:2,xp:35}
+ },
+ espectro:{
+  nombre:"👻 Espectro de los Susurros",
+  rol:"Aparición gélida del bosque · Enemigo",
+  esJefe:false,
+  hpMax:250,
+  atk:29,
+  def:14,
+  recompensa:{madera:12,alimentos:15,cristales:3,xp:45}
+ },
+ coloso:{
+  nombre:"👑 Coloso de Hielo del Norte",
+  rol:"Jefe de las cumbres heladas · Golpe sísmico cada 3 turnos",
+  esJefe:true,
+  hpMax:440,
+  atk:36,
+  def:20,
+  recompensa:{madera:30,piedra:25,alimentos:20,cristales:6,xp:85}
+ },
+ senorSombras:{
+  nombre:"👑 Señor de las Sombras Boreales",
+  rol:"Jefe supremo de la noche eterna · Golpe sombrío cada 3 turnos",
+  esJefe:true,
+  hpMax:620,
+  atk:44,
+  def:25,
+  recompensa:{madera:40,piedra:35,alimentos:30,cristales:10,xp:120}
  }
 };
 
@@ -1179,6 +1235,7 @@ const enemigosConfig={
 let batalla={
  activa:false,
  enemigoId:null,
+ turno:1,
  hpAliado:0,
  hpAliadoMax:0,
  atkAliado:0,
@@ -1242,6 +1299,7 @@ function iniciarCombate(enemigoId){
  batalla={
   activa:true,
   enemigoId:enemigoId,
+  turno:1,
   hpAliado:peloton.hpMax,
   hpAliadoMax:peloton.hpMax,
   atkAliado:peloton.atk,
@@ -1254,7 +1312,10 @@ function iniciarCombate(enemigoId){
  };
 
  document.getElementById("registroCombate").innerHTML="";
- logBatalla("⚔️ Comienza el combate contra "+e.nombre+".");
+ logBatalla(
+  (e.esJefe?"👑 ¡ALERTA DE JEFE! ":"⚔️ ")+
+  "Comienza el combate contra "+e.nombre+"."
+ );
  actualizarCombate();
 }
 
@@ -1269,7 +1330,7 @@ function ejecutarTurno(accion){
  if(accion==="ataque"){
   danoHecho=Math.max(5,batalla.atkAliado-Math.floor(batalla.defEnemigo*0.5));
   batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
-  logBatalla("🛡️ Tu ejército ataca y causa "+danoHecho+" de daño a "+e.nombre+".");
+  logBatalla("🛡️ [Turno "+batalla.turno+"] Tu ejército ataca y causa "+danoHecho+" de daño a "+e.nombre+".");
  }else if(accion==="habilidad"){
   const tieneGuardian=(datos.ejercito.guardian||0)>0;
   const tieneExploradora=(datos.ejercito.exploradora||0)>0;
@@ -1278,16 +1339,16 @@ function ejecutarTurno(accion){
   if(tieneArcanista){
    danoHecho=Math.max(10,Math.round(batalla.atkAliado*1.35)-Math.floor(batalla.defEnemigo*0.2));
    batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
-   logBatalla("✨ ¡Lanza de Aurora! Inflige "+danoHecho+" de daño mágico perforando defensa.");
+   logBatalla("✨ [Turno "+batalla.turno+"] ¡Lanza de Aurora! Inflige "+danoHecho+" de daño mágico perforando defensa.");
   }else if(tieneExploradora){
    danoHecho=Math.max(8,Math.round(batalla.atkAliado*1.25)-Math.floor(batalla.defEnemigo*0.4));
    batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
-   logBatalla("🎯 ¡Tiro Certero! Golpe crítico de "+danoHecho+" de daño.");
+   logBatalla("🎯 [Turno "+batalla.turno+"] ¡Tiro Certero! Golpe crítico de "+danoHecho+" de daño.");
   }else if(tieneGuardian){
    batalla.murallaActiva=true;
    danoHecho=Math.max(5,Math.floor(batalla.atkAliado*0.8)-Math.floor(batalla.defEnemigo*0.5));
    batalla.hpEnemigo=Math.max(0,batalla.hpEnemigo-danoHecho);
-   logBatalla("❄️ ¡Muralla de Escarcha! Golpea por "+danoHecho+" y reduce el daño enemigo de este turno.");
+   logBatalla("❄️ [Turno "+batalla.turno+"] ¡Muralla de Escarcha! Golpea por "+danoHecho+" y reduce el daño enemigo de este turno.");
   }
  }
 
@@ -1304,27 +1365,43 @@ function ejecutarTurno(accion){
   guardar();
   actualizar();
 
-  logBatalla("🏆 ¡Victoria! Ganaste +"+r.xp+" XP y recursos extra.");
+  logBatalla(
+   (e.esJefe?"👑 ¡JEFE DERROTADO! ":"🏆 ¡Victoria! ")+
+   "Ganaste +"+r.xp+" XP y recursos extra."
+  );
   if(datos.reinoNivel===nivelAnterior){
-   avisar("¡Victoria en combate! Obtuviste +"+r.xp+" XP.");
+   avisar("¡Victoria contra "+e.nombre+"! Obtuviste +"+r.xp+" XP.");
   }
   actualizarCombate();
   return;
  }
 
- /* TURNO DEL ENEMIGO */
- let danoEnemigo=Math.max(3,batalla.atkEnemigo-Math.floor(batalla.defAliado*0.4));
+ /* TURNO DEL ENEMIGO / JEFE */
+ const ataquePesadoJefe=e.esJefe && (batalla.turno%3===0);
+ const multiplicadorEnemigo=ataquePesadoJefe?1.45:1;
+ const reduccionDefensa=ataquePesadoJefe?0.25:0.4;
+
+ let danoEnemigo=Math.max(
+  3,
+  Math.round(batalla.atkEnemigo*multiplicadorEnemigo)-Math.floor(batalla.defAliado*reduccionDefensa)
+ );
+
  if(batalla.murallaActiva){
   danoEnemigo=Math.max(1,Math.floor(danoEnemigo*0.5));
   batalla.murallaActiva=false;
  }
 
  batalla.hpAliado=Math.max(0,batalla.hpAliado-danoEnemigo);
- logBatalla("💢 "+e.nombre+" contraataca e inflige "+danoEnemigo+" de daño a tu pelotón.");
+ logBatalla(
+  (ataquePesadoJefe?"🔥 ¡ATAQUE PESADO DE JEFE! ":"💢 ")+
+  e.nombre+" contraataca e inflige "+danoEnemigo+" de daño a tu pelotón."
+ );
+
+ batalla.turno++;
 
  if(batalla.hpAliado<=0){
   batalla.activa=false;
-  logBatalla("❄️ Tu pelotón retrocedió para reagruparse. Podés reclutar más tropas o intentar otra estrategia.");
+  logBatalla("❄️ Tu pelotón retrocedió para reagruparse. Podés reclutar más tropas o activar la Muralla de Escarcha.");
  }
 
  actualizarCombate();
@@ -1354,17 +1431,21 @@ function actualizarCombate(){
   " · DEF: "+(batalla.activa?batalla.defAliado:peloton.def)+
   (batalla.murallaActiva?" · 🛡️ Muralla activa":"");
 
+ const fichaEnemigo=document.getElementById("fichaEnemigo");
  const e=batalla.enemigoId?enemigosConfig[batalla.enemigoId]:null;
+
  if(e){
   const pctEnemigo=Math.max(0,Math.min(100,(batalla.hpEnemigo/batalla.hpEnemigoMax)*100));
+  fichaEnemigo.classList.toggle("ficha-jefe",Boolean(e.esJefe));
   document.getElementById("nombreEnemigo").textContent=e.nombre;
   document.getElementById("rolEnemigo").textContent=e.rol;
   document.getElementById("hpEnemigoTexto").textContent=batalla.hpEnemigo+" / "+batalla.hpEnemigoMax;
   document.getElementById("barraHpEnemigo").style.width=pctEnemigo+"%";
   document.getElementById("statsEnemigoTexto").textContent="ATK: "+e.atk+" · DEF: "+e.def;
  }else{
+  fichaEnemigo.classList.remove("ficha-jefe");
   document.getElementById("nombreEnemigo").textContent="❄️ Sin combate activo";
-  document.getElementById("rolEnemigo").textContent="Seleccioná un enemigo para comenzar una batalla.";
+  document.getElementById("rolEnemigo").textContent="Seleccioná un enemigo o jefe para comenzar una batalla.";
   document.getElementById("hpEnemigoTexto").textContent="0 / 0";
   document.getElementById("barraHpEnemigo").style.width="0%";
   document.getElementById("statsEnemigoTexto").textContent="ATK: 0 · DEF: 0";
@@ -1742,4 +1823,3 @@ actualizar();
 
 </body>
 </html>
-
