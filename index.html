@@ -350,6 +350,107 @@ button:disabled{
  margin:10px;
 }
 
+/* CUARTEL Y EJÉRCITO */
+
+.resumen-ejercito{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:15px 0;
+}
+
+.tropa-badge{
+ flex:1;
+ min-width:130px;
+ background:#091321;
+ border:1px solid #52677b;
+ border-radius:8px;
+ padding:10px;
+ text-align:center;
+}
+
+.tropa-badge span{
+ display:block;
+ font-size:11px;
+ color:#d6ad62;
+ letter-spacing:1px;
+ margin-bottom:4px;
+}
+
+.tropa-badge strong{
+ font-size:20px;
+ color:#e8edf4;
+}
+
+.aviso-cuartel{
+ background:#091321;
+ border:1px dashed #65798b;
+ border-radius:8px;
+ padding:14px;
+ text-align:center;
+ color:#b8c8d8;
+ font-size:14px;
+}
+
+.unidades{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px;
+ margin-top:15px;
+}
+
+.unidad{
+ background:#20364b;
+ border:1px solid #65798b;
+ border-radius:8px;
+ padding:16px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+.unidad .rol{
+ display:inline-block;
+ font-size:10px;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+ color:#d6ad62;
+ background:#101b30;
+ border:1px solid #52677b;
+ padding:3px 8px;
+ border-radius:12px;
+ margin-bottom:8px;
+}
+
+.unidad .imagen{
+ font-size:44px;
+ margin:4px 0;
+}
+
+.unidad h3{
+ color:#e5c783;
+ margin:6px 0;
+}
+
+.unidad p{
+ font-size:13px;
+ margin:6px 0;
+}
+
+.unidad .costo-unidad{
+ color:#e8edf4;
+ font-size:13px;
+ background:#14263b;
+ border-radius:6px;
+ padding:7px;
+ margin:10px 0;
+}
+
+.unidad button{
+ width:100%;
+}
+
 footer{
  text-align:center;
  color:#8c9daf;
@@ -597,6 +698,79 @@ footer{
  <div id="mensaje">La aldea está esperando a su gobernante.</div>
 </section>
 
+<section class="panel" id="panel-ejercito">
+ <h2>⚔️ Cuartel y Reclutamiento</h2>
+ <p>Formá el ejército de la Última Aurora. Cada unidad reclutada otorga <strong>+5 XP</strong> al reino.</p>
+
+ <div class="aviso-cuartel" id="avisoCuartel">
+  Alcanzá el Nivel 2 del reino y construí el Cuartel para habilitar el reclutamiento de tropas.
+ </div>
+
+ <div class="resumen-ejercito">
+  <div class="tropa-badge">
+   <span>🛡️ GUARDIANES</span>
+   <strong id="cant-guardian">0</strong>
+  </div>
+  <div class="tropa-badge">
+   <span>🏹 EXPLORADORAS</span>
+   <strong id="cant-exploradora">0</strong>
+  </div>
+  <div class="tropa-badge">
+   <span>🔮 ARCANISTAS</span>
+   <strong id="cant-arcanista">0</strong>
+  </div>
+ </div>
+
+ <div class="unidades">
+
+  <article class="unidad">
+   <div>
+    <span class="rol">Vanguardia</span>
+    <div class="imagen">🛡️</div>
+    <h3>Guardián</h3>
+    <p>Unidad resistente que protege la primera línea del ejército.</p>
+   </div>
+   <div>
+    <div class="costo-unidad">Costo: 5 🪵 + 10 🍞</div>
+    <button id="btn-reclutar-guardian" onclick="reclutarUnidad('guardian')">
+     RECLUTAR GUARDIÁN (+5 XP)
+    </button>
+   </div>
+  </article>
+
+  <article class="unidad">
+   <div>
+    <span class="rol">Distancia</span>
+    <div class="imagen">🏹</div>
+    <h3>Exploradora</h3>
+    <p>Unidad ágil que ataca a distancia con precisión invernal.</p>
+   </div>
+   <div>
+    <div class="costo-unidad">Costo: 8 🪵 + 12 🍞</div>
+    <button id="btn-reclutar-exploradora" onclick="reclutarUnidad('exploradora')">
+     RECLUTAR EXPLORADORA (+5 XP)
+    </button>
+   </div>
+  </article>
+
+  <article class="unidad">
+   <div>
+    <span class="rol">Magia Antigua</span>
+    <div class="imagen">🔮</div>
+    <h3>Arcanista</h3>
+    <p>Unidad mágica que canaliza el poder de los cristales bajo el hielo.</p>
+   </div>
+   <div>
+    <div class="costo-unidad">Costo: 15 🍞 + 3 💎</div>
+    <button id="btn-reclutar-arcanista" onclick="reclutarUnidad('arcanista')">
+     RECLUTAR ARCANISTA (+5 XP)
+    </button>
+   </div>
+  </article>
+
+ </div>
+</section>
+
 <section class="panel">
  <h2>🌲 Recolección manual</h2>
  <p>También podés reunir materiales explorando los alrededores.</p>
@@ -634,6 +808,11 @@ const inicial={
   academia:0,
   torre:0,
   puesto:0
+ },
+ ejercito:{
+  guardian:0,
+  exploradora:0,
+  arcanista:0
  }
 };
 
@@ -651,10 +830,16 @@ try{
   ...((anterior||{}).edificios||{})
  };
 
+ datos.ejercito={
+  ...inicial.ejercito,
+  ...((anterior||{}).ejercito||{})
+ };
+
 }catch(e){
  datos={
   ...inicial,
-  edificios:{...inicial.edificios}
+  edificios:{...inicial.edificios},
+  ejercito:{...inicial.ejercito}
  };
 }
 
@@ -742,6 +927,35 @@ const config={
   icono:"🏕️"
  }
 
+};
+
+/* CONFIGURACIÓN DE UNIDADES */
+
+const unidadesConfig={
+ guardian:{
+  nombre:"Guardián",
+  madera:5,
+  piedra:0,
+  alimentos:10,
+  cristales:0,
+  xp:5
+ },
+ exploradora:{
+  nombre:"Exploradora",
+  madera:8,
+  piedra:0,
+  alimentos:12,
+  cristales:0,
+  xp:5
+ },
+ arcanista:{
+  nombre:"Arcanista",
+  madera:0,
+  piedra:0,
+  alimentos:15,
+  cristales:3,
+  xp:5
+ }
 };
 
 /* GUARDAR PARTIDA */
@@ -893,6 +1107,46 @@ function actualizar(){
 
  });
 
+ /* CUARTEL Y EJÉRCITO */
+
+ const cuartelNivel=datos.edificios.cuartel||0;
+ const avisoCuartel=document.getElementById("avisoCuartel");
+
+ if(datos.reinoNivel<2){
+  avisoCuartel.textContent="🔒 El Cuartel está bloqueado. Alcanzá el Nivel 2 del reino para desbloquearlo.";
+ }else if(cuartelNivel===0){
+  avisoCuartel.textContent="⚔️ Ya desbloqueaste el Cuartel. Construilo en la sección de Construcciones para empezar a reclutar.";
+ }else{
+  const totalTropas=
+   (datos.ejercito.guardian||0)+
+   (datos.ejercito.exploradora||0)+
+   (datos.ejercito.arcanista||0);
+
+  avisoCuartel.textContent=
+   "🏰 Cuartel Nivel "+cuartelNivel+" operativo · Fuerza total del ejército: "+totalTropas+" unidades.";
+ }
+
+ Object.keys(unidadesConfig).forEach(tipo=>{
+  const u=unidadesConfig[tipo];
+  const cantidad=datos.ejercito[tipo]||0;
+  document.getElementById("cant-"+tipo).textContent=cantidad;
+
+  const btn=document.getElementById("btn-reclutar-"+tipo);
+  const alcanza=
+   datos.madera>=u.madera &&
+   datos.piedra>=u.piedra &&
+   datos.alimentos>=u.alimentos &&
+   datos.cristales>=u.cristales;
+
+  if(cuartelNivel===0){
+   btn.disabled=true;
+   btn.textContent="REQUIERE CUARTEL";
+  }else{
+   btn.disabled=!alcanza;
+   btn.textContent="RECLUTAR "+u.nombre.toUpperCase()+" (+"+u.xp+" XP)";
+  }
+ });
+
 }
 
 /* RECOLECCIÓN MANUAL */
@@ -986,6 +1240,47 @@ function construirEdificio(id){
   "¡"+c.nombre+" mejorado! Ahora es nivel "+
   datos.edificios[id]+"."
  );
+
+}
+
+/* RECLUTAR UNIDADES */
+
+function reclutarUnidad(tipo){
+
+ if((datos.edificios.cuartel||0)===0){
+  avisar("Primero tenés que construir el Cuartel.");
+  return;
+ }
+
+ const u=unidadesConfig[tipo];
+ if(!u)return;
+
+ if(
+  datos.madera<u.madera ||
+  datos.piedra<u.piedra ||
+  datos.alimentos<u.alimentos ||
+  datos.cristales<u.cristales
+ ){
+  avisar("No tenés suficientes recursos para reclutar un/a "+u.nombre+".");
+  return;
+ }
+
+ datos.madera-=u.madera;
+ datos.piedra-=u.piedra;
+ datos.alimentos-=u.alimentos;
+ datos.cristales-=u.cristales;
+
+ datos.ejercito[tipo]=(datos.ejercito[tipo]||0)+1;
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(u.xp);
+
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Reclutaste 1 "+u.nombre+"! (+"+u.xp+" XP)");
+ }
 
 }
 
