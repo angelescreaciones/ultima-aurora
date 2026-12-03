@@ -438,6 +438,46 @@ button:disabled{
  margin:6px 0;
 }
 
+.stats-unidad{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:6px;
+ background:#091321;
+ border:1px solid #52677b;
+ border-radius:6px;
+ padding:8px;
+ margin:10px 0;
+ font-size:12px;
+}
+
+.stats-unidad div span{
+ display:block;
+ color:#d6ad62;
+ font-size:10px;
+}
+
+.stats-unidad div strong{
+ color:#e8edf4;
+ font-size:14px;
+}
+
+.habilidad-unidad{
+ background:#101b30;
+ border-left:3px solid #d6ad62;
+ border-radius:4px;
+ padding:8px 10px;
+ text-align:left;
+ font-size:12px;
+ color:#dce5ed;
+ margin:8px 0;
+}
+
+.habilidad-unidad strong{
+ color:#e5c783;
+ display:block;
+ margin-bottom:2px;
+}
+
 .unidad .costo-unidad{
  color:#e8edf4;
  font-size:13px;
@@ -729,6 +769,15 @@ footer{
     <div class="imagen">🛡️</div>
     <h3>Guardián</h3>
     <p>Unidad resistente que protege la primera línea del ejército.</p>
+    <div class="stats-unidad">
+     <div><span>VIDA</span><strong id="stat-hp-guardian">140</strong></div>
+     <div><span>ATAQUE</span><strong id="stat-atk-guardian">14</strong></div>
+     <div><span>DEFENSA</span><strong id="stat-def-guardian">12</strong></div>
+    </div>
+    <div class="habilidad-unidad" id="hab-guardian">
+     <strong>❄️ Muralla de Escarcha</strong>
+     Reduce el daño recibido por el pelotón en el siguiente turno.
+    </div>
    </div>
    <div>
     <div class="costo-unidad">Costo: 5 🪵 + 10 🍞</div>
@@ -744,6 +793,15 @@ footer{
     <div class="imagen">🏹</div>
     <h3>Exploradora</h3>
     <p>Unidad ágil que ataca a distancia con precisión invernal.</p>
+    <div class="stats-unidad">
+     <div><span>VIDA</span><strong id="stat-hp-exploradora">85</strong></div>
+     <div><span>ATAQUE</span><strong id="stat-atk-exploradora">24</strong></div>
+     <div><span>DEFENSA</span><strong id="stat-def-exploradora">5</strong></div>
+    </div>
+    <div class="habilidad-unidad" id="hab-exploradora">
+     <strong>🎯 Tiro Certero</strong>
+     Aumenta la probabilidad de golpe crítico contra objetivos marcados.
+    </div>
    </div>
    <div>
     <div class="costo-unidad">Costo: 8 🪵 + 12 🍞</div>
@@ -759,6 +817,15 @@ footer{
     <div class="imagen">🔮</div>
     <h3>Arcanista</h3>
     <p>Unidad mágica que canaliza el poder de los cristales bajo el hielo.</p>
+    <div class="stats-unidad">
+     <div><span>VIDA</span><strong id="stat-hp-arcanista">75</strong></div>
+     <div><span>ATAQUE</span><strong id="stat-atk-arcanista">28</strong></div>
+     <div><span>DEFENSA</span><strong id="stat-def-arcanista">4</strong></div>
+    </div>
+    <div class="habilidad-unidad" id="hab-arcanista">
+     <strong>✨ Lanza de Aurora</strong>
+     Dispara energía mágica que ignora parte de la defensa enemiga.
+    </div>
    </div>
    <div>
     <div class="costo-unidad">Costo: 15 🍞 + 3 💎</div>
@@ -929,11 +996,19 @@ const config={
 
 };
 
-/* CONFIGURACIÓN DE UNIDADES */
+/* CONFIGURACIÓN Y ESTADÍSTICAS DE UNIDADES */
 
 const unidadesConfig={
  guardian:{
   nombre:"Guardián",
+  rol:"Vanguardia",
+  hp:140,
+  atk:14,
+  def:12,
+  habilidad:{
+   nombre:"Muralla de Escarcha",
+   descripcion:"Reduce el daño recibido por el pelotón en el siguiente turno."
+  },
   madera:5,
   piedra:0,
   alimentos:10,
@@ -942,6 +1017,14 @@ const unidadesConfig={
  },
  exploradora:{
   nombre:"Exploradora",
+  rol:"Distancia",
+  hp:85,
+  atk:24,
+  def:5,
+  habilidad:{
+   nombre:"Tiro Certero",
+   descripcion:"Aumenta la probabilidad de golpe crítico contra objetivos marcados."
+  },
   madera:8,
   piedra:0,
   alimentos:12,
@@ -950,6 +1033,14 @@ const unidadesConfig={
  },
  arcanista:{
   nombre:"Arcanista",
+  rol:"Magia Antigua",
+  hp:75,
+  atk:28,
+  def:4,
+  habilidad:{
+   nombre:"Lanza de Aurora",
+   descripcion:"Dispara energía mágica que ignora parte de la defensa enemiga."
+  },
   madera:0,
   piedra:0,
   alimentos:15,
@@ -1130,6 +1221,9 @@ function actualizar(){
   const u=unidadesConfig[tipo];
   const cantidad=datos.ejercito[tipo]||0;
   document.getElementById("cant-"+tipo).textContent=cantidad;
+  document.getElementById("stat-hp-"+tipo).textContent=u.hp;
+  document.getElementById("stat-atk-"+tipo).textContent=u.atk;
+  document.getElementById("stat-def-"+tipo).textContent=u.def;
 
   const btn=document.getElementById("btn-reclutar-"+tipo);
   const alcanza=
