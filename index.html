@@ -573,6 +573,77 @@ button:disabled{
  font-size:13px;
 }
 
+/* EXPLORACIÓN DE TERRITORIOS */
+
+.territorios{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px;
+ margin-top:14px;
+}
+
+.territorio{
+ background:#20364b;
+ border:1px solid #65798b;
+ border-radius:8px;
+ padding:15px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+
+.territorio.explorado{
+ border-color:#d6ad62;
+ box-shadow:0 0 12px #d6ad6226;
+}
+
+.territorio-encabezado{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:6px;
+}
+
+.territorio h3{
+ color:#e5c783;
+ margin:0;
+ font-size:16px;
+}
+
+.estado-zona{
+ font-size:11px;
+ padding:2px 7px;
+ border-radius:10px;
+ background:#091321;
+ border:1px solid #52677b;
+ color:#b8c8d8;
+ white-space:nowrap;
+}
+
+.territorio.explorado .estado-zona{
+ border-color:#d6ad62;
+ color:#e5c783;
+}
+
+.territorio p{
+ font-size:13px;
+ margin:6px 0;
+}
+
+.botin-zona{
+ background:#091321;
+ border-radius:6px;
+ padding:8px;
+ font-size:12px;
+ color:#dce5ed;
+ margin:10px 0;
+}
+
+.territorio button{
+ width:100%;
+}
+
 footer{
  text-align:center;
  color:#8c9daf;
@@ -719,6 +790,71 @@ footer{
 
  <div class="estado-mapa" id="estadoMapa">
   Tu fortaleza espera ser restaurada.
+ </div>
+</section>
+
+<section class="panel" id="panel-exploracion">
+ <h2>🧭 Exploración de Territorios</h2>
+ <p>Enviá partidas de reconocimiento más allá de los muros para reunir botín, pistas de la corona perdida y experiencia.</p>
+
+ <div class="territorios">
+
+  <article class="territorio" id="zona-bosqueSusurros">
+   <div>
+    <div class="territorio-encabezado">
+     <h3>🌲 Bosque de los Susurros</h3>
+     <span class="estado-zona" id="estado-bosqueSusurros">Sin explorar</span>
+    </div>
+    <p>Árboles escarchados donde el viento guarda ecos de antiguas historias.</p>
+   </div>
+   <div>
+    <div class="botin-zona">Botín: +12 🪵 · +8 🍞 · +15 XP</div>
+    <button onclick="explorarTerritorio('bosqueSusurros')">EXPLORAR ZONA</button>
+   </div>
+  </article>
+
+  <article class="territorio" id="zona-minasPerdidas">
+   <div>
+    <div class="territorio-encabezado">
+     <h3>⛏️ Minas Perdidas</h3>
+     <span class="estado-zona" id="estado-minasPerdidas">Sin explorar</span>
+    </div>
+    <p>Galerías heladas con vetas de piedra y cristales de aurora.</p>
+   </div>
+   <div>
+    <div class="botin-zona">Botín: +14 🪨 · +3 💎 · +20 XP</div>
+    <button onclick="explorarTerritorio('minasPerdidas')">EXPLORAR ZONA</button>
+   </div>
+  </article>
+
+  <article class="territorio" id="zona-ruinasOlvidadas">
+   <div>
+    <div class="territorio-encabezado">
+     <h3>🏛️ Ruinas Olvidadas</h3>
+     <span class="estado-zona" id="estado-ruinasOlvidadas">Sin explorar</span>
+    </div>
+    <p>Monumentos cubiertos de nieve que guardan reliquias del invierno.</p>
+   </div>
+   <div>
+    <div class="botin-zona">Botín: +15 🪵 · +12 🪨 · +4 💎 · +25 XP</div>
+    <button onclick="explorarTerritorio('ruinasOlvidadas')">EXPLORAR ZONA</button>
+   </div>
+  </article>
+
+  <article class="territorio" id="zona-fortalezaSombras">
+   <div>
+    <div class="territorio-encabezado">
+     <h3>🌑 Fortaleza de las Sombras</h3>
+     <span class="estado-zona" id="estado-fortalezaSombras">Sin explorar</span>
+    </div>
+    <p>Bastión oscuro donde se ocultan los secretos de la corona perdida.</p>
+   </div>
+   <div>
+    <div class="botin-zona">Botín: +20 🍞 · +6 💎 · +35 XP</div>
+    <button onclick="explorarTerritorio('fortalezaSombras')">EXPLORAR ZONA</button>
+   </div>
+  </article>
+
  </div>
 </section>
 
@@ -1011,6 +1147,12 @@ const inicial={
   guardian:0,
   exploradora:0,
   arcanista:0
+ },
+ exploracion:{
+  bosqueSusurros:0,
+  minasPerdidas:0,
+  ruinasOlvidadas:0,
+  fortalezaSombras:0
  }
 };
 
@@ -1033,11 +1175,17 @@ try{
   ...((anterior||{}).ejercito||{})
  };
 
+ datos.exploracion={
+  ...inicial.exploracion,
+  ...((anterior||{}).exploracion||{})
+ };
+
 }catch(e){
  datos={
   ...inicial,
   edificios:{...inicial.edificios},
-  ejercito:{...inicial.ejercito}
+  ejercito:{...inicial.ejercito},
+  exploracion:{...inicial.exploracion}
  };
 }
 
@@ -1180,6 +1328,43 @@ const unidadesConfig={
  }
 };
 
+/* TERRITORIOS EXPLORABLES */
+
+const territoriosConfig={
+ bosqueSusurros:{
+  nombre:"Bosque de los Susurros",
+  madera:12,
+  piedra:0,
+  alimentos:8,
+  cristales:0,
+  xp:15
+ },
+ minasPerdidas:{
+  nombre:"Minas Perdidas",
+  madera:0,
+  piedra:14,
+  alimentos:0,
+  cristales:3,
+  xp:20
+ },
+ ruinasOlvidadas:{
+  nombre:"Ruinas Olvidadas",
+  madera:15,
+  piedra:12,
+  alimentos:0,
+  cristales:4,
+  xp:25
+ },
+ fortalezaSombras:{
+  nombre:"Fortaleza de las Sombras",
+  madera:0,
+  piedra:0,
+  alimentos:20,
+  cristales:6,
+  xp:35
+ }
+};
+
 /* ENEMIGOS Y JEFES */
 
 const enemigosConfig={
@@ -1264,6 +1449,30 @@ function logBatalla(texto){
  const linea=document.createElement("p");
  linea.textContent=texto;
  caja.prepend(linea);
+}
+
+/* EXPLORAR TERRITORIO */
+
+function explorarTerritorio(zonaId){
+ const z=territoriosConfig[zonaId];
+ if(!z)return;
+
+ if(z.madera)datos.madera+=z.madera;
+ if(z.piedra)datos.piedra+=z.piedra;
+ if(z.alimentos)datos.alimentos+=z.alimentos;
+ if(z.cristales)datos.cristales+=z.cristales;
+
+ datos.exploracion[zonaId]=(datos.exploracion[zonaId]||0)+1;
+
+ const nivelAnterior=datos.reinoNivel;
+ ganarExperiencia(z.xp);
+
+ guardar();
+ actualizar();
+
+ if(datos.reinoNivel===nivelAnterior){
+  avisar("¡Exploraste "+z.nombre+"! Ganaste +"+z.xp+" XP y botín del territorio.");
+ }
 }
 
 /* CALCULAR PODER DEL PELOTÓN */
@@ -1591,6 +1800,18 @@ function actualizar(){
    ?"BLOQUEADO"
    :(nivel>0?c.nombre+" · N"+nivel:c.nombre);
 
+ });
+
+ /* EXPLORACIÓN */
+
+ Object.keys(territoriosConfig).forEach(zonaId=>{
+  const veces=(datos.exploracion&&datos.exploracion[zonaId])||0;
+  const tarjeta=document.getElementById("zona-"+zonaId);
+  const badge=document.getElementById("estado-"+zonaId);
+  if(tarjeta&&badge){
+   tarjeta.classList.toggle("explorado",veces>0);
+   badge.textContent=veces>0?"Explorado ("+veces+"x)":"Sin explorar";
+  }
  });
 
  /* CUARTEL Y EJÉRCITO */
