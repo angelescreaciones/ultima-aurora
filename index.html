@@ -15,6 +15,7 @@
  --oro:#e6c278;
  --oro-luz:#fff0bd;
  --pino:#69d9a4;
+ --escudo:#38bdf8;
  --rojo:#d44c4c;
  --texto:#f2f6fb;
  --muted:#b5c7da;
@@ -523,7 +524,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 18px #e6c27855}
 }
 
-/* MODAL / VISTA INTERIOR DE CADA EDIFICIO CON FONDO ILUSTRADO */
+/* MODAL / SALA INTERIOR ESTILO CORAZÓN DE MELÓN (MIRAR Y RECOLECTAR) */
 .modal-interior{
  display:none;
  position:fixed;
@@ -540,8 +541,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .caja-interior{
  width:100%;
- max-width:700px;
- max-height:90vh;
+ max-width:820px;
+ max-height:92vh;
  overflow-y:auto;
  border-radius:16px;
  border:2px solid var(--oro);
@@ -562,67 +563,86 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .encabezado-interior h3{margin:0;font-size:21px;color:var(--oro-luz)}
 
-.escena-cercana{
+.sala-interior{
  position:relative;
- min-height:220px;
+ min-height:300px;
  border-radius:14px;
  border:1px solid var(--oro);
  background-position:center;
  background-size:cover;
  background-repeat:no-repeat;
  background-color:#060e19;
- padding:18px;
- text-align:center;
- margin-bottom:14px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
+ margin-bottom:12px;
  overflow:hidden;
- box-shadow:inset 0 -70px 45px #040912d9,inset 0 24px 36px #04091288;
+ box-shadow:inset 0 0 42px #04091299,0 10px 24px #02050c99;
 }
 
-.escena-cercana.fondo-arbol{
+.sala-interior.fondo-arbol{
  background-image:
-  linear-gradient(180deg,#05101844 0%,#06131c99 68%,#040b11e6 100%),
+  linear-gradient(180deg,#05101822 0%,#06131c44 65%,#040b1199 100%),
   url("arbol-cerca.gif");
 }
 
-.escena-cercana.fondo-torre{
+.sala-interior.fondo-torre{
  background-image:
-  linear-gradient(180deg,#060f1d44 0%,#07142699 68%,#040b14e6 100%),
+  linear-gradient(180deg,#060f1d22 0%,#07142644 65%,#040b1499 100%),
   url("interior-torre.gif");
 }
 
-.escena-cercana.fondo-cabana{
+.sala-interior.fondo-cabana{
  background-image:
-  linear-gradient(180deg,#140d0844 0%,#1c120b99 68%,#0d0805e6 100%),
+  linear-gradient(180deg,#140d0822 0%,#1c120b44 65%,#0d080599 100%),
   url("interior-cabana.gif");
 }
 
-.escena-cercana.fondo-taller{
+.sala-interior.fondo-taller{
  background-image:
-  linear-gradient(180deg,#080f2244 0%,#0b152d99 68%,#060b18e6 100%),
+  linear-gradient(180deg,#080f2222 0%,#0b152d44 65%,#060b1899 100%),
   url("interior-taller.gif");
 }
 
-.badge-escena{
- align-self:center;
- display:inline-block;
- font-size:11px;
- letter-spacing:1.2px;
+.punto-sala{
+ position:absolute;
+ z-index:4;
+ transform:translate(-50%,-50%);
+ border:1px solid var(--oro-luz);
+ background:#071222e6;
  color:var(--oro-luz);
- background:#071222d9;
- border:1px solid #e6c27888;
- padding:4px 12px;
- border-radius:16px;
- margin-bottom:8px;
+ border-radius:20px;
+ padding:7px 12px;
+ font-family:Georgia,serif;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 4px 16px #00000099,0 0 12px #e6c27844;
+ transition:transform .18s,background .18s,border-color .18s;
+ white-space:nowrap;
 }
 
-.grilla-tropas{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:8px;
- margin-top:8px;
+.punto-sala:hover{
+ transform:translate(-50%,-50%) scale(1.08);
+ background:#132846f2;
+ border-color:#fff;
+}
+
+.punto-sala.recolectado{
+ border-color:#69d9a499;
+ background:#091d24d9;
+ color:var(--pino);
+}
+
+.aviso-sala{
+ background:#071222e6;
+ border:1px solid #e6c27866;
+ border-radius:10px;
+ padding:10px 14px;
+ font-size:13px;
+ color:#f5efe0;
+ min-height:44px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
 }
 
 .caja-dato{
@@ -709,10 +729,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:8px;font-size:13px}
 .vacio-pad{visibility:hidden}
 
-/* ESCENA DE BATALLA COMPLETA */
+/* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES */
 .escena-combate{
  position:relative;
- min-height:310px;
+ min-height:320px;
  border-radius:14px;
  border:2px solid var(--oro);
  overflow:hidden;
@@ -753,10 +773,18 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  z-index:2;
  display:grid;
- grid-template-columns:1fr auto 1fr;
+ grid-template-columns:1.25fr auto 1fr;
  align-items:center;
  gap:12px;
  margin-top:10px;
+}
+
+.fila-escuadron{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:6px;
 }
 
 .bando-visual{
@@ -772,13 +800,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 @keyframes embestidaDerecha{
  0%{transform:translateX(0)}
- 45%{transform:translateX(44px) scale(1.07)}
+ 45%{transform:translateX(38px) scale(1.06)}
  100%{transform:translateX(0)}
 }
 
 @keyframes embestidaIzquierda{
  0%{transform:translateX(0)}
- 45%{transform:translateX(-44px) scale(1.07)}
+ 45%{transform:translateX(-38px) scale(1.06)}
  100%{transform:translateX(0)}
 }
 
@@ -787,6 +815,35 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  25%{transform:translateX(-9px)}
  50%{transform:translateX(9px)}
  75%{transform:translateX(-5px)}
+}
+
+.silueta-guardian-equipo{
+ width:78px;
+ height:98px;
+ border-radius:12px;
+ background:#071222cc;
+ border:1px solid #e6c27888;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ padding:4px;
+ box-shadow:0 6px 16px #00000099;
+}
+
+.silueta-guardian-equipo.lider{
+ border:2px solid var(--oro-luz);
+ box-shadow:0 0 14px #fff0bd66;
+}
+
+.silueta-guardian-equipo img{max-width:100%;max-height:66px;object-fit:contain}
+.silueta-guardian-equipo .fallback-equipo{font-size:28px;display:none}
+.silueta-guardian-equipo span.etiqueta-mini{
+ font-size:9px;
+ color:var(--oro-luz);
+ margin-top:2px;
+ white-space:nowrap;
 }
 
 .silueta-combate{
@@ -840,9 +897,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .barra-hp{
  width:100%;
- max-width:230px;
- margin:6px auto 0;
- height:14px;
+ max-width:240px;
+ margin:5px auto 0;
+ height:12px;
  background:#060c16;
  border:1px solid #59799e;
  border-radius:10px;
@@ -855,6 +912,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  transition:width .35s ease;
 }
 
+.barra-hp-llena.escudo{background:linear-gradient(90deg,#0284c7,#38bdf8)}
 .barra-hp-llena.aliado{background:linear-gradient(90deg,#2fa374,#69d9a4)}
 .barra-hp-llena.enemigo{background:linear-gradient(90deg,#c94a4a,#ff9b9b)}
 
@@ -1005,7 +1063,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <small>PASO 2 · GUARDIANES DE LA CORONA</small>
   <h1>ELEGÍ A TU GUARDIÁN</h1>
   <p class="subtitulo-entrada">
-   Tu Corona guía el destino del reino como símbolo soberano. Elegí el sexo de tus compañeros y seleccioná al Guardián que te representará en la plaza (chibi) y en las batallas de cierre (figura adulta).
+   Tu Corona guía el destino del reino como símbolo soberano. Elegí el sexo de tus compañeros y seleccioná al Guardián que liderará en la plaza (chibi) y en las batallas de cierre junto a los otros Guardianes.
   </p>
 
   <div class="selector-sexo-companeros">
@@ -1123,25 +1181,25 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <div class="edificio-mapa" id="ed-mapa-arbol" style="left:22%;top:32%" onclick="event.stopPropagation();abrirInterior('arbol')">
       <span class="icono-ed">🎄</span>
       <span class="rotulo-ed">Gran Árbol</span>
-      <span class="accion-ed">Ver de cerca</span>
+      <span class="accion-ed">Entrar a la sala</span>
      </div>
 
      <div class="edificio-mapa" id="ed-mapa-cabana" style="left:78%;top:32%" onclick="event.stopPropagation();abrirInterior('cabana')">
       <span class="icono-ed">🏠</span>
       <span class="rotulo-ed">Cabaña Provisiones</span>
-      <span class="accion-ed">Entrar</span>
+      <span class="accion-ed">Entrar a la sala</span>
      </div>
 
      <div class="edificio-mapa" id="ed-mapa-torre" style="left:16%;top:58%" onclick="event.stopPropagation();abrirInterior('torre')">
       <span class="icono-ed">🛡️</span>
       <span class="rotulo-ed">Torre Guardia</span>
-      <span class="accion-ed">Ver tropas</span>
+      <span class="accion-ed">Entrar a la sala</span>
      </div>
 
      <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:58%" onclick="event.stopPropagation();abrirInterior('taller')">
       <span class="icono-ed">✨</span>
       <span class="rotulo-ed">Taller Reliquia</span>
-      <span class="accion-ed">Entrar</span>
+      <span class="accion-ed">Entrar a la sala</span>
      </div>
 
      <div class="objetivo-camino" id="objetivoCamino"></div>
@@ -1181,6 +1239,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button onclick="buscarRecursos()">🔍 BUSCAR RECURSOS</button>
+      <button class="secundario-btn" id="btnBotinAereo" onclick="llamarBotinAereo()">📦 BOTÍN AÉREO</button>
 
       <div class="pad-direcciones">
        <span class="vacio-pad"></span>
@@ -1194,7 +1253,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p>👑 Día 1 · La Corona de la Última Aurora ilumina el reino. Tocá el gran árbol, la torre, la cabaña o el taller para explorar por dentro.</p>
+     <p>👑 Día 1 · La Corona de la Última Aurora ilumina el reino. Tocá el gran árbol, la torre, la cabaña o el taller para entrar a su sala.</p>
     </div>
    </div>
   </section>
@@ -1245,7 +1304,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
    <div class="panel">
     <h2>🏘️ Edificios del Reino</h2>
-    <p>Construí cada edificio para activarlo en el mapa y podés entrar o verlo de cerca cuando quieras.</p>
+    <p>Construí cada edificio para activarlo en el mapa y podés entrar a mirar su sala o recolectar adentro cuando quieras.</p>
     <div class="grid-tarjetas" id="gridEdificios"></div>
    </div>
 
@@ -1279,7 +1338,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <span>Las reliquias de la Corona se guardan por separado en el Castillo.</span>
      </div>
      <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="secundario-btn" onclick="abrirInterior('arbol')">🎄 VER ÁRBOL DE CERCA</button>
+      <button class="secundario-btn" onclick="abrirInterior('arbol')">🎄 ENTRAR AL GRAN ÁRBOL</button>
       <button class="secundario-btn" onclick="irSeccion('reinado')">🏰 VER RELIQUIAS DEL CASTILLO</button>
      </div>
     </div>
@@ -1296,29 +1355,44 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    </div>
   </section>
 
-  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON ESCENA DE BATALLA DE GUARDIANES -->
+  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON ESCENA DE BATALLA DE LOS 3 GUARDIANES -->
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
-    <h2>⚔️ Cierre de Capítulo · Batalla de los Guardianes</h2>
-    <p>Elegí la bestia de cierre del capítulo para enviar a tu Guardián a la batalla y encender su regalo en el Gran Árbol.</p>
+    <h2>⚔️ Cierre de Capítulo · Escuadrón de los 3 Guardianes</h2>
+    <p>Elegí la bestia de cierre y decidí en cada turno <strong>cómo atacar</strong> con los tres Guardianes juntos.</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
     <div class="escena-combate" id="escenaCombate">
      <div class="cinta-batalla">
-      <strong id="cintaCapituloBatalla">👑 ESCENA DE BATALLA · GUARDIÁN EN GUARDIA</strong>
+      <strong id="cintaCapituloBatalla">👑 ESCENA DE BATALLA · 3 GUARDIANES EN GUARDIA</strong>
       <span id="cintaPoderBatalla">Poder: 0 ATK · 0 DEF</span>
      </div>
 
      <div class="arena-luchadores">
       <div class="bando-visual" id="bandoAliado">
-       <div class="silueta-combate">
-        <img id="imgBatallaAliado" src="pj-guardian.gif" alt="Guardián en batalla" onerror="mostrarRespaldo(this)">
-        <span class="fallback-batalla" id="emojiBatallaAliado">🛡️</span>
+       <div class="fila-escuadron">
+        <div class="silueta-guardian-equipo lider" id="equipo-guardian">
+         <img id="imgEquipo-guardian" src="pj-guardian.gif" alt="Guardián del Escudo">
+         <span class="fallback-equipo">🛡️</span>
+         <span class="etiqueta-mini" id="lblEquipo-guardian">Escudo</span>
+        </div>
+        <div class="silueta-guardian-equipo" id="equipo-explorador">
+         <img id="imgEquipo-explorador" src="pj-explorador.gif" alt="Explorador de la Aurora">
+         <span class="fallback-equipo">🧭</span>
+         <span class="etiqueta-mini" id="lblEquipo-explorador">Explorador</span>
+        </div>
+        <div class="silueta-guardian-equipo" id="equipo-arquero">
+         <img id="imgEquipo-arquero" src="pj-arquero.gif" alt="Arquera Invernal">
+         <span class="fallback-equipo">🏹</span>
+         <span class="etiqueta-mini" id="lblEquipo-arquero">Arquera</span>
+        </div>
        </div>
-       <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Guardián del Escudo</strong>
+       <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Escuadrón de los 3 Guardianes</strong>
        <div class="respaldo-tropas-batalla" id="tropasBatallaBadge">⚔️ Tropas: 12</div>
-       <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listo para luchar</div>
+       <div id="escudoTextoAliado" style="font-size:11px;color:#7dd3fc;margin-top:4px">Escudo: 0 / 0</div>
+       <div class="barra-hp"><div class="barra-hp-llena escudo" id="barraEscudoAliado"></div></div>
+       <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listos para luchar</div>
        <div class="barra-hp"><div class="barra-hp-llena aliado" id="barraHpAliado"></div></div>
       </div>
 
@@ -1337,14 +1411,15 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="botones">
-     <button id="btnGolpeBasico" onclick="turnoAtaque('normal')" disabled>⚔️ ATACAR</button>
-     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ HABILIDAD DEL GUARDIÁN</button>
+     <button id="btnGolpeBasico" onclick="turnoAtaque('ofensiva')" disabled>⚔️ OFENSIVA COORDINADA</button>
+     <button class="secundario-btn" id="btnGolpeEscudo" onclick="turnoAtaque('defensiva')" disabled>🛡️ ESCUDO Y REAGRUPE (+25 ESC)</button>
+     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ DESCARGA DE AURORA (1.55x)</button>
     </div>
 
     <!-- CIERRE ÉPICO DE CORONACIÓN SIMBÓLICA + ESCENA FINAL GIF -->
     <div class="cartel-coronacion" id="cartelCoronacion">
      <img src="escena-final.gif" alt="Escena final de celebración en El Reino de la Última Aurora" class="escena-final-img" onerror="this.style.display='none'">
-     <small style="color:var(--oro-luz);letter-spacing:2px;font-weight:bold">👑 PROCLAMACIÓN FINAL DE LA CORONA</small>
+     <small style="color:var(--oro-luz);letter-spacing:2px;font-weight:bold">🏆 ¡VICTORIA CAMPAL! · PROCLAMACIÓN DE LA CORONA</small>
      <h3>¡LA CORONA DE LA AURORA BRILLA EN TODO EL REINO!</h3>
      <p style="color:#f5efe0;font-style:italic">
       Tus Guardianes vencieron al Coloso de la Bestia Invernal, encendieron todas las luces del Gran Árbol y completaron las reliquias del Castillo en honor a tu Corona.
@@ -1362,7 +1437,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      </div>
     </div>
 
-    <div class="log-box" id="logBatalla"><p>Elegí la bestia de cierre del capítulo para entrar a la escena de batalla.</p></div>
+    <div class="log-box" id="logBatalla"><p>Elegí la bestia de cierre del capítulo para entrar a la escena de batalla con los 3 Guardianes.</p></div>
    </div>
   </section>
 
@@ -1377,15 +1452,15 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  </footer>
 </div>
 
-<!-- MODAL INTERIOR CON FONDO ILUSTRADO PARA VER EL GRAN ÁRBOL DE CERCA O ENTRAR A LA TORRE, CABAÑA Y TALLER -->
+<!-- MODAL DE SALA INTERIOR ESTILO CORAZÓN DE MELÓN (VER SALA Y RECOLECTAR PUNTOS) -->
 <div class="modal-interior" id="modalInterior" onclick="if(event.target===this)cerrarInterior()">
  <div class="caja-interior" id="cajaInterior">
   <div class="encabezado-interior">
    <div>
-    <h3 id="interiorTitulo">Edificio</h3>
+    <h3 id="interiorTitulo">Sala</h3>
     <p id="interiorEstado" style="margin:2px 0 0;font-size:12px"></p>
    </div>
-   <button class="secundario-btn" style="padding:7px 12px;font-size:12px" onclick="cerrarInterior()">✕ Salir</button>
+   <button class="secundario-btn" style="padding:7px 12px;font-size:12px" onclick="cerrarInterior()">🚪 Volver al mapa</button>
   </div>
   <div id="contenidoInterior"></div>
  </div>
@@ -1399,6 +1474,7 @@ const estadoInicial={
  madera:25,piedra:20,alimentos:25,cristales:8,
  reinadoNivel:1,xp:0,prosperidad:50,
  pasos:0,decretos:0,victorias:0,
+ botinDia:0,
  nivelBrilloArbol:1,
  mejoraForjaAtk:0,
  pjActivo:"guardian",
@@ -1412,1169 +1488,4 @@ const estadoInicial={
   arbol:false,
   cabana:false,
   torre:false,
-  taller:false
- },
- ejercito:{
-  guardias:6,
-  arqueros:4,
-  exploradores:2
- },
- bestiasVencidas:{
-  oso:false,
-  muneco:false,
-  jefeBestia:false
- },
- recuerdoActual:"r1"
-};
-
-let juego;
-try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraCoronaGuardianes")||"{}")};
- juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
- juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
- juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
- juego.bestiasVencidas={...estadoInicial.bestiasVencidas,...(juego.bestiasVencidas||{})};
-}catch(e){
- juego=JSON.parse(JSON.stringify(estadoInicial));
-}
-
-let edificioAbierto=null;
-
-const capitulosHistoria=[
- {diaMin:1,titulo:"Capítulo I · La Primera Escarcha",texto:"La nieve cubre la plaza de la Corona: reuní recursos, activá edificios y pasá al Día 2 para enfrentar al Oso Gigante."},
- {diaMin:2,titulo:"Capítulo II · Luces en el Bosque",texto:"El Oso Gigante de la Escarcha aguarda al final del capítulo. Derrotalo con tus Guardianes para encender su regalo en el Gran Árbol."},
- {diaMin:3,titulo:"Capítulo III · Sombras con Cascabeles",texto:"El Muñeco de Nieve Terrorífico cierra este capítulo con luces enredadas. Vencelo para reclamar su ofrenda del Gran Árbol."},
- {diaMin:4,titulo:"Capítulo IV · La Última Aurora",texto:"El Coloso de la Bestia Invernal custodia el cierre final de esta historia bajo la aurora navideña."}
-];
-
-const catalogoEdificios=[
- {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol de la Aurora",desc:"Guarda los regalos y cartas de cada capítulo, suma Prosperidad +10%, +20 XP y +1 💎 cada nuevo día.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
- {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres para el reino (+12 🍞, +20 XP y +6 🍞 cada nuevo día).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
- {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Alberga y entrena a las tropas de los Guardianes (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}},
- {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Forja mejoras de ataque y custodia las reliquias del Castillo (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{ganarXP(30);}}
-];
-
-const datosPersonajes={
- guardian:{
-  nombre:"Guardián del Escudo",
-  chibiLabel:"Guardián Escudo",
-  desc:"Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
-  rol:"Defensa y Escudo",
-  imgAdulto:"pj-guardian.gif",
-  imgAdultoM:"pj-guardian-m.gif",
-  imgAdultoF:"pj-guardian-f.gif",
-  imgChibi:"pj-chibi-guardian.gif",
-  imgChibiM:"pj-chibi-guardian-m.gif",
-  imgChibiF:"pj-chibi-guardian-f.gif",
-  emoji:"🛡️",
-  fx:"🛡️",
-  especial:"Muralla de Escarcha"
- },
- explorador:{
-  nombre:"Explorador de la Aurora",
-  chibiLabel:"Explorador",
-  desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
-  rol:"Rutas y Hallazgos",
-  imgAdulto:"pj-explorador.gif",
-  imgAdultoM:"pj-explorador-m.gif",
-  imgAdultoF:"pj-explorador-f.gif",
-  imgChibi:"pj-chibi-explorador.gif",
-  imgChibiM:"pj-chibi-explorador-m.gif",
-  imgChibiF:"pj-chibi-explorador-f.gif",
-  emoji:"🧭",
-  fx:"🔥",
-  especial:"Linterna de la Aurora"
- },
- arquero:{
-  nombre:"Arquera Invernal",
-  chibiLabel:"Arquera Invernal",
-  desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
-  rol:"Precisión y Aurora",
-  imgAdulto:"pj-arquero.gif",
-  imgAdultoM:"pj-arquero-m.gif",
-  imgAdultoF:"pj-arquero-f.gif",
-  imgChibi:"pj-chibi-arquero.gif",
-  imgChibiM:"pj-chibi-arquero-m.gif",
-  imgChibiF:"pj-chibi-arquero-f.gif",
-  emoji:"🏹",
-  fx:"🏹",
-  especial:"Flecha Estelar"
- }
-};
-
-function obtenerPerfilPersonaje(id){
- const base=datosPersonajes[id]||datosPersonajes.guardian;
- const modo=juego.generoCompaneros||"mezcla";
-
- if(id==="arquero"){
-  return{
-   ...base,
-   nombre:"Arquera Invernal",
-   chibiLabel:"Arquera Invernal",
-   desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
-   rol:"Compañera · Precisión y Aurora",
-   imgAdulto:base.imgAdultoF || base.imgAdulto,
-   imgChibi:base.imgChibiF || base.imgChibi,
-   fallbackAdulto:base.imgAdulto,
-   fallbackChibi:base.imgChibi
-  };
- }
-
- if(modo==="femenino"){
-  if(id==="guardian"){
-   return{
-    ...base,
-    nombre:"Guardiana del Escudo",
-    chibiLabel:"Guardiana Escudo",
-    desc:"Custodia de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
-    rol:"Compañera · Defensa y Escudo",
-    imgAdulto:base.imgAdultoF || base.imgAdulto,
-    imgChibi:base.imgChibiF || base.imgChibi,
-    fallbackAdulto:base.imgAdulto,
-    fallbackChibi:base.imgChibi
-   };
-  }
-  if(id==="explorador"){
-   return{
-    ...base,
-    nombre:"Exploradora de la Aurora",
-    chibiLabel:"Exploradora",
-    desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
-    rol:"Compañera · Rutas y Hallazgos",
-    imgAdulto:base.imgAdultoF || base.imgAdulto,
-    imgChibi:base.imgChibiF || base.imgChibi,
-    fallbackAdulto:base.imgAdulto,
-    fallbackChibi:base.imgChibi
-   };
-  }
- }
-
- if(modo==="masculino"){
-  return{
-   ...base,
-   rol:"Compañero · "+base.rol,
-   imgAdulto:base.imgAdultoM || base.imgAdulto,
-   imgChibi:base.imgChibiM || base.imgChibi,
-   fallbackAdulto:base.imgAdulto,
-   fallbackChibi:base.imgChibi
-  };
- }
-
- return{
-  ...base,
-  rol:"Compañero · "+base.rol,
-  imgAdulto:base.imgAdultoM || base.imgAdulto,
-  imgChibi:base.imgChibiM || base.imgChibi,
-  fallbackAdulto:base.imgAdulto,
-  fallbackChibi:base.imgChibi
- };
-}
-
-function asignarSpriteConRespaldo(imgEl,primario,secundario,terciario){
- if(!imgEl)return;
- imgEl.style.display="block";
- const respaldo=imgEl.nextElementSibling;
- if(respaldo)respaldo.style.display="none";
- imgEl.dataset.pasoFallback="0";
- imgEl.onerror=function(){
-  const etapa=Number(this.dataset.pasoFallback||"0");
-  if(etapa===0 && secundario && this.getAttribute("src")!==secundario){
-   this.dataset.pasoFallback="1";
-   this.src=secundario;
-  }else if(etapa<=1 && terciario && this.getAttribute("src")!==terciario){
-   this.dataset.pasoFallback="2";
-   this.src=terciario;
-  }else{
-   mostrarRespaldo(this);
-  }
- };
- imgEl.src=primario;
-}
-
-const rivales=[
- {
-  key:"oso",
-  diaRequerido:2,
-  capituloEtiqueta:"Final del Capítulo II",
-  recuerdoId:"r2",
-  regaloNombre:"Regalo del Gran Árbol · Bosque Nevado",
-  botonTexto:"🐻 CIERRE CAP. II · OSO GIGANTE",
-  claseBtn:"",
-  nombre:"Oso Gigante de la Escarcha",
-  img:"bestia-oso.gif",
-  emoji:"🐻",
-  hp:130,atk:21,xp:25,cristales:2,madera:10
- },
- {
-  key:"muneco",
-  diaRequerido:3,
-  capituloEtiqueta:"Final del Capítulo III",
-  recuerdoId:"r3",
-  regaloNombre:"Regalo del Gran Árbol · Luces y Escarcha",
-  botonTexto:"⛄ CIERRE CAP. III · MUÑECO TERRORÍFICO",
-  claseBtn:"",
-  nombre:"Muñeco de Nieve Terrorífico",
-  img:"bestia-muneco.gif",
-  emoji:"⛄",
-  hp:185,atk:28,xp:35,cristales:3,madera:12
- },
- {
-  key:"jefeBestia",
-  diaRequerido:4,
-  capituloEtiqueta:"Final del Capítulo IV",
-  recuerdoId:"r4",
-  regaloNombre:"Regalo del Gran Árbol · Estrella de Navidad",
-  botonTexto:"👑 CIERRE CAP. IV · COLOSO INVERNAL",
-  claseBtn:"jefe-btn",
-  nombre:"Coloso de la Bestia Invernal",
-  img:"jefe-bestia.gif",
-  emoji:"👑",
-  hp:275,atk:36,xp:55,cristales:5,madera:18
- }
-];
-
-let pelea={
- activa:false,
- ocupada:false,
- rivalKey:null,
- hpAliado:120,
- hpAliadoMax:120,
- hpEnemigo:0,
- hpEnemigoMax:0,
- escudoTurno:false,
- turnosRival:0
-};
-
-const piezas=[
- {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.gif",emoji:"🏰",desc:"Reliquia del castillo: alcanzá Nivel del Reino 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
- {id:"p2",nombre:"2. Sendero Nevado",img:"reliquia-sendero.gif",emoji:"❄️",desc:"Reliquia del castillo: caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
- {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.gif",emoji:"✨",desc:"Reliquia del castillo: construí el Gran Árbol o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
- {id:"p4",nombre:"4. Filo y Escudo",img:"reliquia-filo.gif",emoji:"⚔️",desc:"Reliquia del castillo: vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
- {id:"p5",nombre:"5. Estrella de la Aurora",img:"reliquia-estrella.gif",emoji:"🌟",desc:"Reliquia del castillo: avanzá hasta el Día 4+ o alcanzá Nivel del Reino 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
-];
-
-const recuerdos=[
- {
-  id:"r1",
-  titulo:"🎄 Luz 1 en el Gran Árbol · Carta Inicial",
-  regalo:"Ofrenda del Gran Árbol · Día 1",
-  resumen:"Primera luz encendida en el Gran Árbol desde el inicio",
-  carta:"Feliz Navidad, mi amor. Esta primera luz en el Gran Árbol abre este reino creado para vos y guarda los primeros deseos navideños.",
-  foto:""
- },
- {
-  id:"r2",
-  titulo:"🎁 Luz 2 en el Gran Árbol · Paseo en la Nieve",
-  regalo:"Regalo del Gran Árbol · Capítulo II",
-  resumen:"Se enciende al derrotar al Oso Gigante (Capítulo II)",
-  carta:"Tus Guardianes vencieron al Oso Gigante de la Escarcha y el Gran Árbol suma este regalo con un recuerdo de paseo invernal.",
-  foto:"foto2.jpg"
- },
- {
-  id:"r3",
-  titulo:"🎁 Luz 3 en el Gran Árbol · Brillo de Aurora",
-  regalo:"Regalo del Gran Árbol · Capítulo III",
-  resumen:"Se enciende al derrotar al Muñeco Terrorífico (Capítulo III)",
-  carta:"El Muñeco de Nieve quedó atrás y una nueva luz brilla en el Gran Árbol junto a este regalo del capítulo.",
-  foto:"foto3.jpg"
- },
- {
-  id:"r4",
-  titulo:"🎁 Luz 4 en el Gran Árbol · Estrella de Navidad",
-  regalo:"Regalo del Gran Árbol · Capítulo IV",
-  resumen:"Se enciende al derrotar al Coloso Invernal (Capítulo IV)",
-  carta:"Con el Coloso Invernal vencido, el Gran Árbol resplandece con el regalo mayor de esta aventura navideña.",
-  foto:"foto4.jpg"
- }
-];
-
-let animFrame=null;
-
-function totalEjercito(){
- return (juego.ejercito.guardias||0)+(juego.ejercito.arqueros||0)+(juego.ejercito.exploradores||0);
-}
-
-function mostrarRespaldo(imgEl){
- imgEl.style.display="none";
- const next=imgEl.nextElementSibling;
- if(next)next.style.display="inline-block";
-}
-
-function guardarJuego(){localStorage.setItem("auroraCoronaGuardianes",JSON.stringify(juego))}
-
-function flotar(texto){
- const d=document.createElement("div");
- d.className="flotante";d.textContent=texto;
- document.body.appendChild(d);
- setTimeout(()=>d.remove(),1100);
-}
-
-function logJuego(msg){
- const box=document.getElementById("bitacoraJuego");
- const p=document.createElement("p");p.textContent=msg;
- box.prepend(p);
-}
-
-function logBatalla(msg){
- const box=document.getElementById("logBatalla");
- const p=document.createElement("p");p.textContent=msg;
- box.prepend(p);
-}
-
-function elegirSexoCompaneros(modo){
- juego.generoCompaneros=modo;
- ["mezcla","masculino","femenino"].forEach(m=>{
-  const btn=document.getElementById("sexo-"+m);
-  if(btn)btn.classList.toggle("activo",m===modo);
- });
-
- const nota=document.getElementById("notaSexoCompaneros");
- if(nota){
-  if(modo==="masculino"){
-   nota.textContent="Masculino: usa los sprites y nombres masculinos para Escudo y Explorador, conservando a la Arquera Invernal (mujer).";
-  }else if(modo==="femenino"){
-   nota.textContent="Femenino: usa los sprites y nombres femeninos para Escudo y Exploradora junto a la Arquera Invernal (mujer).";
-  }else{
-   nota.textContent="Mezcla: conserva a la Arquera Invernal (mujer) junto a los otros dos compañeros.";
-  }
- }
-
- ["guardian","explorador","arquero"].forEach(id=>{
-  const perfil=obtenerPerfilPersonaje(id);
-  const t=document.getElementById("titulo-elegir-"+id);
-  const d=document.getElementById("desc-elegir-"+id);
-  const tag=document.getElementById("tag-elegir-"+id);
-  const imgElegir=document.getElementById("img-elegir-"+id);
-  if(t)t.textContent=perfil.nombre;
-  if(d)d.textContent=perfil.desc;
-  if(tag)tag.textContent=perfil.rol;
-  if(imgElegir){
-   asignarSpriteConRespaldo(imgElegir,perfil.imgAdulto,perfil.fallbackAdulto,null);
-  }
- });
-
- guardarJuego();
- if(juego.entradaCompletada)actualizarHUD();
-}
-
-function irPasoSeleccion(){
- document.getElementById("pasoPortadaReino").style.display="none";
- document.getElementById("pasoSeleccionPersonaje").style.display="block";
- elegirSexoCompaneros(juego.generoCompaneros||"mezcla");
- elegirEntrada(juego.pjActivo||"guardian");
-}
-
-function volverPortadaReino(){
- document.getElementById("pasoSeleccionPersonaje").style.display="none";
- document.getElementById("pasoPortadaReino").style.display="block";
-}
-
-function elegirEntrada(pjId){
- juego.pjActivo=pjId;
- ["guardian","explorador","arquero"].forEach(k=>{
-  document.getElementById("card-elegir-"+k).classList.toggle("elegido",k===pjId);
- });
- guardarJuego();
-}
-
-function entrarAlReino(){
- juego.entradaCompletada=true;
- guardarJuego();
- aplicarVista();
-}
-
-function volverEntrada(){
- juego.entradaCompletada=false;
- guardarJuego();
- aplicarVista();
- volverPortadaReino();
- elegirSexoCompaneros(juego.generoCompaneros||"mezcla");
-}
-
-function irSeccion(secId){
- juego.seccionActiva=secId;
- guardarJuego();
- aplicarSecciones();
-}
-
-function aplicarSecciones(){
- ["reino","reinado","recuerdos","combate"].forEach(k=>{
-  document.getElementById("tab-"+k).classList.toggle("activa",k===juego.seccionActiva);
-  document.getElementById("sec-"+k).classList.toggle("visible",k===juego.seccionActiva);
- });
- actualizarPeleaUI();
-}
-
-function aplicarVista(){
- const entrada=document.getElementById("pantallaEntrada");
- const app=document.getElementById("appJuego");
- if(juego.entradaCompletada){
-  entrada.style.display="none";
-  app.style.display="block";
-  aplicarSecciones();
-  actualizarHUD();
- }else{
-  entrada.style.display="flex";
-  app.style.display="none";
-  volverPortadaReino();
- }
-}
-
-function abrirInterior(idEdificio){
- edificioAbierto=idEdificio;
- document.getElementById("modalInterior").classList.add("abierto");
- renderizarInterior();
-}
-
-function cerrarInterior(){
- edificioAbierto=null;
- document.getElementById("modalInterior").classList.remove("abierto");
-}
-
-function reclutarTropa(tipo){
- if(tipo==="guardia"){
-  if(juego.madera<4 || juego.alimentos<4){flotar("⚠️ Faltan 🪵 o 🍞");return;}
-  juego.madera-=4;juego.alimentos-=4;
-  juego.ejercito.guardias+=2;
-  ganarXP(8);
-  logJuego("🛡️ Reclutaste +2 Guardias de Escarcha para apoyar a los Guardianes.");
- }else if(tipo==="arquero"){
-  if(juego.madera<3 || juego.alimentos<5){flotar("⚠️ Faltan 🪵 o 🍞");return;}
-  juego.madera-=3;juego.alimentos-=5;
-  juego.ejercito.arqueros+=2;
-  ganarXP(8);
-  logJuego("🏹 Reclutaste +2 Arqueras de la Aurora para apoyar a los Guardianes.");
- }else if(tipo==="explorador"){
-  if(juego.alimentos<4 || juego.cristales<1){flotar("⚠️ Faltan 🍞 o 💎");return;}
-  juego.alimentos-=4;juego.cristales-=1;
-  juego.ejercito.exploradores+=2;
-  ganarXP(8);
-  logJuego("🧭 Reclutaste +2 Exploradores del Bosque para apoyar a los Guardianes.");
- }
- guardarJuego();
- actualizarHUD();
- renderizarInterior();
-}
-
-function adornarArbolCerca(){
- if(juego.cristales<2 || juego.madera<3){flotar("⚠️ Faltan 💎 o 🪵");return;}
- juego.cristales-=2;juego.madera-=3;
- juego.nivelBrilloArbol++;
- juego.prosperidad=Math.min(100,juego.prosperidad+6);
- ganarXP(15);
- guardarJuego();
- actualizarHUD();
- renderizarInterior();
- flotar("🎄 ¡Gran Árbol iluminado (Nv. "+juego.nivelBrilloArbol+")!");
- logJuego("🎄 Iluminaste el Gran Árbol de la Aurora (+6% Prosperidad).");
-}
-
-function cocinarProvisiones(){
- if(juego.madera<4){flotar("⚠️ Faltan 4 🪵");return;}
- juego.madera-=4;
- juego.alimentos+=10;
- ganarXP(10);
- guardarJuego();
- actualizarHUD();
- renderizarInterior();
- flotar("🍞 +10 Alimentos preparados");
- logJuego("🏠 Se prepararon nuevas provisiones en la cabaña (+10 🍞).");
-}
-
-function forjarEnTaller(){
- if(juego.cristales<2 || juego.piedra<5){flotar("⚠️ Faltan 💎 o 🪨");return;}
- juego.cristales-=2;juego.piedra-=5;
- juego.mejoraForjaAtk+=3;
- ganarXP(15);
- guardarJuego();
- actualizarHUD();
- renderizarInterior();
- flotar("✨ +3 ATK forjado en el Taller");
- logJuego("✨ Forjaste un encanto de aurora para los Guardianes (+3 ATK).");
-}
-
-function renderizarInterior(){
- if(!edificioAbierto)return;
- const titulo=document.getElementById("interiorTitulo");
- const estado=document.getElementById("interiorEstado");
- const cont=document.getElementById("contenidoInterior");
- const construido=!!juego.edificios[edificioAbierto];
-
- const avisoNoConstruido=!construido
-  ? "<div class='cofre-regalo' style='margin-top:0;margin-bottom:12px'><p style='color:var(--oro-luz);margin:0 0 8px'>Este edificio aún no fue activado en el reino. Podés activarlo ahora o explorar su interior:</p><button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ CONSTRUIR Y ACTIVAR AHORA</button></div>"
-  : "";
-
- if(edificioAbierto==="torre"){
-  titulo.textContent="🛡️ Torre de la Guardia · Tropas de Apoyo";
-  estado.textContent=construido?"Torre activa · GIF: interior-torre.gif":"Torre en construcción · GIF: interior-torre.gif";
-  cont.innerHTML=avisoNoConstruido+
-   "<div class='escena-cercana fondo-torre'>"+
-    "<span class='badge-escena'>🛡️ SALA DE GUARDIA · TROPAS DEL REINO</span>"+
-    "<div class='grilla-tropas'>"+
-     "<div class='caja-dato'><span>Guardias de Escarcha</span><strong>🛡️ "+juego.ejercito.guardias+"</strong></div>"+
-     "<div class='caja-dato'><span>Arqueras de la Aurora</span><strong>🏹 "+juego.ejercito.arqueros+"</strong></div>"+
-     "<div class='caja-dato'><span>Exploradores del Bosque</span><strong>🧭 "+juego.ejercito.exploradores+"</strong></div>"+
-     "<div class='caja-dato'><span>Total Tropas</span><strong>⚔️ "+totalEjercito()+"</strong></div>"+
-    "</div>"+
-   "</div>"+
-   "<div class='botones'>"+
-    "<button onclick=\"reclutarTropa('guardia')\">+2 Guardias (4 🪵 · 4 🍞)</button>"+
-    "<button onclick=\"reclutarTropa('arquero')\">+2 Arqueras (3 🪵 · 5 🍞)</button>"+
-    "<button onclick=\"reclutarTropa('explorador')\">+2 Exploradores (4 🍞 · 1 💎)</button>"+
-   "</div>";
- }else if(edificioAbierto==="arbol"){
-  let lucesEncendidas=1;
-  if(juego.bestiasVencidas.oso)lucesEncendidas++;
-  if(juego.bestiasVencidas.muneco)lucesEncendidas++;
-  if(juego.bestiasVencidas.jefeBestia)lucesEncendidas++;
-  titulo.textContent="🎄 Gran Árbol de la Aurora · Regalos y Luces";
-  estado.textContent="Brillo Nv. "+juego.nivelBrilloArbol+" · "+lucesEncendidas+"/4 regalos encendidos · GIF: arbol-cerca.gif";
-  cont.innerHTML=avisoNoConstruido+
-   "<div class='escena-cercana fondo-arbol'>"+
-    "<span class='badge-escena'>🎄 GRAN ÁRBOL · "+lucesEncendidas+"/4 REGALOS ENCENDIDOS</span>"+
-    "<div class='grilla-tropas'>"+
-     "<div class='caja-dato'><span>Prosperidad del Reino</span><strong>✨ "+juego.prosperidad+"%</strong></div>"+
-     "<div class='caja-dato'><span>Regalos del Árbol</span><strong>🎁 "+lucesEncendidas+" / 4</strong></div>"+
-    "</div>"+
-   "</div>"+
-   "<div class='botones'>"+
-    "<button onclick=\"adornarArbolCerca()\">✨ COLGAR NUEVAS LUCES (2 💎 · 3 🪵)</button>"+
-    "<button class='secundario-btn' onclick=\"cerrarInterior();irSeccion('recuerdos')\">🎁 ABRIR CARTAS Y REGALOS</button>"+
-   "</div>";
- }else if(edificioAbierto==="cabana"){
-  titulo.textContent="🏠 Cabaña de Provisiones · Interior";
-  estado.textContent="Despensa invernal · GIF: interior-cabana.gif";
-  cont.innerHTML=avisoNoConstruido+
-   "<div class='escena-cercana fondo-cabana'>"+
-    "<span class='badge-escena'>🍞 DESPENSA Y HOGAR DE INVIERNO</span>"+
-    "<div class='grilla-tropas'>"+
-     "<div class='caja-dato'><span>Alimentos en Despensa</span><strong>🍞 "+juego.alimentos+"</strong></div>"+
-     "<div class='caja-dato'><span>Bono por Amanecer</span><strong>+"+(construido?11:5)+" 🍞 / día</strong></div>"+
-    "</div>"+
-   "</div>"+
-   "<button onclick=\"cocinarProvisiones()\">🍞 PREPARAR CESTA DE VÍVERES (4 🪵)</button>";
- }else if(edificioAbierto==="taller"){
-  titulo.textContent="✨ Taller de la Reliquia · Interior";
-  estado.textContent="Yunque encantado · GIF: interior-taller.gif";
-  cont.innerHTML=avisoNoConstruido+
-   "<div class='escena-cercana fondo-taller'>"+
-    "<span class='badge-escena'>⚒️ FORJA DE RELIQUIAS DEL CASTILLO</span>"+
-    "<div class='grilla-tropas'>"+
-     "<div class='caja-dato'><span>Cristales Disponibles</span><strong>💎 "+juego.cristales+"</strong></div>"+
-     "<div class='caja-dato'><span>Ataque por Forja</span><strong>⚔️ +"+juego.mejoraForjaAtk+" ATK</strong></div>"+
-    "</div>"+
-   "</div>"+
-   "<div class='botones'>"+
-    "<button onclick=\"forjarEnTaller()\">✨ FORJAR ENCANTO DE AURORA (2 💎 · 5 🪨)</button>"+
-    "<button class='secundario-btn' onclick=\"cerrarInterior();irSeccion('reinado')\">🏰 VER RELIQUIAS DEL CASTILLO</button>"+
-   "</div>";
- }
-}
-
-function obtenerCapituloActual(){
- let cap=capitulosHistoria[0];
- capitulosHistoria.forEach(c=>{
-  if(juego.dia>=c.diaMin)cap=c;
- });
- return cap;
-}
-
-function avanzarDia(){
- juego.dia++;
- const ganMadera=5;
- const ganPiedra=4;
- const ganAlim=5+(juego.edificios.cabana?6:0);
- const ganCristal=juego.edificios.arbol?1:0;
-
- juego.madera+=ganMadera;
- juego.piedra+=ganPiedra;
- juego.alimentos+=ganAlim;
- juego.cristales+=ganCristal;
- ganarXP(15);
-
- const cap=obtenerCapituloActual();
- guardarJuego();
- actualizarHUD();
-
- const extra=ganCristal?" +"+ganCristal+" 💎":"";
- flotar("🌅 Día "+juego.dia+" · +"+ganMadera+" 🪵 +"+ganPiedra+" 🪨 +"+ganAlim+" 🍞"+extra);
- logJuego("🌅 Amanece el Día "+juego.dia+" bajo la Corona: +"+ganMadera+" 🪵, +"+ganPiedra+" 🪨, +"+ganAlim+" 🍞"+extra+" · "+cap.titulo+".");
-}
-
-function seleccionarPersonaje(id){
- juego.pjActivo=id;
- ["guardian","explorador","arquero"].forEach(k=>{
-  document.getElementById("sel-"+k).classList.toggle("activo",k===id);
-  document.getElementById("pj-"+k).classList.toggle("seleccionado",k===id);
- });
- guardarJuego();
- actualizarHUD();
-}
-
-function buscarRecursos(){
- const bMadera=2+Math.floor(Math.random()*4);
- const bPiedra=1+Math.floor(Math.random()*3);
- const bAlim=2+Math.floor(Math.random()*3);
- const bCristal=Math.random()<0.55?1:0;
-
- juego.madera+=bMadera;
- juego.piedra+=bPiedra;
- juego.alimentos+=bAlim;
- juego.cristales+=bCristal;
- ganarXP(6);
-
- guardarJuego();
- actualizarHUD();
- const txt="+"+bMadera+" 🪵 +"+bPiedra+" 🪨 +"+bAlim+" 🍞"+(bCristal?" +"+bCristal+" 💎":"");
- flotar("🔍 Hallazgo: "+txt);
- logJuego("🔍 Tus Guardianes exploraron los alrededores y reunieron: "+txt+".");
-}
-
-function construirEdificio(id){
- const ed=catalogoEdificios.find(item=>item.id===id);
- if(!ed || juego.edificios[id])return;
-
- for(const [rec,cant] of Object.entries(ed.costo)){
-  if((juego[rec]||0)<cant){
-   flotar("⚠️ Faltan recursos");
-   logJuego("⚠️ No tenés suficientes recursos para construir "+ed.nombre+".");
-   return;
-  }
- }
-
- for(const [rec,cant] of Object.entries(ed.costo)){
-  juego[rec]-=cant;
- }
- juego.edificios[id]=true;
- ed.accion();
-
- guardarJuego();
- actualizarHUD();
-
- const mapaEl=document.getElementById(ed.mapaId);
- if(mapaEl){
-  mapaEl.classList.remove("recien-activado");
-  void mapaEl.offsetWidth;
-  mapaEl.classList.add("recien-activado");
- }
- flotar("🏗️ ¡"+ed.nombre+" activado!");
- logJuego("🏗️ ¡"+ed.nombre+" construido y activado en el reino!");
-}
-
-function actualizarEdificios(){
- const grid=document.getElementById("gridEdificios");
- grid.innerHTML="";
-
- catalogoEdificios.forEach(ed=>{
-  const activo=!!juego.edificios[ed.id];
-  const mapaEl=document.getElementById(ed.mapaId);
-  if(mapaEl){
-   mapaEl.classList.toggle("activo",activo);
-   const acc=mapaEl.querySelector(".accion-ed");
-   if(acc){
-    if(ed.id==="arbol")acc.textContent=activo?"Ver de cerca":"Activar y ver";
-    if(ed.id==="torre")acc.textContent="Tropas: "+totalEjercito();
-    if(ed.id==="cabana")acc.textContent=activo?"Entrar":"Activar y entrar";
-    if(ed.id==="taller")acc.textContent=activo?"Entrar":"Activar y entrar";
-   }
-  }
-
-  const card=document.createElement("article");
-  card.className="tarjeta"+(activo?" completa":"");
-  card.innerHTML=
-   "<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div>"+
-   "<div style='display:grid;gap:6px;margin-top:8px'>"+
-    "<button onclick=\"construirEdificio('"+ed.id+"')\" "+(activo?"disabled":"")+">"+(activo?"✅ ACTIVADO EN EL REINO":"CONSTRUIR Y ACTIVAR")+"</button>"+
-    "<button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\">🚪 VER POR DENTRO</button>"+
-   "</div>";
-  grid.appendChild(card);
- });
-}
-
-function moverPersonajeHacia(destX,destY){
- if(animFrame)cancelAnimationFrame(animFrame);
- const pjId=juego.pjActivo;
- const datos=obtenerPerfilPersonaje(pjId);
- const el=document.getElementById("pj-"+pjId);
- const pos=juego.personajes[pjId];
- el.classList.add("caminando");
-
- const onda=document.getElementById("objetivoCamino");
- onda.style.left=destX+"%";
- onda.style.top=destY+"%";
- onda.classList.remove("activo");
- void onda.offsetWidth;
- onda.classList.add("activo");
-
- const startX=pos.x,startY=pos.y;
- const dist=Math.hypot(destX-startX,destY-startY);
- const pasosSumar=Math.max(1,Math.round(dist/8));
- const duracion=Math.min(900,Math.max(240,dist*14));
- const t0=performance.now();
-
- function frame(now){
-  const t=Math.min(1,(now-t0)/duracion);
-  const ease=1-Math.pow(1-t,2);
-  pos.x=startX+(destX-startX)*ease;
-  pos.y=startY+(destY-startY)*ease;
-  el.style.left=pos.x+"%";
-  el.style.top=pos.y+"%";
-  if(t<1){
-   animFrame=requestAnimationFrame(frame);
-  }else{
-   el.classList.remove("caminando");
-   juego.pasos+=pasosSumar;
-   let hallazgo="";
-   if(pjId==="explorador"){juego.madera+=3;juego.alimentos+=2;hallazgo=" (+3 🪵 +2 🍞)";}
-   if(pjId==="guardian"){juego.piedra+=3;juego.prosperidad=Math.min(100,juego.prosperidad+1);hallazgo=" (+3 🪨 +1% Prosperidad)";}
-   if(pjId==="arquero"){juego.cristales+=1;ganarXP(5);hallazgo=" (+1 💎 +5 XP)";}
-   guardarJuego();
-   actualizarHUD();
-   logJuego("🛡️ "+datos.nombre+" recorrió la plaza"+hallazgo+".");
-   flotar("✨ +"+pasosSumar+" pasos"+hallazgo);
-  }
- }
- animFrame=requestAnimationFrame(frame);
-}
-
-function moverPorClic(ev){
- const rect=document.getElementById("mundoJuego").getBoundingClientRect();
- const xPct=Math.max(8,Math.min(92,((ev.clientX-rect.left)/rect.width)*100));
- const yPct=Math.max(24,Math.min(88,((ev.clientY-rect.top)/rect.height)*100));
- moverPersonajeHacia(xPct,yPct);
-}
-
-function moverPaso(dxPct,dyPct){
- const p=juego.personajes[juego.pjActivo];
- moverPersonajeHacia(Math.max(8,Math.min(92,p.x+dxPct)),Math.max(24,Math.min(88,p.y+dyPct)));
-}
-
-document.addEventListener("keydown",e=>{
- if(edificioAbierto){
-  if(e.key==="Escape")cerrarInterior();
-  return;
- }
- if(!juego.entradaCompletada || juego.seccionActiva!=="reino")return;
- if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")moverPaso(0,-5);
- if(e.key==="ArrowDown"||e.key==="s"||e.key==="S")moverPaso(0,5);
- if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")moverPaso(-5,0);
- if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")moverPaso(5,0);
-});
-
-function ganarXP(cant){
- juego.xp+=cant;
- let req=100+(juego.reinadoNivel-1)*50;
- while(juego.xp>=req){
-  juego.xp-=req;
-  juego.reinadoNivel++;
-  req=100+(juego.reinadoNivel-1)*50;
-  flotar("👑 ¡Reino Nivel "+juego.reinadoNivel+"!");
-  logJuego("👑 ¡El dominio de la Corona subió a Nivel "+juego.reinadoNivel+"!");
- }
-}
-
-function promulgarDecreto(tipo){
- juego.decretos++;
- if(tipo==="fiesta"){
-  juego.prosperidad=Math.min(100,juego.prosperidad+12);
-  juego.alimentos+=10;juego.cristales+=2;
-  ganarXP(25);
-  flotar("✨ Decreto de Luces");
-  logJuego("✨ Decreto de la Corona 'Noche de Luces': +12% Prosperidad, +10 🍞, +2 💎.");
- }else if(tipo==="guardia"){
-  juego.prosperidad=Math.min(100,juego.prosperidad+6);
-  juego.madera+=12;
-  ganarXP(25);
-  flotar("🛡️ Decreto del Escudo");
-  logJuego("🛡️ Decreto de la Corona 'Ronda del Escudo': +12 🪵 y defensa reforzada.");
- }else if(tipo==="expedicion"){
-  juego.prosperidad=Math.min(100,juego.prosperidad+8);
-  juego.piedra+=12;
-  ganarXP(30);
-  flotar("🧭 Decreto de Rutas Nevadas");
-  logJuego("🧭 Decreto de la Corona 'Rutas Nevadas': +12 🪨 y ataque reforzado.");
- }
- guardarJuego();
- actualizarHUD();
-}
-
-function calcularPoder(){
- const tropas=totalEjercito();
- let atk=24+juego.decretos*4+juego.reinadoNivel*3+(juego.edificios.taller?7:0)+(juego.mejoraForjaAtk||0)+Math.floor(tropas*0.6);
- let def=16+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.torre?6:0)+Math.floor(tropas*0.8);
- piezas.forEach(p=>{
-  if(p.ok()){
-   if(p.id==="p1")def+=2;
-   if(p.id==="p2")atk+=3;
-   if(p.id==="p4"){atk+=5;def+=4;}
-   if(p.id==="p5"){atk+=6;def+=6;}
-  }
- });
- return{atk,def};
-}
-
-function renderizarBotonesBestias(){
- const cont=document.getElementById("botonesBestiasCapitulo");
- cont.innerHTML="";
- rivales.forEach(r=>{
-  const disponible=juego.dia>=r.diaRequerido;
-  const vencida=!!juego.bestiasVencidas[r.key];
-  const btn=document.createElement("button");
-  if(r.claseBtn)btn.className=r.claseBtn;
-  btn.disabled=!disponible || pelea.ocupada;
-  if(!disponible){
-   btn.textContent="🔒 DÍA "+r.diaRequerido+" · "+r.nombre;
-  }else if(vencida){
-   btn.textContent="✅ "+r.botonTexto+" (GANADA)";
-  }else{
-   btn.textContent=r.botonTexto;
-  }
-  btn.onclick=()=>iniciarPelea(r.key);
-  cont.appendChild(btn);
- });
-}
-
-function actualizarCoronacionFinal(){
- const cartel=document.getElementById("cartelCoronacion");
- if(!cartel)return;
- const completado=!!juego.bestiasVencidas.jefeBestia;
- cartel.classList.toggle("visible",completado);
- if(!completado)return;
-
- const datos=obtenerPerfilPersonaje(juego.pjActivo);
- let luces=1;
- if(juego.bestiasVencidas.oso)luces++;
- if(juego.bestiasVencidas.muneco)luces++;
- if(juego.bestiasVencidas.jefeBestia)luces++;
- const reliquiasOk=piezas.filter(p=>p.ok()).length;
-
- document.getElementById("coronacionSoberano").textContent=datos.nombre;
- document.getElementById("coronacionArbol").textContent=luces+" / 4 Luces";
- document.getElementById("coronacionReliquias").textContent=reliquiasOk+" / "+piezas.length+" Piezas";
-}
-
-function iniciarPelea(rivalKey){
- const r=rivales.find(item=>item.key===rivalKey);
- if(!r || juego.dia<r.diaRequerido)return;
- const poder=calcularPoder();
- const hpMax=110+poder.def*2;
- const pj=obtenerPerfilPersonaje(juego.pjActivo);
- pelea={
-  activa:true,
-  ocupada:false,
-  rivalKey,
-  hpAliado:hpMax,
-  hpAliadoMax:hpMax,
-  hpEnemigo:r.hp,
-  hpEnemigoMax:r.hp,
-  escudoTurno:false,
-  turnosRival:0
- };
- document.getElementById("logBatalla").innerHTML="";
- logBatalla("⚔️ "+r.capituloEtiqueta+" (Tropas: "+totalEjercito()+"): ¡"+pj.nombre+" defiende la Corona contra "+r.nombre+"!");
- actualizarPeleaUI();
- renderizarBotonesBestias();
-}
-
-function animarProyectil(simbolo,direccion){
- const fx=document.getElementById("proyectilFx");
- fx.textContent=simbolo;
- fx.classList.remove("disparo-aliado","disparo-enemigo");
- void fx.offsetWidth;
- fx.classList.add(direccion==="aliado"?"disparo-aliado":"disparo-enemigo");
-}
-
-function animarElemento(idEl,claseAnim){
- const el=document.getElementById(idEl);
- if(!el)return;
- el.classList.remove(claseAnim);
- void el.offsetWidth;
- el.classList.add(claseAnim);
-}
-
-function turnoAtaque(modo){
- if(!pelea.activa || pelea.ocupada)return;
- pelea.ocupada=true;
- actualizarPeleaUI();
- renderizarBotonesBestias();
-
- const pj=obtenerPerfilPersonaje(juego.pjActivo);
- const r=rivales.find(item=>item.key===pelea.rivalKey);
- const poder=calcularPoder();
-
- const mult=modo==="especial"?1.45:1;
- const dano=Math.max(12,Math.round(poder.atk*mult)-6);
- if(modo==="especial" && juego.pjActivo==="guardian"){
-  pelea.escudoTurno=true;
- }
-
- animarElemento("bandoAliado","embestida-aliado");
- animarProyectil(modo==="especial"?"✨":pj.fx,"aliado");
-
- setTimeout(()=>{
-  pelea.hpEnemigo=Math.max(0,pelea.hpEnemigo-dano);
-  animarElemento("bandoEnemigo","golpeado");
-  flotar((modo==="especial"?"✨ ":"⚔️ ")+"-"+dano+" HP");
-  logBatalla((modo==="especial"?"✨ "+pj.especial+"! ":"⚔️ "+pj.nombre+" ataca y ")+"causa "+dano+" de daño.");
-  actualizarPeleaUI();
-
-  if(pelea.hpEnemigo<=0){
-   pelea.activa=false;
-   pelea.ocupada=false;
-   juego.victorias++;
-   juego.bestiasVencidas[r.key]=true;
-   juego.recuerdoActual=r.recuerdoId;
-   juego.cristales+=r.cristales;
-   juego.madera+=r.madera;
-   ganarXP(r.xp);
-   guardarJuego();
-   actualizarHUD();
-   if(r.key==="jefeBestia"){
-    logJuego("👑 ¡PROCLAMACIÓN FINAL! Los Guardianes vencieron al Coloso Invernal y completaron la gesta de la Corona.");
-    logBatalla("👑 ¡PROCLAMACIÓN FINAL! El Coloso Invernal cayó y todas las luces del Gran Árbol brillan en honor a la Corona.");
-    flotar("👑 ¡REINO COMPLETADO!");
-   }else{
-    logBatalla("🏆 ¡Derrotaste a "+r.nombre+"! Ganaste +"+r.xp+" XP y encendiste: "+r.regaloNombre+" en el Gran Árbol.");
-    flotar("🎄 ¡Regalo del Gran Árbol encendido!");
-   }
-   actualizarPeleaUI();
-   renderizarBotonesBestias();
-   return;
-  }
-
-  setTimeout(()=>{
-   pelea.turnosRival=(pelea.turnosRival||0)+1;
-   const cargaInvernal=(pelea.turnosRival%3===0);
-   const baseRival=cargaInvernal?Math.round(r.atk*1.35):r.atk;
-   let danoRival=Math.max(9,baseRival-Math.floor(poder.def*0.28));
-   if(pelea.escudoTurno){
-    danoRival=Math.max(4,Math.floor(danoRival*0.45));
-    pelea.escudoTurno=false;
-   }
-   animarElemento("bandoEnemigo","embestida-enemigo");
-   animarProyectil(cargaInvernal?"🌨️":"❄️","enemigo");
-
-   setTimeout(()=>{
-    pelea.hpAliado=Math.max(0,pelea.hpAliado-danoRival);
-    animarElemento("bandoAliado","golpeado");
-    logBatalla((cargaInvernal?"🌨️ ¡Golpe de Escarcha cargado! ":"💢 ")+r.nombre+" ataca e inflige "+danoRival+" de daño.");
-    actualizarPeleaUI();
-
-    if(pelea.hpAliado<=0){
-     pelea.activa=false;
-     logBatalla("❄️ Tu Guardián retrocedió para reagruparse. ¡Reclutá tropas en la Torre, forjá en el Taller o avanzá de día!");
-    }
-    pelea.ocupada=false;
-    actualizarPeleaUI();
-    renderizarBotonesBestias();
-   },260);
-  },360);
- },260);
-}
-
-function actualizarPeleaUI(){
- const pj=obtenerPerfilPersonaje(juego.pjActivo);
- const poder=calcularPoder();
- const imgAliado=document.getElementById("imgBatallaAliado");
- const emojiAliado=document.getElementById("emojiBatallaAliado");
- asignarSpriteConRespaldo(imgAliado,pj.imgAdulto,pj.fallbackAdulto,null);
- emojiAliado.textContent=pj.emoji;
- document.getElementById("nombreBatallaAliado").textContent=pj.nombre;
- document.getElementById("tropasBatallaBadge").textContent="⚔️ Tropas: "+totalEjercito();
- document.getElementById("cintaPoderBatalla").textContent="Poder: "+poder.atk+" ATK · "+poder.def+" DEF";
-
- const escena=document.getElementById("escenaCombate");
- if(escena)escena.classList.toggle("en-batalla",!!pelea.activa);
-
- const r=pelea.rivalKey?rivales.find(item=>item.key===pelea.rivalKey):null;
- const imgEnemigo=document.getElementById("imgBatallaEnemigo");
- const emojiEnemigo=document.getElementById("emojiBatallaEnemigo");
- const cintaCap=document.getElementById("cintaCapituloBatalla");
-
- if(r){
-  imgEnemigo.style.display="block";
-  emojiEnemigo.style.display="none";
-  imgEnemigo.src=r.img;
-  imgEnemigo.onerror=function(){mostrarRespaldo(this)};
-  emojiEnemigo.textContent=r.emoji;
-  document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
-  if(cintaCap)cintaCap.textContent="⚔️ "+r.capituloEtiqueta.toUpperCase()+" · "+pj.nombre.toUpperCase()+" VS "+r.nombre.toUpperCase();
- }else{
-  imgEnemigo.style.display="none";
-  emojiEnemigo.style.display="inline-block";
-  emojiEnemigo.textContent="🐻";
-  document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
-  if(cintaCap)cintaCap.textContent="👑 ESCENA DE BATALLA · "+pj.nombre.toUpperCase()+" EN GUARDIA";
- }
-
- const hpA=pelea.rivalKey?pelea.hpAliado:100;
- const hpAMax=pelea.rivalKey?pelea.hpAliadoMax:100;
- const hpE=pelea.rivalKey?pelea.hpEnemigo:0;
- const hpEMax=pelea.rivalKey?pelea.hpEnemigoMax:1;
-
- document.getElementById("hpTextoAliado").textContent=pelea.rivalKey?(hpA+" / "+hpAMax+" HP"):"Listo para luchar";
- document.getElementById("hpTextoEnemigo").textContent=pelea.rivalKey?(hpE+" / "+hpEMax+" HP"):"0 / 0 HP";
-
- document.getElementById("barraHpAliado").style.width=Math.max(0,Math.min(100,(hpA/hpAMax)*100))+"%";
- document.getElementById("barraHpEnemigo").style.width=Math.max(0,Math.min(100,(hpE/hpEMax)*100))+"%";
-
- const habilitado=pelea.activa && !pelea.ocupada;
- document.getElementById("btnGolpeBasico").disabled=!habilitado;
- document.getElementById("btnGolpeEspecial").disabled=!habilitado;
- actualizarCoronacionFinal();
-}
-
-function recuerdoDesbloqueado(id){
- if(id==="r1")return true;
- if(id==="r2")return !!juego.bestiasVencidas.oso;
- if(id==="r3")return !!juego.bestiasVencidas.muneco;
- if(id==="r4")return !!juego.bestiasVencidas.jefeBestia;
- return false;
-}
-
-function abrirRecuerdo(id){
- if(!recuerdoDesbloqueado(id))return;
- juego.recuerdoActual=id;
- guardarJuego();
- actualizarRecuerdos();
-}
-
-function actualizarRecuerdos(){
- const grid=document.getElementById("gridRecuerdos");
- grid.innerHTML="";
- let ganados=0;
- recuerdos.forEach(r=>{
-  const ok=recuerdoDesbloqueado(r.id);
-  if(ok)ganados++;
-  const card=document.createElement("article");
-  card.className="tarjeta"+(ok?" completa":"");
-  card.innerHTML="<div><h3>"+r.titulo+"</h3><p>"+r.resumen+"</p></div>"+
-   "<button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"ABRIR REGALO DEL ÁRBOL":"LUZ APAGADA")+"</button>";
-  grid.appendChild(card);
- });
- document.getElementById("hudRegalos").textContent=ganados+"/"+recuerdos.length;
- const estadoArbol=document.getElementById("estadoLucesGranArbol");
- if(estadoArbol){
-  estadoArbol.textContent="✨ Luces encendidas en el Gran Árbol: "+ganados+" / "+recuerdos.length;
- }
-
- const actual=recuerdos.find(r=>r.id===juego.recuerdoActual && recuerdoDesbloqueado(r.id))||recuerdos[0];
- document.getElementById("recuerdoTitulo").textContent=actual.titulo;
- document.getElementById("recuerdoRegaloEtiqueta").textContent="🎄 "+actual.regalo;
- document.getElementById("recuerdoCarta").textContent="“"+actual.carta+"”";
- const img=document.getElementById("recuerdoImg");
- const nota=document.getElementById("recuerdoFotoNota");
- if(actual.foto){
-  img.style.display="block";
-  img.src=actual.foto;
-  nota.textContent="Foto del regalo del Gran Árbol: "+actual.foto+" (subila a tu repo en GitHub para mostrarla).";
-  img.onerror=function(){
-   this.style.display="none";
-   nota.textContent="Aún no subiste '"+actual.foto+"' a GitHub. Cuando la agregues, aparecerá aquí.";
-  };
- }else{
-  img.style.display="none";
-  nota.textContent="Carta navideña encendida en el Gran Árbol.";
- }
-}
-
-function actualizarPiezas(){
- const grid=document.getElementById("gridPiezas");
- grid.innerHTML="";
- let encastradas=0;
- piezas.forEach(p=>{
-  const ok=p.ok();
-  if(ok)encastradas++;
-  const card=document.createElement("article");
-  card.className="tarjeta"+(ok?" completa":"");
-  card.innerHTML=
-   "<div>"+
-    "<div class='ilustracion-pieza'>"+
-     "<img src='"+p.img+"' alt='"+p.nombre+"' onerror=\"mostrarRespaldo(this)\">"+
-     "<span class='respaldo-pieza'>"+p.emoji+"</span>"+
-    "</div>"+
-    "<h3>"+p.nombre+"</h3>"+
-    "<p>"+p.desc+"</p>"+
-    "<p style='color:var(--oro)'>"+p.bonus+"</p>"+
-   "</div>"+
-   "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"🏰 En el castillo ("+p.img+")":"⚙️ Pendiente ("+p.img+")")+"</div>";
-  grid.appendChild(card);
- });
-
- const estadoRel=document.getElementById("estadoReliquiaCompleta");
- const imgCorona=document.getElementById("imgReliquiaCompleta");
- if(estadoRel){
-  estadoRel.textContent="Reliquias encastradas en el castillo: "+encastradas+" / "+piezas.length+(encastradas===piezas.length?" · ¡Corona completa en el castillo!":" · GIF: reliquia-completa.gif");
- }
- if(imgCorona){
-  imgCorona.style.opacity=encastradas===piezas.length?"1":"0.45";
- }
-}
-
-function actualizarHUD(){
- const datos=obtenerPerfilPersonaje(juego.pjActivo);
- document.getElementById("hudGuardian").textContent=datos.nombre;
- document.getElementById("hudDia").textContent="Día "+juego.dia;
- document.getElementById("hudEjercito").textContent=totalEjercito();
- document.getElementById("hudReinado").textContent="Nv. "+juego.reinadoNivel;
- document.getElementById("hudProsperidad").textContent=juego.prosperidad+"%";
- document.getElementById("hudMadera").textContent=juego.madera;
- document.getElementById("hudPiedra").textContent=juego.piedra;
- document.getElementById("hudAlimentos").textContent=juego.alimentos;
- document.getElementById("hudCristales").textContent=juego.cristales;
- document.getElementById("pasosDados").textContent=juego.pasos;
-
- const cap=obtenerCapituloActual();
- document.getElementById("tituloHistoria").textContent=cap.titulo;
- document.getElementById("textoHistoria").textContent=cap.texto;
-
- const req=100+(juego.reinadoNivel-1)*50;
- document.getElementById("barraReinado").style.width=Math.min(100,(juego.xp/req)*100)+"%";
- document.getElementById("textoNivelReinado").textContent="Nivel del Reino "+juego.reinadoNivel+" · XP: "+juego.xp+" / "+req;
-
- document.getElementById("estadoMovimiento").innerHTML=
-  "Guardián activo: <strong>"+datos.nombre+"</strong> · Pasos dados: <span id='pasosDados'>"+juego.pasos+"</span>";
-
- ["guardian","explorador","arquero"].forEach(k=>{
-  const perfilK=obtenerPerfilPersonaje(k);
-  const btn=document.getElementById("sel-"+k);
-  const el=document.getElementById("pj-"+k);
-  const lbl=document.getElementById("label-chibi-"+k);
-  const imgChibi=document.getElementById("img-chibi-"+k);
-  if(btn){
-   btn.textContent=datosPersonajes[k].emoji+" "+perfilK.nombre;
-   btn.classList.toggle("activo",k===juego.pjActivo);
-  }
-  if(lbl)lbl.textContent=perfilK.chibiLabel;
-  if(imgChibi){
-   asignarSpriteConRespaldo(imgChibi,perfilK.imgChibi,perfilK.fallbackChibi,perfilK.imgAdulto);
-  }
-  if(el){
-   el.style.left=juego.personajes[k].x+"%";
-   el.style.top=juego.personajes[k].y+"%";
-   el.classList.toggle("seleccionado",k===juego.pjActivo);
-  }
- });
-
- actualizarEdificios();
- actualizarPiezas();
- actualizarRecuerdos();
- actualizarPeleaUI();
- renderizarBotonesBestias();
- if(edificioAbierto)renderizarInterior();
-}
-
-function reiniciarJuego(){
- localStorage.removeItem("auroraCoronaGuardianes");
- juego=JSON.parse(JSON.stringify(estadoInicial));
- pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,turnosRival:0};
- cerrarInterior();
- aplicarVista();
- flotar("🔄 Reino reiniciado");
-}
-
-aplicarVista();
-</script>
-
-</body>
-</html>
+  taller:
