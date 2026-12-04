@@ -187,9 +187,9 @@ body{
 
 .retrato-pj{
  width:100%;
- height:196px;
+ height:224px;
  border-radius:10px;
- background:radial-gradient(circle at 50% 35%,#294970 0%,#0b1524 85%);
+ background:radial-gradient(circle at 50% 30%,#294970 0%,#0b1524 85%);
  border:1px solid var(--borde-suave);
  display:flex;
  align-items:center;
@@ -200,9 +200,10 @@ body{
 }
 
 .retrato-pj img{
- max-height:100%;
- max-width:100%;
+ width:100%;
+ height:100%;
  object-fit:contain;
+ object-position:top center;
  filter:drop-shadow(0 6px 10px #00000099);
 }
 
@@ -753,10 +754,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:8px;font-size:13px}
 .vacio-pad{visibility:hidden}
 
-/* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES */
+/* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES EN TAMAÑO NORMAL */
 .escena-combate{
  position:relative;
- min-height:360px;
+ min-height:370px;
  border-radius:14px;
  border:1px solid var(--oro);
  overflow:hidden;
@@ -797,7 +798,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  z-index:2;
  display:grid;
- grid-template-columns:1.25fr auto 1fr;
+ grid-template-columns:1.35fr auto 1fr;
  align-items:center;
  gap:12px;
  margin-top:10px;
@@ -842,17 +843,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .silueta-guardian-equipo{
- width:90px;
- height:112px;
+ width:102px;
+ height:132px;
  border-radius:12px;
  background:#071222cc;
  border:1px solid var(--borde-suave);
  display:flex;
  flex-direction:column;
  align-items:center;
- justify-content:center;
+ justify-content:space-between;
  overflow:hidden;
- padding:4px;
+ padding:5px 4px 4px;
  box-shadow:0 6px 16px #00000099;
 }
 
@@ -861,8 +862,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  box-shadow:0 0 14px #fff0bd66;
 }
 
-.silueta-guardian-equipo img{max-width:100%;max-height:78px;object-fit:contain}
-.silueta-guardian-equipo .fallback-equipo{font-size:30px;display:none}
+.silueta-guardian-equipo img{
+ width:100%;
+ height:102px;
+ object-fit:contain;
+ object-position:top center;
+}
+.silueta-guardian-equipo .fallback-equipo{font-size:32px;display:none}
 .silueta-guardian-equipo span.etiqueta-mini{
  font-size:9.5px;
  color:var(--oro-luz);
@@ -871,8 +877,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .silueta-combate{
- width:136px;
- height:160px;
+ width:144px;
+ height:172px;
  margin:0 auto 6px;
  border-radius:14px;
  background:#071222cc;
@@ -884,7 +890,12 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  box-shadow:0 8px 20px #00000099;
 }
 
-.silueta-combate img{max-width:100%;max-height:100%;object-fit:contain}
+.silueta-combate img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:top center;
+}
 .silueta-combate .fallback-batalla{font-size:52px;display:none}
 
 .respaldo-tropas-batalla{
@@ -921,7 +932,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .barra-hp{
  width:100%;
- max-width:250px;
+ max-width:260px;
  margin:5px auto 0;
  height:12px;
  background:#060c16;
@@ -1073,12 +1084,15 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
   line-height:1;
  }
  .silueta-guardian-equipo{
-  width:78px;
-  height:98px;
+  width:86px;
+  height:112px;
+ }
+ .silueta-guardian-equipo img{
+  height:84px;
  }
  .silueta-combate{
-  width:124px;
-  height:146px;
+  width:132px;
+  height:156px;
  }
  .sala-interior{
   min-height:310px;
@@ -1110,7 +1124,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <small>PASO 2 · GUARDIANES DE LA CORONA</small>
   <h1>ELEGÍ A TU GUARDIÁN</h1>
   <p class="subtitulo-entrada">
-   Tu Corona guía el destino del reino como símbolo soberano. Elegí el sexo de tus compañeros y seleccioná al Guardián que liderará en la plaza (chibi) y en las batallas de cierre junto a los otros Guardianes.
+   Tu Corona guía el destino del reino como símbolo soberano. Elegí el sexo de tus compañeros y seleccioná al Guardián en tamaño normal que liderará en las batallas de cierre junto a los otros Guardianes (mientras sus versiones chibi recorren la plaza).
   </p>
 
   <div class="selector-sexo-companeros">
@@ -1203,7 +1217,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <!-- SECCIÓN 1: REINO, HISTORIA DIARIA, EDIFICIOS CLICABLES Y MAPA CHIBI -->
   <section class="seccion-juego visible" id="sec-reino">
    <div class="panel">
-    <h2>🛡️ Plaza del Reino · Historia y Movimiento de Guardianes</h2>
+    <h2>🛡️ Plaza del Reino · Historia y Chibis de los Guardianes</h2>
 
     <div class="banner-historia">
      <div>
@@ -1403,11 +1417,11 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    </div>
   </section>
 
-  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON ESCENA DE BATALLA DE LOS 3 GUARDIANES -->
+  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON ESCENA DE BATALLA DE LOS 3 GUARDIANES EN TAMAÑO NORMAL -->
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
     <h2>⚔️ Cierre de Capítulo · Escuadrón de los 3 Guardianes</h2>
-    <p>Elegí la bestia de cierre y decidí en cada turno <strong>cómo atacar</strong> con los tres Guardianes juntos.</p>
+    <p>Elegí la bestia de cierre y decidí en cada turno <strong>cómo atacar</strong> con los tres Guardianes en tamaño normal juntos.</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
@@ -1678,7 +1692,7 @@ const catalogoEdificios=[
  {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol de la Aurora",desc:"Guarda los regalos y cartas de cada capítulo, suma Prosperidad +10%, +20 XP y +1 💎 cada nuevo día.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
  {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres para el reino (+12 🍞, +20 XP y +6 🍞 cada nuevo día).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
  {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Alberga y entrena a las tropas de los Guardianes (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}},
- {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Forja mejoras de ataque y custodia las reliquias del Castillo (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{ganarXP(30);}}
+ {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Forja mejoras de ataque y custodia las reliquias del Castillo (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{juego.ejercito.arqueros+=2;ganarXP(30);}}
 ];
 
 const datosPersonajes={
@@ -2489,7 +2503,7 @@ function iniciarPelea(rivalKey){
   turnosRival:0
  };
  document.getElementById("logBatalla").innerHTML="";
- logBatalla("⚔️ "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · Tropas: "+totalEjercito()+"): ¡Los 3 Guardianes liderados por "+pj.nombre+" enfrentan a "+r.nombre+"!");
+ logBatalla("⚔️ "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · Tropas: "+totalEjercito()+"): ¡Los 3 Guardianes en tamaño normal liderados por "+pj.nombre+" enfrentan a "+r.nombre+"!");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
