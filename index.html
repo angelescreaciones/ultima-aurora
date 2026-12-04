@@ -619,7 +619,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  white-space:nowrap;
 }
 
-.punto-sala:hover{
+.punto-sala:hover:not(:disabled){
  transform:translate(-50%,-50%) scale(1.08);
  background:#132846f2;
  border-color:#fff;
@@ -629,6 +629,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border-color:#69d9a499;
  background:#091d24d9;
  color:var(--pino);
+}
+
+.punto-sala.recargando{
+ border-color:#38bdf8aa;
+ background:#07192cd9;
+ color:#7dd3fc;
+ cursor:wait;
 }
 
 .aviso-sala{
@@ -1140,6 +1147,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="hud-item"><span>🪨 PIEDRA</span><strong id="hudPiedra">20</strong></div>
   <div class="hud-item"><span>🍞 ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
   <div class="hud-item"><span>💎 CRISTALES</span><strong id="hudCristales">8</strong></div>
+  <div class="hud-item"><span>⏳ CICLO 💎</span><strong id="hudCicloCristal">Listo</strong></div>
   <div class="hud-item"><span>🎄 ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
  </section>
 
@@ -1467,6 +1475,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 </div>
 
 <script>
+const COOLDOWN_CRISTAL_MS=25000;
+
 const estadoInicial={
  entradaCompletada:false,
  seccionActiva:"reino",
@@ -1479,6 +1489,7 @@ const estadoInicial={
  mejoraForjaAtk:0,
  pjActivo:"guardian",
  generoCompaneros:"mezcla",
+ cooldownsSala:{},
  personajes:{
   guardian:{x:34,y:68},
   explorador:{x:50,y:74},
@@ -1510,6 +1521,7 @@ try{
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
  juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
  juego.bestiasVencidas={...estadoInicial.bestiasVencidas,...(juego.bestiasVencidas||{})};
+ juego.cooldownsSala={...(juego.cooldownsSala||{})};
 }catch(e){
  juego=JSON.parse(JSON.stringify(estadoInicial));
 }
@@ -1527,10 +1539,11 @@ const configuracionSalas={
    {
     id:"arbol-cristal",
     x:32,y:58,
-    texto:"💎 Recolectar Cristal",
+    texto:"💎 Recolectar Cristal (+15 XP)",
     recolectable:true,
-    recompensa:()=>{juego.cristales+=2;ganarXP(8);},
-    aviso:"💎 Recogiste +2 Cristales de Aurora entre las ramas del Gran Árbol."
+    cooldownMs:COOLDOWN_CRISTAL_MS,
+    recompensa:()=>{juego.cristales+=2;ganarXP(15);},
+    aviso:"💎 Recogiste +2 Cristales de Aurora y +15 XP (puntos de verdad). Se regeneran en 25s."
    },
    {
     id:"arbol-mirar",
@@ -1550,10 +1563,10 @@ const configuracionSalas={
    {
     id:"cabana-alimento",
     x:34,y:66,
-    texto:"🍞 Recolectar Víveres",
+    texto:"🍞 Recolectar Víveres (+10 XP)",
     recolectable:true,
-    recompensa:()=>{juego.alimentos+=6;ganarXP(8);},
-    aviso:"🍞 Recolectaste +6 Alimentos de la despensa de la cabaña."
+    recompensa:()=>{juego.alimentos+=6;ganarXP(10);},
+    aviso:"🍞 Recolectaste +6 Alimentos y +10 XP (puntos de verdad) de la despensa."
    },
    {
     id:"cabana-mirar",
@@ -1573,10 +1586,10 @@ const configuracionSalas={
    {
     id:"torre-piedra",
     x:30,y:62,
-    texto:"🪨 Recolectar Piedra",
+    texto:"🪨 Recolectar Piedra (+10 XP)",
     recolectable:true,
-    recompensa:()=>{juego.piedra+=5;ganarXP(8);},
-    aviso:"🪨 Recogiste +5 Piedra de los bloques de muralla de la torre."
+    recompensa:()=>{juego.piedra+=5;ganarXP(10);},
+    aviso:"🪨 Recogiste +5 Piedra y +10 XP (puntos de verdad) de la muralla."
    },
    {
     id:"torre-mirar",
@@ -1596,10 +1609,11 @@ const configuracionSalas={
    {
     id:"taller-madera",
     x:33,y:64,
-    texto:"🪵 Recolectar Madera y Cristal",
+    texto:"🪵💎 Recolectar Madera y Cristal (+15 XP)",
     recolectable:true,
-    recompensa:()=>{juego.madera+=4;juego.cristales+=1;ganarXP(8);},
-    aviso:"🪵💎 Recogiste +4 Madera y +1 Cristal del banco del taller."
+    cooldownMs:COOLDOWN_CRISTAL_MS,
+    recompensa:()=>{juego.madera+=4;juego.cristales+=1;ganarXP(15);},
+    aviso:"🪵💎 Recogiste +4 Madera, +1 Cristal y +15 XP (puntos de verdad). Cristal en 25s."
    },
    {
     id:"taller-mirar",
@@ -1891,6 +1905,29 @@ function logBatalla(msg){
  box.prepend(p);
 }
 
+function segundosRestantesPunto(idPunto){
+ const fin=Number((juego.cooldownsSala && juego.cooldownsSala[idPunto])||0);
+ if(!fin)return 0;
+ const rest=Math.ceil((fin-Date.now())/1000);
+ return rest>0?rest:0;
+}
+
+function actualizarIndicadorCicloCristal(){
+ const el=document.getElementById("hudCicloCristal");
+ if(!el)return;
+ const s1=segundosRestantesPunto("arbol-cristal");
+ const s2=segundosRestantesPunto("taller-madera");
+ const activos=[s1,s2].filter(s=>s>0);
+ if(activos.length===0){
+  el.textContent="Listo";
+  el.style.color="var(--pino)";
+ }else{
+  const minSeg=Math.min(...activos);
+  el.textContent=minSeg+"s";
+  el.style.color="#7dd3fc";
+ }
+}
+
 function elegirSexoCompaneros(modo){
  juego.generoCompaneros=modo;
  ["mezcla","masculino","femenino"].forEach(m=>{
@@ -1992,7 +2029,6 @@ function aplicarVista(){
 
 function abrirInterior(idEdificio){
  edificioAbierto=idEdificio;
- recolectadosSala={};
  const cfg=configuracionSalas[idEdificio];
  mensajeSalaActual=cfg ? "Tocá un punto dentro de la sala para mirar o recolectar." : "";
  document.getElementById("modalInterior").classList.add("abierto");
@@ -2011,6 +2047,24 @@ function interactuarPuntoSala(idEdificio,idPunto){
  if(!punto)return;
 
  if(punto.recolectable){
+  if(punto.cooldownMs){
+   const rest=segundosRestantesPunto(idPunto);
+   if(rest>0){
+    mensajeSalaActual="⏳ Los cristales se están regenerando ("+rest+"s restantes).";
+    renderizarInterior();
+    return;
+   }
+   juego.cooldownsSala[idPunto]=Date.now()+punto.cooldownMs;
+   punto.recompensa();
+   guardarJuego();
+   actualizarHUD();
+   flotar("💎 +XP y cristales");
+   logJuego(punto.aviso);
+   mensajeSalaActual=punto.aviso;
+   renderizarInterior();
+   return;
+  }
+
   if(recolectadosSala[idPunto]){
    mensajeSalaActual="Ya recolectaste este punto en esta visita.";
    renderizarInterior();
@@ -2020,7 +2074,7 @@ function interactuarPuntoSala(idEdificio,idPunto){
   punto.recompensa();
   guardarJuego();
   actualizarHUD();
-  flotar("✨ Recolectado en sala");
+  flotar("✨ +10 XP de verdad");
   logJuego(punto.aviso);
  }
  mensajeSalaActual=punto.aviso;
@@ -2041,9 +2095,25 @@ function renderizarInterior(){
  estado.textContent=(construido?"Edificio activado en el reino":"Sala explorada libremente")+" · "+cfg.archivo;
 
  const puntosHtml=cfg.puntos.map(p=>{
-  const yaTomado=p.recolectable && !!recolectadosSala[p.id];
-  const etiqueta=yaTomado?p.texto+" (Listo)":p.texto;
-  return "<button type='button' class='punto-sala"+(yaTomado?" recolectado":"")+"' style='left:"+p.x+"%;top:"+p.y+"%' onclick=\"interactuarPuntoSala('"+edificioAbierto+"','"+p.id+"')\">"+etiqueta+"</button>";
+  let claseExtra="";
+  let etiqueta=p.texto;
+  let deshabilitado=false;
+
+  if(p.recolectable){
+   if(p.cooldownMs){
+    const rest=segundosRestantesPunto(p.id);
+    if(rest>0){
+     claseExtra=" recargando";
+     etiqueta="⏳ Cristal en "+rest+"s";
+     deshabilitado=true;
+    }
+   }else if(recolectadosSala[p.id]){
+    claseExtra=" recolectado";
+    etiqueta=p.texto+" (Listo)";
+   }
+  }
+
+  return "<button type='button' class='punto-sala"+claseExtra+"' style='left:"+p.x+"%;top:"+p.y+"%' "+(deshabilitado?"disabled":"")+" onclick=\"interactuarPuntoSala('"+edificioAbierto+"','"+p.id+"')\">"+etiqueta+"</button>";
  }).join("");
 
  cont.innerHTML=
@@ -2067,6 +2137,7 @@ function obtenerCapituloActual(){
 function avanzarDia(){
  juego.dia++;
  juego.botinDia=0;
+ recolectadosSala={};
  const ganMadera=5;
  const ganPiedra=4;
  const ganAlim=5+(juego.edificios.cabana?6:0);
@@ -2664,6 +2735,7 @@ function actualizarHUD(){
  document.getElementById("hudAlimentos").textContent=juego.alimentos;
  document.getElementById("hudCristales").textContent=juego.cristales;
  document.getElementById("pasosDados").textContent=juego.pasos;
+ actualizarIndicadorCicloCristal();
 
  const btnBotin=document.getElementById("btnBotinAereo");
  if(btnBotin){
@@ -2712,9 +2784,18 @@ function actualizarHUD(){
  if(edificioAbierto)renderizarInterior();
 }
 
+setInterval(()=>{
+ if(!juego || !juego.entradaCompletada)return;
+ actualizarIndicadorCicloCristal();
+ if(edificioAbierto){
+  renderizarInterior();
+ }
+},1000);
+
 function reiniciarJuego(){
  localStorage.removeItem("auroraCoronaGuardianes");
  juego=JSON.parse(JSON.stringify(estadoInicial));
+ recolectadosSala={};
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:50,escudoAliadoMax:50,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,turnosRival:0};
  cerrarInterior();
  aplicarVista();
