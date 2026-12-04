@@ -12,6 +12,7 @@
  --panel:#0d1a2e;
  --tarjeta:#152742;
  --borde:#3c597e;
+ --borde-suave:#e6c27855;
  --oro:#e6c278;
  --oro-luz:#fff0bd;
  --pino:#69d9a4;
@@ -53,7 +54,7 @@ body{
  width:100%;
  max-width:960px;
  background:linear-gradient(180deg,#0e1d34e8 0%,#07101ef2 100%);
- border:2px solid var(--oro);
+ border:1px solid var(--oro);
  border-radius:18px;
  padding:28px 22px;
  box-shadow:0 20px 50px #000000b8,0 0 30px #e6c27829;
@@ -106,7 +107,7 @@ body{
  padding:12px 14px;
  border-radius:14px;
  background:#091526d9;
- border:1px solid #48688f88;
+ border:1px solid var(--borde-suave);
 }
 
 .selector-sexo-companeros .titulo-sexo{
@@ -144,7 +145,7 @@ body{
 }
 
 .btn-sexo.activo{
- border:2px solid var(--oro-luz);
+ border:1px solid var(--oro-luz);
  background:linear-gradient(135deg,#e6c278 0%,#ba8b43 65%,#92692c 100%);
  color:#060c16;
  box-shadow:0 3px 14px #e6c27844;
@@ -159,7 +160,7 @@ body{
 
 .grid-eleccion{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
  gap:14px;
  margin:16px 0 22px;
  text-align:left;
@@ -167,7 +168,7 @@ body{
 
 .carta-pj{
  background:linear-gradient(180deg,#162945,#0d192c);
- border:1px solid #48688f;
+ border:1px solid var(--borde-suave);
  border-radius:14px;
  padding:14px;
  cursor:pointer;
@@ -179,17 +180,17 @@ body{
 
 .carta-pj:hover{transform:translateY(-3px);border-color:var(--oro)}
 .carta-pj.elegido{
- border:2px solid var(--oro-luz);
+ border:1.5px solid var(--oro-luz);
  background:linear-gradient(180deg,#213d63,#12223a);
  box-shadow:0 0 20px #e6c27844;
 }
 
 .retrato-pj{
  width:100%;
- height:185px;
+ height:196px;
  border-radius:10px;
  background:radial-gradient(circle at 50% 35%,#294970 0%,#0b1524 85%);
- border:1px solid #48688f66;
+ border:1px solid var(--borde-suave);
  display:flex;
  align-items:center;
  justify-content:center;
@@ -242,20 +243,21 @@ body{
 
 header{
  text-align:center;
- padding:20px 14px 16px;
+ padding:16px 14px 14px;
  background:linear-gradient(180deg,#050a12 0%,#0e1d33 100%);
- border-bottom:2px solid var(--oro);
+ border-bottom:1px solid var(--oro);
 }
 
 header h1{
- margin:6px 0 4px;
+ margin:4px 0 3px;
  font-size:clamp(22px,4.2vw,34px);
  color:var(--oro-luz);
  letter-spacing:1.2px;
 }
 
-header p{margin:0;color:var(--muted);font-style:italic;font-size:14px}
+header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
 
+/* HUD COMPACTO Y LIMPIO */
 .hud-top{
  position:sticky;
  top:0;
@@ -263,39 +265,39 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:14px}
  display:flex;
  flex-wrap:wrap;
  justify-content:center;
- gap:8px;
- padding:9px 12px;
+ gap:6px;
+ padding:6px 10px;
  background:#060d18eb;
  backdrop-filter:blur(8px);
- border-bottom:1px solid #3c597e88;
+ border-bottom:1px solid var(--borde-suave);
 }
 
 .hud-item{
  background:linear-gradient(180deg,#182c48,#0e1b2e);
- border:1px solid #48688f;
- border-radius:8px;
- padding:6px 11px;
- min-width:86px;
+ border:1px solid #48688f77;
+ border-radius:7px;
+ padding:5px 8px;
+ min-width:72px;
  text-align:center;
 }
 
-.hud-item span{display:block;font-size:10px;color:var(--oro);letter-spacing:1px}
-.hud-item strong{font-size:15px;color:#fff}
+.hud-item span{display:block;font-size:9px;color:var(--oro);letter-spacing:.7px}
+.hud-item strong{font-size:13px;color:#fff}
 
 /* NAVEGACIÓN POR SECCIONES CLICABLES */
 .nav-secciones{
  max-width:1120px;
- margin:14px auto 0;
+ margin:12px auto 0;
  padding:0 14px;
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:8px;
+ grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+ gap:10px;
 }
 
 .btn-seccion{
- padding:11px 12px;
+ padding:10px 12px;
  border-radius:10px;
- border:1px solid #59799e;
+ border:1px solid var(--borde-suave);
  background:#0e1c30;
  color:var(--muted);
  font-family:Georgia,serif;
@@ -313,7 +315,7 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:14px}
  box-shadow:0 4px 16px #e6c27844;
 }
 
-main{max-width:1120px;margin:auto;padding:12px 14px 24px}
+main{max-width:1120px;margin:auto;padding:10px 14px 24px}
 
 .seccion-juego{display:none}
 .seccion-juego.visible{display:block;animation:fadeSeccion .3s ease}
@@ -325,7 +327,7 @@ main{max-width:1120px;margin:auto;padding:12px 14px 24px}
 
 .panel{
  background:linear-gradient(180deg,#12233c 0%,#0b1526 100%);
- border:1px solid var(--borde);
+ border:1px solid var(--borde-suave);
  border-radius:14px;
  padding:18px;
  margin-top:14px;
@@ -344,7 +346,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .banner-historia{
  background:linear-gradient(90deg,#152a47,#0d1b30);
- border:1px solid #e6c27866;
+ border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:12px 14px;
  margin-top:12px;
@@ -361,7 +363,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .vinculo-espacios{
  margin-top:12px;
  background:linear-gradient(90deg,#142b46,#0c1a2e);
- border:1px solid #e6c27877;
+ border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:12px 14px;
  display:flex;
@@ -379,7 +381,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  display:none;
  margin-top:14px;
  background:linear-gradient(135deg,#243b5c 0%,#122238 55%,#0b1526 100%);
- border:2px solid var(--oro-luz);
+ border:1.5px solid var(--oro-luz);
  border-radius:14px;
  padding:18px;
  box-shadow:0 0 28px #e6c27844;
@@ -393,7 +395,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .escena-final-img{
  width:100%;
- max-height:280px;
+ max-height:300px;
  object-fit:cover;
  border-radius:12px;
  border:1px solid var(--oro);
@@ -411,7 +413,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .resumen-coronacion{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:8px;
+ gap:10px;
  margin:12px 0;
 }
 
@@ -425,19 +427,21 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .btn-pj{
  flex:1;
- min-width:150px;
+ min-width:155px;
  padding:10px 12px;
  border-radius:8px;
- border:1px solid #59799e;
+ border:1px solid var(--borde-suave);
  background:#102036;
  color:var(--texto);
  font-family:Georgia,serif;
  font-weight:bold;
  cursor:pointer;
+ transition:transform .18s,border-color .18s,background .18s;
 }
 
+.btn-pj:hover{border-color:var(--oro);transform:translateY(-1px)}
 .btn-pj.activo{
- border:2px solid var(--oro-luz);
+ border:1.5px solid var(--oro-luz);
  background:linear-gradient(135deg,#254266,#162a45);
  color:var(--oro-luz);
 }
@@ -445,16 +449,16 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .mundo-juego{
  position:relative;
  width:100%;
- height:430px;
+ height:clamp(380px,56vh,520px);
  border-radius:14px;
- border:2px solid var(--oro);
+ border:1px solid var(--oro);
  overflow:hidden;
  cursor:crosshair;
  background:
   linear-gradient(180deg,#07132455 0%,#0b1b3066 65%,#07101d99 100%),
   url("entrada-reino.gif") center/cover no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
- box-shadow:inset 0 0 40px #040912aa,0 12px 26px #02050c99;
+ box-shadow:inset 0 0 42px #040912aa,0 12px 26px #02050c99;
  user-select:none;
  touch-action:none;
 }
@@ -483,29 +487,30 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  transform:translate(-50%,-50%);
  text-align:center;
  cursor:pointer;
- padding:7px 10px;
- border-radius:12px;
- border:1px dashed #8fa8c888;
- background:#071120b8;
- opacity:.65;
- filter:grayscale(55%);
+ padding:8px 12px;
+ border-radius:13px;
+ border:1px dashed #e6c27877;
+ background:#071120c9;
+ opacity:.72;
+ filter:grayscale(45%);
  transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
 }
 
 .edificio-mapa:hover{
  transform:translate(-50%,-50%) scale(1.12);
  border-color:var(--oro-luz);
+ opacity:1;
 }
 
-.edificio-mapa .icono-ed{font-size:24px;display:block}
-.edificio-mapa .rotulo-ed{font-size:10px;color:#e6eef8;white-space:nowrap;font-weight:bold}
-.edificio-mapa .accion-ed{display:block;font-size:9px;color:var(--oro-luz);margin-top:2px}
+.edificio-mapa .icono-ed{font-size:26px;display:block}
+.edificio-mapa .rotulo-ed{font-size:10.5px;color:#f2f6fb;white-space:nowrap;font-weight:bold;margin-top:2px}
+.edificio-mapa .accion-ed{display:block;font-size:9.5px;color:var(--oro-luz);margin-top:2px}
 
 .edificio-mapa.activo{
  opacity:1;
  filter:none;
  border:1px solid var(--oro-luz);
- background:#0c1e36e6;
+ background:#0c1e36eb;
  box-shadow:0 0 18px #e6c27855;
  transform:translate(-50%,-50%) scale(1.06);
 }
@@ -541,11 +546,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .caja-interior{
  width:100%;
- max-width:820px;
+ max-width:840px;
  max-height:92vh;
  overflow-y:auto;
  border-radius:16px;
- border:2px solid var(--oro);
+ border:1px solid var(--oro);
  padding:20px;
  box-shadow:0 24px 60px #000000cc;
  background:linear-gradient(180deg,#122238 0%,#08101c 100%);
@@ -556,7 +561,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:flex-start;
  gap:12px;
- border-bottom:1px solid #e6c27844;
+ border-bottom:1px solid var(--borde-suave);
  padding-bottom:10px;
  margin-bottom:12px;
 }
@@ -565,7 +570,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .sala-interior{
  position:relative;
- min-height:300px;
+ min-height:360px;
  border-radius:14px;
  border:1px solid var(--oro);
  background-position:center;
@@ -609,7 +614,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  background:#071222e6;
  color:var(--oro-luz);
  border-radius:20px;
- padding:7px 12px;
+ padding:7px 13px;
  font-family:Georgia,serif;
  font-size:12px;
  font-weight:bold;
@@ -640,7 +645,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .aviso-sala{
  background:#071222e6;
- border:1px solid #e6c27866;
+ border:1px solid var(--borde-suave);
  border-radius:10px;
  padding:10px 14px;
  font-size:13px;
@@ -654,7 +659,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .caja-dato{
  background:#071222d9;
- border:1px solid #e6c27866;
+ border:1px solid var(--borde-suave);
  border-radius:10px;
  padding:9px;
  text-align:center;
@@ -675,30 +680,42 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
 }
 
-/* SPRITES CHIBI DE LOS GUARDIANES EN LA ALDEA */
+/* SPRITES CHIBI DE LOS GUARDIANES EN LA ALDEA (INTEGRADOS CON HALO SUAVE) */
 .personaje-movil{
  position:absolute;z-index:6;transform:translate(-50%,-50%);
  text-align:center;pointer-events:none;
 }
 
 .personaje-movil.seleccionado .marco-sprite{
- border-color:var(--oro-luz);
- box-shadow:0 0 16px #fff0bd99;
- transform:scale(1.1);
+ filter:drop-shadow(0 0 14px #fff0bdcc);
+ transform:scale(1.12);
 }
 
 .marco-sprite{
- width:64px;height:78px;border-radius:14px;
- background:#091526bf;border:1px solid #e6c27877;
+ width:76px;height:92px;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;transition:transform .2s,border-color .2s;
+ overflow:visible;transition:transform .2s,filter .2s;
+ position:relative;
+}
+
+.marco-sprite::after{
+ content:"";
+ position:absolute;
+ bottom:2px;
+ width:44px;
+ height:10px;
+ border-radius:50%;
+ background:radial-gradient(circle,#e6c27888 0%,#04091288 70%,transparent 100%);
+ pointer-events:none;
 }
 
 .marco-sprite img{
  max-width:100%;max-height:100%;object-fit:contain;
+ filter:drop-shadow(0 6px 10px #000000cc);
+ position:relative;z-index:1;
 }
 
-.marco-sprite .emoji-fallback{font-size:34px;display:none}
+.marco-sprite .emoji-fallback{font-size:38px;display:none;position:relative;z-index:1}
 
 .personaje-movil.caminando .marco-sprite{
  animation:pasoCaminar .28s ease-in-out infinite alternate;
@@ -710,8 +727,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .nombre-pj{
- display:inline-block;margin-top:3px;padding:2px 7px;border-radius:8px;
- background:#071120e6;border:1px solid #e6c27877;
+ display:inline-block;margin-top:2px;padding:2px 8px;border-radius:9px;
+ background:#071120d9;border:1px solid var(--borde-suave);
  font-size:10px;color:#fff;white-space:nowrap;
 }
 
@@ -739,9 +756,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 /* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES */
 .escena-combate{
  position:relative;
- min-height:320px;
+ min-height:360px;
  border-radius:14px;
- border:2px solid var(--oro);
+ border:1px solid var(--oro);
  overflow:hidden;
  margin-top:12px;
  padding:14px 16px 18px;
@@ -769,7 +786,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  align-items:center;
  gap:8px;
  background:#060e1ad9;
- border:1px solid #e6c27888;
+ border:1px solid var(--borde-suave);
  border-radius:10px;
  padding:7px 12px;
  font-size:12px;
@@ -825,11 +842,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .silueta-guardian-equipo{
- width:78px;
- height:98px;
+ width:90px;
+ height:112px;
  border-radius:12px;
  background:#071222cc;
- border:1px solid #e6c27888;
+ border:1px solid var(--borde-suave);
  display:flex;
  flex-direction:column;
  align-items:center;
@@ -840,26 +857,26 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .silueta-guardian-equipo.lider{
- border:2px solid var(--oro-luz);
+ border:1.5px solid var(--oro-luz);
  box-shadow:0 0 14px #fff0bd66;
 }
 
-.silueta-guardian-equipo img{max-width:100%;max-height:66px;object-fit:contain}
-.silueta-guardian-equipo .fallback-equipo{font-size:28px;display:none}
+.silueta-guardian-equipo img{max-width:100%;max-height:78px;object-fit:contain}
+.silueta-guardian-equipo .fallback-equipo{font-size:30px;display:none}
 .silueta-guardian-equipo span.etiqueta-mini{
- font-size:9px;
+ font-size:9.5px;
  color:var(--oro-luz);
  margin-top:2px;
  white-space:nowrap;
 }
 
 .silueta-combate{
- width:116px;
- height:138px;
+ width:136px;
+ height:160px;
  margin:0 auto 6px;
  border-radius:14px;
  background:#071222cc;
- border:1px solid #e6c27899;
+ border:1px solid var(--borde-suave);
  display:flex;
  align-items:center;
  justify-content:center;
@@ -868,7 +885,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .silueta-combate img{max-width:100%;max-height:100%;object-fit:contain}
-.silueta-combate .fallback-batalla{font-size:48px;display:none}
+.silueta-combate .fallback-batalla{font-size:52px;display:none}
 
 .respaldo-tropas-batalla{
  margin-top:4px;
@@ -882,7 +899,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .proyectil-fx{
- font-size:32px;
+ font-size:34px;
  min-width:62px;
  text-align:center;
  z-index:4;
@@ -904,7 +921,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .barra-hp{
  width:100%;
- max-width:240px;
+ max-width:250px;
  margin:5px auto 0;
  height:12px;
  background:#060c16;
@@ -923,7 +940,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .barra-hp-llena.aliado{background:linear-gradient(90deg,#2fa374,#69d9a4)}
 .barra-hp-llena.enemigo{background:linear-gradient(90deg,#c94a4a,#ff9b9b)}
 
-.botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-top:12px}
 
 button{
  border:1px solid var(--oro-luz);
@@ -936,11 +953,11 @@ button.jefe-btn{background:linear-gradient(135deg,#d64b4b,#7c1d1d);border-color:
 button.secundario-btn{background:linear-gradient(135deg,#1d3654,#102034);border-color:#7ea1c4;color:#e8f0f8}
 button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not-allowed;transform:none;filter:none}
 
-.grid-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.grid-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
 
 .tarjeta{
  background:linear-gradient(180deg,#172c48,#0e1b2f);
- border:1px solid var(--borde);border-radius:10px;padding:14px;
+ border:1px solid var(--borde-suave);border-radius:12px;padding:15px;
  display:flex;flex-direction:column;justify-content:space-between;
 }
 .tarjeta.activa,.tarjeta.completa{border-color:var(--oro)}
@@ -951,10 +968,10 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 
 .ilustracion-pieza{
  width:100%;
- height:112px;
+ height:116px;
  border-radius:8px;
  background:radial-gradient(circle at 50% 40%,#243f63 0%,#091322 90%);
- border:1px solid #48688f66;
+ border:1px solid var(--borde-suave);
  display:flex;
  align-items:center;
  justify-content:center;
@@ -977,7 +994,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 .corona-reliquia-box{
  margin-top:14px;
  background:#081220;
- border:1px solid var(--oro);
+ border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:14px;
  display:flex;
@@ -988,11 +1005,11 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 }
 
 .marco-corona-completa{
- width:148px;
- height:128px;
+ width:152px;
+ height:132px;
  border-radius:10px;
  background:radial-gradient(circle at 50% 45%,#284870 0%,#08111e 90%);
- border:1px solid #e6c27888;
+ border:1px solid var(--borde-suave);
  display:flex;
  align-items:center;
  justify-content:center;
@@ -1021,16 +1038,16 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 
 .log-box{
  background:#060c16;border:1px solid #3b587d;border-radius:8px;
- padding:10px 12px;margin-top:10px;max-height:150px;overflow-y:auto;font-size:13px;
+ padding:10px 12px;margin-top:10px;max-height:155px;overflow-y:auto;font-size:13px;
 }
 .log-box p{margin:4px 0;font-size:13px;color:var(--texto)}
 
 .cofre-regalo{
- margin-top:14px;background:#081220;border:1px solid var(--oro);
- border-radius:10px;padding:14px;
+ margin-top:14px;background:#081220;border:1px solid var(--borde-suave);
+ border-radius:12px;padding:16px;
 }
 .cofre-regalo img{
- max-width:100%;max-height:240px;border-radius:8px;margin-top:10px;border:2px solid var(--oro);display:none;
+ max-width:100%;max-height:340px;object-fit:contain;border-radius:10px;margin-top:10px;border:1px solid var(--oro);display:none;
 }
 
 .flotante{
@@ -1043,6 +1060,29 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  0%{opacity:0;transform:translate(-50%,8px)}
  20%{opacity:1;transform:translate(-50%,-8px)}
  100%{opacity:0;transform:translate(-50%,-48px)}
+}
+
+@media (max-width:680px){
+ .arena-luchadores{
+  grid-template-columns:1fr;
+  gap:14px;
+ }
+ .proyectil-fx{
+  min-width:auto;
+  font-size:26px;
+  line-height:1;
+ }
+ .silueta-guardian-equipo{
+  width:78px;
+  height:98px;
+ }
+ .silueta-combate{
+  width:124px;
+  height:146px;
+ }
+ .sala-interior{
+  min-height:310px;
+ }
 }
 
 footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
