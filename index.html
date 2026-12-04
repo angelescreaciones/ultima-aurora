@@ -458,13 +458,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .mundo-juego{
  position:relative;
  width:100%;
- height:clamp(390px,56vh,520px);
+ height:clamp(410px,58vh,540px);
  border-radius:14px;
  border:1px solid var(--oro);
  overflow:hidden;
  cursor:crosshair;
  background:
-  linear-gradient(180deg,#07132455 0%,#0b1b3066 65%,#07101d99 100%),
+  linear-gradient(180deg,#07132444 0%,#0b1b3044 65%,#07101d88 100%),
   url("entrada-reino.gif") center/cover no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  box-shadow:inset 0 0 42px #040912aa,0 12px 26px #02050c99;
@@ -496,17 +496,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  transform:translate(-50%,-50%);
  text-align:center;
  cursor:pointer;
- padding:7px 11px;
- border-radius:13px;
- border:1px dashed #e6c27877;
- background:#071120c9;
- opacity:.72;
- filter:grayscale(45%);
+ padding:6px 10px;
+ border-radius:12px;
+ border:1px dashed #e6c27888;
+ background:#071120c7;
+ opacity:.78;
+ filter:grayscale(35%);
  transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
 }
 
 .edificio-mapa:hover{
- transform:translate(-50%,-50%) scale(1.12);
+ transform:translate(-50%,-50%) scale(1.1);
  border-color:var(--oro-luz);
  opacity:1;
 }
@@ -520,25 +520,25 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .edificio-mapa.castillo-mapa:hover{
- transform:translate(-50%,-50%) scale(1.14);
+ transform:translate(-50%,-50%) scale(1.12);
  box-shadow:0 0 26px #fff0bd88;
 }
 
-.edificio-mapa .icono-ed{font-size:23px;display:block}
-.edificio-mapa .rotulo-ed{font-size:10.5px;color:#f2f6fb;white-space:nowrap;font-weight:bold;margin-top:2px}
-.edificio-mapa .accion-ed{display:block;font-size:9.5px;color:var(--oro-luz);margin-top:2px}
+.edificio-mapa .icono-ed{font-size:20px;display:block;line-height:1.1}
+.edificio-mapa .rotulo-ed{font-size:10px;color:#f2f6fb;white-space:nowrap;font-weight:bold;margin-top:2px}
+.edificio-mapa .accion-ed{display:block;font-size:9px;color:var(--oro-luz);margin-top:1px}
 
 .edificio-mapa.activo{
  opacity:1;
  filter:none;
  border:1px solid var(--oro-luz);
- background:#0c1e36eb;
+ background:#0c1e36e6;
  box-shadow:0 0 18px #e6c27855;
- transform:translate(-50%,-50%) scale(1.06);
+ transform:translate(-50%,-50%) scale(1.05);
 }
 
 .edificio-mapa.activo:hover{
- transform:translate(-50%,-50%) scale(1.15);
+ transform:translate(-50%,-50%) scale(1.13);
  box-shadow:0 0 24px #fff0bd88;
 }
 
@@ -547,8 +547,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 @keyframes destelloEdificio{
- 0%{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 30px #fff0bd}
- 100%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 18px #e6c27855}
+ 0%{transform:translate(-50%,-50%) scale(1.22);box-shadow:0 0 30px #fff0bd}
+ 100%{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 0 18px #e6c27855}
 }
 
 /* MODAL / SALA INTERIOR ESTILO CORAZÓN DE MELÓN (MIRAR Y RECOLECTAR) */
@@ -818,11 +818,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .personaje-movil.seleccionado .marco-sprite{
  filter:drop-shadow(0 0 14px #fff0bdcc);
- transform:scale(1.12);
+ transform:scale(1.1);
 }
 
 .marco-sprite{
- width:76px;height:92px;
+ width:68px;height:82px;
  display:flex;align-items:center;justify-content:center;
  overflow:visible;transition:transform .2s,filter .2s;
  position:relative;
@@ -832,8 +832,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  content:"";
  position:absolute;
  bottom:2px;
- width:44px;
- height:10px;
+ width:40px;
+ height:9px;
  border-radius:50%;
  background:radial-gradient(circle,#e6c27888 0%,#04091288 70%,transparent 100%);
  pointer-events:none;
@@ -845,7 +845,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;z-index:1;
 }
 
-.marco-sprite .emoji-fallback{font-size:38px;display:none;position:relative;z-index:1}
+.marco-sprite .emoji-fallback{font-size:34px;display:none;position:relative;z-index:1}
 
 .personaje-movil.caminando .marco-sprite{
  animation:pasoCaminar .28s ease-in-out infinite alternate;
@@ -1298,6 +1298,9 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  .sala-interior{
   min-height:310px;
  }
+ .marco-sprite{
+  width:56px;height:68px;
+ }
 }
 
 footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
@@ -1441,47 +1444,47 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span>
      </div>
 
-     <!-- CASTILLO Y EDIFICIOS CLICABLES DENTRO DEL REINO -->
-     <div class="edificio-mapa castillo-mapa" id="ed-mapa-castillo" style="left:52%;top:22%" onclick="event.stopPropagation();abrirInterior('castillo')">
+     <!-- CASTILLO Y EDIFICIOS CLICABLES ALINEADOS CON LA ESCENA DEL REINO -->
+     <div class="edificio-mapa castillo-mapa" id="ed-mapa-castillo" style="left:53%;top:23%" onclick="event.stopPropagation();abrirInterior('castillo')">
       <span class="icono-ed">👑∞👑</span>
       <span class="rotulo-ed">Castillo · Dos Coronas ∞</span>
       <span class="accion-ed">Entrar al castillo</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:18%;top:35%" onclick="event.stopPropagation();abrirInterior('arbol')">
-      <span class="icono-ed">🎄</span>
-      <span class="rotulo-ed">Gran Árbol</span>
-      <span class="accion-ed">Entrar a la sala</span>
-     </div>
-
-     <div class="edificio-mapa" id="ed-mapa-posada" style="left:34%;top:30%" onclick="event.stopPropagation();abrirInterior('posada')">
-      <span class="icono-ed">🍺</span>
-      <span class="rotulo-ed">Posada</span>
-      <span class="accion-ed">Entrar a la posada</span>
-     </div>
-
-     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:79%;top:34%" onclick="event.stopPropagation();abrirInterior('cabana')">
-      <span class="icono-ed">🏠</span>
-      <span class="rotulo-ed">Cabaña Provisiones</span>
-      <span class="accion-ed">Entrar a la sala</span>
-     </div>
-
-     <div class="edificio-mapa" id="ed-mapa-torre" style="left:15%;top:59%" onclick="event.stopPropagation();abrirInterior('torre')">
+     <div class="edificio-mapa" id="ed-mapa-torre" style="left:14%;top:28%" onclick="event.stopPropagation();abrirInterior('torre')">
       <span class="icono-ed">🛡️</span>
       <span class="rotulo-ed">Torre Guardia</span>
       <span class="accion-ed">Entrar a la sala</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-taller" style="left:85%;top:59%" onclick="event.stopPropagation();abrirInterior('taller')">
+     <div class="edificio-mapa" id="ed-mapa-posada" style="left:38%;top:38%" onclick="event.stopPropagation();abrirInterior('posada')">
+      <span class="icono-ed">🍺</span>
+      <span class="rotulo-ed">Posada</span>
+      <span class="accion-ed">Entrar a la posada</span>
+     </div>
+
+     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:65%;top:41%" onclick="event.stopPropagation();abrirInterior('cabana')">
+      <span class="icono-ed">🏠</span>
+      <span class="rotulo-ed">Cabaña Provisiones</span>
+      <span class="accion-ed">Entrar a la sala</span>
+     </div>
+
+     <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:43%" onclick="event.stopPropagation();abrirInterior('taller')">
       <span class="icono-ed">✨</span>
       <span class="rotulo-ed">Taller Reliquia</span>
       <span class="accion-ed">Entrar a la sala</span>
      </div>
 
+     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:20%;top:52%" onclick="event.stopPropagation();abrirInterior('arbol')">
+      <span class="icono-ed">🎄</span>
+      <span class="rotulo-ed">Gran Árbol</span>
+      <span class="accion-ed">Entrar a la sala</span>
+     </div>
+
      <div class="objetivo-camino" id="objetivoCamino"></div>
 
-     <!-- GUARDIANES CHIBI EN LA ALDEA -->
-     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:34%;top:68%">
+     <!-- GUARDIANES CHIBI EN EL CAMINO EMPEDRADO Y NIEVE INFERIOR -->
+     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:34%;top:78%">
       <div class="marco-sprite">
        <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi">
        <span class="emoji-fallback">🛡️</span>
@@ -1489,7 +1492,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-guardian">Guardián Escudo</div>
      </div>
 
-     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:74%">
+     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:83%">
       <div class="marco-sprite">
        <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi">
        <span class="emoji-fallback">🧭</span>
@@ -1497,7 +1500,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-explorador">Explorador</div>
      </div>
 
-     <div class="personaje-movil" id="pj-arquero" style="left:66%;top:68%">
+     <div class="personaje-movil" id="pj-arquero" style="left:66%;top:78%">
       <div class="marco-sprite">
        <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi">
        <span class="emoji-fallback">🏹</span>
@@ -1796,9 +1799,9 @@ const estadoInicial={
  generoCompaneros:"mezcla",
  cooldownsSala:{},
  personajes:{
-  guardian:{x:34,y:68},
-  explorador:{x:50,y:74},
-  arquero:{x:66,y:68}
+  guardian:{x:34,y:78},
+  explorador:{x:50,y:83},
+  arquero:{x:66,y:78}
  },
  edificios:{
   arbol:false,
@@ -2857,14 +2860,17 @@ function moverPersonajeHacia(destX,destY){
 
 function moverPorClic(ev){
  const rect=document.getElementById("mundoJuego").getBoundingClientRect();
- const xPct=Math.max(8,Math.min(92,((ev.clientX-rect.left)/rect.width)*100));
- const yPct=Math.max(24,Math.min(88,((ev.clientY-rect.top)/rect.height)*100));
+ const xPct=Math.max(12,Math.min(88,((ev.clientX-rect.left)/rect.width)*100));
+ const yPct=Math.max(58,Math.min(89,((ev.clientY-rect.top)/rect.height)*100));
  moverPersonajeHacia(xPct,yPct);
 }
 
 function moverPaso(dxPct,dyPct){
  const p=juego.personajes[juego.pjActivo];
- moverPersonajeHacia(Math.max(8,Math.min(92,p.x+dxPct)),Math.max(24,Math.min(88,p.y+dyPct)));
+ moverPersonajeHacia(
+  Math.max(12,Math.min(88,p.x+dxPct)),
+  Math.max(58,Math.min(89,p.y+dyPct))
+ );
 }
 
 document.addEventListener("keydown",e=>{
