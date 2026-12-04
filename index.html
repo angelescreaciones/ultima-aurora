@@ -574,24 +574,54 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:8px;font-size:13px}
 .vacio-pad{visibility:hidden}
 
-/* ARENA VISUAL DE PELEA Y ATAQUES */
+/* ESCENA DE BATALLA COMPLETA */
 .escena-combate{
  position:relative;
- min-height:250px;
+ min-height:310px;
  border-radius:14px;
  border:2px solid var(--oro);
  overflow:hidden;
  margin-top:12px;
- padding:16px;
+ padding:14px 16px 18px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ background:
+  linear-gradient(180deg,#050e1c99 0%,#0b1e3677 45%,#071220cc 82%,#e2eff8c9 83%,#edf7fcd9 100%),
+  url("escena-batalla.jpg") center/cover no-repeat,
+  radial-gradient(ellipse at 50% 10%,#255c54 0%,transparent 52%),
+  linear-gradient(180deg,#081529 0%,#122b47 64%,#d7e8f5 84%,#edf6fc 100%);
+ box-shadow:inset 0 0 42px #03070fc4,0 12px 26px #02050c99;
+}
+
+.escena-combate.en-batalla{
+ box-shadow:inset 0 0 46px #e6c2782e,0 14px 30px #02050cb8;
+}
+
+.cinta-batalla{
+ position:relative;
+ z-index:3;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ background:#060e1ad9;
+ border:1px solid #e6c27888;
+ border-radius:10px;
+ padding:7px 12px;
+ font-size:12px;
+ color:var(--oro-luz);
+}
+
+.arena-luchadores{
+ position:relative;
+ z-index:2;
  display:grid;
  grid-template-columns:1fr auto 1fr;
  align-items:center;
  gap:12px;
- background:
-  radial-gradient(circle at 25% 35%,#69d9a422 0%,transparent 45%),
-  radial-gradient(circle at 78% 35%,#7cc8ff26 0%,transparent 45%),
-  linear-gradient(180deg,#081529 0%,#122b47 62%,#d7e8f5 84%,#edf6fc 100%);
- box-shadow:inset 0 0 36px #03070fa8;
+ margin-top:10px;
 }
 
 .bando-visual{
@@ -607,59 +637,70 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 @keyframes embestidaDerecha{
  0%{transform:translateX(0)}
- 45%{transform:translateX(38px) scale(1.06)}
+ 45%{transform:translateX(44px) scale(1.07)}
  100%{transform:translateX(0)}
 }
 
 @keyframes embestidaIzquierda{
  0%{transform:translateX(0)}
- 45%{transform:translateX(-38px) scale(1.06)}
+ 45%{transform:translateX(-44px) scale(1.07)}
  100%{transform:translateX(0)}
 }
 
 @keyframes sacudirGolpe{
  0%,100%{transform:translateX(0)}
- 25%{transform:translateX(-8px)}
- 50%{transform:translateX(8px)}
+ 25%{transform:translateX(-9px)}
+ 50%{transform:translateX(9px)}
  75%{transform:translateX(-5px)}
 }
 
 .silueta-combate{
- width:104px;
- height:122px;
+ width:114px;
+ height:132px;
  margin:0 auto 6px;
  border-radius:14px;
- background:#071222c4;
- border:1px solid #e6c27888;
+ background:#071222cc;
+ border:1px solid #e6c27899;
  display:flex;
  align-items:center;
  justify-content:center;
  overflow:hidden;
- box-shadow:0 8px 18px #00000088;
+ box-shadow:0 8px 20px #00000099;
 }
 
 .silueta-combate img{max-width:100%;max-height:100%;object-fit:contain}
-.silueta-combate .fallback-batalla{font-size:44px;display:none}
+.silueta-combate .fallback-batalla{font-size:48px;display:none}
+
+.respaldo-tropas-batalla{
+ margin-top:4px;
+ font-size:11px;
+ color:var(--pino);
+ background:#060e1ac9;
+ border:1px solid #69d9a455;
+ display:inline-block;
+ padding:2px 8px;
+ border-radius:10px;
+}
 
 .proyectil-fx{
- font-size:28px;
- min-width:56px;
+ font-size:32px;
+ min-width:62px;
  text-align:center;
- z-index:3;
- filter:drop-shadow(0 0 12px #fff0bd);
+ z-index:4;
+ filter:drop-shadow(0 0 14px #fff0bd);
 }
 
 .proyectil-fx.disparo-aliado{animation:viajeDerecha .45s ease}
 .proyectil-fx.disparo-enemigo{animation:viajeIzquierda .45s ease}
 
 @keyframes viajeDerecha{
- 0%{opacity:1;transform:translateX(-30px) scale(.8)}
- 100%{opacity:0;transform:translateX(42px) scale(1.35)}
+ 0%{opacity:1;transform:translateX(-34px) scale(.85)}
+ 100%{opacity:0;transform:translateX(48px) scale(1.4)}
 }
 
 @keyframes viajeIzquierda{
- 0%{opacity:1;transform:translateX(30px) scale(.8)}
- 100%{opacity:0;transform:translateX(-42px) scale(1.35)}
+ 0%{opacity:1;transform:translateX(34px) scale(.85)}
+ 100%{opacity:0;transform:translateX(-48px) scale(1.4)}
 }
 
 .barra-hp{
@@ -1070,35 +1111,43 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    </div>
   </section>
 
-  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON PELEA ANIMADA -->
+  <!-- SECCIÓN 4: CIERRE DE CAPÍTULO CON ESCENA DE BATALLA -->
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
-    <h2>⚔️ Cierre de Capítulo · Bestias Invernales</h2>
-    <p>Cada capítulo tiene su bestia invernal con adornos navideños. Vencela para ganarte la carta y el regalo del capítulo.</p>
+    <h2>⚔️ Cierre de Capítulo · Escena de Batalla</h2>
+    <p>Elegí la bestia de cierre del capítulo para abrir la escena de batalla y reclamar su carta y regalo.</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
     <div class="escena-combate" id="escenaCombate">
-     <div class="bando-visual" id="bandoAliado">
-      <div class="silueta-combate">
-       <img id="imgBatallaAliado" src="pj-guardian.png" alt="Campeón aliado" onerror="mostrarRespaldo(this)">
-       <span class="fallback-batalla" id="emojiBatallaAliado">🛡️</span>
-      </div>
-      <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Guardián</strong>
-      <div id="hpTextoAliado" style="font-size:12px;color:#fff">Listo para luchar</div>
-      <div class="barra-hp"><div class="barra-hp-llena aliado" id="barraHpAliado"></div></div>
+     <div class="cinta-batalla">
+      <strong id="cintaCapituloBatalla">❄️ ESCENA DE BATALLA · ESPERANDO ENFRENTAMIENTO</strong>
+      <span id="cintaPoderBatalla">Poder: 0 ATK · 0 DEF</span>
      </div>
 
-     <div class="proyectil-fx" id="proyectilFx">✨</div>
-
-     <div class="bando-visual" id="bandoEnemigo">
-      <div class="silueta-combate">
-       <img id="imgBatallaEnemigo" src="bestia-oso.png" alt="Bestia rival" onerror="mostrarRespaldo(this)">
-       <span class="fallback-batalla" id="emojiBatallaEnemigo">🐻</span>
+     <div class="arena-luchadores">
+      <div class="bando-visual" id="bandoAliado">
+       <div class="silueta-combate">
+        <img id="imgBatallaAliado" src="pj-guardian.png" alt="Campeón aliado" onerror="mostrarRespaldo(this)">
+        <span class="fallback-batalla" id="emojiBatallaAliado">🛡️</span>
+       </div>
+       <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Guardián</strong>
+       <div class="respaldo-tropas-batalla" id="tropasBatallaBadge">🛡️ Ejército: 12</div>
+       <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listo para luchar</div>
+       <div class="barra-hp"><div class="barra-hp-llena aliado" id="barraHpAliado"></div></div>
       </div>
-      <strong id="nombreBatallaEnemigo" style="color:#ffb3b3;font-size:14px">Sin bestia activa</strong>
-      <div id="hpTextoEnemigo" style="font-size:12px;color:#fff">0 / 0 HP</div>
-      <div class="barra-hp"><div class="barra-hp-llena enemigo" id="barraHpEnemigo"></div></div>
+
+      <div class="proyectil-fx" id="proyectilFx">✨</div>
+
+      <div class="bando-visual" id="bandoEnemigo">
+       <div class="silueta-combate">
+        <img id="imgBatallaEnemigo" src="bestia-oso.png" alt="Bestia rival" onerror="mostrarRespaldo(this)">
+        <span class="fallback-batalla" id="emojiBatallaEnemigo">🐻</span>
+       </div>
+       <strong id="nombreBatallaEnemigo" style="color:#ffb3b3;font-size:14px">Sin bestia activa</strong>
+       <div id="hpTextoEnemigo" style="font-size:12px;color:#fff;margin-top:16px">0 / 0 HP</div>
+       <div class="barra-hp"><div class="barra-hp-llena enemigo" id="barraHpEnemigo"></div></div>
+      </div>
      </div>
     </div>
 
@@ -1107,7 +1156,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ HABILIDAD ESPECIAL</button>
     </div>
 
-    <div class="log-box" id="logBatalla"><p>Elegí la bestia de cierre del capítulo para reclamar su carta y regalo.</p></div>
+    <div class="log-box" id="logBatalla"><p>Elegí la bestia de cierre del capítulo para entrar a la escena de batalla.</p></div>
    </div>
   </section>
 
@@ -1173,7 +1222,7 @@ const estadoInicial={
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoReliquias")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoBatalla")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
  juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
@@ -1312,7 +1361,7 @@ function mostrarRespaldo(imgEl){
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoReliquias",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoBatalla",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1801,7 +1850,7 @@ function iniciarPelea(rivalKey){
   escudoTurno:false
  };
  document.getElementById("logBatalla").innerHTML="";
- logBatalla("⚔️ "+r.capituloEtiqueta+" (Ejército: "+totalEjercito()+"): ¡Comienza el combate contra "+r.nombre+"!");
+ logBatalla("⚔️ "+r.capituloEtiqueta+" (Ejército: "+totalEjercito()+"): ¡Entrás a escena contra "+r.nombre+"!");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
@@ -1895,6 +1944,7 @@ function turnoAtaque(modo){
 
 function actualizarPeleaUI(){
  const pj=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const poder=calcularPoder();
  const imgAliado=document.getElementById("imgBatallaAliado");
  const emojiAliado=document.getElementById("emojiBatallaAliado");
  imgAliado.style.display="block";
@@ -1903,10 +1953,16 @@ function actualizarPeleaUI(){
  imgAliado.onerror=function(){mostrarRespaldo(this)};
  emojiAliado.textContent=pj.emoji;
  document.getElementById("nombreBatallaAliado").textContent=pj.nombre;
+ document.getElementById("tropasBatallaBadge").textContent="🛡️ Ejército: "+totalEjercito()+" tropas";
+ document.getElementById("cintaPoderBatalla").textContent="Poder: "+poder.atk+" ATK · "+poder.def+" DEF";
+
+ const escena=document.getElementById("escenaCombate");
+ if(escena)escena.classList.toggle("en-batalla",!!pelea.activa);
 
  const r=pelea.rivalKey?rivales.find(item=>item.key===pelea.rivalKey):null;
  const imgEnemigo=document.getElementById("imgBatallaEnemigo");
  const emojiEnemigo=document.getElementById("emojiBatallaEnemigo");
+ const cintaCap=document.getElementById("cintaCapituloBatalla");
 
  if(r){
   imgEnemigo.style.display="block";
@@ -1915,11 +1971,13 @@ function actualizarPeleaUI(){
   imgEnemigo.onerror=function(){mostrarRespaldo(this)};
   emojiEnemigo.textContent=r.emoji;
   document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
+  if(cintaCap)cintaCap.textContent="⚔️ "+r.capituloEtiqueta.toUpperCase()+" · "+pj.nombre.toUpperCase()+" VS "+r.nombre.toUpperCase();
  }else{
   imgEnemigo.style.display="none";
   emojiEnemigo.style.display="inline-block";
   emojiEnemigo.textContent="🐻";
   document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
+  if(cintaCap)cintaCap.textContent="❄️ ESCENA DE BATALLA · "+pj.nombre.toUpperCase()+" EN GUARDIA";
  }
 
  const hpA=pelea.rivalKey?pelea.hpAliado:100;
@@ -2064,7 +2122,7 @@ function actualizarHUD(){
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoReliquias");
+ localStorage.removeItem("auroraReinoBatalla");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
  cerrarInterior();
