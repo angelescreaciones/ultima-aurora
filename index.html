@@ -37,6 +37,14 @@ body{
  overflow-x:hidden;
 }
 
+.icono-recurso{
+ width:17px;
+ height:17px;
+ object-fit:contain;
+ vertical-align:-3px;
+ margin-right:3px;
+}
+
 /* PANTALLA DE ENTRADA Y ELECCIÓN DE GUARDIANES EN DOS PASOS */
 .pantalla-entrada{
  min-height:100vh;
@@ -503,6 +511,19 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  opacity:1;
 }
 
+.edificio-mapa.castillo-mapa{
+ opacity:1;
+ filter:none;
+ border:1.5px solid var(--oro-luz);
+ background:linear-gradient(180deg,#182f4fEB 0%,#0b192eEB 100%);
+ box-shadow:0 0 20px #e6c27855;
+}
+
+.edificio-mapa.castillo-mapa:hover{
+ transform:translate(-50%,-50%) scale(1.14);
+ box-shadow:0 0 26px #fff0bd88;
+}
+
 .edificio-mapa .icono-ed{font-size:26px;display:block}
 .edificio-mapa .rotulo-ed{font-size:10.5px;color:#f2f6fb;white-space:nowrap;font-weight:bold;margin-top:2px}
 .edificio-mapa .accion-ed{display:block;font-size:9.5px;color:var(--oro-luz);margin-top:2px}
@@ -611,6 +632,43 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  background-image:
   linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
   url("interior-castillo.gif");
+}
+
+.reliquias-sala-castillo{
+ margin-top:12px;
+ background:#071222e6;
+ border:1px solid var(--borde-suave);
+ border-radius:12px;
+ padding:12px 14px;
+}
+
+.lista-reliquias-castillo{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:8px;
+ margin-top:10px;
+}
+
+.chip-reliquia-sala{
+ background:#0d1c33;
+ border:1px solid #48688f77;
+ border-radius:9px;
+ padding:8px;
+ text-align:center;
+ font-size:11.5px;
+}
+
+.chip-reliquia-sala.encastrada{
+ border-color:var(--pino);
+ background:#0b2229;
+ color:var(--texto);
+}
+
+.chip-reliquia-sala strong{
+ display:block;
+ color:var(--oro-luz);
+ margin-bottom:2px;
+ font-size:12px;
 }
 
 .punto-sala{
@@ -1197,17 +1255,17 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  </header>
 
  <section class="hud-top">
-  <div class="hud-item"><span>👑 EMBLEMA</span><strong>Corona Real</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="corona">👑</span> EMBLEMA</span><strong>Corona Real</strong></div>
   <div class="hud-item"><span>🛡️ GUARDIÁN</span><strong id="hudGuardian">Guardián del Escudo</strong></div>
   <div class="hud-item"><span>📅 DÍA</span><strong id="hudDia">Día 1</strong></div>
-  <div class="hud-item"><span>⚔️ TROPAS</span><strong id="hudEjercito">12</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="tropas">⚔️</span> TROPAS</span><strong id="hudEjercito">12</strong></div>
   <div class="hud-item"><span>✨ REINO</span><strong id="hudReinado">Nv. 1</strong></div>
-  <div class="hud-item"><span>🌟 PROSPERIDAD</span><strong id="hudProsperidad">50%</strong></div>
-  <div class="hud-item"><span>🪵 MADERA</span><strong id="hudMadera">25</strong></div>
-  <div class="hud-item"><span>🪨 PIEDRA</span><strong id="hudPiedra">20</strong></div>
-  <div class="hud-item"><span>🍞 ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
-  <div class="hud-item"><span>💎 CRISTALES</span><strong id="hudCristales">8</strong></div>
-  <div class="hud-item"><span>⏳ CICLO 💎</span><strong id="hudCicloCristal">Listo</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="prosperidad">🌟</span> PROSPERIDAD</span><strong id="hudProsperidad">50%</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="madera">🪵</span> MADERA</span><strong id="hudMadera">25</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="piedra">🪨</span> PIEDRA</span><strong id="hudPiedra">20</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="alimentos">🍞</span> ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
+  <div class="hud-item"><span><span class="hud-ico" data-ico="cristales">💎</span> CRISTALES</span><strong id="hudCristales">8</strong></div>
+  <div class="hud-item"><span>⏳ CICLO <span class="hud-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
   <div class="hud-item"><span>🎄 ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
  </section>
 
@@ -1245,14 +1303,20 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span>
      </div>
 
-     <!-- EDIFICIOS CLICABLES DENTRO DEL REINO -->
-     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:22%;top:32%" onclick="event.stopPropagation();abrirInterior('arbol')">
+     <!-- CASTILLO Y EDIFICIOS CLICABLES DENTRO DEL REINO -->
+     <div class="edificio-mapa castillo-mapa" id="ed-mapa-castillo" style="left:50%;top:23%" onclick="event.stopPropagation();abrirInterior('castillo')">
+      <span class="icono-ed">👑</span>
+      <span class="rotulo-ed">Castillo · Reliquias</span>
+      <span class="accion-ed">Entrar al castillo</span>
+     </div>
+
+     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:22%;top:34%" onclick="event.stopPropagation();abrirInterior('arbol')">
       <span class="icono-ed">🎄</span>
       <span class="rotulo-ed">Gran Árbol</span>
       <span class="accion-ed">Entrar a la sala</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:78%;top:32%" onclick="event.stopPropagation();abrirInterior('cabana')">
+     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:78%;top:34%" onclick="event.stopPropagation();abrirInterior('cabana')">
       <span class="icono-ed">🏠</span>
       <span class="rotulo-ed">Cabaña Provisiones</span>
       <span class="accion-ed">Entrar a la sala</span>
@@ -1321,7 +1385,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p>👑 Día 1 · La Corona de la Última Aurora ilumina el reino. Tocá el gran árbol, la torre, la cabaña o el taller para entrar a su sala.</p>
+     <p>👑 Día 1 · La Corona de la Última Aurora ilumina el reino. Tocá el castillo, el gran árbol, la torre, la cabaña o el taller para entrar a su sala.</p>
     </div>
    </div>
   </section>
@@ -1343,31 +1407,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     <div class="barra-fondo"><div class="barra-relleno" id="barraReinado"></div></div>
     <p id="textoNivelReinado">Nivel del Reino 1 · XP: 0 / 100</p>
 
-    <div class="grid-tarjetas">
-     <article class="tarjeta">
-      <div>
-       <h3>✨ Decreto de la Corona: Noche de Luces</h3>
-       <p>Aumenta la Prosperidad (+12%), otorga +10 🍞 y +2 💎, y suma +25 XP.</p>
-      </div>
-      <button onclick="promulgarDecreto('fiesta')">PROMULGAR DECRETO</button>
-     </article>
-
-     <article class="tarjeta">
-      <div>
-       <h3>🛡️ Decreto de la Corona: Ronda del Escudo</h3>
-       <p>Refuerza la defensa (+6 DEF), otorga +12 🪵 y suma +25 XP.</p>
-      </div>
-      <button onclick="promulgarDecreto('guardia')">PROMULGAR DECRETO</button>
-     </article>
-
-     <article class="tarjeta">
-      <div>
-       <h3>🧭 Decreto de la Corona: Rutas Nevadas</h3>
-       <p>Impulsa el ataque (+8 ATK), otorga +12 🪨 y suma +30 XP.</p>
-      </div>
-      <button onclick="promulgarDecreto('expedicion')">PROMULGAR DECRETO</button>
-     </article>
-    </div>
+    <div class="grid-tarjetas" id="gridDecretos"></div>
    </div>
 
    <div class="panel">
@@ -1466,7 +1506,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
         </div>
        </div>
        <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Escuadrón de los 3 Guardianes</strong>
-       <div class="respaldo-tropas-batalla" id="tropasBatallaBadge">⚔️ Tropas: 12</div>
+       <div class="respaldo-tropas-batalla" id="tropasBatallaBadge"><span class="hud-ico" data-ico="tropas">⚔️</span> Tropas: 12</div>
        <div id="escudoTextoAliado" style="font-size:11px;color:#7dd3fc;margin-top:4px">Escudo: 0 / 0</div>
        <div class="barra-hp"><div class="barra-hp-llena escudo" id="barraEscudoAliado"></div></div>
        <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listos para luchar</div>
@@ -1545,6 +1585,31 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
 <script>
 const COOLDOWN_CRISTAL_MS=25000;
+
+const mapaIconosRecursos={
+ corona:{src:"icono-corona.png",alt:"Corona",emoji:"👑"},
+ tropas:{src:"icono-tropas.png",alt:"Tropas",emoji:"⚔️"},
+ prosperidad:{src:"icono-prosperidad.png",alt:"Prosperidad",emoji:"🌟"},
+ madera:{src:"icono-madera.png",alt:"Madera",emoji:"🪵"},
+ piedra:{src:"icono-piedra.png",alt:"Piedra",emoji:"🪨"},
+ alimentos:{src:"icono-alimentos.png",alt:"Alimentos",emoji:"🍞"},
+ cristales:{src:"icono-cristales.png",alt:"Cristales",emoji:"💎"}
+};
+
+function iconoHtml(tipo){
+ const cfg=mapaIconosRecursos[tipo];
+ if(!cfg)return "";
+ return "<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-recurso' onerror=\"this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'\"><span class='emoji-ico-respaldo' style='display:none'>"+cfg.emoji+"</span>";
+}
+
+function aplicarIconosEnDOM(){
+ document.querySelectorAll(".hud-ico").forEach(el=>{
+  const tipo=el.dataset.ico;
+  const cfg=mapaIconosRecursos[tipo];
+  if(!cfg)return;
+  el.innerHTML="<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-recurso' onerror=\"this.style.display='none'\">";
+ });
+}
 
 const estadoInicial={
  entradaCompletada:false,
@@ -1719,11 +1784,57 @@ const capitulosHistoria=[
 ];
 
 const catalogoEdificios=[
- {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol de la Aurora",desc:"Guarda los regalos y cartas de cada capítulo, suma Prosperidad +10%, +20 XP y +1 💎 cada nuevo día.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
- {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres para el reino (+12 🍞, +20 XP y +6 🍞 cada nuevo día).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
- {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Alberga y entrena a las tropas de los Guardianes (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}},
- {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Forja mejoras de ataque y custodia las reliquias del Castillo (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{juego.ejercito.arqueros+=2;ganarXP(30);}}
+ {
+  id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol de la Aurora",
+  desc:()=>"Guarda los regalos y cartas de cada capítulo, suma Prosperidad +10%, +20 XP y +1 "+iconoHtml("cristales")+"💎 cada nuevo día.",
+  costoTxt:()=>"Costo: 12 "+iconoHtml("madera")+"🪵 · 6 "+iconoHtml("cristales")+"💎",
+  costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}
+ },
+ {
+  id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",
+  desc:()=>"Asegura víveres para el reino (+12 "+iconoHtml("alimentos")+"🍞, +20 XP y +6 "+iconoHtml("alimentos")+"🍞 cada nuevo día).",
+  costoTxt:()=>"Costo: 15 "+iconoHtml("madera")+"🪵 · 10 "+iconoHtml("piedra")+"🪨",
+  costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}
+ },
+ {
+  id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",
+  desc:()=>"Alberga y entrena a las tropas de los Guardianes (+6 DEF y +25 XP).",
+  costoTxt:()=>"Costo: 10 "+iconoHtml("madera")+"🪵 · 18 "+iconoHtml("piedra")+"🪨",
+  costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}
+ },
+ {
+  id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",
+  desc:()=>"Forja mejoras de ataque y custodia las reliquias del Castillo (+7 ATK y +30 XP).",
+  costoTxt:()=>"Costo: 12 "+iconoHtml("piedra")+"🪨 · 10 "+iconoHtml("cristales")+"💎",
+  costo:{piedra:12,cristales:10},accion:()=>{juego.ejercito.arqueros+=2;ganarXP(30);}
+ }
 ];
+
+const catalogoDecretos=[
+ {
+  tipo:"fiesta",
+  titulo:"✨ Decreto de la Corona: Noche de Luces",
+  desc:()=>"Aumenta la Prosperidad (+12%), otorga +10 "+iconoHtml("alimentos")+"🍞 y +2 "+iconoHtml("cristales")+"💎, y suma +25 XP."
+ },
+ {
+  tipo:"guardia",
+  titulo:"🛡️ Decreto de la Corona: Ronda del Escudo",
+  desc:()=>"Refuerza la defensa (+6 DEF), otorga +12 "+iconoHtml("madera")+"🪵 y suma +25 XP."
+ },
+ {
+  tipo:"expedicion",
+  titulo:"🧭 Decreto de la Corona: Rutas Nevadas",
+  desc:()=>"Impulsa el ataque (+8 ATK), otorga +12 "+iconoHtml("piedra")+"🪨 y suma +30 XP."
+ }
+];
+
+function renderizarDecretos(){
+ const grid=document.getElementById("gridDecretos");
+ if(!grid)return;
+ grid.innerHTML=catalogoDecretos.map(d=>{
+  return "<article class='tarjeta'><div><h3>"+d.titulo+"</h3><p>"+d.desc()+"</p></div><button onclick=\"promulgarDecreto('"+d.tipo+"')\">PROMULGAR DECRETO</button></article>";
+ }).join("");
+}
 
 const datosPersonajes={
  guardian:{
@@ -2165,6 +2276,25 @@ function interactuarPuntoSala(idEdificio,idPunto){
  renderizarInterior();
 }
 
+function renderizarReliquiasEnCastillo(){
+ const encastradas=piezas.filter(p=>p.ok()).length;
+ const chipsHtml=piezas.map(p=>{
+  const ok=p.ok();
+  return "<div class='chip-reliquia-sala"+(ok?" encastrada":"")+"'>"+
+   "<strong>"+p.emoji+" "+p.nombre+"</strong>"+
+   "<span>"+(ok?"Encastrada · "+p.bonus:"Pendiente · "+p.bonus)+"</span>"+
+  "</div>";
+ }).join("");
+
+ return "<div class='reliquias-sala-castillo'>"+
+  "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px'>"+
+   "<strong style='color:var(--oro-luz);font-size:14px'>👑 Reliquias en el Castillo: "+encastradas+" / "+piezas.length+" (Estrella-Corona: reliquia-completa.gif)</strong>"+
+   "<button type='button' class='secundario-btn' style='padding:6px 11px;font-size:12px' onclick=\"cerrarInterior();irSeccion('reinado')\">Ver detalle completo</button>"+
+  "</div>"+
+  "<div class='lista-reliquias-castillo'>"+chipsHtml+"</div>"+
+ "</div>";
+}
+
 function renderizarInterior(){
  if(!edificioAbierto)return;
  const cfg=configuracionSalas[edificioAbierto];
@@ -2200,6 +2330,8 @@ function renderizarInterior(){
   return "<button type='button' class='punto-sala"+claseExtra+"' style='left:"+p.x+"%;top:"+p.y+"%' "+(deshabilitado?"disabled":"")+" onclick=\"interactuarPuntoSala('"+edificioAbierto+"','"+p.id+"')\">"+etiqueta+"</button>";
  }).join("");
 
+ const extraCastillo=edificioAbierto==="castillo"?renderizarReliquiasEnCastillo():"";
+
  cont.innerHTML=
   "<div class='sala-interior "+cfg.fondo+"'>"+
    puntosHtml+
@@ -2207,7 +2339,8 @@ function renderizarInterior(){
   "<div class='aviso-sala'>"+
    "<span>"+mensajeSalaActual+"</span>"+
    (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ ACTIVAR EDIFICIO</button>":"")+
-  "</div>";
+  "</div>"+
+  extraCastillo;
 }
 
 function obtenerCapituloActual(){
@@ -2341,7 +2474,7 @@ function actualizarEdificios(){
   const card=document.createElement("article");
   card.className="tarjeta"+(activo?" completa":"");
   card.innerHTML=
-   "<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div>"+
+   "<div><h3>"+ed.nombre+"</h3><p>"+ed.desc()+"</p><div class='costo-txt'>"+ed.costoTxt()+"</div></div>"+
    "<div style='display:grid;gap:6px;margin-top:8px'>"+
     "<button onclick=\"construirEdificio('"+ed.id+"')\" "+(activo?"disabled":"")+">"+(activo?"✅ ACTIVADO EN EL REINO":"CONSTRUIR Y ACTIVAR")+"</button>"+
     "<button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\">🚪 ENTRAR A LA SALA</button>"+
@@ -2671,7 +2804,7 @@ function actualizarPeleaUI(){
  const pj=obtenerPerfilPersonaje(juego.pjActivo);
  const poder=calcularPoder();
  document.getElementById("nombreBatallaAliado").textContent="Escuadrón · Líder: "+pj.nombre;
- document.getElementById("tropasBatallaBadge").textContent="⚔️ Tropas: "+totalEjercito();
+ document.getElementById("tropasBatallaBadge").innerHTML=iconoHtml("tropas")+" Tropas: "+totalEjercito();
  document.getElementById("cintaPoderBatalla").textContent="Poder: "+poder.atk+" ATK · "+poder.def+" DEF";
 
  const escena=document.getElementById("escenaCombate");
@@ -2860,6 +2993,7 @@ function actualizarHUD(){
   }
  });
 
+ renderizarDecretos();
  actualizarEdificios();
  actualizarPiezas();
  actualizarRecuerdos();
@@ -2886,6 +3020,7 @@ function reiniciarJuego(){
  flotar("🔄 Reino reiniciado");
 }
 
+aplicarIconosEnDOM();
 aplicarVista();
 </script>
 
