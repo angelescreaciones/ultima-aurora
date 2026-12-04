@@ -607,6 +607,12 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   url("interior-taller.gif");
 }
 
+.sala-interior.fondo-castillo{
+ background-image:
+  linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
+  url("interior-castillo.gif");
+}
+
 .punto-sala{
  position:absolute;
  z-index:4;
@@ -1373,6 +1379,15 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    <div class="panel">
     <h2>👑 Cámara de Reliquias del Castillo</h2>
     <p>Las reliquias del reino se resguardan en el Castillo: completá metas para encastrar las 5 piezas del símbolo mayor, la <strong>Estrella-Corona de la Aurora</strong>.</p>
+
+    <div class="vinculo-espacios">
+     <div>
+      <strong>🏛️ Salón Interior del Castillo</strong>
+      <span>Entrá a ver el interior del castillo (<code>interior-castillo.gif</code>) donde se resguardan las reliquias.</span>
+     </div>
+     <button class="secundario-btn" onclick="abrirInterior('castillo')">👑 ENTRAR AL CASTILLO</button>
+    </div>
+
     <div class="grid-tarjetas" id="gridPiezas"></div>
 
     <div class="corona-reliquia-box">
@@ -1676,6 +1691,21 @@ const configuracionSalas={
     recolectable:false,
     recompensa:()=>{},
     aviso:"👑 Sobre la mesa descansan las marcas de las reliquias del Castillo."
+   }
+  ]
+ },
+ castillo:{
+  titulo:"👑 Sala del Castillo · Cámara de Reliquias",
+  fondo:"fondo-castillo",
+  archivo:"interior-castillo.gif",
+  puntos:[
+   {
+    id:"castillo-reliquia",
+    x:50,y:54,
+    texto:"👑 Inspeccionar Pedestal de la Corona",
+    recolectable:false,
+    recompensa:()=>{},
+    aviso:"👑 El salón mayor resguarda las 5 reliquias y la Estrella-Corona de la Aurora."
    }
   ]
  }
@@ -2143,10 +2173,10 @@ function renderizarInterior(){
  const titulo=document.getElementById("interiorTitulo");
  const estado=document.getElementById("interiorEstado");
  const cont=document.getElementById("contenidoInterior");
- const construido=!!juego.edificios[edificioAbierto];
+ const construido=edificioAbierto==="castillo" || !!juego.edificios[edificioAbierto];
 
  titulo.textContent=cfg.titulo;
- estado.textContent=(construido?"Edificio activado en el reino":"Sala explorada libremente")+" · "+cfg.archivo;
+ estado.textContent=(construido?"Sala habilitada en el reino":"Sala explorada libremente")+" · "+cfg.archivo;
 
  const puntosHtml=cfg.puntos.map(p=>{
   let claseExtra="";
@@ -2176,7 +2206,7 @@ function renderizarInterior(){
   "</div>"+
   "<div class='aviso-sala'>"+
    "<span>"+mensajeSalaActual+"</span>"+
-   (!construido?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ ACTIVAR EDIFICIO</button>":"")+
+   (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ ACTIVAR EDIFICIO</button>":"")+
   "</div>";
 }
 
