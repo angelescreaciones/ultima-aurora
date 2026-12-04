@@ -708,6 +708,67 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 .costo-txt{font-size:12px;color:var(--oro);margin-top:4px;font-weight:bold}
 .tarjeta button{width:100%;margin-top:8px}
 
+.ilustracion-pieza{
+ width:100%;
+ height:112px;
+ border-radius:8px;
+ background:radial-gradient(circle at 50% 40%,#243f63 0%,#091322 90%);
+ border:1px solid #48688f66;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ margin-bottom:10px;
+}
+
+.ilustracion-pieza img{
+ max-height:100%;
+ max-width:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 4px 10px #00000099);
+}
+
+.ilustracion-pieza .respaldo-pieza{
+ font-size:38px;
+ display:none;
+}
+
+.corona-reliquia-box{
+ margin-top:14px;
+ background:#081220;
+ border:1px solid var(--oro);
+ border-radius:12px;
+ padding:14px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:14px;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.marco-corona-completa{
+ width:148px;
+ height:128px;
+ border-radius:10px;
+ background:radial-gradient(circle at 50% 45%,#284870 0%,#08111e 90%);
+ border:1px solid #e6c27888;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.marco-corona-completa img{
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+}
+
+.marco-corona-completa .respaldo-corona{
+ font-size:46px;
+ display:none;
+}
+
 .barra-fondo{
  background:#060c16;border:1px solid #48688f;border-radius:14px;
  height:16px;padding:2px;overflow:hidden;margin:8px 0;
@@ -978,6 +1039,17 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     <h2>🧩 Armado de la Reliquia Navideña</h2>
     <p>Completá metas para encastrar las 5 piezas de la <strong>Estrella-Corona de la Aurora</strong>.</p>
     <div class="grid-tarjetas" id="gridPiezas"></div>
+
+    <div class="corona-reliquia-box">
+     <div style="flex:1;min-width:220px">
+      <h3 style="margin:0 0 4px;color:var(--oro-luz)">👑 Estrella-Corona de la Aurora</h3>
+      <p id="estadoReliquiaCompleta" style="margin:0;font-size:13px">Piezas encastradas: 0 / 5 · Imagen: reliquia-completa.png</p>
+     </div>
+     <div class="marco-corona-completa">
+      <img id="imgReliquiaCompleta" src="reliquia-completa.png" alt="Estrella-Corona de la Aurora" onerror="mostrarRespaldo(this)">
+      <span class="respaldo-corona">👑</span>
+     </div>
+    </div>
    </div>
   </section>
 
@@ -1101,7 +1173,7 @@ const estadoInicial={
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoFondos")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoReliquias")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
  juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
@@ -1186,11 +1258,11 @@ let pelea={
 };
 
 const piezas=[
- {id:"p1",nombre:"1. Cimiento del Reino",desc:"Alcanzá Nivel de Reinado 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
- {id:"p2",nombre:"2. Sendero Nevado",desc:"Caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
- {id:"p3",nombre:"3. Luz del Árbol",desc:"Construí el Árbol de la Aurora o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
- {id:"p4",nombre:"4. Filo y Escudo",desc:"Vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
- {id:"p5",nombre:"5. Estrella de la Aurora",desc:"Avanzá hasta el Día 4+ o alcanzá Nivel de Reinado 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
+ {id:"p1",nombre:"1. Cimiento del Reino",img:"reliquia-cimiento.png",emoji:"🏛️",desc:"Alcanzá Nivel de Reinado 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
+ {id:"p2",nombre:"2. Sendero Nevado",img:"reliquia-sendero.png",emoji:"❄️",desc:"Caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
+ {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.png",emoji:"🎄",desc:"Construí el Árbol de la Aurora o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
+ {id:"p4",nombre:"4. Filo y Escudo",img:"reliquia-filo.png",emoji:"⚔️",desc:"Vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
+ {id:"p5",nombre:"5. Estrella de la Aurora",img:"reliquia-estrella.png",emoji:"🌟",desc:"Avanzá hasta el Día 4+ o alcanzá Nivel de Reinado 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
 ];
 
 const recuerdos=[
@@ -1240,7 +1312,7 @@ function mostrarRespaldo(imgEl){
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoFondos",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoReliquias",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1919,14 +1991,34 @@ function actualizarRecuerdos(){
 function actualizarPiezas(){
  const grid=document.getElementById("gridPiezas");
  grid.innerHTML="";
+ let encastradas=0;
  piezas.forEach(p=>{
   const ok=p.ok();
+  if(ok)encastradas++;
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
-  card.innerHTML="<div><h3>"+p.nombre+"</h3><p>"+p.desc+"</p><p style='color:var(--oro)'>"+p.bonus+"</p></div>"+
-   "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"✅ Encastrada":"⚙️ Pendiente")+"</div>";
+  card.innerHTML=
+   "<div>"+
+    "<div class='ilustracion-pieza'>"+
+     "<img src='"+p.img+"' alt='"+p.nombre+"' onerror=\"mostrarRespaldo(this)\">"+
+     "<span class='respaldo-pieza'>"+p.emoji+"</span>"+
+    "</div>"+
+    "<h3>"+p.nombre+"</h3>"+
+    "<p>"+p.desc+"</p>"+
+    "<p style='color:var(--oro)'>"+p.bonus+"</p>"+
+   "</div>"+
+   "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"✅ Encastrada ("+p.img+")":"⚙️ Pendiente ("+p.img+")")+"</div>";
   grid.appendChild(card);
  });
+
+ const estadoRel=document.getElementById("estadoReliquiaCompleta");
+ const imgCorona=document.getElementById("imgReliquiaCompleta");
+ if(estadoRel){
+  estadoRel.textContent="Piezas encastradas: "+encastradas+" / "+piezas.length+(encastradas===piezas.length?" · ¡Corona completa!":" · Imagen: reliquia-completa.png");
+ }
+ if(imgCorona){
+  imgCorona.style.opacity=encastradas===piezas.length?"1":"0.45";
+ }
 }
 
 function actualizarHUD(){
@@ -1972,7 +2064,7 @@ function actualizarHUD(){
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoFondos");
+ localStorage.removeItem("auroraReinoReliquias");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
  cerrarInterior();
