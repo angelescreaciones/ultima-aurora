@@ -1149,7 +1149,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <!-- GUARDIANES CHIBI EN LA ALDEA -->
      <div class="personaje-movil seleccionado" id="pj-guardian" style="left:34%;top:68%">
       <div class="marco-sprite">
-       <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.guardian.imgAdulto;}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi">
        <span class="emoji-fallback">🛡️</span>
       </div>
       <div class="nombre-pj" id="label-chibi-guardian">Guardián Escudo</div>
@@ -1157,7 +1157,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
      <div class="personaje-movil" id="pj-explorador" style="left:50%;top:74%">
       <div class="marco-sprite">
-       <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.explorador.imgAdulto;}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi">
        <span class="emoji-fallback">🧭</span>
       </div>
       <div class="nombre-pj" id="label-chibi-explorador">Explorador</div>
@@ -1165,7 +1165,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
      <div class="personaje-movil" id="pj-arquero" style="left:66%;top:68%">
       <div class="marco-sprite">
-       <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.arquero.imgAdulto;}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi">
        <span class="emoji-fallback">🏹</span>
       </div>
       <div class="nombre-pj" id="label-chibi-arquero">Arquera Invernal</div>
@@ -1461,7 +1461,11 @@ const datosPersonajes={
   desc:"Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
   rol:"Defensa y Escudo",
   imgAdulto:"pj-guardian.gif",
+  imgAdultoM:"pj-guardian-m.gif",
+  imgAdultoF:"pj-guardian-f.gif",
   imgChibi:"pj-chibi-guardian.gif",
+  imgChibiM:"pj-chibi-guardian-m.gif",
+  imgChibiF:"pj-chibi-guardian-f.gif",
   emoji:"🛡️",
   fx:"🛡️",
   especial:"Muralla de Escarcha"
@@ -1472,7 +1476,11 @@ const datosPersonajes={
   desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
   rol:"Rutas y Hallazgos",
   imgAdulto:"pj-explorador.gif",
+  imgAdultoM:"pj-explorador-m.gif",
+  imgAdultoF:"pj-explorador-f.gif",
   imgChibi:"pj-chibi-explorador.gif",
+  imgChibiM:"pj-chibi-explorador-m.gif",
+  imgChibiF:"pj-chibi-explorador-f.gif",
   emoji:"🧭",
   fx:"🔥",
   especial:"Linterna de la Aurora"
@@ -1483,7 +1491,11 @@ const datosPersonajes={
   desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
   rol:"Precisión y Aurora",
   imgAdulto:"pj-arquero.gif",
+  imgAdultoM:"pj-arquero-m.gif",
+  imgAdultoF:"pj-arquero-f.gif",
   imgChibi:"pj-chibi-arquero.gif",
+  imgChibiM:"pj-chibi-arquero-m.gif",
+  imgChibiF:"pj-chibi-arquero-f.gif",
   emoji:"🏹",
   fx:"🏹",
   especial:"Flecha Estelar"
@@ -1493,15 +1505,21 @@ const datosPersonajes={
 function obtenerPerfilPersonaje(id){
  const base=datosPersonajes[id]||datosPersonajes.guardian;
  const modo=juego.generoCompaneros||"mezcla";
+
  if(id==="arquero"){
   return{
    ...base,
    nombre:"Arquera Invernal",
    chibiLabel:"Arquera Invernal",
    desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
-   rol:"Compañera · Precisión y Aurora"
+   rol:"Compañera · Precisión y Aurora",
+   imgAdulto:base.imgAdultoF || base.imgAdulto,
+   imgChibi:base.imgChibiF || base.imgChibi,
+   fallbackAdulto:base.imgAdulto,
+   fallbackChibi:base.imgChibi
   };
  }
+
  if(modo==="femenino"){
   if(id==="guardian"){
    return{
@@ -1509,7 +1527,11 @@ function obtenerPerfilPersonaje(id){
     nombre:"Guardiana del Escudo",
     chibiLabel:"Guardiana Escudo",
     desc:"Custodia de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
-    rol:"Compañera · Defensa y Escudo"
+    rol:"Compañera · Defensa y Escudo",
+    imgAdulto:base.imgAdultoF || base.imgAdulto,
+    imgChibi:base.imgChibiF || base.imgChibi,
+    fallbackAdulto:base.imgAdulto,
+    fallbackChibi:base.imgChibi
    };
   }
   if(id==="explorador"){
@@ -1518,14 +1540,55 @@ function obtenerPerfilPersonaje(id){
     nombre:"Exploradora de la Aurora",
     chibiLabel:"Exploradora",
     desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
-    rol:"Compañera · Rutas y Hallazgos"
+    rol:"Compañera · Rutas y Hallazgos",
+    imgAdulto:base.imgAdultoF || base.imgAdulto,
+    imgChibi:base.imgChibiF || base.imgChibi,
+    fallbackAdulto:base.imgAdulto,
+    fallbackChibi:base.imgChibi
    };
   }
  }
+
+ if(modo==="masculino"){
+  return{
+   ...base,
+   rol:"Compañero · "+base.rol,
+   imgAdulto:base.imgAdultoM || base.imgAdulto,
+   imgChibi:base.imgChibiM || base.imgChibi,
+   fallbackAdulto:base.imgAdulto,
+   fallbackChibi:base.imgChibi
+  };
+ }
+
  return{
   ...base,
-  rol:"Compañero · "+base.rol
+  rol:"Compañero · "+base.rol,
+  imgAdulto:base.imgAdultoM || base.imgAdulto,
+  imgChibi:base.imgChibiM || base.imgChibi,
+  fallbackAdulto:base.imgAdulto,
+  fallbackChibi:base.imgChibi
  };
+}
+
+function asignarSpriteConRespaldo(imgEl,primario,secundario,terciario){
+ if(!imgEl)return;
+ imgEl.style.display="block";
+ const respaldo=imgEl.nextElementSibling;
+ if(respaldo)respaldo.style.display="none";
+ imgEl.dataset.pasoFallback="0";
+ imgEl.onerror=function(){
+  const etapa=Number(this.dataset.pasoFallback||"0");
+  if(etapa===0 && secundario && this.getAttribute("src")!==secundario){
+   this.dataset.pasoFallback="1";
+   this.src=secundario;
+  }else if(etapa<=1 && terciario && this.getAttribute("src")!==terciario){
+   this.dataset.pasoFallback="2";
+   this.src=terciario;
+  }else{
+   mostrarRespaldo(this);
+  }
+ };
+ imgEl.src=primario;
 }
 
 const rivales=[
@@ -1668,9 +1731,9 @@ function elegirSexoCompaneros(modo){
  const nota=document.getElementById("notaSexoCompaneros");
  if(nota){
   if(modo==="masculino"){
-   nota.textContent="Masculino: los compañeros del Escudo y la Aurora se muestran en masculino, conservando a la Arquera Invernal (mujer).";
+   nota.textContent="Masculino: usa los sprites y nombres masculinos para Escudo y Explorador, conservando a la Arquera Invernal (mujer).";
   }else if(modo==="femenino"){
-   nota.textContent="Femenino: los compañeros del Escudo y la Aurora se muestran en femenino junto a la Arquera Invernal (mujer).";
+   nota.textContent="Femenino: usa los sprites y nombres femeninos para Escudo y Exploradora junto a la Arquera Invernal (mujer).";
   }else{
    nota.textContent="Mezcla: conserva a la Arquera Invernal (mujer) junto a los otros dos compañeros.";
   }
@@ -1681,9 +1744,13 @@ function elegirSexoCompaneros(modo){
   const t=document.getElementById("titulo-elegir-"+id);
   const d=document.getElementById("desc-elegir-"+id);
   const tag=document.getElementById("tag-elegir-"+id);
+  const imgElegir=document.getElementById("img-elegir-"+id);
   if(t)t.textContent=perfil.nombre;
   if(d)d.textContent=perfil.desc;
   if(tag)tag.textContent=perfil.rol;
+  if(imgElegir){
+   asignarSpriteConRespaldo(imgElegir,perfil.imgAdulto,perfil.fallbackAdulto,null);
+  }
  });
 
  guardarJuego();
@@ -2310,10 +2377,7 @@ function actualizarPeleaUI(){
  const poder=calcularPoder();
  const imgAliado=document.getElementById("imgBatallaAliado");
  const emojiAliado=document.getElementById("emojiBatallaAliado");
- imgAliado.style.display="block";
- emojiAliado.style.display="none";
- imgAliado.src=pj.imgAdulto;
- imgAliado.onerror=function(){mostrarRespaldo(this)};
+ asignarSpriteConRespaldo(imgAliado,pj.imgAdulto,pj.fallbackAdulto,null);
  emojiAliado.textContent=pj.emoji;
  document.getElementById("nombreBatallaAliado").textContent=pj.nombre;
  document.getElementById("tropasBatallaBadge").textContent="⚔️ Tropas: "+totalEjercito();
@@ -2476,11 +2540,15 @@ function actualizarHUD(){
   const btn=document.getElementById("sel-"+k);
   const el=document.getElementById("pj-"+k);
   const lbl=document.getElementById("label-chibi-"+k);
+  const imgChibi=document.getElementById("img-chibi-"+k);
   if(btn){
    btn.textContent=datosPersonajes[k].emoji+" "+perfilK.nombre;
    btn.classList.toggle("activo",k===juego.pjActivo);
   }
   if(lbl)lbl.textContent=perfilK.chibiLabel;
+  if(imgChibi){
+   asignarSpriteConRespaldo(imgChibi,perfilK.imgChibi,perfilK.fallbackChibi,perfilK.imgAdulto);
+  }
   if(el){
    el.style.left=juego.personajes[k].x+"%";
    el.style.top=juego.personajes[k].y+"%";
