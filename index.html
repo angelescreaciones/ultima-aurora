@@ -1132,7 +1132,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
         <span class="fallback-batalla" id="emojiBatallaAliado">🛡️</span>
        </div>
        <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Guardián</strong>
-       <div class="respaldo-tropas-batalla" id="tropasBatallaBadge">🛡️ Ejército: 12</div>
+       <div class="respaldo-tropas-batalla" id="tropasBatallaBadge">🛡️ Ejército: 12 tropas</div>
        <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listo para luchar</div>
        <div class="barra-hp"><div class="barra-hp-llena aliado" id="barraHpAliado"></div></div>
       </div>
@@ -1222,7 +1222,7 @@ const estadoInicial={
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoBatalla")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoCompleto")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
  juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
@@ -1265,7 +1265,7 @@ const rivales=[
   nombre:"Oso Gigante de la Escarcha",
   img:"bestia-oso.png",
   emoji:"🐻",
-  hp:115,atk:16,xp:25,cristales:2,madera:10
+  hp:130,atk:21,xp:25,cristales:2,madera:10
  },
  {
   key:"muneco",
@@ -1278,7 +1278,7 @@ const rivales=[
   nombre:"Muñeco de Nieve Terrorífico",
   img:"bestia-muneco.png",
   emoji:"⛄",
-  hp:155,atk:21,xp:35,cristales:3,madera:12
+  hp:185,atk:28,xp:35,cristales:3,madera:12
  },
  {
   key:"jefeBestia",
@@ -1291,7 +1291,7 @@ const rivales=[
   nombre:"Coloso de la Bestia Invernal",
   img:"jefe-bestia.png",
   emoji:"👑",
-  hp:230,atk:28,xp:55,cristales:5,madera:18
+  hp:275,atk:36,xp:55,cristales:5,madera:18
  }
 ];
 
@@ -1303,7 +1303,8 @@ let pelea={
  hpAliadoMax:120,
  hpEnemigo:0,
  hpEnemigoMax:0,
- escudoTurno:false
+ escudoTurno:false,
+ turnosRival:0
 };
 
 const piezas=[
@@ -1361,7 +1362,7 @@ function mostrarRespaldo(imgEl){
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoBatalla",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoCompleto",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1847,7 +1848,8 @@ function iniciarPelea(rivalKey){
   hpAliadoMax:hpMax,
   hpEnemigo:r.hp,
   hpEnemigoMax:r.hp,
-  escudoTurno:false
+  escudoTurno:false,
+  turnosRival:0
  };
  document.getElementById("logBatalla").innerHTML="";
  logBatalla("⚔️ "+r.capituloEtiqueta+" (Ejército: "+totalEjercito()+"): ¡Entrás a escena contra "+r.nombre+"!");
@@ -1916,18 +1918,21 @@ function turnoAtaque(modo){
   }
 
   setTimeout(()=>{
-   let danoRival=Math.max(6,r.atk-Math.floor(poder.def*0.35));
+   pelea.turnosRival=(pelea.turnosRival||0)+1;
+   const cargaInvernal=(pelea.turnosRival%3===0);
+   const baseRival=cargaInvernal?Math.round(r.atk*1.35):r.atk;
+   let danoRival=Math.max(9,baseRival-Math.floor(poder.def*0.28));
    if(pelea.escudoTurno){
-    danoRival=Math.max(2,Math.floor(danoRival*0.45));
+    danoRival=Math.max(4,Math.floor(danoRival*0.45));
     pelea.escudoTurno=false;
    }
    animarElemento("bandoEnemigo","embestida-enemigo");
-   animarProyectil("❄️","enemigo");
+   animarProyectil(cargaInvernal?"🌨️":"❄️","enemigo");
 
    setTimeout(()=>{
     pelea.hpAliado=Math.max(0,pelea.hpAliado-danoRival);
     animarElemento("bandoAliado","golpeado");
-    logBatalla("💢 "+r.nombre+" contraataca e inflige "+danoRival+" de daño.");
+    logBatalla((cargaInvernal?"🌨️ ¡Golpe de Escarcha cargado! ":"💢 ")+r.nombre+" ataca e inflige "+danoRival+" de daño.");
     actualizarPeleaUI();
 
     if(pelea.hpAliado<=0){
@@ -2122,9 +2127,9 @@ function actualizarHUD(){
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoBatalla");
+ localStorage.removeItem("auroraReinoCompleto");
  juego=JSON.parse(JSON.stringify(estadoInicial));
- pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
+ pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,turnosRival:0};
  cerrarInterior();
  aplicarVista();
  flotar("🔄 Reino reiniciado");
