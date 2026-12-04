@@ -197,7 +197,7 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:14px}
  border:1px solid #48688f;
  border-radius:8px;
  padding:6px 11px;
- min-width:90px;
+ min-width:86px;
  text-align:center;
 }
 
@@ -280,7 +280,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-historia strong{color:var(--oro-luz);font-size:15px}
 .banner-historia p{margin:2px 0 0;font-size:13px}
 
-/* ESCENA DEL REINO + EDIFICIOS ACTIVABLES */
+/* ESCENA DEL REINO + EDIFICIOS INTERACTIVOS */
 .selector-personajes{
  display:flex;
  flex-wrap:wrap;
@@ -344,29 +344,40 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .edificio-mapa{
  position:absolute;
- z-index:5;
+ z-index:7;
  transform:translate(-50%,-50%);
  text-align:center;
- pointer-events:none;
- padding:6px 9px;
+ cursor:pointer;
+ padding:7px 10px;
  border-radius:12px;
- border:1px dashed #8fa8c866;
- background:#07112099;
- opacity:.55;
- filter:grayscale(65%);
- transition:opacity .35s,filter .35s,transform .35s,border-color .35s,box-shadow .35s,background .35s;
+ border:1px dashed #8fa8c888;
+ background:#071120b8;
+ opacity:.65;
+ filter:grayscale(55%);
+ transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
+}
+
+.edificio-mapa:hover{
+ transform:translate(-50%,-50%) scale(1.12);
+ border-color:var(--oro-luz);
 }
 
 .edificio-mapa .icono-ed{font-size:24px;display:block}
-.edificio-mapa .rotulo-ed{font-size:10px;color:#cbd8e6;white-space:nowrap}
+.edificio-mapa .rotulo-ed{font-size:10px;color:#e6eef8;white-space:nowrap;font-weight:bold}
+.edificio-mapa .accion-ed{display:block;font-size:9px;color:var(--oro-luz);margin-top:2px}
 
 .edificio-mapa.activo{
  opacity:1;
  filter:none;
  border:1px solid var(--oro-luz);
- background:#0c1e36d9;
+ background:#0c1e36e6;
  box-shadow:0 0 18px #e6c27855;
  transform:translate(-50%,-50%) scale(1.06);
+}
+
+.edificio-mapa.activo:hover{
+ transform:translate(-50%,-50%) scale(1.15);
+ box-shadow:0 0 24px #fff0bd88;
 }
 
 .edificio-mapa.recien-activado{
@@ -377,6 +388,119 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  0%{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 30px #fff0bd}
  100%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 18px #e6c27855}
 }
+
+/* MODAL / VISTA INTERIOR DE CADA EDIFICIO CON FONDO ILUSTRADO */
+.modal-interior{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:80;
+ background:#03070fd9;
+ backdrop-filter:blur(6px);
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+}
+
+.modal-interior.abierto{display:flex;animation:fadeSeccion .22s ease}
+
+.caja-interior{
+ width:100%;
+ max-width:700px;
+ max-height:90vh;
+ overflow-y:auto;
+ border-radius:16px;
+ border:2px solid var(--oro);
+ padding:20px;
+ box-shadow:0 24px 60px #000000cc;
+ background:linear-gradient(180deg,#122238 0%,#08101c 100%);
+}
+
+.encabezado-interior{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:12px;
+ border-bottom:1px solid #e6c27844;
+ padding-bottom:10px;
+ margin-bottom:12px;
+}
+
+.encabezado-interior h3{margin:0;font-size:21px;color:var(--oro-luz)}
+
+.escena-cercana{
+ position:relative;
+ min-height:220px;
+ border-radius:14px;
+ border:1px solid var(--oro);
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ background-color:#060e19;
+ padding:18px;
+ text-align:center;
+ margin-bottom:14px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ overflow:hidden;
+ box-shadow:inset 0 -70px 45px #040912d9,inset 0 24px 36px #04091288;
+}
+
+.escena-cercana.fondo-arbol{
+ background-image:
+  linear-gradient(180deg,#05101844 0%,#06131c99 68%,#040b11e6 100%),
+  url("arbol-cerca.jpg");
+}
+
+.escena-cercana.fondo-torre{
+ background-image:
+  linear-gradient(180deg,#060f1d44 0%,#07142699 68%,#040b14e6 100%),
+  url("interior-torre.jpg");
+}
+
+.escena-cercana.fondo-cabana{
+ background-image:
+  linear-gradient(180deg,#140d0844 0%,#1c120b99 68%,#0d0805e6 100%),
+  url("interior-cabana.jpg");
+}
+
+.escena-cercana.fondo-taller{
+ background-image:
+  linear-gradient(180deg,#080f2244 0%,#0b152d99 68%,#060b18e6 100%),
+  url("interior-taller.jpg");
+}
+
+.badge-escena{
+ align-self:center;
+ display:inline-block;
+ font-size:11px;
+ letter-spacing:1.2px;
+ color:var(--oro-luz);
+ background:#071222d9;
+ border:1px solid #e6c27888;
+ padding:4px 12px;
+ border-radius:16px;
+ margin-bottom:8px;
+}
+
+.grilla-tropas{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:8px;
+ margin-top:8px;
+}
+
+.caja-dato{
+ background:#071222d9;
+ border:1px solid #e6c27866;
+ border-radius:10px;
+ padding:9px;
+ text-align:center;
+}
+
+.caja-dato span{display:block;font-size:11px;color:var(--muted)}
+.caja-dato strong{display:block;font-size:17px;color:var(--oro-luz);margin-top:2px}
 
 .objetivo-camino{
  position:absolute;width:28px;height:28px;border-radius:50%;
@@ -631,7 +755,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <small>NAVIDAD · ÁNGELES CREACIONES</small>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
-   Elegí a tu personaje principal para entrar al pueblo navideño nevado, avanzar día a día en la historia, activar edificios y derrotar a la bestia de cada capítulo para ganar cartas y regalos.
+   Elegí a tu personaje principal para entrar al pueblo navideño nevado, avanzar día a día en la historia, tocar el árbol o entrar a la torre, la cabaña y el taller, y derrotar a la bestia de cada capítulo.
   </p>
 
   <div class="grid-eleccion">
@@ -680,11 +804,12 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 <div class="app-juego" id="appJuego">
  <header>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
-  <p>Pueblo navideño bajo la aurora · Viví la historia día a día</p>
+  <p>Pueblo navideño bajo la aurora · Tocá los edificios para entrar o ver de cerca</p>
  </header>
 
  <section class="hud-top">
   <div class="hud-item"><span>📅 DÍA</span><strong id="hudDia">Día 1</strong></div>
+  <div class="hud-item"><span>🛡️ EJÉRCITO</span><strong id="hudEjercito">12</strong></div>
   <div class="hud-item"><span>👑 REINADO</span><strong id="hudReinado">Nv. 1</strong></div>
   <div class="hud-item"><span>✨ PROSPERIDAD</span><strong id="hudProsperidad">50%</strong></div>
   <div class="hud-item"><span>🪵 MADERA</span><strong id="hudMadera">25</strong></div>
@@ -703,7 +828,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
  <main>
 
-  <!-- SECCIÓN 1: REINO, HISTORIA DIARIA, EDIFICIOS ACTIVABLES Y MAPA -->
+  <!-- SECCIÓN 1: REINO, HISTORIA DIARIA, EDIFICIOS CLICABLES Y MAPA -->
   <section class="seccion-juego visible" id="sec-reino">
    <div class="panel">
     <h2>🎄 Plaza del Reino · Historia y Movimiento</h2>
@@ -711,7 +836,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     <div class="banner-historia">
      <div>
       <strong id="tituloHistoria">Capítulo I · La Primera Escarcha</strong>
-      <p id="textoHistoria">La nieve cubre la plaza navideña y el reino necesita juntar recursos para encender sus edificios.</p>
+      <p id="textoHistoria">La nieve cubre la plaza navideña: reuní recursos, activá edificios y pasá al Día 2 para enfrentar al Oso Gigante.</p>
      </div>
      <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
     </div>
@@ -728,25 +853,29 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span>
      </div>
 
-     <!-- EDIFICIOS QUE SE ACTIVAN DENTRO DEL REINO -->
-     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:22%;top:32%">
+     <!-- EDIFICIOS CLICABLES DENTRO DEL REINO -->
+     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:22%;top:32%" onclick="event.stopPropagation();abrirInterior('arbol')">
       <span class="icono-ed">🎄</span>
       <span class="rotulo-ed">Árbol de la Aurora</span>
+      <span class="accion-ed">Ver de cerca</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:78%;top:32%">
+     <div class="edificio-mapa" id="ed-mapa-cabana" style="left:78%;top:32%" onclick="event.stopPropagation();abrirInterior('cabana')">
       <span class="icono-ed">🏠</span>
       <span class="rotulo-ed">Cabaña Provisiones</span>
+      <span class="accion-ed">Entrar</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-torre" style="left:16%;top:58%">
+     <div class="edificio-mapa" id="ed-mapa-torre" style="left:16%;top:58%" onclick="event.stopPropagation();abrirInterior('torre')">
       <span class="icono-ed">🛡️</span>
       <span class="rotulo-ed">Torre Guardia</span>
+      <span class="accion-ed">Ver ejército</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:58%">
+     <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:58%" onclick="event.stopPropagation();abrirInterior('taller')">
       <span class="icono-ed">✨</span>
       <span class="rotulo-ed">Taller Reliquia</span>
+      <span class="accion-ed">Entrar</span>
      </div>
 
      <div class="objetivo-camino" id="objetivoCamino"></div>
@@ -798,7 +927,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p>🎄 Día 1 · Bienvenida al Reino de la Última Aurora. Explorá, buscá recursos y pasá de día para avanzar en la historia.</p>
+     <p>🎄 Día 1 · Bienvenida al Reino de la Última Aurora. Tocá la torre, el árbol, la cabaña o el taller para explorar por dentro.</p>
     </div>
    </div>
   </section>
@@ -841,7 +970,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
    <div class="panel">
     <h2>🏰 Edificios del Reino</h2>
-    <p>Construí cada edificio para que se active en el mapa del reino y potencie tus estadísticas y aportes diarios.</p>
+    <p>Construí cada edificio para activarlo en el mapa y podés entrar o verlo de cerca cuando quieras.</p>
     <div class="grid-tarjetas" id="gridEdificios"></div>
    </div>
 
@@ -921,6 +1050,20 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  </footer>
 </div>
 
+<!-- MODAL INTERIOR CON FONDO ILUSTRADO PARA VER EL ÁRBOL DE CERCA O ENTRAR A LA TORRE, CABAÑA Y TALLER -->
+<div class="modal-interior" id="modalInterior" onclick="if(event.target===this)cerrarInterior()">
+ <div class="caja-interior" id="cajaInterior">
+  <div class="encabezado-interior">
+   <div>
+    <h3 id="interiorTitulo">Edificio</h3>
+    <p id="interiorEstado" style="margin:2px 0 0;font-size:12px"></p>
+   </div>
+   <button class="secundario-btn" style="padding:7px 12px;font-size:12px" onclick="cerrarInterior()">✕ Salir</button>
+  </div>
+  <div id="contenidoInterior"></div>
+ </div>
+</div>
+
 <script>
 const estadoInicial={
  entradaCompletada:false,
@@ -929,6 +1072,8 @@ const estadoInicial={
  madera:25,piedra:20,alimentos:25,cristales:8,
  reinadoNivel:1,xp:0,prosperidad:50,
  pasos:0,decretos:0,victorias:0,
+ nivelBrilloArbol:1,
+ mejoraForjaAtk:0,
  pjActivo:"guardian",
  personajes:{
   guardian:{x:34,y:68},
@@ -941,6 +1086,11 @@ const estadoInicial={
   torre:false,
   taller:false
  },
+ ejercito:{
+  guardias:6,
+  arqueros:4,
+  exploradores:2
+ },
  bestiasVencidas:{
   oso:false,
   muneco:false,
@@ -951,13 +1101,16 @@ const estadoInicial={
 
 let juego;
 try{
- juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoCapitulos")||"{}")};
+ juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraReinoFondos")||"{}")};
  juego.personajes={...estadoInicial.personajes,...(juego.personajes||{})};
  juego.edificios={...estadoInicial.edificios,...(juego.edificios||{})};
+ juego.ejercito={...estadoInicial.ejercito,...(juego.ejercito||{})};
  juego.bestiasVencidas={...estadoInicial.bestiasVencidas,...(juego.bestiasVencidas||{})};
 }catch(e){
  juego=JSON.parse(JSON.stringify(estadoInicial));
 }
+
+let edificioAbierto=null;
 
 const capitulosHistoria=[
  {diaMin:1,titulo:"Capítulo I · La Primera Escarcha",texto:"La nieve cubre la plaza navideña: reuní recursos, activá edificios y pasá al Día 2 para enfrentar al Oso Gigante."},
@@ -969,8 +1122,8 @@ const capitulosHistoria=[
 const catalogoEdificios=[
  {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Árbol de la Aurora",desc:"Ilumina la plaza, suma Prosperidad +10%, +20 XP y +1 💎 cada nuevo día.",costoTxt:"Costo: 12 🪵 · 6 💎",costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}},
  {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",desc:"Asegura víveres navideños (+12 🍞, +20 XP y +6 🍞 cada nuevo día).",costoTxt:"Costo: 15 🪵 · 10 🪨",costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}},
- {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Refuerza la defensa del reino (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{ganarXP(25);}},
- {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Impulsa el poder de ataque (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{ganarXP(30);}}
+ {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",desc:"Alberga y entrena al ejército del reino (+6 DEF y +25 XP).",costoTxt:"Costo: 10 🪵 · 18 🪨",costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}},
+ {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",desc:"Forja mejoras de ataque y custodía de la reliquia (+7 ATK y +30 XP).",costoTxt:"Costo: 12 🪨 · 10 💎",costo:{piedra:12,cristales:10},accion:()=>{ganarXP(30);}}
 ];
 
 const datosPersonajes={
@@ -979,7 +1132,6 @@ const datosPersonajes={
  arquero:{nombre:"Arquero",img:"pj-arquero.png",emoji:"🏹",fx:"🏹",especial:"Flecha de Aurora"}
 };
 
-/* CADA BESTIA CIERRA UN CAPÍTULO Y DESBLOQUEA UN RECUERDO / REGALO */
 const rivales=[
  {
   key:"oso",
@@ -1078,13 +1230,17 @@ const recuerdos=[
 
 let animFrame=null;
 
+function totalEjercito(){
+ return (juego.ejercito.guardias||0)+(juego.ejercito.arqueros||0)+(juego.ejercito.exploradores||0);
+}
+
 function mostrarRespaldo(imgEl){
  imgEl.style.display="none";
  const next=imgEl.nextElementSibling;
  if(next)next.style.display="inline-block";
 }
 
-function guardarJuego(){localStorage.setItem("auroraReinoCapitulos",JSON.stringify(juego))}
+function guardarJuego(){localStorage.setItem("auroraReinoFondos",JSON.stringify(juego))}
 
 function flotar(texto){
  const d=document.createElement("div");
@@ -1151,6 +1307,147 @@ function aplicarVista(){
   entrada.style.display="flex";
   app.style.display="none";
   elegirEntrada(juego.pjActivo||"guardian");
+ }
+}
+
+function abrirInterior(idEdificio){
+ edificioAbierto=idEdificio;
+ document.getElementById("modalInterior").classList.add("abierto");
+ renderizarInterior();
+}
+
+function cerrarInterior(){
+ edificioAbierto=null;
+ document.getElementById("modalInterior").classList.remove("abierto");
+}
+
+function reclutarTropa(tipo){
+ if(tipo==="guardia"){
+  if(juego.madera<4 || juego.alimentos<4){flotar("⚠️ Faltan 🪵 o 🍞");return;}
+  juego.madera-=4;juego.alimentos-=4;
+  juego.ejercito.guardias+=2;
+  ganarXP(8);
+  logJuego("🛡️ Reclutaste +2 Guardias de Escarcha en la Torre.");
+ }else if(tipo==="arquero"){
+  if(juego.madera<3 || juego.alimentos<5){flotar("⚠️ Faltan 🪵 o 🍞");return;}
+  juego.madera-=3;juego.alimentos-=5;
+  juego.ejercito.arqueros+=2;
+  ganarXP(8);
+  logJuego("🏹 Reclutaste +2 Arqueros de la Aurora en la Torre.");
+ }else if(tipo==="explorador"){
+  if(juego.alimentos<4 || juego.cristales<1){flotar("⚠️ Faltan 🍞 o 💎");return;}
+  juego.alimentos-=4;juego.cristales-=1;
+  juego.ejercito.exploradores+=2;
+  ganarXP(8);
+  logJuego("🧭 Reclutaste +2 Exploradores del Bosque en la Torre.");
+ }
+ guardarJuego();
+ actualizarHUD();
+ renderizarInterior();
+}
+
+function adornarArbolCerca(){
+ if(juego.cristales<2 || juego.madera<3){flotar("⚠️ Faltan 💎 o 🪵");return;}
+ juego.cristales-=2;juego.madera-=3;
+ juego.nivelBrilloArbol++;
+ juego.prosperidad=Math.min(100,juego.prosperidad+6);
+ ganarXP(15);
+ guardarJuego();
+ actualizarHUD();
+ renderizarInterior();
+ flotar("🎄 ¡Árbol iluminado (Nv. "+juego.nivelBrilloArbol+")!");
+ logJuego("🎄 Acercaste luces y adornos al Árbol de la Aurora (+6% Prosperidad).");
+}
+
+function cocinarProvisiones(){
+ if(juego.madera<4){flotar("⚠️ Faltan 4 🪵");return;}
+ juego.madera-=4;
+ juego.alimentos+=10;
+ ganarXP(10);
+ guardarJuego();
+ actualizarHUD();
+ renderizarInterior();
+ flotar("🍞 +10 Alimentos preparados");
+ logJuego("🏠 Cocinaste nuevas provisiones navideñas (+10 🍞).");
+}
+
+function forjarEnTaller(){
+ if(juego.cristales<2 || juego.piedra<5){flotar("⚠️ Faltan 💎 o 🪨");return;}
+ juego.cristales-=2;juego.piedra-=5;
+ juego.mejoraForjaAtk+=3;
+ ganarXP(15);
+ guardarJuego();
+ actualizarHUD();
+ renderizarInterior();
+ flotar("✨ +3 ATK forjado en el Taller");
+ logJuego("✨ Forjaste un encanto de aurora en el Taller (+3 ATK).");
+}
+
+function renderizarInterior(){
+ if(!edificioAbierto)return;
+ const titulo=document.getElementById("interiorTitulo");
+ const estado=document.getElementById("interiorEstado");
+ const cont=document.getElementById("contenidoInterior");
+ const construido=!!juego.edificios[edificioAbierto];
+
+ const avisoNoConstruido=!construido
+  ? "<div class='cofre-regalo' style='margin-top:0;margin-bottom:12px'><p style='color:var(--oro-luz);margin:0 0 8px'>Este edificio aún no fue activado en el reino. Podés activarlo ahora o explorar su interior:</p><button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ CONSTRUIR Y ACTIVAR AHORA</button></div>"
+  : "";
+
+ if(edificioAbierto==="torre"){
+  titulo.textContent="🛡️ Torre de la Guardia · Ejército del Reino";
+  estado.textContent=construido?"Torre activa · Fondo: interior-torre.jpg":"Torre en construcción · Fondo: interior-torre.jpg";
+  cont.innerHTML=avisoNoConstruido+
+   "<div class='escena-cercana fondo-torre'>"+
+    "<span class='badge-escena'>🛡️ SALA DE GUARDIA · EJÉRCITO DEL REINO</span>"+
+    "<div class='grilla-tropas'>"+
+     "<div class='caja-dato'><span>Guardias de Escarcha</span><strong>🛡️ "+juego.ejercito.guardias+"</strong></div>"+
+     "<div class='caja-dato'><span>Arqueros de la Aurora</span><strong>🏹 "+juego.ejercito.arqueros+"</strong></div>"+
+     "<div class='caja-dato'><span>Exploradores del Bosque</span><strong>🧭 "+juego.ejercito.exploradores+"</strong></div>"+
+     "<div class='caja-dato'><span>Total Ejército</span><strong>⚔️ "+totalEjercito()+"</strong></div>"+
+    "</div>"+
+   "</div>"+
+   "<div class='botones'>"+
+    "<button onclick=\"reclutarTropa('guardia')\">+2 Guardias (4 🪵 · 4 🍞)</button>"+
+    "<button onclick=\"reclutarTropa('arquero')\">+2 Arqueros (3 🪵 · 5 🍞)</button>"+
+    "<button onclick=\"reclutarTropa('explorador')\">+2 Exploradores (4 🍞 · 1 💎)</button>"+
+   "</div>";
+ }else if(edificioAbierto==="arbol"){
+  titulo.textContent="🎄 Árbol de la Aurora · Vista Cercana";
+  estado.textContent="Brillo Nv. "+juego.nivelBrilloArbol+" · Fondo: arbol-cerca.jpg";
+  cont.innerHTML=avisoNoConstruido+
+   "<div class='escena-cercana fondo-arbol'>"+
+    "<span class='badge-escena'>✨ VISTA CERCANA · BRILLO NV. "+juego.nivelBrilloArbol+"</span>"+
+    "<div class='grilla-tropas'>"+
+     "<div class='caja-dato'><span>Prosperidad del Reino</span><strong>✨ "+juego.prosperidad+"%</strong></div>"+
+     "<div class='caja-dato'><span>Aporte Diario</span><strong>💎 +1 / día</strong></div>"+
+    "</div>"+
+   "</div>"+
+   "<button onclick=\"adornarArbolCerca()\">✨ COLGAR NUEVAS LUCES (2 💎 · 3 🪵)</button>";
+ }else if(edificioAbierto==="cabana"){
+  titulo.textContent="🏠 Cabaña de Provisiones · Interior";
+  estado.textContent="Despensa navideña · Fondo: interior-cabana.jpg";
+  cont.innerHTML=avisoNoConstruido+
+   "<div class='escena-cercana fondo-cabana'>"+
+    "<span class='badge-escena'>🍞 DESPENSA Y HOGAR DE INVIERNO</span>"+
+    "<div class='grilla-tropas'>"+
+     "<div class='caja-dato'><span>Alimentos en Despensa</span><strong>🍞 "+juego.alimentos+"</strong></div>"+
+     "<div class='caja-dato'><span>Bono por Amanecer</span><strong>+"+(construido?11:5)+" 🍞 / día</strong></div>"+
+    "</div>"+
+   "</div>"+
+   "<button onclick=\"cocinarProvisiones()\">🍞 PREPARAR CESTA DE VÍVERES (4 🪵)</button>";
+ }else if(edificioAbierto==="taller"){
+  titulo.textContent="✨ Taller de la Reliquia · Interior";
+  estado.textContent="Yunque encantado · Fondo: interior-taller.jpg";
+  cont.innerHTML=avisoNoConstruido+
+   "<div class='escena-cercana fondo-taller'>"+
+    "<span class='badge-escena'>⚒️ FORJA DE LA ESTRELLA-CORONA</span>"+
+    "<div class='grilla-tropas'>"+
+     "<div class='caja-dato'><span>Cristales Disponibles</span><strong>💎 "+juego.cristales+"</strong></div>"+
+     "<div class='caja-dato'><span>Ataque por Forja</span><strong>⚔️ +"+juego.mejoraForjaAtk+" ATK</strong></div>"+
+    "</div>"+
+   "</div>"+
+   "<button onclick=\"forjarEnTaller()\">✨ FORJAR ENCANTO DE AURORA (2 💎 · 5 🪨)</button>";
  }
 }
 
@@ -1251,13 +1548,25 @@ function actualizarEdificios(){
  catalogoEdificios.forEach(ed=>{
   const activo=!!juego.edificios[ed.id];
   const mapaEl=document.getElementById(ed.mapaId);
-  if(mapaEl)mapaEl.classList.toggle("activo",activo);
+  if(mapaEl){
+   mapaEl.classList.toggle("activo",activo);
+   const acc=mapaEl.querySelector(".accion-ed");
+   if(acc){
+    if(ed.id==="arbol")acc.textContent=activo?"Ver de cerca":"Activar y ver";
+    if(ed.id==="torre")acc.textContent="Ejército: "+totalEjercito();
+    if(ed.id==="cabana")acc.textContent=activo?"Entrar":"Activar y entrar";
+    if(ed.id==="taller")acc.textContent=activo?"Entrar":"Activar y entrar";
+   }
+  }
 
   const card=document.createElement("article");
   card.className="tarjeta"+(activo?" completa":"");
   card.innerHTML=
    "<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div>"+
-   "<button onclick=\"construirEdificio('"+ed.id+"')\" "+(activo?"disabled":"")+">"+(activo?"✅ ACTIVADO EN EL REINO":"CONSTRUIR Y ACTIVAR")+"</button>";
+   "<div style='display:grid;gap:6px;margin-top:8px'>"+
+    "<button onclick=\"construirEdificio('"+ed.id+"')\" "+(activo?"disabled":"")+">"+(activo?"✅ ACTIVADO EN EL REINO":"CONSTRUIR Y ACTIVAR")+"</button>"+
+    "<button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\">🚪 VER POR DENTRO</button>"+
+   "</div>";
   grid.appendChild(card);
  });
 }
@@ -1320,6 +1629,10 @@ function moverPaso(dxPct,dyPct){
 }
 
 document.addEventListener("keydown",e=>{
+ if(edificioAbierto){
+  if(e.key==="Escape")cerrarInterior();
+  return;
+ }
  if(!juego.entradaCompletada || juego.seccionActiva!=="reino")return;
  if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")moverPaso(0,-5);
  if(e.key==="ArrowDown"||e.key==="s"||e.key==="S")moverPaso(0,5);
@@ -1365,8 +1678,9 @@ function promulgarDecreto(tipo){
 }
 
 function calcularPoder(){
- let atk=24+juego.decretos*4+juego.reinadoNivel*3+(juego.edificios.taller?7:0);
- let def=16+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.torre?6:0);
+ const tropas=totalEjercito();
+ let atk=24+juego.decretos*4+juego.reinadoNivel*3+(juego.edificios.taller?7:0)+(juego.mejoraForjaAtk||0)+Math.floor(tropas*0.6);
+ let def=16+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.torre?6:0)+Math.floor(tropas*0.8);
  piezas.forEach(p=>{
   if(p.ok()){
    if(p.id==="p1")def+=2;
@@ -1415,7 +1729,7 @@ function iniciarPelea(rivalKey){
   escudoTurno:false
  };
  document.getElementById("logBatalla").innerHTML="";
- logBatalla("⚔️ "+r.capituloEtiqueta+": ¡Comienza el combate contra "+r.nombre+"!");
+ logBatalla("⚔️ "+r.capituloEtiqueta+" (Ejército: "+totalEjercito()+"): ¡Comienza el combate contra "+r.nombre+"!");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
@@ -1497,7 +1811,7 @@ function turnoAtaque(modo){
 
     if(pelea.hpAliado<=0){
      pelea.activa=false;
-     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Subí edificios, decretá o avanzá de día y volvé a intentarlo!");
+     logBatalla("❄️ Tu equipo retrocedió para reagruparse. ¡Reclutá ejército en la Torre, forjá en el Taller o avanzá de día!");
     }
     pelea.ocupada=false;
     actualizarPeleaUI();
@@ -1617,6 +1931,7 @@ function actualizarPiezas(){
 
 function actualizarHUD(){
  document.getElementById("hudDia").textContent="Día "+juego.dia;
+ document.getElementById("hudEjercito").textContent=totalEjercito();
  document.getElementById("hudReinado").textContent="Nv. "+juego.reinadoNivel;
  document.getElementById("hudProsperidad").textContent=juego.prosperidad+"%";
  document.getElementById("hudMadera").textContent=juego.madera;
@@ -1653,12 +1968,14 @@ function actualizarHUD(){
  actualizarRecuerdos();
  actualizarPeleaUI();
  renderizarBotonesBestias();
+ if(edificioAbierto)renderizarInterior();
 }
 
 function reiniciarJuego(){
- localStorage.removeItem("auroraReinoCapitulos");
+ localStorage.removeItem("auroraReinoFondos");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false};
+ cerrarInterior();
  aplicarVista();
  flotar("🔄 Reino reiniciado");
 }
