@@ -45,7 +45,7 @@ body{
  position:relative;
  background:
   linear-gradient(180deg,#050b14cc 0%,#081426cc 55%,#050a12e6 100%),
-  url("entrada-reino.jpg") center/cover no-repeat;
+  url("entrada-reino.gif") center/cover no-repeat;
 }
 
 .caja-entrada{
@@ -97,6 +97,63 @@ body{
  font-size:46px;
  margin:8px 0 4px;
  filter:drop-shadow(0 0 16px #e6c27899);
+}
+
+.selector-sexo-companeros{
+ max-width:680px;
+ margin:0 auto 18px;
+ padding:12px 14px;
+ border-radius:14px;
+ background:#091526d9;
+ border:1px solid #48688f88;
+}
+
+.selector-sexo-companeros .titulo-sexo{
+ display:block;
+ font-size:12px;
+ color:var(--oro-luz);
+ letter-spacing:1px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.opciones-sexo{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+}
+
+.btn-sexo{
+ padding:9px 14px;
+ border-radius:9px;
+ border:1px solid #59799e;
+ background:#102036;
+ color:var(--texto);
+ font-family:Georgia,serif;
+ font-weight:bold;
+ font-size:13px;
+ cursor:pointer;
+ transition:transform .18s,border-color .18s,background .18s;
+}
+
+.btn-sexo:hover{
+ border-color:var(--oro);
+ transform:translateY(-1px);
+}
+
+.btn-sexo.activo{
+ border:2px solid var(--oro-luz);
+ background:linear-gradient(135deg,#e6c278 0%,#ba8b43 65%,#92692c 100%);
+ color:#060c16;
+ box-shadow:0 3px 14px #e6c27844;
+}
+
+.nota-sexo{
+ display:block;
+ margin-top:8px;
+ font-size:12px;
+ color:var(--muted);
 }
 
 .grid-eleccion{
@@ -316,7 +373,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .vinculo-espacios strong{color:var(--oro-luz);font-size:14px;display:block}
 .vinculo-espacios span{font-size:12px;color:var(--muted)}
 
-/* CARTEL DE CORONACIÓN FINAL (SIMBÓLICO) */
+/* CARTEL DE CORONACIÓN FINAL + ESCENA FINAL */
 .cartel-coronacion{
  display:none;
  margin-top:14px;
@@ -331,6 +388,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .cartel-coronacion.visible{
  display:block;
  animation:fadeSeccion .35s ease;
+}
+
+.escena-final-img{
+ width:100%;
+ max-height:280px;
+ object-fit:cover;
+ border-radius:12px;
+ border:1px solid var(--oro);
+ margin:0 auto 12px;
+ display:block;
+ box-shadow:0 10px 26px #00000099;
 }
 
 .cartel-coronacion h3{
@@ -383,7 +451,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  cursor:crosshair;
  background:
   linear-gradient(180deg,#07132455 0%,#0b1b3066 65%,#07101d99 100%),
-  url("entrada-reino.jpg") center/cover no-repeat,
+  url("entrada-reino.gif") center/cover no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  box-shadow:inset 0 0 40px #040912aa,0 12px 26px #02050c99;
  user-select:none;
@@ -516,25 +584,25 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .escena-cercana.fondo-arbol{
  background-image:
   linear-gradient(180deg,#05101844 0%,#06131c99 68%,#040b11e6 100%),
-  url("arbol-cerca.jpg");
+  url("arbol-cerca.gif");
 }
 
 .escena-cercana.fondo-torre{
  background-image:
   linear-gradient(180deg,#060f1d44 0%,#07142699 68%,#040b14e6 100%),
-  url("interior-torre.jpg");
+  url("interior-torre.gif");
 }
 
 .escena-cercana.fondo-cabana{
  background-image:
   linear-gradient(180deg,#140d0844 0%,#1c120b99 68%,#0d0805e6 100%),
-  url("interior-cabana.jpg");
+  url("interior-cabana.gif");
 }
 
 .escena-cercana.fondo-taller{
  background-image:
   linear-gradient(180deg,#080f2244 0%,#0b152d99 68%,#060b18e6 100%),
-  url("interior-taller.jpg");
+  url("interior-taller.gif");
 }
 
 .badge-escena{
@@ -655,7 +723,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  background:
   linear-gradient(180deg,#050e1c99 0%,#0b1e3677 45%,#071220cc 82%,#e2eff8c9 83%,#edf7fcd9 100%),
-  url("escena-batalla.jpg") center/cover no-repeat,
+  url("escena-batalla.gif") center/cover no-repeat,
   radial-gradient(ellipse at 50% 10%,#255c54 0%,transparent 52%),
   linear-gradient(180deg,#081529 0%,#122b47 64%,#d7e8f5 84%,#edf6fc 100%);
  box-shadow:inset 0 0 42px #03070fc4,0 12px 26px #02050c99;
@@ -918,63 +986,73 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
 <body>
 
-<!-- PANTALLA DE ENTRADA EN DOS PASOS: 1. SÍMBOLO DE LA CORONA -> 2. ELECCIÓN DE GUARDIÁN -->
+<!-- PANTALLA DE ENTRADA EN DOS PASOS: 1. SÍMBOLO DE LA CORONA -> 2. ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
 <section class="pantalla-entrada" id="pantallaEntrada">
 
  <!-- PASO 1: BIENVENIDA SIMBÓLICA AL REINO DE LA CORONA -->
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
-  <small>👑 EL REINO DE LA ÚLTIMA AURORA · ÁNGELES CREACIONES</small>
+  <small>👑 EL REINO DE LA ÚLTIMA AURORA</small>
   <div class="emblema-portada">👑❄️✨</div>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
-   Bajo la aurora navideña se alza la Corona del Reino, símbolo de este dominio creado para vos. Elegí a tu Guardián para recorrer los cuatro capítulos, resguardar las reliquias en el Castillo y encender los regalos del Gran Árbol.
+   Bajo la aurora navideña se alza la Corona del Reino, símbolo de este dominio creado para vos. Elegí a tu Guardián y el género de tus compañeros para recorrer los cuatro capítulos, resguardar las reliquias en el Castillo y encender los regalos del Gran Árbol.
   </p>
   <button class="btn-entrar" onclick="irPasoSeleccion()">👑 ENTRAR AL REINO</button>
  </div>
 
- <!-- PASO 2: ELECCIÓN DE GUARDIÁN DEL REINO (FIGURA ADULTA) -->
+ <!-- PASO 2: ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
  <div class="caja-entrada" id="pasoSeleccionPersonaje" style="display:none">
   <small>PASO 2 · GUARDIANES DE LA CORONA</small>
   <h1>ELEGÍ A TU GUARDIÁN</h1>
   <p class="subtitulo-entrada">
-   Tu Corona guía el destino del reino como símbolo soberano. Seleccioná al Guardián que te representará en la plaza (en versión chibi) y en las batallas de cierre (en figura adulta).
+   Tu Corona guía el destino del reino como símbolo soberano. Elegí el sexo de tus compañeros y seleccioná al Guardián que te representará en la plaza (chibi) y en las batallas de cierre (figura adulta).
   </p>
+
+  <div class="selector-sexo-companeros">
+   <span class="titulo-sexo">SEXO DE TUS COMPAÑEROS EN EL REINO</span>
+   <div class="opciones-sexo">
+    <button type="button" class="btn-sexo activo" id="sexo-mezcla" onclick="elegirSexoCompaneros('mezcla')">✨ Mezcla</button>
+    <button type="button" class="btn-sexo" id="sexo-masculino" onclick="elegirSexoCompaneros('masculino')">🛡️ Masculino</button>
+    <button type="button" class="btn-sexo" id="sexo-femenino" onclick="elegirSexoCompaneros('femenino')">🏹 Femenino</button>
+   </div>
+   <span class="nota-sexo" id="notaSexoCompaneros">Mezcla: conserva a la Arquera Invernal (mujer) junto a los otros dos compañeros.</span>
+  </div>
 
   <div class="grid-eleccion">
    <article class="carta-pj elegido" id="card-elegir-guardian" onclick="elegirEntrada('guardian')">
     <div>
      <div class="retrato-pj">
-      <img src="pj-guardian.png" alt="Guardián del Escudo" onerror="mostrarRespaldo(this)">
+      <img id="img-elegir-guardian" src="pj-guardian.gif" alt="Guardián del Escudo" onerror="mostrarRespaldo(this)">
       <span class="respaldo-arte">🛡️</span>
      </div>
-     <h3>Guardián del Escudo</h3>
-     <p>Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.</p>
+     <h3 id="titulo-elegir-guardian">Guardián del Escudo</h3>
+     <p id="desc-elegir-guardian">Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.</p>
     </div>
-    <span class="tag-rol">Guardián · Defensa y Escudo</span>
+    <span class="tag-rol" id="tag-elegir-guardian">Compañero · Defensa y Escudo</span>
    </article>
 
    <article class="carta-pj" id="card-elegir-explorador" onclick="elegirEntrada('explorador')">
     <div>
      <div class="retrato-pj">
-      <img src="pj-explorador.png" alt="Explorador de la Aurora" onerror="mostrarRespaldo(this)">
+      <img id="img-elegir-explorador" src="pj-explorador.gif" alt="Explorador de la Aurora" onerror="mostrarRespaldo(this)">
       <span class="respaldo-arte">🧭</span>
      </div>
-     <h3>Explorador de la Aurora</h3>
-     <p>Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.</p>
+     <h3 id="titulo-elegir-explorador">Explorador de la Aurora</h3>
+     <p id="desc-elegir-explorador">Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.</p>
     </div>
-    <span class="tag-rol">Guardián · Rutas y Hallazgos</span>
+    <span class="tag-rol" id="tag-elegir-explorador">Compañero · Rutas y Hallazgos</span>
    </article>
 
    <article class="carta-pj" id="card-elegir-arquero" onclick="elegirEntrada('arquero')">
     <div>
      <div class="retrato-pj">
-      <img src="pj-arquero.png" alt="Arquero Invernal" onerror="mostrarRespaldo(this)">
+      <img id="img-elegir-arquero" src="pj-arquero.gif" alt="Arquera Invernal" onerror="mostrarRespaldo(this)">
       <span class="respaldo-arte">🏹</span>
      </div>
-     <h3>Arquero Invernal</h3>
-     <p>Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.</p>
+     <h3 id="titulo-elegir-arquero">Arquera Invernal</h3>
+     <p id="desc-elegir-arquero">Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.</p>
     </div>
-    <span class="tag-rol">Guardián · Precisión y Aurora</span>
+    <span class="tag-rol" id="tag-elegir-arquero">Compañera · Precisión y Aurora</span>
    </article>
   </div>
 
@@ -1032,7 +1110,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     <div class="selector-personajes">
      <button class="btn-pj activo" id="sel-guardian" onclick="seleccionarPersonaje('guardian')">🛡️ Guardián del Escudo</button>
      <button class="btn-pj" id="sel-explorador" onclick="seleccionarPersonaje('explorador')">🧭 Explorador de la Aurora</button>
-     <button class="btn-pj" id="sel-arquero" onclick="seleccionarPersonaje('arquero')">🏹 Arquero Invernal</button>
+     <button class="btn-pj" id="sel-arquero" onclick="seleccionarPersonaje('arquero')">🏹 Arquera Invernal</button>
     </div>
 
     <div class="mundo-juego" id="mundoJuego" onclick="moverPorClic(event)">
@@ -1071,26 +1149,26 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <!-- GUARDIANES CHIBI EN LA ALDEA -->
      <div class="personaje-movil seleccionado" id="pj-guardian" style="left:34%;top:68%">
       <div class="marco-sprite">
-       <img src="pj-chibi-guardian.png" alt="Guardián del Escudo chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='pj-guardian.png';}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.guardian.imgAdulto;}else{mostrarRespaldo(this);}">
        <span class="emoji-fallback">🛡️</span>
       </div>
-      <div class="nombre-pj">Guardián Escudo</div>
+      <div class="nombre-pj" id="label-chibi-guardian">Guardián Escudo</div>
      </div>
 
      <div class="personaje-movil" id="pj-explorador" style="left:50%;top:74%">
       <div class="marco-sprite">
-       <img src="pj-chibi-explorador.png" alt="Explorador de la Aurora chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='pj-explorador.png';}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.explorador.imgAdulto;}else{mostrarRespaldo(this);}">
        <span class="emoji-fallback">🧭</span>
       </div>
-      <div class="nombre-pj">Explorador</div>
+      <div class="nombre-pj" id="label-chibi-explorador">Explorador</div>
      </div>
 
      <div class="personaje-movil" id="pj-arquero" style="left:66%;top:68%">
       <div class="marco-sprite">
-       <img src="pj-chibi-arquero.png" alt="Arquero Invernal chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='pj-arquero.png';}else{mostrarRespaldo(this);}">
+       <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=datosPersonajes.arquero.imgAdulto;}else{mostrarRespaldo(this);}">
        <span class="emoji-fallback">🏹</span>
       </div>
-      <div class="nombre-pj">Arquero</div>
+      <div class="nombre-pj" id="label-chibi-arquero">Arquera Invernal</div>
      </div>
 
      <div class="nieve-capa"></div>
@@ -1179,10 +1257,10 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     <div class="corona-reliquia-box">
      <div style="flex:1;min-width:220px">
       <h3 style="margin:0 0 4px;color:var(--oro-luz)">👑 Estrella-Corona de la Aurora · Símbolo del Castillo</h3>
-      <p id="estadoReliquiaCompleta" style="margin:0;font-size:13px">Reliquias encastradas en el castillo: 0 / 5 · Imagen: reliquia-completa.png</p>
+      <p id="estadoReliquiaCompleta" style="margin:0;font-size:13px">Reliquias encastradas en el castillo: 0 / 5 · GIF: reliquia-completa.gif</p>
      </div>
      <div class="marco-corona-completa">
-      <img id="imgReliquiaCompleta" src="reliquia-completa.png" alt="Estrella-Corona de la Aurora" onerror="mostrarRespaldo(this)">
+      <img id="imgReliquiaCompleta" src="reliquia-completa.gif" alt="Estrella-Corona de la Aurora" onerror="mostrarRespaldo(this)">
       <span class="respaldo-corona">👑</span>
      </div>
     </div>
@@ -1235,7 +1313,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <div class="arena-luchadores">
       <div class="bando-visual" id="bandoAliado">
        <div class="silueta-combate">
-        <img id="imgBatallaAliado" src="pj-guardian.png" alt="Guardián en batalla" onerror="mostrarRespaldo(this)">
+        <img id="imgBatallaAliado" src="pj-guardian.gif" alt="Guardián en batalla" onerror="mostrarRespaldo(this)">
         <span class="fallback-batalla" id="emojiBatallaAliado">🛡️</span>
        </div>
        <strong id="nombreBatallaAliado" style="color:var(--oro-luz);font-size:14px">Guardián del Escudo</strong>
@@ -1248,7 +1326,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
       <div class="bando-visual" id="bandoEnemigo">
        <div class="silueta-combate">
-        <img id="imgBatallaEnemigo" src="bestia-oso.png" alt="Bestia rival" onerror="mostrarRespaldo(this)">
+        <img id="imgBatallaEnemigo" src="bestia-oso.gif" alt="Bestia rival" onerror="mostrarRespaldo(this)">
         <span class="fallback-batalla" id="emojiBatallaEnemigo">🐻</span>
        </div>
        <strong id="nombreBatallaEnemigo" style="color:#ffb3b3;font-size:14px">Sin bestia activa</strong>
@@ -1263,8 +1341,9 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
      <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ HABILIDAD DEL GUARDIÁN</button>
     </div>
 
-    <!-- CIERRE ÉPICO DE CORONACIÓN SIMBÓLICA AL VENCER AL COLOSO INVERNAL -->
+    <!-- CIERRE ÉPICO DE CORONACIÓN SIMBÓLICA + ESCENA FINAL GIF -->
     <div class="cartel-coronacion" id="cartelCoronacion">
+     <img src="escena-final.gif" alt="Escena final de celebración en El Reino de la Última Aurora" class="escena-final-img" onerror="this.style.display='none'">
      <small style="color:var(--oro-luz);letter-spacing:2px;font-weight:bold">👑 PROCLAMACIÓN FINAL DE LA CORONA</small>
      <h3>¡LA CORONA DE LA AURORA BRILLA EN TODO EL REINO!</h3>
      <p style="color:#f5efe0;font-style:italic">
@@ -1323,6 +1402,7 @@ const estadoInicial={
  nivelBrilloArbol:1,
  mejoraForjaAtk:0,
  pjActivo:"guardian",
+ generoCompaneros:"mezcla",
  personajes:{
   guardian:{x:34,y:68},
   explorador:{x:50,y:74},
@@ -1375,10 +1455,78 @@ const catalogoEdificios=[
 ];
 
 const datosPersonajes={
- guardian:{nombre:"Guardián del Escudo",imgAdulto:"pj-guardian.png",imgChibi:"pj-chibi-guardian.png",emoji:"🛡️",fx:"🛡️",especial:"Muralla de Escarcha"},
- explorador:{nombre:"Explorador de la Aurora",imgAdulto:"pj-explorador.png",imgChibi:"pj-chibi-explorador.png",emoji:"🧭",fx:"🔥",especial:"Linterna de la Aurora"},
- arquero:{nombre:"Arquero Invernal",imgAdulto:"pj-arquero.png",imgChibi:"pj-chibi-arquero.png",emoji:"🏹",fx:"🏹",especial:"Flecha Estelar"}
+ guardian:{
+  nombre:"Guardián del Escudo",
+  chibiLabel:"Guardián Escudo",
+  desc:"Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
+  rol:"Defensa y Escudo",
+  imgAdulto:"pj-guardian.gif",
+  imgChibi:"pj-chibi-guardian.gif",
+  emoji:"🛡️",
+  fx:"🛡️",
+  especial:"Muralla de Escarcha"
+ },
+ explorador:{
+  nombre:"Explorador de la Aurora",
+  chibiLabel:"Explorador",
+  desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
+  rol:"Rutas y Hallazgos",
+  imgAdulto:"pj-explorador.gif",
+  imgChibi:"pj-chibi-explorador.gif",
+  emoji:"🧭",
+  fx:"🔥",
+  especial:"Linterna de la Aurora"
+ },
+ arquero:{
+  nombre:"Arquera Invernal",
+  chibiLabel:"Arquera Invernal",
+  desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
+  rol:"Precisión y Aurora",
+  imgAdulto:"pj-arquero.gif",
+  imgChibi:"pj-chibi-arquero.gif",
+  emoji:"🏹",
+  fx:"🏹",
+  especial:"Flecha Estelar"
+ }
 };
+
+function obtenerPerfilPersonaje(id){
+ const base=datosPersonajes[id]||datosPersonajes.guardian;
+ const modo=juego.generoCompaneros||"mezcla";
+ if(id==="arquero"){
+  return{
+   ...base,
+   nombre:"Arquera Invernal",
+   chibiLabel:"Arquera Invernal",
+   desc:"Ágil bajo la aurora invernal, reúne cristales de luz y acelera el crecimiento del reino.",
+   rol:"Compañera · Precisión y Aurora"
+  };
+ }
+ if(modo==="femenino"){
+  if(id==="guardian"){
+   return{
+    ...base,
+    nombre:"Guardiana del Escudo",
+    chibiLabel:"Guardiana Escudo",
+    desc:"Custodia de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa del reino.",
+    rol:"Compañera · Defensa y Escudo"
+   };
+  }
+  if(id==="explorador"){
+   return{
+    ...base,
+    nombre:"Exploradora de la Aurora",
+    chibiLabel:"Exploradora",
+    desc:"Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.",
+    rol:"Compañera · Rutas y Hallazgos"
+   };
+  }
+ }
+ return{
+  ...base,
+  rol:"Compañero · "+base.rol
+ };
+}
 
 const rivales=[
  {
@@ -1390,7 +1538,7 @@ const rivales=[
   botonTexto:"🐻 CIERRE CAP. II · OSO GIGANTE",
   claseBtn:"",
   nombre:"Oso Gigante de la Escarcha",
-  img:"bestia-oso.png",
+  img:"bestia-oso.gif",
   emoji:"🐻",
   hp:130,atk:21,xp:25,cristales:2,madera:10
  },
@@ -1403,7 +1551,7 @@ const rivales=[
   botonTexto:"⛄ CIERRE CAP. III · MUÑECO TERRORÍFICO",
   claseBtn:"",
   nombre:"Muñeco de Nieve Terrorífico",
-  img:"bestia-muneco.png",
+  img:"bestia-muneco.gif",
   emoji:"⛄",
   hp:185,atk:28,xp:35,cristales:3,madera:12
  },
@@ -1416,7 +1564,7 @@ const rivales=[
   botonTexto:"👑 CIERRE CAP. IV · COLOSO INVERNAL",
   claseBtn:"jefe-btn",
   nombre:"Coloso de la Bestia Invernal",
-  img:"jefe-bestia.png",
+  img:"jefe-bestia.gif",
   emoji:"👑",
   hp:275,atk:36,xp:55,cristales:5,madera:18
  }
@@ -1435,11 +1583,11 @@ let pelea={
 };
 
 const piezas=[
- {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.png",emoji:"🏰",desc:"Reliquia del castillo: alcanzá Nivel del Reino 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
- {id:"p2",nombre:"2. Sendero Nevado",img:"reliquia-sendero.png",emoji:"❄️",desc:"Reliquia del castillo: caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
- {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.png",emoji:"✨",desc:"Reliquia del castillo: construí el Gran Árbol o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
- {id:"p4",nombre:"4. Filo y Escudo",img:"reliquia-filo.png",emoji:"⚔️",desc:"Reliquia del castillo: vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
- {id:"p5",nombre:"5. Estrella de la Aurora",img:"reliquia-estrella.png",emoji:"🌟",desc:"Reliquia del castillo: avanzá hasta el Día 4+ o alcanzá Nivel del Reino 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
+ {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.gif",emoji:"🏰",desc:"Reliquia del castillo: alcanzá Nivel del Reino 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
+ {id:"p2",nombre:"2. Sendero Nevado",img:"reliquia-sendero.gif",emoji:"❄️",desc:"Reliquia del castillo: caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
+ {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.gif",emoji:"✨",desc:"Reliquia del castillo: construí el Gran Árbol o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
+ {id:"p4",nombre:"4. Filo y Escudo",img:"reliquia-filo.gif",emoji:"⚔️",desc:"Reliquia del castillo: vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
+ {id:"p5",nombre:"5. Estrella de la Aurora",img:"reliquia-estrella.gif",emoji:"🌟",desc:"Reliquia del castillo: avanzá hasta el Día 4+ o alcanzá Nivel del Reino 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
 ];
 
 const recuerdos=[
@@ -1510,9 +1658,42 @@ function logBatalla(msg){
  box.prepend(p);
 }
 
+function elegirSexoCompaneros(modo){
+ juego.generoCompaneros=modo;
+ ["mezcla","masculino","femenino"].forEach(m=>{
+  const btn=document.getElementById("sexo-"+m);
+  if(btn)btn.classList.toggle("activo",m===modo);
+ });
+
+ const nota=document.getElementById("notaSexoCompaneros");
+ if(nota){
+  if(modo==="masculino"){
+   nota.textContent="Masculino: los compañeros del Escudo y la Aurora se muestran en masculino, conservando a la Arquera Invernal (mujer).";
+  }else if(modo==="femenino"){
+   nota.textContent="Femenino: los compañeros del Escudo y la Aurora se muestran en femenino junto a la Arquera Invernal (mujer).";
+  }else{
+   nota.textContent="Mezcla: conserva a la Arquera Invernal (mujer) junto a los otros dos compañeros.";
+  }
+ }
+
+ ["guardian","explorador","arquero"].forEach(id=>{
+  const perfil=obtenerPerfilPersonaje(id);
+  const t=document.getElementById("titulo-elegir-"+id);
+  const d=document.getElementById("desc-elegir-"+id);
+  const tag=document.getElementById("tag-elegir-"+id);
+  if(t)t.textContent=perfil.nombre;
+  if(d)d.textContent=perfil.desc;
+  if(tag)tag.textContent=perfil.rol;
+ });
+
+ guardarJuego();
+ if(juego.entradaCompletada)actualizarHUD();
+}
+
 function irPasoSeleccion(){
  document.getElementById("pasoPortadaReino").style.display="none";
  document.getElementById("pasoSeleccionPersonaje").style.display="block";
+ elegirSexoCompaneros(juego.generoCompaneros||"mezcla");
  elegirEntrada(juego.pjActivo||"guardian");
 }
 
@@ -1540,6 +1721,7 @@ function volverEntrada(){
  guardarJuego();
  aplicarVista();
  volverPortadaReino();
+ elegirSexoCompaneros(juego.generoCompaneros||"mezcla");
 }
 
 function irSeccion(secId){
@@ -1594,7 +1776,7 @@ function reclutarTropa(tipo){
   juego.madera-=3;juego.alimentos-=5;
   juego.ejercito.arqueros+=2;
   ganarXP(8);
-  logJuego("🏹 Reclutaste +2 Arqueros de la Aurora para apoyar a los Guardianes.");
+  logJuego("🏹 Reclutaste +2 Arqueras de la Aurora para apoyar a los Guardianes.");
  }else if(tipo==="explorador"){
   if(juego.alimentos<4 || juego.cristales<1){flotar("⚠️ Faltan 🍞 o 💎");return;}
   juego.alimentos-=4;juego.cristales-=1;
@@ -1657,20 +1839,20 @@ function renderizarInterior(){
 
  if(edificioAbierto==="torre"){
   titulo.textContent="🛡️ Torre de la Guardia · Tropas de Apoyo";
-  estado.textContent=construido?"Torre activa · Fondo: interior-torre.jpg":"Torre en construcción · Fondo: interior-torre.jpg";
+  estado.textContent=construido?"Torre activa · GIF: interior-torre.gif":"Torre en construcción · GIF: interior-torre.gif";
   cont.innerHTML=avisoNoConstruido+
    "<div class='escena-cercana fondo-torre'>"+
     "<span class='badge-escena'>🛡️ SALA DE GUARDIA · TROPAS DEL REINO</span>"+
     "<div class='grilla-tropas'>"+
      "<div class='caja-dato'><span>Guardias de Escarcha</span><strong>🛡️ "+juego.ejercito.guardias+"</strong></div>"+
-     "<div class='caja-dato'><span>Arqueros de la Aurora</span><strong>🏹 "+juego.ejercito.arqueros+"</strong></div>"+
+     "<div class='caja-dato'><span>Arqueras de la Aurora</span><strong>🏹 "+juego.ejercito.arqueros+"</strong></div>"+
      "<div class='caja-dato'><span>Exploradores del Bosque</span><strong>🧭 "+juego.ejercito.exploradores+"</strong></div>"+
      "<div class='caja-dato'><span>Total Tropas</span><strong>⚔️ "+totalEjercito()+"</strong></div>"+
     "</div>"+
    "</div>"+
    "<div class='botones'>"+
     "<button onclick=\"reclutarTropa('guardia')\">+2 Guardias (4 🪵 · 4 🍞)</button>"+
-    "<button onclick=\"reclutarTropa('arquero')\">+2 Arqueros (3 🪵 · 5 🍞)</button>"+
+    "<button onclick=\"reclutarTropa('arquero')\">+2 Arqueras (3 🪵 · 5 🍞)</button>"+
     "<button onclick=\"reclutarTropa('explorador')\">+2 Exploradores (4 🍞 · 1 💎)</button>"+
    "</div>";
  }else if(edificioAbierto==="arbol"){
@@ -1679,7 +1861,7 @@ function renderizarInterior(){
   if(juego.bestiasVencidas.muneco)lucesEncendidas++;
   if(juego.bestiasVencidas.jefeBestia)lucesEncendidas++;
   titulo.textContent="🎄 Gran Árbol de la Aurora · Regalos y Luces";
-  estado.textContent="Brillo Nv. "+juego.nivelBrilloArbol+" · "+lucesEncendidas+"/4 regalos encendidos · Fondo: arbol-cerca.jpg";
+  estado.textContent="Brillo Nv. "+juego.nivelBrilloArbol+" · "+lucesEncendidas+"/4 regalos encendidos · GIF: arbol-cerca.gif";
   cont.innerHTML=avisoNoConstruido+
    "<div class='escena-cercana fondo-arbol'>"+
     "<span class='badge-escena'>🎄 GRAN ÁRBOL · "+lucesEncendidas+"/4 REGALOS ENCENDIDOS</span>"+
@@ -1694,7 +1876,7 @@ function renderizarInterior(){
    "</div>";
  }else if(edificioAbierto==="cabana"){
   titulo.textContent="🏠 Cabaña de Provisiones · Interior";
-  estado.textContent="Despensa invernal · Fondo: interior-cabana.jpg";
+  estado.textContent="Despensa invernal · GIF: interior-cabana.gif";
   cont.innerHTML=avisoNoConstruido+
    "<div class='escena-cercana fondo-cabana'>"+
     "<span class='badge-escena'>🍞 DESPENSA Y HOGAR DE INVIERNO</span>"+
@@ -1706,7 +1888,7 @@ function renderizarInterior(){
    "<button onclick=\"cocinarProvisiones()\">🍞 PREPARAR CESTA DE VÍVERES (4 🪵)</button>";
  }else if(edificioAbierto==="taller"){
   titulo.textContent="✨ Taller de la Reliquia · Interior";
-  estado.textContent="Yunque encantado · Fondo: interior-taller.jpg";
+  estado.textContent="Yunque encantado · GIF: interior-taller.gif";
   cont.innerHTML=avisoNoConstruido+
    "<div class='escena-cercana fondo-taller'>"+
     "<span class='badge-escena'>⚒️ FORJA DE RELIQUIAS DEL CASTILLO</span>"+
@@ -1845,7 +2027,7 @@ function actualizarEdificios(){
 function moverPersonajeHacia(destX,destY){
  if(animFrame)cancelAnimationFrame(animFrame);
  const pjId=juego.pjActivo;
- const datos=datosPersonajes[pjId]||datosPersonajes.guardian;
+ const datos=obtenerPerfilPersonaje(pjId);
  const el=document.getElementById("pj-"+pjId);
  const pos=juego.personajes[pjId];
  el.classList.add("caminando");
@@ -1992,7 +2174,7 @@ function actualizarCoronacionFinal(){
  cartel.classList.toggle("visible",completado);
  if(!completado)return;
 
- const datos=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const datos=obtenerPerfilPersonaje(juego.pjActivo);
  let luces=1;
  if(juego.bestiasVencidas.oso)luces++;
  if(juego.bestiasVencidas.muneco)luces++;
@@ -2009,7 +2191,7 @@ function iniciarPelea(rivalKey){
  if(!r || juego.dia<r.diaRequerido)return;
  const poder=calcularPoder();
  const hpMax=110+poder.def*2;
- const pj=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const pj=obtenerPerfilPersonaje(juego.pjActivo);
  pelea={
   activa:true,
   ocupada:false,
@@ -2049,7 +2231,7 @@ function turnoAtaque(modo){
  actualizarPeleaUI();
  renderizarBotonesBestias();
 
- const pj=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const pj=obtenerPerfilPersonaje(juego.pjActivo);
  const r=rivales.find(item=>item.key===pelea.rivalKey);
  const poder=calcularPoder();
 
@@ -2124,7 +2306,7 @@ function turnoAtaque(modo){
 }
 
 function actualizarPeleaUI(){
- const pj=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const pj=obtenerPerfilPersonaje(juego.pjActivo);
  const poder=calcularPoder();
  const imgAliado=document.getElementById("imgBatallaAliado");
  const emojiAliado=document.getElementById("emojiBatallaAliado");
@@ -2258,7 +2440,7 @@ function actualizarPiezas(){
  const estadoRel=document.getElementById("estadoReliquiaCompleta");
  const imgCorona=document.getElementById("imgReliquiaCompleta");
  if(estadoRel){
-  estadoRel.textContent="Reliquias encastradas en el castillo: "+encastradas+" / "+piezas.length+(encastradas===piezas.length?" · ¡Corona completa en el castillo!":" · Imagen: reliquia-completa.png");
+  estadoRel.textContent="Reliquias encastradas en el castillo: "+encastradas+" / "+piezas.length+(encastradas===piezas.length?" · ¡Corona completa en el castillo!":" · GIF: reliquia-completa.gif");
  }
  if(imgCorona){
   imgCorona.style.opacity=encastradas===piezas.length?"1":"0.45";
@@ -2266,7 +2448,7 @@ function actualizarPiezas(){
 }
 
 function actualizarHUD(){
- const datos=datosPersonajes[juego.pjActivo]||datosPersonajes.guardian;
+ const datos=obtenerPerfilPersonaje(juego.pjActivo);
  document.getElementById("hudGuardian").textContent=datos.nombre;
  document.getElementById("hudDia").textContent="Día "+juego.dia;
  document.getElementById("hudEjercito").textContent=totalEjercito();
@@ -2290,9 +2472,15 @@ function actualizarHUD(){
   "Guardián activo: <strong>"+datos.nombre+"</strong> · Pasos dados: <span id='pasosDados'>"+juego.pasos+"</span>";
 
  ["guardian","explorador","arquero"].forEach(k=>{
+  const perfilK=obtenerPerfilPersonaje(k);
   const btn=document.getElementById("sel-"+k);
   const el=document.getElementById("pj-"+k);
-  if(btn)btn.classList.toggle("activo",k===juego.pjActivo);
+  const lbl=document.getElementById("label-chibi-"+k);
+  if(btn){
+   btn.textContent=datosPersonajes[k].emoji+" "+perfilK.nombre;
+   btn.classList.toggle("activo",k===juego.pjActivo);
+  }
+  if(lbl)lbl.textContent=perfilK.chibiLabel;
   if(el){
    el.style.left=juego.personajes[k].x+"%";
    el.style.top=juego.personajes[k].y+"%";
