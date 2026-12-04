@@ -60,6 +60,13 @@ body{
  vertical-align:-6px;
 }
 
+.emblema-portada .icono-ui{
+ width:38px;
+ height:38px;
+ margin:0 4px;
+ vertical-align:middle;
+}
+
 .btn-entrar .icono-ui{
  width:24px;
  height:24px;
@@ -154,9 +161,14 @@ h2 .icono-ui{
 }
 
 .emblema-portada{
- font-size:44px;
- margin:8px 0 4px;
+ font-size:38px;
+ margin:10px 0 6px;
  filter:drop-shadow(0 0 16px #e6c27899);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ flex-wrap:wrap;
 }
 
 .selector-sexo-companeros{
@@ -1368,7 +1380,13 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  <!-- PASO 1: BIENVENIDA A LA CAMPAÑA NAVIDEÑA DE MAZMORRAS -->
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
   <small><span class="ui-ico" data-ico="d20">🎲</span> CAMPAÑA NAVIDEÑA · MAZMORRAS Y DOS CORONAS (∞)</small>
-  <div class="emblema-portada">🎲👑∞👑❄️</div>
+  <div class="emblema-portada">
+   <span class="ui-ico" data-ico="d20">🎲</span>
+   <span class="ui-ico" data-ico="corona">👑</span>
+   <span class="ui-ico" data-ico="aurora">∞</span>
+   <span class="ui-ico" data-ico="corona">👑</span>
+   <span class="ui-ico" data-ico="ciclo">❄️</span>
+  </div>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
    Una campaña navideña de mazmorras, escarcha y aventuras compartidas: recorré la plaza con tu party de Guardianes, explorá las salas del Castillo, enfrentá bestias invernales con tiradas de dado y encendé las cartas dedicadas a vos como Reina junto a las Dos Coronas del Infinito.
@@ -1378,7 +1396,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
  <!-- PASO 2: ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
  <div class="caja-entrada" id="pasoSeleccionPersonaje" style="display:none">
-  <small>PASO 2 · PARTY DE LOS GUARDIANES</small>
+  <small><span class="ui-ico" data-ico="corona">👑</span> PASO 2 · PARTY DE LOS GUARDIANES</small>
   <h1>ELEGÍ A TU GUARDIÁN</h1>
   <p class="subtitulo-entrada">
    Las Dos Coronas (Rey y Reina) y el símbolo del infinito (∞) guían esta campaña navideña. Elegí el sexo de tus compañeros y seleccioná al Guardián en tamaño normal que liderará la party en los encuentros de cierre (mientras sus versiones chibi recorren la plaza).
@@ -1398,8 +1416,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    <article class="carta-pj elegido" id="card-elegir-guardian" onclick="elegirEntrada('guardian')">
     <div>
      <div class="retrato-pj">
-      <img id="img-elegir-guardian" src="pj-guardian.gif" alt="Guardián del Escudo" onerror="mostrarRespaldo(this)">
-      <span class="respaldo-arte">🛡️</span>
+      <img id="img-elegir-guardian" src="pj-guardian.gif" alt="Guardián del Escudo">
+      <span class="respaldo-arte"><span class="ui-ico" data-ico="escudo">🛡️</span></span>
      </div>
      <h3 id="titulo-elegir-guardian">Guardián del Escudo</h3>
      <p id="desc-elegir-guardian">Custodio de armadura esmeralda y plateada sobre la nieve. Refuerza la defensa de la party.</p>
@@ -1410,8 +1428,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    <article class="carta-pj" id="card-elegir-explorador" onclick="elegirEntrada('explorador')">
     <div>
      <div class="retrato-pj">
-      <img id="img-elegir-explorador" src="pj-explorador.gif" alt="Explorador de la Aurora" onerror="mostrarRespaldo(this)">
-      <span class="respaldo-arte">🧭</span>
+      <img id="img-elegir-explorador" src="pj-explorador.gif" alt="Explorador de la Aurora">
+      <span class="respaldo-arte"><span class="ui-ico" data-ico="aurora">🧭</span></span>
      </div>
      <h3 id="titulo-elegir-explorador">Explorador de la Aurora</h3>
      <p id="desc-elegir-explorador">Recorre los senderos nevados con linterna cálida y brújula, sumando madera y provisiones.</p>
@@ -1422,8 +1440,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
    <article class="carta-pj" id="card-elegir-arquero" onclick="elegirEntrada('arquero')">
     <div>
      <div class="retrato-pj">
-      <img id="img-elegir-arquero" src="pj-arquero.gif" alt="Arquera Invernal" onerror="mostrarRespaldo(this)">
-      <span class="respaldo-arte">🏹</span>
+      <img id="img-elegir-arquero" src="pj-arquero.gif" alt="Arquera Invernal">
+      <span class="respaldo-arte"><span class="ui-ico" data-ico="ataque">🏹</span></span>
      </div>
      <h3 id="titulo-elegir-arquero">Arquera Invernal</h3>
      <p id="desc-elegir-arquero">Ágil bajo la aurora invernal, reúne cristales de luz y acelera el avance de la campaña.</p>
@@ -1433,7 +1451,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   </div>
 
   <div class="acciones-entrada">
-   <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()">⬅️ VOLVER A LA ENTRADA</button>
+   <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()"><span class="ui-ico" data-ico="ciclo">⬅️</span> VOLVER A LA ENTRADA</button>
    <button class="btn-entrar" onclick="entrarAlReino()"><span class="ui-ico" data-ico="d20">🎲</span> COMENZAR AVENTURA</button>
   </div>
  </div>
@@ -2576,8 +2594,8 @@ function volverEntrada(){
  juego.entradaCompletada=false;
  guardarJuego();
  aplicarVista();
- volverPortadaReino();
  elegirSexoCompaneros(juego.generoCompaneros||"mezcla");
+ volverPortadaReino();
 }
 
 function irSeccion(secId){
