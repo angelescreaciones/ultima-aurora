@@ -45,6 +45,22 @@ body{
  margin-right:3px;
 }
 
+.icono-ui{
+ width:18px;
+ height:18px;
+ object-fit:contain;
+ vertical-align:-3px;
+ margin-right:4px;
+}
+
+.icono-d20-img{
+ width:28px;
+ height:28px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 2px;
+}
+
 /* PANTALLA DE ENTRADA Y ELECCIÓN DE GUARDIANES EN DOS PASOS */
 .pantalla-entrada{
  min-height:100vh;
@@ -1077,8 +1093,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .dado-d20-centro{
- width:56px;
- height:56px;
+ width:62px;
+ height:62px;
  border-radius:14px;
  border:1.5px solid #7dd3fc;
  background:radial-gradient(circle at 35% 30%,#38bdf866 0%,#0b223dE6 75%);
@@ -1098,9 +1114,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .dado-d20-centro strong{
- font-size:18px;
+ font-size:16px;
  color:#fff;
- margin-top:2px;
+ margin-top:1px;
 }
 
 .proyectil-fx{
@@ -1314,13 +1330,13 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
  <!-- PASO 1: BIENVENIDA A LA CAMPAÑA NAVIDEÑA DE MAZMORRAS -->
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
-  <small>🎲 CAMPAÑA NAVIDEÑA · MAZMORRAS Y DOS CORONAS (∞)</small>
+  <small><span class="ui-ico" data-ico="d20">🎲</span> CAMPAÑA NAVIDEÑA · MAZMORRAS Y DOS CORONAS (∞)</small>
   <div class="emblema-portada">🎲👑∞👑❄️</div>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
    Una campaña navideña de mazmorras, escarcha y aventuras compartidas: recorré la plaza con tu party de Guardianes, explorá las salas del Castillo, enfrentá bestias invernales con tiradas de dado y encendé las cartas dedicadas a vos como Reina junto a las Dos Coronas del Infinito.
   </p>
-  <button class="btn-entrar" onclick="irPasoSeleccion()">🎲 INICIAR CAMPAÑA</button>
+  <button class="btn-entrar" onclick="irPasoSeleccion()"><span class="ui-ico" data-ico="d20">🎲</span> INICIAR CAMPAÑA</button>
  </div>
 
  <!-- PASO 2: ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
@@ -1334,9 +1350,9 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="selector-sexo-companeros">
    <span class="titulo-sexo">SEXO DE TUS COMPAÑEROS EN LA CAMPAÑA</span>
    <div class="opciones-sexo">
-    <button type="button" class="btn-sexo activo" id="sexo-mezcla" onclick="elegirSexoCompaneros('mezcla')">✨ Mezcla</button>
-    <button type="button" class="btn-sexo" id="sexo-masculino" onclick="elegirSexoCompaneros('masculino')">🛡️ Masculino</button>
-    <button type="button" class="btn-sexo" id="sexo-femenino" onclick="elegirSexoCompaneros('femenino')">🏹 Femenino</button>
+    <button type="button" class="btn-sexo activo" id="sexo-mezcla" onclick="elegirSexoCompaneros('mezcla')"><span class="ui-ico" data-ico="aurora">✨</span> Mezcla</button>
+    <button type="button" class="btn-sexo" id="sexo-masculino" onclick="elegirSexoCompaneros('masculino')"><span class="ui-ico" data-ico="escudo">🛡️</span> Masculino</button>
+    <button type="button" class="btn-sexo" id="sexo-femenino" onclick="elegirSexoCompaneros('femenino')"><span class="ui-ico" data-ico="ataque">🏹</span> Femenino</button>
    </div>
    <span class="nota-sexo" id="notaSexoCompaneros">Mezcla: conserva a la Arquera Invernal junto a Guardián del Escudo y Explorador de la Aurora.</span>
   </div>
@@ -1381,7 +1397,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
   <div class="acciones-entrada">
    <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()">⬅️ VOLVER A LA ENTRADA</button>
-   <button class="btn-entrar" onclick="entrarAlReino()">🎲 COMENZAR AVENTURA</button>
+   <button class="btn-entrar" onclick="entrarAlReino()"><span class="ui-ico" data-ico="d20">🎲</span> COMENZAR AVENTURA</button>
   </div>
  </div>
 
@@ -1396,25 +1412,25 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
  <section class="hud-top">
   <div class="hud-item"><span><span class="hud-ico" data-ico="corona">👑</span> RELIQUIAS</span><strong id="hudReliquias">0/5</strong></div>
-  <div class="hud-item"><span>🛡️ LÍDER PARTY</span><strong id="hudGuardian">Guardián del Escudo</strong></div>
-  <div class="hud-item"><span>📅 DÍA</span><strong id="hudDia">Día 1</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="escudo">🛡️</span> LÍDER PARTY</span><strong id="hudGuardian">Guardián del Escudo</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="dia">📅</span> DÍA</span><strong id="hudDia">Día 1</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="tropas">⚔️</span> TROPAS</span><strong id="hudEjercito">12</strong></div>
-  <div class="hud-item"><span>✨ CAMPAÑA</span><strong id="hudReinado">Nv. 1</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="campana">✨</span> CAMPAÑA</span><strong id="hudReinado">Nv. 1</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="prosperidad">🌟</span> PROSPERIDAD</span><strong id="hudProsperidad">50%</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="madera">🪵</span> MADERA</span><strong id="hudMadera">25</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="piedra">🪨</span> PIEDRA</span><strong id="hudPiedra">20</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="alimentos">🍞</span> ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
   <div class="hud-item"><span><span class="hud-ico" data-ico="cristales">💎</span> CRISTALES</span><strong id="hudCristales">8</strong></div>
-  <div class="hud-item"><span>⏳ CICLO <span class="hud-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
-  <div class="hud-item"><span>🍺 POSADA</span><strong id="hudPosadaBuff">Normal</strong></div>
-  <div class="hud-item"><span>🎄 ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="ciclo">⏳</span> CICLO <span class="hud-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="posada">🍺</span> POSADA</span><strong id="hudPosadaBuff">Normal</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="arbol">🎄</span> ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
  </section>
 
  <nav class="nav-secciones">
   <button class="btn-seccion activa" id="tab-reino" onclick="irSeccion('reino')">🗺️ Mapa y Party</button>
-  <button class="btn-seccion" id="tab-reinado" onclick="irSeccion('reinado')">🏰 Castillo y Dos Coronas ∞</button>
-  <button class="btn-seccion" id="tab-recuerdos" onclick="irSeccion('recuerdos')">🎄 Gran Árbol · Cartas de la Reina</button>
-  <button class="btn-seccion" id="tab-combate" onclick="irSeccion('combate')">🎲 Encuentro de Mazmorra</button>
+  <button class="btn-seccion" id="tab-reinado" onclick="irSeccion('reinado')"><span class="ui-ico" data-ico="castillo">🏰</span> Castillo y Dos Coronas ∞</button>
+  <button class="btn-seccion" id="tab-recuerdos" onclick="irSeccion('recuerdos')"><span class="ui-ico" data-ico="arbol">🎄</span> Gran Árbol · Cartas de la Reina</button>
+  <button class="btn-seccion" id="tab-combate" onclick="irSeccion('combate')"><span class="ui-ico" data-ico="d20">🎲</span> Encuentro de Mazmorra</button>
  </nav>
 
  <main>
@@ -1429,7 +1445,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <strong id="tituloHistoria">Acto I · La Primera Escarcha</strong>
       <p id="textoHistoria">La nieve cubre la plaza de las Dos Coronas (∞): reuní recursos, activá edificios y pasá al Día 2 para enfrentar al Oso Gigante en el encuentro de mazmorra.</p>
      </div>
-     <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
+     <button onclick="avanzarDia()"><span class="ui-ico" data-ico="dia">🌅</span> PASAR AL DÍA SIGUIENTE</button>
     </div>
 
     <div class="selector-personajes">
@@ -1518,7 +1534,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button onclick="buscarRecursos()">🔍 EXPLORAR SENDEROS</button>
-      <button class="secundario-btn" id="btnBotinAereo" onclick="llamarBotinAereo()">📦 BOTÍN AÉREO</button>
+      <button class="secundario-btn" id="btnBotinAereo" onclick="llamarBotinAereo()"><span class="ui-ico" data-ico="regalo">📦</span> BOTÍN AÉREO</button>
 
       <div class="pad-direcciones">
        <span class="vacio-pad"></span>
@@ -1532,7 +1548,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p>🎲 Día 1 · Comienza la campaña navideña bajo las Dos Coronas del Infinito (👑∞👑). Tocá el castillo, el gran árbol, la posada, la torre, la cabaña o el taller para entrar a su sala.</p>
+     <p><span class="ui-ico" data-ico="d20">🎲</span> Día 1 · Comienza la campaña navideña bajo las Dos Coronas del Infinito (👑∞👑). Tocá el castillo, el gran árbol, la posada, la torre, la cabaña o el taller para entrar a su sala.</p>
     </div>
    </div>
   </section>
@@ -1540,13 +1556,13 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <!-- SECCIÓN 2: CASTILLO, DECRETOS DE LAS DOS CORONAS (∞), EDIFICIOS Y RELIQUIAS DEL CASTILLO -->
   <section class="seccion-juego" id="sec-reinado">
    <div class="panel">
-    <h2>🏰 Castillo de las Dos Coronas (∞) · Decretos y Refuerzos</h2>
+    <h2><span class="ui-ico" data-ico="castillo">🏰</span> Castillo de las Dos Coronas (∞) · Decretos y Refuerzos</h2>
     <p>Desde el salón del Castillo, promulgá decretos en honor a las Dos Coronas del Infinito (Rey y Reina) o sumá refuerzos para tu party de Guardianes.</p>
 
     <div class="banner-sala-seccion castillo-vista">
      <div class="banner-sala-contenido">
       <div>
-       <strong>🏛️ Salón Real y Cámara de las Dos Coronas (∞)</strong>
+       <strong><span class="ui-ico" data-ico="castillo">🏛️</span> Salón Real y Cámara de las Dos Coronas (∞)</strong>
        <span>Vista interior del castillo (<code>interior-castillo.gif</code>) con pedestales de reliquias y emblema del infinito.</span>
       </div>
       <button class="secundario-btn" onclick="abrirInterior('castillo')">👑∞👑 ENTRAR A LA SALA</button>
@@ -1555,18 +1571,18 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
     <div class="vinculo-espacios">
      <div>
-      <strong>⚔️ Reclutar Refuerzos de la Campaña (+3 Tropas)</strong>
+      <strong><span class="ui-ico" data-ico="tropas">⚔️</span> Reclutar Refuerzos de la Campaña (+3 Tropas)</strong>
       <span>Cuesta 8 Alimentos y 1 Cristal · Fortalece el ataque y la defensa de la party en mazmorras.</span>
      </div>
-     <button onclick="reclutarRefuerzos()">⚔️ RECLUTAR (+3 TROPAS)</button>
+     <button onclick="reclutarRefuerzos()"><span class="ui-ico" data-ico="tropas">⚔️</span> RECLUTAR (+3 TROPAS)</button>
     </div>
 
     <div class="vinculo-espacios">
      <div>
-      <strong>🎄 Cartas de la Reina y Regalos en el Gran Árbol</strong>
+      <strong><span class="ui-ico" data-ico="carta">💌</span> Cartas de la Reina y Regalos en el Gran Árbol</strong>
       <span>Espacio reservado para las cartas de la Reina que subirás más adelante y los regalos de cada encuentro.</span>
      </div>
-     <button class="secundario-btn" onclick="irSeccion('recuerdos')">🎄 IR AL GRAN ÁRBOL</button>
+     <button class="secundario-btn" onclick="irSeccion('recuerdos')"><span class="ui-ico" data-ico="arbol">🎄</span> IR AL GRAN ÁRBOL</button>
     </div>
 
     <div class="barra-fondo"><div class="barra-relleno" id="barraReinado"></div></div>
@@ -1603,18 +1619,18 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <!-- SECCIÓN 3: CARTAS INSPIRADAS EN LA REINA Y REGALOS EN EL GRAN ÁRBOL -->
   <section class="seccion-juego" id="sec-recuerdos">
    <div class="panel">
-    <h2>🎄 Gran Árbol de la Aurora · Cartas de la Reina y Regalos</h2>
+    <h2><span class="ui-ico" data-ico="arbol">🎄</span> Gran Árbol de la Aurora · Cartas de la Reina y Regalos</h2>
     <p>Espacio preparado para las cartas dedicadas a vos como <strong>Reina</strong> (que subirás más adelante) y los cofres del <strong>Gran Árbol</strong> (<code>foto2.jpg</code>, <code>foto3.jpg</code>, <code>foto4.jpg</code>) al vencer a cada bestia.</p>
 
     <div class="banner-sala-seccion arbol-vista">
      <div class="banner-sala-contenido">
       <div>
-       <strong id="estadoLucesGranArbol">✨ Luces encendidas en el Gran Árbol: 1 / 4</strong>
+       <strong id="estadoLucesGranArbol"><span class="ui-ico" data-ico="aurora">✨</span> Luces encendidas en el Gran Árbol: 1 / 4</strong>
        <span>Las reliquias y las Dos Coronas del Infinito (👑∞👑) se guardan por separado en el Castillo.</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-       <button class="secundario-btn" onclick="abrirInterior('arbol')">🎄 ENTRAR AL GRAN ÁRBOL</button>
-       <button class="secundario-btn" onclick="irSeccion('reinado')">🏰 VER DOS CORONAS ∞</button>
+       <button class="secundario-btn" onclick="abrirInterior('arbol')"><span class="ui-ico" data-ico="arbol">🎄</span> ENTRAR AL GRAN ÁRBOL</button>
+       <button class="secundario-btn" onclick="irSeccion('reinado')"><span class="ui-ico" data-ico="castillo">🏰</span> VER DOS CORONAS ∞</button>
       </div>
      </div>
     </div>
@@ -1634,14 +1650,14 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <!-- SECCIÓN 4: ENCUENTRO DE MAZMORRA CON ESCENA DE BATALLA DE LOS 3 GUARDIANES EN TAMAÑO NORMAL -->
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
-    <h2>🎲 Encuentro de Mazmorra · Party de los 3 Guardianes</h2>
+    <h2><span class="ui-ico" data-ico="d20">🎲</span> Encuentro de Mazmorra · Party de los 3 Guardianes</h2>
     <p>Elegí la bestia del acto y lanzá tu acción de campaña: cada golpe realiza una <strong>tirada de d20</strong> con posibilidad de impacto crítico helado junto a los tres Guardianes en tamaño normal.</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
     <div class="escena-combate" id="escenaCombate">
      <div class="cinta-batalla">
-      <strong id="cintaCapituloBatalla">🎲 ENCUENTRO DE MAZMORRA · PARTY EN GUARDIA</strong>
+      <strong id="cintaCapituloBatalla"><span class="ui-ico" data-ico="d20">🎲</span> ENCUENTRO DE MAZMORRA · PARTY EN GUARDIA</strong>
       <span id="cintaPoderBatalla">Poder: 0 ATK · 0 DEF · d20</span>
      </div>
 
@@ -1680,7 +1696,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
       <div class="nucleo-centro-arena">
        <div class="dado-d20-centro">
-        <small>DADO</small>
+        <img src="icono-d20.png" alt="Dado d20" class="icono-d20-img" onerror="this.style.display='none'">
         <strong id="valorD20Arena">d20</strong>
        </div>
        <div class="proyectil-fx" id="proyectilFx">✨</div>
@@ -1701,9 +1717,9 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
     </div>
 
     <div class="botones">
-     <button id="btnGolpeBasico" onclick="turnoAtaque('ofensiva')" disabled>⚔️ TIRADA DE ATAQUE (d20)</button>
-     <button class="secundario-btn" id="btnGolpeEscudo" onclick="turnoAtaque('defensiva')" disabled>🛡️ GUARDIA Y ESCUDO (+25 ESC)</button>
-     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ GOLPE DE AURORA (1.55x + d20)</button>
+     <button id="btnGolpeBasico" onclick="turnoAtaque('ofensiva')" disabled><span class="ui-ico" data-ico="ataque">⚔️</span> TIRADA DE ATAQUE (d20)</button>
+     <button class="secundario-btn" id="btnGolpeEscudo" onclick="turnoAtaque('defensiva')" disabled><span class="ui-ico" data-ico="escudo">🛡️</span> GUARDIA Y ESCUDO (+25 ESC)</button>
+     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled><span class="ui-ico" data-ico="aurora">✨</span> GOLPE DE AURORA (1.55x + d20)</button>
     </div>
 
     <!-- CIERRE ÉPICO DE CAMPAÑA CON LAS DOS CORONAS DEL INFINITO + ESCENA FINAL GIF -->
@@ -1721,8 +1737,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <div class="caja-dato"><span>Castillo</span><strong id="coronacionReliquias">Reliquias</strong></div>
      </div>
      <div class="botones">
-      <button onclick="irSeccion('recuerdos')">🎄 VER ESPACIO DE CARTAS DE LA REINA</button>
-      <button class="secundario-btn" onclick="irSeccion('reinado')">🏰 VER CASTILLO Y DOS CORONAS ∞</button>
+      <button onclick="irSeccion('recuerdos')"><span class="ui-ico" data-ico="carta">💌</span> VER ESPACIO DE CARTAS DE LA REINA</button>
+      <button class="secundario-btn" onclick="irSeccion('reinado')"><span class="ui-ico" data-ico="castillo">🏰</span> VER CASTILLO Y DOS CORONAS ∞</button>
       <button class="secundario-btn" onclick="reiniciarJuego()">🔄 NUEVA CAMPAÑA</button>
      </div>
     </div>
@@ -1736,7 +1752,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  <footer>
   <div>EL REINO DE LA ÚLTIMA AURORA · CAMPAÑA NAVIDEÑA · DOS CORONAS (REY Y REINA · ∞)</div>
   <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-   <button class="secundario-btn" style="padding:8px 14px;font-size:12px" onclick="volverEntrada()">🛡️ CAMBIAR GUARDIÁN / PORTADA</button>
+   <button class="secundario-btn" style="padding:8px 14px;font-size:12px" onclick="volverEntrada()"><span class="ui-ico" data-ico="escudo">🛡️</span> CAMBIAR GUARDIÁN / PORTADA</button>
    <button class="secundario-btn" style="padding:8px 14px;font-size:12px" onclick="reiniciarJuego()">🔄 REINICIAR CAMPAÑA</button>
   </div>
  </footer>
@@ -1769,10 +1785,34 @@ const mapaIconosRecursos={
  cristales:{src:"icono-cristales.png",alt:"Cristales",emoji:"💎"}
 };
 
+const mapaIconosUI={
+ dia:{src:"icono-dia.png",alt:"Día"},
+ campana:{src:"icono-campana.png",alt:"Campaña"},
+ ciclo:{src:"icono-ciclo.png",alt:"Ciclo"},
+ posada:{src:"icono-posada.png",alt:"Posada"},
+ arbol:{src:"icono-arbol.png",alt:"Gran Árbol"},
+ d20:{src:"icono-d20.png",alt:"Dado d20"},
+ ataque:{src:"icono-ataque.png",alt:"Ataque"},
+ escudo:{src:"icono-escudo.png",alt:"Escudo"},
+ aurora:{src:"icono-aurora.png",alt:"Aurora"},
+ castillo:{src:"icono-castillo.png",alt:"Castillo"},
+ cabana:{src:"icono-cabana.png",alt:"Cabaña"},
+ taller:{src:"icono-taller.png",alt:"Taller"},
+ carta:{src:"icono-carta.png",alt:"Carta de la Reina"},
+ regalo:{src:"icono-regalo.png",alt:"Regalo"}
+};
+
 function iconoHtml(tipo){
  const cfg=mapaIconosRecursos[tipo];
  if(!cfg)return "";
  return "<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-recurso' onerror=\"this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'\"><span class='emoji-ico-respaldo' style='display:none'>"+cfg.emoji+"</span>";
+}
+
+function iconoUiHtml(tipo,fallbackEmoji){
+ const cfg=mapaIconosUI[tipo];
+ const fb=fallbackEmoji||"";
+ if(!cfg)return fb;
+ return "<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-ui' onerror=\"this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'\"><span style='display:none'>"+fb+"</span>";
 }
 
 function aplicarIconosEnDOM(){
@@ -1781,6 +1821,14 @@ function aplicarIconosEnDOM(){
   const cfg=mapaIconosRecursos[tipo];
   if(!cfg)return;
   el.innerHTML="<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-recurso' onerror=\"this.style.display='none'\">";
+ });
+
+ document.querySelectorAll(".ui-ico").forEach(el=>{
+  const tipo=el.dataset.ico;
+  const cfg=mapaIconosUI[tipo];
+  if(!cfg)return;
+  const fb=el.textContent||"";
+  el.innerHTML="<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-ui' onerror=\"this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'\"><span style='display:none'>"+fb+"</span>";
  });
 }
 
@@ -1855,38 +1903,38 @@ function verificarFondoPosada(){
 
 const configuracionSalas={
  arbol:{
-  titulo:"🎄 Sala del Gran Árbol · Santuario de Cartas",
+  titulo:"Sala del Gran Árbol · Santuario de Cartas",
   fondo:"fondo-arbol",
   archivo:"arbol-cerca.gif",
   puntos:[
    {
     id:"arbol-cristal",
     x:32,y:58,
-    texto:"💎 Recolectar Cristal (+15 XP)",
+    texto:()=>iconoHtml("cristales")+" Recolectar Cristal (+15 XP)",
     recolectable:true,
     cooldownMs:COOLDOWN_CRISTAL_MS,
     recompensa:()=>{juego.cristales+=2;ganarXP(15);},
-    aviso:"💎 Recogiste +2 Cristales de Aurora y +15 XP de campaña. Se regeneran en 25s."
+    aviso:"Recogiste +2 Cristales de Aurora y +15 XP de campaña. Se regeneran en 25s."
    },
    {
     id:"arbol-mirar",
     x:68,y:42,
-    texto:"✨ Espacio de Carta de la Reina",
+    texto:()=>iconoUiHtml("carta","💌")+" Espacio de Carta de la Reina",
     recolectable:false,
     recompensa:()=>{},
-    aviso:"✨ Espacio reservado en el Gran Árbol para las cartas dedicadas a vos como Reina (se subirán más adelante)."
+    aviso:"Espacio reservado en el Gran Árbol para las cartas dedicadas a vos como Reina (se subirán más adelante)."
    }
   ]
  },
  posada:{
-  titulo:"🍺 Posada de la Aurora · Descanso de la Party",
+  titulo:"Posada de la Aurora · Descanso de la Party",
   fondo:"fondo-posada",
   archivo:"interior-posada.gif",
   puntos:[
    {
     id:"posada-descanso",
     x:32,y:62,
-    texto:"🔥 Descansar junto al Hogar (+25 HP / +20 ESC)",
+    texto:()=>iconoUiHtml("posada","🔥")+" Descansar junto al Hogar (+25 HP / +20 ESC)",
     recolectable:true,
     recompensa:()=>{
      juego.alimentos+=4;
@@ -1894,103 +1942,103 @@ const configuracionSalas={
      juego.descansoPosadaActivo=true;
      ganarXP(15);
     },
-    aviso:"🔥 La party descansó junto al hogar: +4 Alimentos, +3% Prosperidad, +15 XP y Descanso activo (+25 HP y +20 Escudo en el próximo encuentro)."
+    aviso:"La party descansó junto al hogar: +4 Alimentos, +3% Prosperidad, +15 XP y Descanso activo (+25 HP y +20 Escudo en el próximo encuentro)."
    },
    {
     id:"posada-brindis",
     x:68,y:52,
-    texto:"🍻 Brindar con la Party (+6 🍞 / +15 XP)",
+    texto:()=>iconoUiHtml("posada","🍺")+" Brindar con la Party (+6 "+iconoHtml("alimentos")+" / +15 XP)",
     recolectable:true,
     recompensa:()=>{
      juego.alimentos+=6;
      ganarXP(15);
     },
-    aviso:"🍻 Brindis en la posada junto al Gran Árbol: +6 Alimentos y +15 XP de campaña."
+    aviso:"Brindis en la posada junto al Gran Árbol: +6 Alimentos y +15 XP de campaña."
    }
   ]
  },
  cabana:{
-  titulo:"🏠 Sala de la Cabaña de Provisiones",
+  titulo:"Sala de la Cabaña de Provisiones",
   fondo:"fondo-cabana",
   archivo:"interior-cabana.gif",
   puntos:[
    {
     id:"cabana-alimento",
     x:34,y:66,
-    texto:"🍞 Recolectar Víveres (+10 XP)",
+    texto:()=>iconoHtml("alimentos")+" Recolectar Víveres (+10 XP)",
     recolectable:true,
     recompensa:()=>{juego.alimentos+=6;ganarXP(10);},
-    aviso:"🍞 Recogiste +6 Alimentos y +10 XP de campaña de la despensa."
+    aviso:"Recogiste +6 Alimentos y +10 XP de campaña de la despensa."
    },
    {
     id:"cabana-mirar",
     x:68,y:56,
-    texto:"🕯️ Mirar el Hogar",
+    texto:()=>iconoUiHtml("cabana","🏠")+" Mirar el Hogar",
     recolectable:false,
     recompensa:()=>{},
-    aviso:"🕯️ El calor de la cabaña prepara a la party antes de bajar a la mazmorra."
+    aviso:"El calor de la cabaña prepara a la party antes de bajar a la mazmorra."
    }
   ]
  },
  torre:{
-  titulo:"🛡️ Sala de la Torre de la Guardia",
+  titulo:"Sala de la Torre de la Guardia",
   fondo:"fondo-torre",
   archivo:"interior-torre.gif",
   puntos:[
    {
     id:"torre-piedra",
     x:30,y:62,
-    texto:"🪨 Recolectar Piedra (+10 XP)",
+    texto:()=>iconoHtml("piedra")+" Recolectar Piedra (+10 XP)",
     recolectable:true,
     recompensa:()=>{juego.piedra+=5;ganarXP(10);},
-    aviso:"🪨 Recogiste +5 Piedra y +10 XP de campaña de la muralla."
+    aviso:"Recogiste +5 Piedra y +10 XP de campaña de la muralla."
    },
    {
     id:"torre-mirar",
     x:70,y:44,
-    texto:"🛡️ Mirar el Mirador",
+    texto:()=>iconoUiHtml("escudo","🛡️")+" Mirar el Mirador",
     recolectable:false,
     recompensa:()=>{},
-    aviso:"🛡️ Desde lo alto de la torre se vigilan los caminos helados de la campaña."
+    aviso:"Desde lo alto de la torre se vigilan los caminos helados de la campaña."
    }
   ]
  },
  taller:{
-  titulo:"✨ Sala del Taller de la Reliquia",
+  titulo:"Sala del Taller de la Reliquia",
   fondo:"fondo-taller",
   archivo:"interior-taller.gif",
   puntos:[
    {
     id:"taller-madera",
     x:33,y:64,
-    texto:"🪵💎 Recolectar Madera y Cristal (+15 XP)",
+    texto:()=>iconoHtml("madera")+iconoHtml("cristales")+" Recolectar Madera y Cristal (+15 XP)",
     recolectable:true,
     cooldownMs:COOLDOWN_CRISTAL_MS,
     recompensa:()=>{juego.madera+=4;juego.cristales+=1;ganarXP(15);},
-    aviso:"🪵💎 Recogiste +4 Madera, +1 Cristal y +15 XP de campaña. Cristal en 25s."
+    aviso:"Recogiste +4 Madera, +1 Cristal y +15 XP de campaña. Cristal en 25s."
    },
    {
     id:"taller-mirar",
     x:69,y:48,
-    texto:"👑∞👑 Mirar Mesa de las Dos Coronas",
+    texto:()=>iconoUiHtml("taller","✨")+" Mirar Mesa de las Dos Coronas",
     recolectable:false,
     recompensa:()=>{},
-    aviso:"👑∞👑 Sobre la mesa descansan los grabados de las Dos Coronas del Infinito y las reliquias del Castillo."
+    aviso:"Sobre la mesa descansan los grabados de las Dos Coronas del Infinito y las reliquias del Castillo."
    }
   ]
  },
  castillo:{
-  titulo:"👑∞👑 Sala del Castillo · Cámara de las Dos Coronas (∞)",
+  titulo:"Sala del Castillo · Cámara de las Dos Coronas (∞)",
   fondo:"fondo-castillo",
   archivo:"interior-castillo.gif",
   puntos:[
    {
     id:"castillo-reliquia",
     x:50,y:54,
-    texto:"👑∞👑 Inspeccionar Pedestal del Infinito",
+    texto:()=>iconoHtml("corona")+" Inspeccionar Pedestal del Infinito",
     recolectable:false,
     recompensa:()=>{},
-    aviso:"👑∞👑 El salón mayor resguarda las 5 reliquias y las Dos Coronas del Infinito (Rey y Reina)."
+    aviso:"El salón mayor resguarda las 5 reliquias y las Dos Coronas del Infinito (Rey y Reina)."
    }
   ]
  }
@@ -2005,33 +2053,33 @@ const capitulosHistoria=[
 
 const catalogoEdificios=[
  {
-  id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol de la Aurora",
-  desc:()=>"Guarda el espacio de cartas de la Reina (para subir más adelante) y los regalos de cada encuentro, suma Prosperidad +10%, +20 XP y +1 "+iconoHtml("cristales")+"💎 cada nuevo día.",
-  costoTxt:()=>"Costo: 12 "+iconoHtml("madera")+"🪵 · 6 "+iconoHtml("cristales")+"💎",
+  id:"arbol",mapaId:"ed-mapa-arbol",nombre:iconoUiHtml("arbol","🎄")+" Gran Árbol de la Aurora",
+  desc:()=>"Guarda el espacio de cartas de la Reina (para subir más adelante) y los regalos de cada encuentro, suma "+iconoHtml("prosperidad")+" Prosperidad +10%, +20 XP y +1 "+iconoHtml("cristales")+" cada nuevo día.",
+  costoTxt:()=>"Costo: 12 "+iconoHtml("madera")+" · 6 "+iconoHtml("cristales"),
   costo:{madera:12,cristales:6},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+10);ganarXP(20);}
  },
  {
-  id:"posada",mapaId:"ed-mapa-posada",nombre:"🍺 Posada de la Aurora",
-  desc:()=>"Al lado del Gran Árbol: punto de descanso cálido para la party (+8 "+iconoHtml("alimentos")+"🍞, +5% Prosperidad, +20 XP y descanso con +25 HP / +20 Escudo).",
-  costoTxt:()=>"Costo: 10 "+iconoHtml("madera")+"🪵 · 8 "+iconoHtml("alimentos")+"🍞",
+  id:"posada",mapaId:"ed-mapa-posada",nombre:iconoUiHtml("posada","🍺")+" Posada de la Aurora",
+  desc:()=>"Al lado del Gran Árbol: punto de descanso cálido para la party (+8 "+iconoHtml("alimentos")+", +5% "+iconoHtml("prosperidad")+" Prosperidad, +20 XP y descanso con +25 HP / +20 Escudo).",
+  costoTxt:()=>"Costo: 10 "+iconoHtml("madera")+" · 8 "+iconoHtml("alimentos"),
   costo:{madera:10,alimentos:8},accion:()=>{juego.alimentos+=8;juego.prosperidad=Math.min(100,juego.prosperidad+5);juego.descansoPosadaActivo=true;ganarXP(20);}
  },
  {
-  id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña de Provisiones",
-  desc:()=>"Asegura víveres para la party (+12 "+iconoHtml("alimentos")+"🍞, +20 XP y +6 "+iconoHtml("alimentos")+"🍞 cada nuevo día).",
-  costoTxt:()=>"Costo: 15 "+iconoHtml("madera")+"🪵 · 10 "+iconoHtml("piedra")+"🪨",
+  id:"cabana",mapaId:"ed-mapa-cabana",nombre:iconoUiHtml("cabana","🏠")+" Cabaña de Provisiones",
+  desc:()=>"Asegura víveres para la party (+12 "+iconoHtml("alimentos")+", +20 XP y +6 "+iconoHtml("alimentos")+" cada nuevo día).",
+  costoTxt:()=>"Costo: 15 "+iconoHtml("madera")+" · 10 "+iconoHtml("piedra"),
   costo:{madera:15,piedra:10},accion:()=>{juego.alimentos+=12;ganarXP(20);}
  },
  {
-  id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre de la Guardia",
+  id:"torre",mapaId:"ed-mapa-torre",nombre:iconoUiHtml("escudo","🛡️")+" Torre de la Guardia",
   desc:()=>"Alberga y entrena a las tropas de los Guardianes (+6 DEF y +25 XP).",
-  costoTxt:()=>"Costo: 10 "+iconoHtml("madera")+"🪵 · 18 "+iconoHtml("piedra")+"🪨",
+  costoTxt:()=>"Costo: 10 "+iconoHtml("madera")+" · 18 "+iconoHtml("piedra"),
   costo:{madera:10,piedra:18},accion:()=>{juego.ejercito.guardias+=3;ganarXP(25);}
  },
  {
-  id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller de la Reliquia",
+  id:"taller",mapaId:"ed-mapa-taller",nombre:iconoUiHtml("taller","✨")+" Taller de la Reliquia",
   desc:()=>"Forja mejoras de ataque y custodia las reliquias y Dos Coronas del Infinito (+7 ATK y +30 XP).",
-  costoTxt:()=>"Costo: 12 "+iconoHtml("piedra")+"🪨 · 10 "+iconoHtml("cristales")+"💎",
+  costoTxt:()=>"Costo: 12 "+iconoHtml("piedra")+" · 10 "+iconoHtml("cristales"),
   costo:{piedra:12,cristales:10},accion:()=>{juego.ejercito.arqueros+=2;ganarXP(30);}
  }
 ];
@@ -2039,18 +2087,18 @@ const catalogoEdificios=[
 const catalogoDecretos=[
  {
   tipo:"fiesta",
-  titulo:"✨ Decreto de las Dos Coronas (∞): Noche de Luces",
-  desc:()=>"Aumenta la Prosperidad (+12%), otorga +10 "+iconoHtml("alimentos")+"🍞 y +2 "+iconoHtml("cristales")+"💎, y suma +25 XP."
+  titulo:iconoUiHtml("aurora","✨")+" Decreto de las Dos Coronas (∞): Noche de Luces",
+  desc:()=>"Aumenta la "+iconoHtml("prosperidad")+" Prosperidad (+12%), otorga +10 "+iconoHtml("alimentos")+" y +2 "+iconoHtml("cristales")+", y suma +25 XP."
  },
  {
   tipo:"guardia",
-  titulo:"🛡️ Decreto de las Dos Coronas (∞): Ronda del Escudo",
-  desc:()=>"Refuerza la defensa (+6 DEF), otorga +12 "+iconoHtml("madera")+"🪵 y suma +25 XP."
+  titulo:iconoUiHtml("escudo","🛡️")+" Decreto de las Dos Coronas (∞): Ronda del Escudo",
+  desc:()=>"Refuerza la defensa (+6 DEF), otorga +12 "+iconoHtml("madera")+" y suma +25 XP."
  },
  {
   tipo:"expedicion",
-  titulo:"🧭 Decreto de las Dos Coronas (∞): Rutas Nevadas",
-  desc:()=>"Impulsa el ataque (+8 ATK), otorga +12 "+iconoHtml("piedra")+"🪨 y suma +30 XP."
+  titulo:iconoUiHtml("ataque","🧭")+" Decreto de las Dos Coronas (∞): Rutas Nevadas",
+  desc:()=>"Impulsa el ataque (+8 ATK), otorga +12 "+iconoHtml("piedra")+" y suma +30 XP."
  }
 ];
 
@@ -2238,7 +2286,7 @@ const rivales=[
   capituloEtiqueta:"Encuentro del Acto II",
   recuerdoId:"r2",
   regaloNombre:"Luz 2 del Gran Árbol · Regalo Bosque Nevado",
-  botonTexto:"🐻 ENCUENTRO ACTO II · OSO GIGANTE",
+  botonTexto:"ENCUENTRO ACTO II · OSO GIGANTE",
   claseBtn:"",
   nombre:"Oso Gigante de la Escarcha",
   img:"bestia-oso.gif",
@@ -2251,7 +2299,7 @@ const rivales=[
   capituloEtiqueta:"Encuentro del Acto III",
   recuerdoId:"r3",
   regaloNombre:"Luz 3 del Gran Árbol · Regalo Luces y Escarcha",
-  botonTexto:"⛄ ENCUENTRO ACTO III · MUÑECO TERRORÍFICO",
+  botonTexto:"ENCUENTRO ACTO III · MUÑECO TERRORÍFICO",
   claseBtn:"",
   nombre:"Muñeco de Nieve Terrorífico",
   img:"bestia-muneco.gif",
@@ -2264,7 +2312,7 @@ const rivales=[
   capituloEtiqueta:"Encuentro Final del Acto IV",
   recuerdoId:"r4",
   regaloNombre:"Luz 4 del Gran Árbol · Regalo Estrella de Navidad",
-  botonTexto:"👑∞👑 FINAL ACTO IV · COLOSO INVERNAL",
+  botonTexto:"FINAL ACTO IV · COLOSO INVERNAL",
   claseBtn:"jefe-btn",
   nombre:"Coloso de la Bestia Invernal",
   img:"jefe-bestia.gif",
@@ -2291,7 +2339,7 @@ let pelea={
 const piezas=[
  {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.gif",emoji:"🏰",desc:"Reliquia del castillo para las Dos Coronas (∞): alcanzá Nivel de Campaña 2 o promulgá 1 decreto.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=2 || juego.decretos>=1},
  {id:"p2",nombre:"2. Sendero Nevado",img:"reliquia-sendero.gif",emoji:"❄️",desc:"Reliquia del castillo para las Dos Coronas (∞): caminá al menos 15 pasos en la plaza.",bonus:"+3 ATK",ok:()=>juego.pasos>=15},
- {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.gif",emoji:"✨",desc:"Reliquia del castillo para las Dos Coronas (∞): construí el Gran Árbol o llegá a 65% de Prosperidad.",bonus:"+5 💎 al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
+ {id:"p3",nombre:"3. Luz del Árbol",img:"reliquia-luz.gif",emoji:"✨",desc:"Reliquia del castillo para las Dos Coronas (∞): construí el Gran Árbol o llegá a 65% de Prosperidad.",bonus:()=>"+5 "+iconoHtml("cristales")+" al decretar",ok:()=>juego.edificios.arbol || juego.prosperidad>=65},
  {id:"p4",nombre:"4. Filo y Escudo",img:"reliquia-filo.gif",emoji:"⚔️",desc:"Reliquia del castillo para las Dos Coronas (∞): vencé al menos a 1 bestia invernal.",bonus:"+5 ATK / +4 DEF",ok:()=>juego.victorias>=1},
  {id:"p5",nombre:"5. Estrella de la Aurora",img:"reliquia-estrella.gif",emoji:"🌟",desc:"Reliquia del castillo para las Dos Coronas (∞): avanzá hasta el Día 4+ o alcanzá Nivel de Campaña 3.",bonus:"+6 ATK / +6 DEF",ok:()=>juego.dia>=4 || juego.reinadoNivel>=3}
 ];
@@ -2299,7 +2347,7 @@ const piezas=[
 const recuerdos=[
  {
   id:"r1",
-  titulo:"🎄 Luz 1 · Carta de la Reina (Pendiente de subir)",
+  titulo:iconoUiHtml("carta","💌")+" Luz 1 · Carta de la Reina (Pendiente de subir)",
   regalo:"Espacio reservado para Carta de la Reina · Día 1",
   resumen:"Luz 1 encendida en el Gran Árbol · Subirás la carta más adelante",
   carta:"[Espacio reservado para subir la Carta 1 de la Reina más adelante — Luz 1 encendida en el Gran Árbol junto a las Dos Coronas del Infinito 👑∞👑]",
@@ -2307,7 +2355,7 @@ const recuerdos=[
  },
  {
   id:"r2",
-  titulo:"🎁 Luz 2 · Carta de la Reina (Pendiente de subir)",
+  titulo:iconoUiHtml("regalo","🎁")+" Luz 2 · Carta de la Reina (Pendiente de subir)",
   regalo:"Espacio de Carta de la Reina y Regalo · Acto II",
   resumen:"Se enciende al vencer al Oso Gigante (Acto II)",
   carta:"[Espacio reservado para subir la Carta 2 de la Reina más adelante — Regalo del Gran Árbol desbloqueado al vencer al Oso Gigante]",
@@ -2315,7 +2363,7 @@ const recuerdos=[
  },
  {
   id:"r3",
-  titulo:"🎁 Luz 3 · Carta de la Reina (Pendiente de subir)",
+  titulo:iconoUiHtml("regalo","🎁")+" Luz 3 · Carta de la Reina (Pendiente de subir)",
   regalo:"Espacio de Carta de la Reina y Regalo · Acto III",
   resumen:"Se enciende al vencer al Muñeco Terrorífico (Acto III)",
   carta:"[Espacio reservado para subir la Carta 3 de la Reina más adelante — Regalo del Gran Árbol desbloqueado al vencer al Muñeco Terrorífico]",
@@ -2323,7 +2371,7 @@ const recuerdos=[
  },
  {
   id:"r4",
-  titulo:"🎁 Luz 4 · Carta de la Reina (Pendiente de subir)",
+  titulo:iconoUiHtml("regalo","🎁")+" Luz 4 · Carta de la Reina (Pendiente de subir)",
   regalo:"Espacio de Carta de la Reina y Regalo Mayor · Acto IV",
   resumen:"Se enciende al vencer al Coloso Invernal (Acto IV)",
   carta:"[Espacio reservado para subir la Carta 4 de la Reina más adelante — Regalo mayor del Gran Árbol al completar el Acto IV]",
@@ -2360,13 +2408,13 @@ function flotar(texto){
 
 function logJuego(msg){
  const box=document.getElementById("bitacoraJuego");
- const p=document.createElement("p");p.textContent=msg;
+ const p=document.createElement("p");p.innerHTML=msg;
  box.prepend(p);
 }
 
 function logBatalla(msg){
  const box=document.getElementById("logBatalla");
- const p=document.createElement("p");p.textContent=msg;
+ const p=document.createElement("p");p.innerHTML=msg;
  box.prepend(p);
 }
 
@@ -2402,14 +2450,15 @@ function actualizarCooldownsEnSalaAbierta(){
   const btn=document.querySelector(".punto-sala[data-punto='"+p.id+"']");
   if(!btn)return;
   const rest=segundosRestantesPunto(p.id);
+  const txtBase=typeof p.texto==="function"?p.texto():p.texto;
   if(rest>0){
    btn.classList.add("recargando");
    btn.disabled=true;
-   btn.textContent="⏳ Cristal en "+rest+"s";
+   btn.innerHTML="⏳ Cristal en "+rest+"s";
   }else{
    btn.classList.remove("recargando");
    btn.disabled=false;
-   btn.textContent=p.texto;
+   btn.innerHTML=txtBase;
   }
  });
 }
@@ -2572,15 +2621,16 @@ function renderizarReliquiasEnCastillo(){
  const encastradas=piezas.filter(p=>p.ok()).length;
  const chipsHtml=piezas.map(p=>{
   const ok=p.ok();
+  const bon=typeof p.bonus==="function"?p.bonus():p.bonus;
   return "<div class='chip-reliquia-sala"+(ok?" encastrada":"")+"'>"+
    "<strong>"+p.emoji+" "+p.nombre+"</strong>"+
-   "<span>"+(ok?"Encastrada · "+p.bonus:"Pendiente · "+p.bonus)+"</span>"+
+   "<span>"+(ok?"Encastrada · "+bon:"Pendiente · "+bon)+"</span>"+
   "</div>";
  }).join("");
 
  return "<div class='reliquias-sala-castillo'>"+
   "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px'>"+
-   "<strong style='color:var(--oro-luz);font-size:14px'>👑∞👑 Reliquias en el Castillo: "+encastradas+" / "+piezas.length+" (Dos Coronas ∞ Rey y Reina: reliquia-completa.gif)</strong>"+
+   "<strong style='color:var(--oro-luz);font-size:14px'>"+iconoHtml("corona")+" Reliquias en el Castillo: "+encastradas+" / "+piezas.length+" (Dos Coronas ∞ Rey y Reina: reliquia-completa.gif)</strong>"+
    "<button type='button' class='secundario-btn' style='padding:6px 11px;font-size:12px' onclick=\"cerrarInterior();irSeccion('reinado')\">Ver detalle completo</button>"+
   "</div>"+
   "<div class='lista-reliquias-castillo'>"+chipsHtml+"</div>"+
@@ -2603,7 +2653,7 @@ function renderizarInterior(){
 
  const puntosHtml=cfg.puntos.map(p=>{
   let claseExtra="";
-  let etiqueta=p.texto;
+  let etiqueta=typeof p.texto==="function"?p.texto():p.texto;
   let deshabilitado=false;
 
   if(p.recolectable){
@@ -2616,7 +2666,7 @@ function renderizarInterior(){
     }
    }else if(recolectadosSala[p.id]){
     claseExtra=" recolectado";
-    etiqueta=p.texto+" (Listo)";
+    etiqueta=etiqueta+" (Listo)";
    }
   }
 
@@ -2632,7 +2682,7 @@ function renderizarInterior(){
   "</div>"+
   "<div class='aviso-sala'>"+
    "<span>"+mensajeSalaActual+"</span>"+
-   (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">🏗️ ACTIVAR EDIFICIO</button>":"")+
+   (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">ACTIVAR EDIFICIO</button>":"")+
   "</div>"+
   extraCastillo;
 }
@@ -2666,13 +2716,13 @@ function avanzarDia(){
 
  const extra=ganCristal?" +"+ganCristal+" 💎":"";
  flotar("🌅 Día "+juego.dia+" · +"+ganMadera+" 🪵 +"+ganPiedra+" 🪨 +"+ganAlim+" 🍞"+extra);
- logJuego("🌅 Amanece el Día "+juego.dia+" de la campaña: +"+ganMadera+" 🪵, +"+ganPiedra+" 🪨, +"+ganAlim+" 🍞"+extra+" · "+cap.titulo+".");
+ logJuego(iconoUiHtml("dia","🌅")+" Amanece el Día "+juego.dia+" de la campaña: +"+ganMadera+" "+iconoHtml("madera")+", +"+ganPiedra+" "+iconoHtml("piedra")+", +"+ganAlim+" "+iconoHtml("alimentos")+extra+" · "+cap.titulo+".");
 }
 
 function llamarBotinAereo(){
  if((juego.botinDia||0)>=1){
   flotar("📦 Botín aéreo ya recogido hoy");
-  logJuego("📦 El suministro aéreo de hoy ya fue recogido; avanzá de día para un nuevo drop.");
+  logJuego(iconoUiHtml("regalo","📦")+" El suministro aéreo de hoy ya fue recogido; avanzá de día para un nuevo drop.");
   return;
  }
  juego.botinDia=1;
@@ -2684,7 +2734,7 @@ function llamarBotinAereo(){
  guardarJuego();
  actualizarHUD();
  flotar("📦 ¡Botín Aéreo! +5 🪵 +4 🪨 +5 🍞 +2 💎");
- logJuego("📦 ¡Cayó un Botín Aéreo de campaña en la plaza! Recogiste +5 🪵, +4 🪨, +5 🍞 y +2 💎.");
+ logJuego(iconoUiHtml("regalo","📦")+" ¡Cayó un Botín Aéreo de campaña en la plaza! Recogiste +5 "+iconoHtml("madera")+", +4 "+iconoHtml("piedra")+", +5 "+iconoHtml("alimentos")+" y +2 "+iconoHtml("cristales")+".");
 }
 
 function reclutarRefuerzos(){
@@ -2707,7 +2757,7 @@ function reclutarRefuerzos(){
  guardarJuego();
  actualizarHUD();
  flotar("⚔️ +3 Tropas de refuerzo");
- logJuego("⚔️ Reclutaste +3 Tropas en el Castillo (+2 Guardias, +1 Explorador y +15 XP).");
+ logJuego(iconoHtml("tropas")+" Reclutaste +3 Tropas en el Castillo (+2 Guardias, +1 Explorador y +15 XP).");
 }
 
 function seleccionarPersonaje(id){
@@ -2736,7 +2786,7 @@ function buscarRecursos(){
  actualizarHUD();
  const txt="+"+bMadera+" 🪵 +"+bPiedra+" 🪨 +"+bAlim+" 🍞"+(bCristal?" +"+bCristal+" 💎":"");
  flotar("🔍 Hallazgo: "+txt);
- logJuego("🔍 Tu party exploró los senderos helados y reunió: "+txt+".");
+ logJuego("🔍 Tu party exploró los senderos helados y reunió: +"+bMadera+" "+iconoHtml("madera")+" +"+bPiedra+" "+iconoHtml("piedra")+" +"+bAlim+" "+iconoHtml("alimentos")+(bCristal?" +"+bCristal+" "+iconoHtml("cristales"):"")+".");
 }
 
 function construirEdificio(id){
@@ -2846,13 +2896,13 @@ function moverPersonajeHacia(destX,destY){
    el.classList.remove("caminando");
    juego.pasos+=pasosSumar;
    let hallazgo="";
-   if(pjId==="explorador"){juego.madera+=3;juego.alimentos+=2;hallazgo=" (+3 🪵 +2 🍞)";}
-   if(pjId==="guardian"){juego.piedra+=3;juego.prosperidad=Math.min(100,juego.prosperidad+1);hallazgo=" (+3 🪨 +1% Prosperidad)";}
-   if(pjId==="arquero"){juego.cristales+=1;ganarXP(5);hallazgo=" (+1 💎 +5 XP)";}
+   if(pjId==="explorador"){juego.madera+=3;juego.alimentos+=2;hallazgo=" (+3 "+iconoHtml("madera")+" +2 "+iconoHtml("alimentos")+")";}
+   if(pjId==="guardian"){juego.piedra+=3;juego.prosperidad=Math.min(100,juego.prosperidad+1);hallazgo=" (+3 "+iconoHtml("piedra")+" +1% "+iconoHtml("prosperidad")+")";}
+   if(pjId==="arquero"){juego.cristales+=1;ganarXP(5);hallazgo=" (+1 "+iconoHtml("cristales")+" +5 XP)";}
    guardarJuego();
    actualizarHUD();
-   logJuego("🛡️ "+datos.nombre+" avanzó por la plaza"+hallazgo+".");
-   flotar("✨ +"+pasosSumar+" pasos"+hallazgo);
+   logJuego(iconoUiHtml("escudo","🛡️")+" "+datos.nombre+" avanzó por la plaza"+hallazgo+".");
+   flotar("✨ +"+pasosSumar+" pasos");
   }
  }
  animFrame=requestAnimationFrame(frame);
@@ -2893,7 +2943,7 @@ function ganarXP(cant){
   juego.reinadoNivel++;
   req=100+(juego.reinadoNivel-1)*50;
   flotar("👑∞👑 ¡Campaña Nivel "+juego.reinadoNivel+"!");
-  logJuego("👑∞👑 ¡La campaña de las Dos Coronas subió a Nivel "+juego.reinadoNivel+"!");
+  logJuego(iconoHtml("corona")+" ¡La campaña de las Dos Coronas subió a Nivel "+juego.reinadoNivel+"!");
  }
 }
 
@@ -2904,19 +2954,19 @@ function promulgarDecreto(tipo){
   juego.alimentos+=10;juego.cristales+=2;
   ganarXP(25);
   flotar("✨ Decreto de Luces");
-  logJuego("✨ Decreto de las Dos Coronas (∞) 'Noche de Luces': +12% Prosperidad, +10 🍞, +2 💎.");
+  logJuego(iconoUiHtml("aurora","✨")+" Decreto de las Dos Coronas (∞) 'Noche de Luces': +12% "+iconoHtml("prosperidad")+", +10 "+iconoHtml("alimentos")+", +2 "+iconoHtml("cristales")+".");
  }else if(tipo==="guardia"){
   juego.prosperidad=Math.min(100,juego.prosperidad+6);
   juego.madera+=12;
   ganarXP(25);
   flotar("🛡️ Decreto del Escudo");
-  logJuego("🛡️ Decreto de las Dos Coronas (∞) 'Ronda del Escudo': +12 🪵 y defensa reforzada.");
+  logJuego(iconoUiHtml("escudo","🛡️")+" Decreto de las Dos Coronas (∞) 'Ronda del Escudo': +12 "+iconoHtml("madera")+" y defensa reforzada.");
  }else if(tipo==="expedicion"){
   juego.prosperidad=Math.min(100,juego.prosperidad+8);
   juego.piedra+=12;
   ganarXP(30);
   flotar("🧭 Decreto de Rutas Nevadas");
-  logJuego("🧭 Decreto de las Dos Coronas (∞) 'Rutas Nevadas': +12 🪨 y ataque reforzado.");
+  logJuego(iconoUiHtml("ataque","🧭")+" Decreto de las Dos Coronas (∞) 'Rutas Nevadas': +12 "+iconoHtml("piedra")+" y ataque reforzado.");
  }
  guardarJuego();
  actualizarHUD();
@@ -2951,7 +3001,7 @@ function renderizarBotonesBestias(){
   }else if(vencida){
    btn.textContent="✅ "+r.botonTexto+" (SUPERADO)";
   }else{
-   btn.textContent=r.botonTexto;
+   btn.innerHTML=iconoUiHtml("ataque","⚔️")+" "+r.botonTexto;
   }
   btn.onclick=()=>iniciarPelea(r.key);
   cont.appendChild(btn);
@@ -3005,8 +3055,8 @@ function iniciarPelea(rivalKey){
   ultimoD20:"d20"
  };
  document.getElementById("logBatalla").innerHTML="";
- const notaDescanso=tieneDescanso?" · 🍺 Descanso de Posada aplicado (+25 HP / +20 ESC)":"";
- logBatalla("🎲 "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · Tropas: "+totalEjercito()+notaDescanso+"): ¡La party de 3 Guardianes liderada por "+pj.nombre+" entra a la mazmorra contra "+r.nombre+"!");
+ const notaDescanso=tieneDescanso?" · "+iconoUiHtml("posada","🍺")+" Descanso de Posada aplicado (+25 HP / +20 ESC)":"";
+ logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · "+iconoHtml("tropas")+" Tropas: "+totalEjercito()+notaDescanso+"): ¡La party de 3 Guardianes liderada por "+pj.nombre+" entra a la mazmorra contra "+r.nombre+"!");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
@@ -3042,18 +3092,18 @@ function turnoAtaque(modo){
 
  let mult=1.05;
  let simboloFx=critico?"🎲":"⚔️";
- let textoAccion="🎲 Tirada d20 ["+d20+"] · Ataque de party: ";
+ let textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · Ataque de party: ";
 
  if(modo==="defensiva"){
   mult=0.75;
   simboloFx="🛡️";
   pelea.escudoTurno=true;
   pelea.escudoAliado=Math.min(pelea.escudoAliadoMax,pelea.escudoAliado+25);
-  textoAccion="🎲 Tirada d20 ["+d20+"] · Guardia y Escudo (+25 🛡️): ";
+  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("escudo","🛡️")+" Guardia y Escudo (+25): ";
  }else if(modo==="especial"){
   mult=1.55;
   simboloFx="✨";
-  textoAccion="🎲 Tirada d20 ["+d20+"] · Golpe de Aurora ("+pj.especial+"): ";
+  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("aurora","✨")+" Golpe de Aurora ("+pj.especial+"): ";
  }
 
  const bonusDado=Math.round((d20-10)*0.8);
@@ -3117,7 +3167,7 @@ function turnoAtaque(modo){
     }
     pelea.hpAliado=Math.max(0,pelea.hpAliado-restante);
     animarElemento("bandoAliado","golpeado");
-    const detEscudo=absorbido>0?" (🛡️ escudo absorbió "+absorbido+")":"";
+    const detEscudo=absorbido>0?" ("+iconoUiHtml("escudo","🛡️")+" escudo absorbió "+absorbido+")":"";
     logBatalla((cargaInvernal?"🌨️ ¡Golpe de Escarcha cargado! ":"💢 ")+r.nombre+" contraataca e inflige "+danoRival+" de daño"+detEscudo+".");
     actualizarPeleaUI();
 
@@ -3171,13 +3221,13 @@ function actualizarPeleaUI(){
   imgEnemigo.onerror=function(){mostrarRespaldo(this)};
   emojiEnemigo.textContent=r.emoji;
   document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
-  if(cintaCap)cintaCap.textContent="🎲 "+r.capituloEtiqueta.toUpperCase()+" · PARTY VS "+r.nombre.toUpperCase();
+  if(cintaCap)cintaCap.innerHTML=iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta.toUpperCase()+" · PARTY VS "+r.nombre.toUpperCase();
  }else{
   imgEnemigo.style.display="none";
   emojiEnemigo.style.display="inline-block";
   emojiEnemigo.textContent="🐻";
   document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
-  if(cintaCap)cintaCap.textContent="👑∞👑 ENCUENTRO DE MAZMORRA · PARTY EN GUARDIA";
+  if(cintaCap)cintaCap.innerHTML=iconoHtml("corona")+" ENCUENTRO DE MAZMORRA · PARTY EN GUARDIA";
  }
 
  const escA=pelea.rivalKey?pelea.escudoAliado:0;
@@ -3203,7 +3253,7 @@ function actualizarPeleaUI(){
  if(mEscE)mEscE.style.width=pelea.rivalKey?"100%":"0%";
  if(mHpE)mHpE.style.width=pelea.rivalKey?pctHpE:"0%";
 
- document.getElementById("escudoTextoAliado").textContent=pelea.rivalKey?("🛡️ Escudo: "+escA+" / "+pelea.escudoAliadoMax):"Escudo: listo";
+ document.getElementById("escudoTextoAliado").innerHTML=pelea.rivalKey?(iconoUiHtml("escudo","🛡️")+" Escudo: "+escA+" / "+pelea.escudoAliadoMax):"Escudo: listo";
  document.getElementById("barraEscudoAliado").style.width=pctEscA;
  document.getElementById("hpTextoAliado").textContent=pelea.rivalKey?("❤️ "+hpA+" / "+hpAMax+" HP"):"Listos para el encuentro";
  document.getElementById("hpTextoEnemigo").textContent=pelea.rivalKey?(hpE+" / "+hpEMax+" HP"):"0 / 0 HP";
@@ -3249,12 +3299,12 @@ function actualizarRecuerdos(){
  document.getElementById("hudRegalos").textContent=ganados+"/"+recuerdos.length;
  const estadoArbol=document.getElementById("estadoLucesGranArbol");
  if(estadoArbol){
-  estadoArbol.textContent="✨ Luces encendidas en el Gran Árbol: "+ganados+" / "+recuerdos.length;
+  estadoArbol.innerHTML=iconoUiHtml("aurora","✨")+" Luces encendidas en el Gran Árbol: "+ganados+" / "+recuerdos.length;
  }
 
  const actual=recuerdos.find(r=>r.id===juego.recuerdoActual && recuerdoDesbloqueado(r.id))||recuerdos[0];
- document.getElementById("recuerdoTitulo").textContent=actual.titulo;
- document.getElementById("recuerdoRegaloEtiqueta").textContent="🎄 "+actual.regalo;
+ document.getElementById("recuerdoTitulo").innerHTML=actual.titulo;
+ document.getElementById("recuerdoRegaloEtiqueta").innerHTML=iconoUiHtml("arbol","🎄")+" "+actual.regalo;
  document.getElementById("recuerdoCarta").textContent=actual.carta;
  const img=document.getElementById("recuerdoImg");
  const nota=document.getElementById("recuerdoFotoNota");
@@ -3279,6 +3329,7 @@ function actualizarPiezas(){
  piezas.forEach(p=>{
   const ok=p.ok();
   if(ok)encastradas++;
+  const bon=typeof p.bonus==="function"?p.bonus():p.bonus;
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
   card.innerHTML=
@@ -3289,9 +3340,9 @@ function actualizarPiezas(){
     "</div>"+
     "<h3>"+p.nombre+"</h3>"+
     "<p>"+p.desc+"</p>"+
-    "<p style='color:var(--oro)'>"+p.bonus+"</p>"+
+    "<p style='color:var(--oro)'>"+bon+"</p>"+
    "</div>"+
-   "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"🏰 En el castillo ("+p.img+")":"⚙️ Pendiente ("+p.img+")")+"</div>";
+   "<div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?iconoUiHtml("castillo","🏰")+" En el castillo ("+p.img+")":"⚙️ Pendiente ("+p.img+")")+"</div>";
   grid.appendChild(card);
  });
 
@@ -3339,7 +3390,7 @@ function actualizarHUD(){
  if(btnBotin){
   const usado=(juego.botinDia||0)>=1;
   btnBotin.disabled=usado;
-  btnBotin.textContent=usado?"📦 BOTÍN USADO HOY":"📦 BOTÍN AÉREO";
+  btnBotin.innerHTML=iconoUiHtml("regalo","📦")+" "+(usado?"BOTÍN USADO HOY":"BOTÍN AÉREO");
  }
 
  const cap=obtenerCapituloActual();
