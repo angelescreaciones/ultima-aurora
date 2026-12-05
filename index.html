@@ -947,24 +947,23 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:8px;font-size:13px}
 .vacio-pad{visibility:hidden}
 
-/* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES EN TAMAÑO NORMAL Y D20 CENTRAL */
+/* ESCENA DE BATALLA EN ARENA ABIERTA CON LOS 3 GUARDIANES Y BESTIA */
 .escena-combate{
  position:relative;
- min-height:410px;
+ min-height:420px;
  border-radius:14px;
  border:1px solid var(--oro);
  overflow:hidden;
  margin-top:12px;
- padding:14px 16px 18px;
+ padding:14px 18px 22px;
  display:flex;
  flex-direction:column;
  justify-content:space-between;
  background:
-  radial-gradient(ellipse at 50% 18%,#38bdf833 0%,#69d9a41a 38%,transparent 65%),
-  linear-gradient(180deg,#050e1caa 0%,#0b1e3688 45%,#071220cc 82%,#cfe5f5c9 83%,#e7f3fcd9 100%),
-  url("escena-batalla.gif") center/cover no-repeat,
-  linear-gradient(180deg,#081529 0%,#122b47 64%,#cfe5f5 84%,#e7f3fc 100%);
- box-shadow:inset 0 0 46px #03070fc4,0 12px 26px #02050c99;
+  linear-gradient(180deg,#050d1866 0%,#08162833 45%,#050b1499 100%),
+  url("escena-batalla.gif") center bottom/cover no-repeat,
+  linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%);
+ box-shadow:inset 0 0 42px #03070fc4,0 12px 26px #02050c99;
 }
 
 .escena-combate::before{
@@ -978,6 +977,19 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .escena-combate.en-batalla{
  box-shadow:inset 0 0 48px #38bdf838,0 14px 30px #02050cb8;
+}
+
+.escena-combate.temblor-fuerte{
+ animation:temblorArena .48s ease;
+}
+
+@keyframes temblorArena{
+ 0%,100%{transform:translate(0,0)}
+ 18%{transform:translate(-8px,4px)}
+ 36%{transform:translate(8px,-4px)}
+ 54%{transform:translate(-6px,-3px)}
+ 72%{transform:translate(6px,3px)}
+ 88%{transform:translate(-3px,1px)}
 }
 
 .cinta-batalla{
@@ -1000,17 +1012,18 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  z-index:2;
  display:grid;
- grid-template-columns:1.55fr auto 1fr;
- align-items:center;
+ grid-template-columns:1.35fr auto 1fr;
+ align-items:flex-end;
  gap:12px;
- margin-top:10px;
+ margin-top:auto;
+ padding-top:18px;
 }
 
 .fila-escuadron{
  display:flex;
  justify-content:center;
- gap:10px;
- flex-wrap:wrap;
+ align-items:flex-end;
+ gap:8px;
  margin-bottom:8px;
 }
 
@@ -1021,27 +1034,36 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  transition:transform .25s ease;
 }
 
-.bando-visual.embestida-aliado{animation:embestidaDerecha .45s ease}
-.bando-visual.embestida-enemigo{animation:embestidaIzquierda .45s ease}
-.bando-visual.golpeado{animation:sacudirGolpe .4s ease}
+.bando-visual.embestida-aliado{animation:embestidaDerecha .52s cubic-bezier(.22,.8,.36,1)}
+.bando-visual.embestida-enemigo{animation:embestidaIzquierda .52s cubic-bezier(.22,.8,.36,1)}
+.bando-visual.golpeado{animation:sacudirGolpe .48s ease,flashImpacto .48s ease}
 
 @keyframes embestidaDerecha{
- 0%{transform:translateX(0)}
- 45%{transform:translateX(38px) scale(1.06)}
- 100%{transform:translateX(0)}
+ 0%{transform:translateX(0) rotate(0deg)}
+ 42%{transform:translateX(135px) translateY(-8px) rotate(4deg) scale(1.12)}
+ 65%{transform:translateX(118px) rotate(2deg) scale(1.08)}
+ 100%{transform:translateX(0) rotate(0deg) scale(1)}
 }
 
 @keyframes embestidaIzquierda{
- 0%{transform:translateX(0)}
- 45%{transform:translateX(-38px) scale(1.06)}
- 100%{transform:translateX(0)}
+ 0%{transform:translateX(0) rotate(0deg)}
+ 42%{transform:translateX(-135px) translateY(-8px) rotate(-4deg) scale(1.12)}
+ 65%{transform:translateX(-118px) rotate(-2deg) scale(1.08)}
+ 100%{transform:translateX(0) rotate(0deg) scale(1)}
 }
 
 @keyframes sacudirGolpe{
  0%,100%{transform:translateX(0)}
- 25%{transform:translateX(-9px)}
- 50%{transform:translateX(9px)}
- 75%{transform:translateX(-5px)}
+ 20%{transform:translateX(-16px)}
+ 40%{transform:translateX(16px)}
+ 60%{transform:translateX(-11px)}
+ 80%{transform:translateX(8px)}
+}
+
+@keyframes flashImpacto{
+ 0%,100%{filter:brightness(1)}
+ 25%{filter:brightness(2.1) drop-shadow(0 0 18px #fff0bd)}
+ 55%{filter:brightness(0.75)}
 }
 
 .barra-sobre-pj{
@@ -1064,61 +1086,69 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .barra-sobre-pj-llena.esc{background:linear-gradient(90deg,#0284c7,#38bdf8)}
 
 .silueta-guardian-equipo{
- width:124px;
+ width:118px;
  height:168px;
- border-radius:12px;
- background:#071222cc;
- border:1px solid var(--borde-suave);
+ background:transparent;
+ border:none;
+ box-shadow:none;
  display:flex;
  flex-direction:column;
  align-items:center;
- justify-content:space-between;
- overflow:hidden;
- padding:5px 4px 4px;
- box-shadow:0 6px 16px #00000099;
+ justify-content:flex-end;
+ overflow:visible;
+ padding:0 2px;
+ position:relative;
 }
 
-.silueta-guardian-equipo.lider{
- border:1.5px solid var(--oro-luz);
- box-shadow:0 0 14px #fff0bd66;
+.silueta-guardian-equipo.lider img{
+ filter:drop-shadow(0 0 12px #fff0bd99) drop-shadow(0 8px 12px #000000cc);
 }
 
 .silueta-guardian-equipo img{
  width:100%;
- height:126px;
+ height:128px;
  object-fit:contain;
- object-position:top center;
- transform:scale(1.12);
- transform-origin:top center;
+ object-position:bottom center;
+ transform:scale(1.14);
+ transform-origin:bottom center;
+ filter:drop-shadow(0 8px 12px #000000cc);
 }
+
 .silueta-guardian-equipo .fallback-equipo{font-size:32px;display:none}
 .silueta-guardian-equipo span.etiqueta-mini{
  font-size:9.5px;
  color:var(--oro-luz);
- margin-top:2px;
+ background:#060e1ad9;
+ border:1px solid #e6c27855;
+ border-radius:8px;
+ padding:1px 6px;
+ margin-top:4px;
  white-space:nowrap;
 }
 
 .silueta-combate{
- width:144px;
- height:172px;
+ width:165px;
+ height:185px;
  margin:0 auto 6px;
- border-radius:14px;
- background:#071222cc;
- border:1px solid var(--borde-suave);
+ background:transparent;
+ border:none;
+ box-shadow:none;
  display:flex;
- align-items:center;
+ align-items:flex-end;
  justify-content:center;
- overflow:hidden;
- box-shadow:0 8px 20px #00000099;
+ overflow:visible;
 }
 
 .silueta-combate img{
  width:100%;
  height:100%;
  object-fit:contain;
- object-position:top center;
+ object-position:bottom center;
+ transform:scale(1.12);
+ transform-origin:bottom center;
+ filter:drop-shadow(0 10px 16px #000000d9);
 }
+
 .silueta-combate .fallback-batalla{font-size:52px;display:none}
 
 .respaldo-tropas-batalla{
@@ -1170,27 +1200,29 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .proyectil-fx{
- font-size:24px;
- min-height:36px;
+ font-size:34px;
+ min-height:44px;
  display:flex;
  align-items:center;
  justify-content:center;
  text-align:center;
- z-index:4;
- filter:drop-shadow(0 0 14px #fff0bd);
+ z-index:5;
+ filter:drop-shadow(0 0 18px #fff0bd);
 }
 
-.proyectil-fx.disparo-aliado{animation:viajeDerecha .45s ease}
-.proyectil-fx.disparo-enemigo{animation:viajeIzquierda .45s ease}
+.proyectil-fx.disparo-aliado{animation:viajeDerecha .52s ease-out}
+.proyectil-fx.disparo-enemigo{animation:viajeIzquierda .52s ease-out}
 
 @keyframes viajeDerecha{
- 0%{opacity:1;transform:translateX(-34px) scale(.85)}
- 100%{opacity:0;transform:translateX(48px) scale(1.4)}
+ 0%{opacity:1;transform:translateX(-55px) scale(.8)}
+ 70%{opacity:1;transform:translateX(55px) scale(1.55)}
+ 100%{opacity:0;transform:translateX(85px) scale(1.85)}
 }
 
 @keyframes viajeIzquierda{
- 0%{opacity:1;transform:translateX(34px) scale(.85)}
- 100%{opacity:0;transform:translateX(-48px) scale(1.4)}
+ 0%{opacity:1;transform:translateX(55px) scale(.8)}
+ 70%{opacity:1;transform:translateX(-55px) scale(1.55)}
+ 100%{opacity:0;transform:translateX(-85px) scale(1.85)}
 }
 
 .barra-hp{
@@ -1350,7 +1382,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  .proyectil-fx{
   min-width:auto;
   min-height:auto;
-  font-size:22px;
+  font-size:26px;
   line-height:1;
  }
  .silueta-guardian-equipo{
@@ -1362,8 +1394,8 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
   transform:scale(1.1);
  }
  .silueta-combate{
-  width:132px;
-  height:156px;
+  width:136px;
+  height:158px;
  }
  .sala-interior{
   min-height:310px;
@@ -1481,7 +1513,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="hud-item"><span><span class="ui-ico" data-ico="piedra">🪨</span> PIEDRA</span><strong id="hudPiedra">20</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="alimentos">🍞</span> ALIMENTOS</span><strong id="hudAlimentos">25</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="cristales">💎</span> CRISTALES</span><strong id="hudCristales">8</strong></div>
-  <div class="hud-item"><span><span class="ui-ico" data-ico="ciclo">⏳</span> CICLO <span class="hud-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="ciclo">⏳</span> CICLO <span class="ui-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="posada">🍺</span> POSADA</span><strong id="hudPosadaBuff">Normal</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="arbol">🎄</span> ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
  </section>
@@ -3165,6 +3197,14 @@ function animarElemento(idEl,claseAnim){
  el.classList.add(claseAnim);
 }
 
+function sacudirArenaFuerte(){
+ const arena=document.getElementById("escenaCombate");
+ if(!arena)return;
+ arena.classList.remove("temblor-fuerte");
+ void arena.offsetWidth;
+ arena.classList.add("temblor-fuerte");
+}
+
 function turnoAtaque(modo){
  if(!pelea.activa || pelea.ocupada)return;
  pelea.ocupada=true;
@@ -3208,6 +3248,7 @@ function turnoAtaque(modo){
  setTimeout(()=>{
   pelea.hpEnemigo=Math.max(0,pelea.hpEnemigo-dano);
   animarElemento("bandoEnemigo","golpeado");
+  if(critico || modo==="especial")sacudirArenaFuerte();
   flotar("-"+dano+" HP");
   logBatalla(textoAccion+"causan "+dano+" de daño.");
   actualizarPeleaUI();
@@ -3258,6 +3299,7 @@ function turnoAtaque(modo){
     }
     pelea.hpAliado=Math.max(0,pelea.hpAliado-restante);
     animarElemento("bandoAliado","golpeado");
+    if(cargaInvernal)sacudirArenaFuerte();
     const detEscudo=absorbido>0?" ("+iconoUiHtml("escudo","🛡️")+" escudo absorbió "+absorbido+")":"";
     logBatalla((cargaInvernal?iconoUiHtml("ciclo","🌨️")+" ¡Golpe de Escarcha cargado! ":iconoUiHtml("ataque","💢")+" ")+r.nombre+" contraataca e inflige "+danoRival+" de daño"+detEscudo+".");
     actualizarPeleaUI();
