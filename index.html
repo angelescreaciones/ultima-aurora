@@ -257,7 +257,7 @@ h2 .icono-ui{
 
 .retrato-pj{
  width:100%;
- height:224px;
+ height:285px;
  border-radius:10px;
  background:radial-gradient(circle at 50% 30%,#294970 0%,#0b1524 85%);
  border:1px solid var(--borde-suave);
@@ -274,6 +274,8 @@ h2 .icono-ui{
  height:100%;
  object-fit:contain;
  object-position:top center;
+ transform:scale(1.1);
+ transform-origin:top center;
  filter:drop-shadow(0 6px 10px #00000099);
 }
 
@@ -948,7 +950,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 /* ESCENA DE BATALLA COMPLETA CON LOS 3 GUARDIANES EN TAMAÑO NORMAL Y D20 CENTRAL */
 .escena-combate{
  position:relative;
- min-height:385px;
+ min-height:410px;
  border-radius:14px;
  border:1px solid var(--oro);
  overflow:hidden;
@@ -998,7 +1000,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  z-index:2;
  display:grid;
- grid-template-columns:1.35fr auto 1fr;
+ grid-template-columns:1.55fr auto 1fr;
  align-items:center;
  gap:12px;
  margin-top:10px;
@@ -1007,9 +1009,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .fila-escuadron{
  display:flex;
  justify-content:center;
- gap:8px;
+ gap:10px;
  flex-wrap:wrap;
- margin-bottom:6px;
+ margin-bottom:8px;
 }
 
 .bando-visual{
@@ -1043,7 +1045,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .barra-sobre-pj{
- width:88px;
+ width:92px;
  height:7px;
  margin:0 auto 4px;
  border-radius:6px;
@@ -1062,8 +1064,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .barra-sobre-pj-llena.esc{background:linear-gradient(90deg,#0284c7,#38bdf8)}
 
 .silueta-guardian-equipo{
- width:102px;
- height:136px;
+ width:124px;
+ height:168px;
  border-radius:12px;
  background:#071222cc;
  border:1px solid var(--borde-suave);
@@ -1083,9 +1085,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .silueta-guardian-equipo img{
  width:100%;
- height:98px;
+ height:126px;
  object-fit:contain;
  object-position:top center;
+ transform:scale(1.12);
+ transform-origin:top center;
 }
 .silueta-guardian-equipo .fallback-equipo{font-size:32px;display:none}
 .silueta-guardian-equipo span.etiqueta-mini{
@@ -1350,11 +1354,12 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
   line-height:1;
  }
  .silueta-guardian-equipo{
-  width:86px;
-  height:116px;
+  width:98px;
+  height:136px;
  }
  .silueta-guardian-equipo img{
-  height:80px;
+  height:96px;
+  transform:scale(1.1);
  }
  .silueta-combate{
   width:132px;
