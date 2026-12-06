@@ -321,10 +321,12 @@ h2 .icono-ui{
 
 header{
  text-align:center;
- padding:16px 14px 14px;
- background:linear-gradient(180deg,#050a12 0%,#10223d 100%);
+ padding:17px 14px 15px;
+ background:
+  radial-gradient(circle at 50% 0%,#264a7866 0%,transparent 65%),
+  linear-gradient(180deg,#050a12 0%,#10223d 100%);
  border-bottom:1.5px solid var(--oro);
- box-shadow:0 6px 24px #00000099;
+ box-shadow:0 6px 24px #00000099,inset 0 -1px 0 #fff0bd24;
 }
 
 header h1{
@@ -360,7 +362,13 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
  padding:5px 8px;
  min-width:72px;
  text-align:center;
- box-shadow:inset 0 1px 0 #ffffff18;
+ box-shadow:inset 0 1px 0 #ffffff18,0 2px 6px #02050c66;
+ transition:border-color .18s,transform .18s;
+}
+
+.hud-item:hover{
+ border-color:#e6c27899;
+ transform:translateY(-1px);
 }
 
 .hud-item span{display:block;font-size:9px;color:var(--oro);letter-spacing:.7px}
@@ -374,6 +382,7 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
  border:1px solid var(--oro);
  border-radius:7px;
  padding:4px 8px;
+ box-shadow:inset 0 1px 0 #ffffff18;
 }
 
 .btn-audio-hud{
@@ -440,6 +449,7 @@ main{max-width:1120px;margin:auto;padding:10px 14px 24px}
  padding:18px;
  margin-top:14px;
  box-shadow:0 12px 26px #02050c99,inset 0 1px 0 #fff0bd24;
+ position:relative;
 }
 
 h2{
@@ -456,6 +466,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-historia{
  background:linear-gradient(90deg,#193154 0%,#0d1b30 100%);
  border:1px solid var(--borde-suave);
+ border-left:3px solid var(--oro);
  border-radius:12px;
  padding:12px 14px;
  margin-top:12px;
@@ -474,6 +485,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin-top:12px;
  background:linear-gradient(90deg,#173052 0%,#0c1a2e 100%);
  border:1px solid var(--borde-suave);
+ border-left:3px solid #38bdf888;
  border-radius:12px;
  padding:12px 14px;
  display:flex;
@@ -481,6 +493,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:10px;
+ box-shadow:inset 0 1px 0 #ffffff10;
 }
 
 .vinculo-espacios strong{color:var(--oro-luz);font-size:14px;display:block}
@@ -494,7 +507,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border:1.5px solid var(--oro-luz);
  border-radius:14px;
  padding:18px;
- box-shadow:0 0 28px #e6c27844;
+ box-shadow:0 0 28px #e6c27844,inset 0 1px 0 #fff0bd33;
  text-align:center;
 }
 
@@ -554,7 +567,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border:1.5px solid var(--oro-luz);
  background:linear-gradient(135deg,#284870,#162a45);
  color:var(--oro-luz);
- box-shadow:0 0 14px #e6c27833;
+ box-shadow:0 0 14px #e6c27833,inset 0 1px 0 #fff0bd2a;
 }
 
 .mundo-juego{
@@ -604,6 +617,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  background:#071120d6;
  opacity:.82;
  filter:grayscale(30%);
+ box-shadow:0 4px 12px #00000088;
  transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
 }
 
@@ -618,7 +632,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  filter:none;
  border:1.5px solid var(--oro-luz);
  background:linear-gradient(180deg,#1a3458EB 0%,#0b192eEB 100%);
- box-shadow:0 0 20px #e6c27855;
+ box-shadow:0 0 20px #e6c27855,inset 0 1px 0 #fff0bd33;
 }
 
 .edificio-mapa.castillo-mapa:hover{
@@ -676,7 +690,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border-radius:16px;
  border:1.5px solid var(--oro);
  padding:20px;
- box-shadow:0 24px 60px #000000cc;
+ box-shadow:0 24px 60px #000000cc,inset 0 1px 0 #fff0bd26;
  background:linear-gradient(180deg,#142640 0%,#08101c 100%);
 }
 
@@ -786,6 +800,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:12px;
+ background:linear-gradient(90deg,#060f1cd9,#09192ec4);
+ border:1px solid #e6c27855;
+ border-radius:10px;
+ padding:10px 12px;
 }
 
 .banner-sala-contenido strong{
@@ -889,11 +907,12 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .caja-dato{
- background:#071222d9;
+ background:linear-gradient(180deg,#0f2038e6,#071222e6);
  border:1px solid var(--borde-suave);
  border-radius:10px;
  padding:9px;
  text-align:center;
+ box-shadow:inset 0 1px 0 #ffffff12;
 }
 
 .caja-dato span{display:block;font-size:11px;color:var(--muted)}
@@ -978,6 +997,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .controles-movimiento{
  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
  gap:10px;margin-top:10px;
+ background:linear-gradient(90deg,#0b192ee0,#081222e0);
+ border:1px solid #4c6e9966;
+ border-radius:12px;
+ padding:10px 12px;
 }
 
 .pad-direcciones{display:grid;grid-template-columns:repeat(3,44px);gap:5px}
@@ -1043,7 +1066,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  padding:7px 12px;
  font-size:12px;
  color:var(--oro-luz);
- box-shadow:0 4px 14px #00000088;
+ box-shadow:0 4px 14px #00000088,inset 0 1px 0 #ffffff18;
 }
 
 .arena-luchadores{
@@ -1272,7 +1295,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border:1px solid #6b8eb8;
  border-radius:4px;
  overflow:hidden;
- box-shadow:inset 0 1px 3px #000000aa;
+ box-shadow:inset 0 1px 3px #000000aa,0 2px 6px #00000088;
 }
 
 .barra-hp-llena{
@@ -1307,8 +1330,10 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  border:1px solid var(--borde-suave);border-radius:12px;padding:15px;
  display:flex;flex-direction:column;justify-content:space-between;
  box-shadow:inset 0 1px 0 #ffffff14,0 8px 18px #02050c77;
+ transition:transform .18s,border-color .18s;
 }
-.tarjeta.activa,.tarjeta.completa{border-color:var(--oro)}
+.tarjeta:hover{transform:translateY(-2px);border-color:#e6c27899}
+.tarjeta.activa,.tarjeta.completa{border-color:var(--oro);box-shadow:inset 0 1px 0 #fff0bd24,0 8px 20px #02050c99,0 0 14px #e6c27824}
 .tarjeta h3{margin:0 0 6px;color:var(--oro-luz);font-size:16px}
 .tarjeta p{font-size:13px}
 .costo-txt{font-size:12px;color:var(--oro);margin-top:4px;font-weight:bold}
@@ -1341,7 +1366,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 
 .corona-reliquia-box{
  margin-top:14px;
- background:#081220;
+ background:linear-gradient(90deg,#0b192ee8,#081220e8);
  border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:14px;
@@ -1350,6 +1375,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  gap:14px;
  align-items:center;
  justify-content:space-between;
+ box-shadow:inset 0 1px 0 #ffffff12;
 }
 
 .marco-corona-completa{
@@ -1380,6 +1406,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 .barra-fondo{
  background:#060c16;border:1px solid #48688f;border-radius:14px;
  height:16px;padding:2px;overflow:hidden;margin:8px 0;
+ box-shadow:inset 0 1px 4px #000000aa;
 }
 .barra-relleno{
  height:100%;width:0%;border-radius:12px;
@@ -1387,14 +1414,15 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 }
 
 .log-box{
- background:#060c16;border:1px solid #486b96;border-radius:8px;
+ background:linear-gradient(180deg,#070f1c,#050a14);border:1px solid #486b96;border-radius:8px;
  padding:10px 12px;margin-top:10px;max-height:155px;overflow-y:auto;font-size:13px;
+ box-shadow:inset 0 2px 8px #00000099;
 }
 .log-box p{margin:4px 0;font-size:13px;color:var(--texto)}
 
 .cofre-regalo{
- margin-top:14px;background:#081220;border:1px solid var(--borde-suave);
- border-radius:12px;padding:16px;
+ margin-top:14px;background:linear-gradient(180deg,#0c1b30,#081220);border:1px solid var(--borde-suave);
+ border-radius:12px;padding:16px;box-shadow:inset 0 1px 0 #ffffff12;
 }
 .cofre-regalo img{
  max-width:100%;max-height:340px;object-fit:contain;border-radius:10px;margin-top:10px;border:1px solid var(--oro);display:none;
@@ -1402,8 +1430,9 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 
 .flotante{
  position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:999;pointer-events:none;
- background:#071222f2;color:var(--oro-luz);border:1px solid var(--oro);
+ background:linear-gradient(135deg,#10233ef5,#071222f5);color:var(--oro-luz);border:1px solid var(--oro-luz);
  padding:7px 14px;border-radius:20px;font-weight:bold;font-size:14px;
+ box-shadow:0 6px 20px #000000b8,0 0 14px #e6c27844;
  animation:flotanteSubir 1.1s ease forwards;
 }
 @keyframes flotanteSubir{
