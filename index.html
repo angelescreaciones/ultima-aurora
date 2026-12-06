@@ -9,17 +9,19 @@
 <style>
 :root{
  --noche:#060c16;
- --panel:#0d1a2e;
- --tarjeta:#152742;
- --borde:#3c597e;
- --borde-suave:#e6c27855;
+ --panel:#0d1b30;
+ --tarjeta:#152947;
+ --borde:#4c6e99;
+ --borde-suave:#e6c27866;
  --oro:#e6c278;
  --oro-luz:#fff0bd;
  --pino:#69d9a4;
  --escudo:#38bdf8;
  --rojo:#d44c4c;
  --texto:#f2f6fb;
- --muted:#b5c7da;
+ --muted:#b9cce0;
+ --bisel:polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+ --bisel-sm:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
 }
 
 *{box-sizing:border-box}
@@ -27,7 +29,7 @@
 body{
  margin:0;
  background:
-  radial-gradient(ellipse at 50% -10%,#1f3f66 0%,transparent 55%),
+  radial-gradient(ellipse at 50% -10%,#234775 0%,transparent 55%),
   radial-gradient(circle at 12% 20%,#153b36 0%,transparent 40%),
   radial-gradient(circle at 88% 18%,#331e30 0%,transparent 40%),
   linear-gradient(180deg,#0b1729 0%,var(--noche) 100%);
@@ -118,11 +120,12 @@ h2 .icono-ui{
 .caja-entrada{
  width:100%;
  max-width:960px;
- background:linear-gradient(180deg,#0e1d34e8 0%,#07101ef2 100%);
- border:1px solid var(--oro);
- border-radius:18px;
+ background:linear-gradient(180deg,#10223cf0 0%,#07101ef7 100%);
+ border:1.5px solid var(--oro);
+ clip-path:var(--bisel);
+ border-radius:14px;
  padding:28px 22px;
- box-shadow:0 20px 50px #000000b8,0 0 30px #e6c27829;
+ box-shadow:0 20px 50px #000000c8,0 0 34px #e6c2782e,inset 0 1px 0 #fff0bd44;
  text-align:center;
  animation:fadeSeccion .35s ease;
 }
@@ -137,7 +140,7 @@ h2 .icono-ui{
  font-size:11px;
  letter-spacing:3px;
  color:var(--oro-luz);
- border:1px solid #e6c27866;
+ border:1px solid #e6c27888;
  background:#091526;
  padding:4px 14px;
  border-radius:20px;
@@ -148,7 +151,7 @@ h2 .icono-ui{
  font-size:clamp(28px,5.2vw,46px);
  color:var(--oro-luz);
  letter-spacing:1.5px;
- text-shadow:0 2px 18px #e6c27844;
+ text-shadow:0 2px 18px #e6c27855,0 0 26px #38bdf822;
 }
 
 .caja-entrada .subtitulo-entrada{
@@ -175,9 +178,10 @@ h2 .icono-ui{
  max-width:680px;
  margin:0 auto 18px;
  padding:12px 14px;
- border-radius:14px;
- background:#091526d9;
+ border-radius:12px;
+ background:linear-gradient(180deg,#0b192ee6,#07101ef0);
  border:1px solid var(--borde-suave);
+ box-shadow:inset 0 1px 0 #ffffff14;
 }
 
 .selector-sexo-companeros .titulo-sexo{
@@ -198,7 +202,7 @@ h2 .icono-ui{
 
 .btn-sexo{
  padding:9px 14px;
- border-radius:9px;
+ border-radius:8px;
  border:1px solid #59799e;
  background:#102036;
  color:var(--texto);
@@ -237,36 +241,38 @@ h2 .icono-ui{
 }
 
 .carta-pj{
- background:linear-gradient(180deg,#162945,#0d192c);
+ background:linear-gradient(180deg,#1a3154 0%,#0d192c 100%);
  border:1px solid var(--borde-suave);
- border-radius:14px;
+ border-radius:12px;
  padding:14px;
  cursor:pointer;
  transition:transform .2s,border-color .2s,box-shadow .2s;
  display:flex;
  flex-direction:column;
  justify-content:space-between;
+ box-shadow:inset 0 1px 0 #fff0bd22,0 8px 18px #02050c88;
 }
 
 .carta-pj:hover{transform:translateY(-3px);border-color:var(--oro)}
 .carta-pj.elegido{
  border:1.5px solid var(--oro-luz);
- background:linear-gradient(180deg,#213d63,#12223a);
- box-shadow:0 0 20px #e6c27844;
+ background:linear-gradient(180deg,#25446e 0%,#12223a 100%);
+ box-shadow:0 0 22px #e6c2784d,inset 0 1px 0 #fff0bd55;
 }
 
 .retrato-pj{
  width:100%;
  height:285px;
  border-radius:10px;
- background:radial-gradient(circle at 50% 30%,#294970 0%,#0b1524 85%);
- border:1px solid var(--borde-suave);
+ background:radial-gradient(circle at 50% 30%,#2d527e 0%,#0b1524 85%);
+ border:1px solid var(--oro);
  display:flex;
  align-items:center;
  justify-content:center;
  overflow:hidden;
  margin-bottom:10px;
  position:relative;
+ box-shadow:inset 0 0 20px #00000088;
 }
 
 .retrato-pj img{
@@ -317,8 +323,9 @@ h2 .icono-ui{
 header{
  text-align:center;
  padding:16px 14px 14px;
- background:linear-gradient(180deg,#050a12 0%,#0e1d33 100%);
- border-bottom:1px solid var(--oro);
+ background:linear-gradient(180deg,#050a12 0%,#10223d 100%);
+ border-bottom:1.5px solid var(--oro);
+ box-shadow:0 6px 24px #00000099;
 }
 
 header h1{
@@ -326,11 +333,12 @@ header h1{
  font-size:clamp(22px,4.2vw,34px);
  color:var(--oro-luz);
  letter-spacing:1.2px;
+ text-shadow:0 2px 14px #e6c2783d;
 }
 
 header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
 
-/* HUD COMPACTO Y LIMPIO */
+/* HUD COMPACTO Y LIMPIO ESTILO PLACA RPG */
 .hud-top{
  position:sticky;
  top:0;
@@ -340,22 +348,49 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
  justify-content:center;
  gap:6px;
  padding:6px 10px;
- background:#060d18eb;
+ background:#060d18f0;
  backdrop-filter:blur(8px);
- border-bottom:1px solid var(--borde-suave);
+ border-bottom:1px solid var(--oro);
+ box-shadow:0 6px 18px #00000088;
 }
 
 .hud-item{
- background:linear-gradient(180deg,#182c48,#0e1b2e);
- border:1px solid #48688f77;
+ background:linear-gradient(180deg,#1c3454 0%,#0d1a2e 100%);
+ border:1px solid #678ab588;
  border-radius:7px;
  padding:5px 8px;
  min-width:72px;
  text-align:center;
+ box-shadow:inset 0 1px 0 #ffffff18;
 }
 
 .hud-item span{display:block;font-size:9px;color:var(--oro);letter-spacing:.7px}
 .hud-item strong{font-size:13px;color:#fff}
+
+.hud-audio{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ background:linear-gradient(180deg,#152b47 0%,#0b1627 100%);
+ border:1px solid var(--oro);
+ border-radius:7px;
+ padding:4px 8px;
+}
+
+.btn-audio-hud{
+ padding:4px 9px !important;
+ font-size:11px !important;
+ border-radius:6px !important;
+}
+
+.pista-audio-lbl{
+ font-size:10px;
+ color:var(--oro-luz);
+ max-width:96px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
 
 /* NAVEGACIÓN POR SECCIONES CLICABLES */
 .nav-secciones{
@@ -369,14 +404,15 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
 
 .btn-seccion{
  padding:10px 12px;
- border-radius:10px;
+ border-radius:8px;
  border:1px solid var(--borde-suave);
- background:#0e1c30;
+ background:linear-gradient(180deg,#12243e 0%,#0b1627 100%);
  color:var(--muted);
  font-family:Georgia,serif;
  font-weight:bold;
  font-size:13px;
  cursor:pointer;
+ box-shadow:inset 0 1px 0 #ffffff14,0 4px 12px #02050c66;
  transition:transform .18s,border-color .18s,background .18s,color .18s;
 }
 
@@ -385,7 +421,7 @@ header p{margin:0;color:var(--muted);font-style:italic;font-size:13.5px}
  background:linear-gradient(135deg,#e6c278 0%,#ba8b43 60%,#92692c 100%);
  border-color:var(--oro-luz);
  color:#060c16;
- box-shadow:0 4px 16px #e6c27844;
+ box-shadow:0 4px 18px #e6c27855,inset 0 1px 0 #fff0bd99;
 }
 
 main{max-width:1120px;margin:auto;padding:10px 14px 24px}
@@ -399,26 +435,27 @@ main{max-width:1120px;margin:auto;padding:10px 14px 24px}
 }
 
 .panel{
- background:linear-gradient(180deg,#12233c 0%,#0b1526 100%);
- border:1px solid var(--borde-suave);
+ background:linear-gradient(180deg,#152947 0%,#0b1526 100%);
+ border:1px solid var(--oro);
  border-radius:14px;
  padding:18px;
  margin-top:14px;
- box-shadow:0 10px 24px #02050c77;
+ box-shadow:0 12px 26px #02050c99,inset 0 1px 0 #fff0bd24;
 }
 
 h2{
  margin:0 0 8px;
  font-size:19px;
  color:var(--oro-luz);
- border-bottom:1px solid #e6c27833;
+ border-bottom:1px solid #e6c27844;
  padding-bottom:6px;
+ text-shadow:0 1px 8px #00000088;
 }
 
 p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .banner-historia{
- background:linear-gradient(90deg,#152a47,#0d1b30);
+ background:linear-gradient(90deg,#193154 0%,#0d1b30 100%);
  border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:12px 14px;
@@ -428,6 +465,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:10px;
+ box-shadow:inset 0 1px 0 #ffffff14;
 }
 
 .banner-historia strong{color:var(--oro-luz);font-size:15px}
@@ -435,7 +473,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .vinculo-espacios{
  margin-top:12px;
- background:linear-gradient(90deg,#142b46,#0c1a2e);
+ background:linear-gradient(90deg,#173052 0%,#0c1a2e 100%);
  border:1px solid var(--borde-suave);
  border-radius:12px;
  padding:12px 14px;
@@ -453,7 +491,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .cartel-coronacion{
  display:none;
  margin-top:14px;
- background:linear-gradient(135deg,#243b5c 0%,#122238 55%,#0b1526 100%);
+ background:linear-gradient(135deg,#264166 0%,#122238 55%,#0b1526 100%);
  border:1.5px solid var(--oro-luz);
  border-radius:14px;
  padding:18px;
@@ -504,7 +542,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  padding:10px 12px;
  border-radius:8px;
  border:1px solid var(--borde-suave);
- background:#102036;
+ background:linear-gradient(180deg,#142742,#0d192c);
  color:var(--texto);
  font-family:Georgia,serif;
  font-weight:bold;
@@ -515,8 +553,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .btn-pj:hover{border-color:var(--oro);transform:translateY(-1px)}
 .btn-pj.activo{
  border:1.5px solid var(--oro-luz);
- background:linear-gradient(135deg,#254266,#162a45);
+ background:linear-gradient(135deg,#284870,#162a45);
  color:var(--oro-luz);
+ box-shadow:0 0 14px #e6c27833;
 }
 
 .mundo-juego{
@@ -524,7 +563,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  width:100%;
  height:clamp(410px,58vh,540px);
  border-radius:14px;
- border:1px solid var(--oro);
+ border:1.5px solid var(--oro);
  overflow:hidden;
  cursor:crosshair;
  background:
@@ -561,11 +600,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  text-align:center;
  cursor:pointer;
  padding:6px 10px;
- border-radius:12px;
+ border-radius:10px;
  border:1px dashed #e6c27888;
- background:#071120c7;
- opacity:.78;
- filter:grayscale(35%);
+ background:#071120d6;
+ opacity:.82;
+ filter:grayscale(30%);
  transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
 }
 
@@ -579,7 +618,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  opacity:1;
  filter:none;
  border:1.5px solid var(--oro-luz);
- background:linear-gradient(180deg,#182f4fEB 0%,#0b192eEB 100%);
+ background:linear-gradient(180deg,#1a3458EB 0%,#0b192eEB 100%);
  box-shadow:0 0 20px #e6c27855;
 }
 
@@ -596,7 +635,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  opacity:1;
  filter:none;
  border:1px solid var(--oro-luz);
- background:#0c1e36e6;
+ background:#0c1e36eb;
  box-shadow:0 0 18px #e6c27855;
  transform:translate(-50%,-50%) scale(1.05);
 }
@@ -615,7 +654,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 0 18px #e6c27855}
 }
 
-/* MODAL / SALA INTERIOR ESTILO CORAZÓN DE MELÓN (MIRAR Y RECOLECTAR) */
+/* MODAL / SALA INTERIOR */
 .modal-interior{
  display:none;
  position:fixed;
@@ -636,10 +675,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  max-height:92vh;
  overflow-y:auto;
  border-radius:16px;
- border:1px solid var(--oro);
+ border:1.5px solid var(--oro);
  padding:20px;
  box-shadow:0 24px 60px #000000cc;
- background:linear-gradient(180deg,#122238 0%,#08101c 100%);
+ background:linear-gradient(180deg,#142640 0%,#08101c 100%);
 }
 
 .encabezado-interior{
@@ -710,7 +749,6 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   url("interior-castillo.gif");
 }
 
-/* VISTA PANORÁMICA EN SECCIÓN CASTILLO Y GRAN ÁRBOL */
 .banner-sala-seccion{
  position:relative;
  min-height:220px;
@@ -874,7 +912,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
 }
 
-/* SPRITES CHIBI DE LOS GUARDIANES EN LA ALDEA (INTEGRADOS CON HALO SUAVE) */
+/* SPRITES CHIBI DE LOS GUARDIANES EN LA ALDEA */
 .personaje-movil{
  position:absolute;z-index:6;transform:translate(-50%,-50%);
  text-align:center;pointer-events:none;
@@ -947,12 +985,12 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:8px;font-size:13px}
 .vacio-pad{visibility:hidden}
 
-/* ESCENA DE BATALLA EN ARENA ABIERTA CON LOS 3 GUARDIANES Y BESTIA */
+/* ESCENA DE BATALLA EN ARENA ABIERTA CON ESTILO DE LUCHA RPG */
 .escena-combate{
  position:relative;
  min-height:420px;
  border-radius:14px;
- border:1px solid var(--oro);
+ border:1.5px solid var(--oro);
  overflow:hidden;
  margin-top:12px;
  padding:14px 18px 22px;
@@ -963,7 +1001,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   linear-gradient(180deg,#050d1866 0%,#08162833 45%,#050b1499 100%),
   url("escena-batalla.gif") center bottom/cover no-repeat,
   linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%);
- box-shadow:inset 0 0 42px #03070fc4,0 12px 26px #02050c99;
+ box-shadow:inset 0 0 46px #03070fd4,0 14px 30px #02050cb8;
 }
 
 .escena-combate::before{
@@ -972,11 +1010,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  inset:0;
  pointer-events:none;
  z-index:1;
- background:radial-gradient(circle at 50% 42%,#38bdf822 0%,transparent 52%);
+ background:radial-gradient(circle at 50% 42%,#38bdf824 0%,transparent 54%);
 }
 
 .escena-combate.en-batalla{
- box-shadow:inset 0 0 48px #38bdf838,0 14px 30px #02050cb8;
+ box-shadow:inset 0 0 54px #e6c27829,0 14px 32px #02050cc8;
 }
 
 .escena-combate.temblor-fuerte{
@@ -1000,12 +1038,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:8px;
- background:#060e1ad9;
- border:1px solid var(--borde-suave);
- border-radius:10px;
+ background:linear-gradient(90deg,#081426eb,#0d1f38eb);
+ border:1px solid var(--oro);
+ border-radius:8px;
  padding:7px 12px;
  font-size:12px;
  color:var(--oro-luz);
+ box-shadow:0 4px 14px #00000088;
 }
 
 .arena-luchadores{
@@ -1062,7 +1101,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 @keyframes flashImpacto{
  0%,100%{filter:brightness(1)}
- 25%{filter:brightness(2.1) drop-shadow(0 0 18px #fff0bd)}
+ 25%{filter:brightness(2.15) drop-shadow(0 0 18px #fff0bd)}
  55%{filter:brightness(0.75)}
 }
 
@@ -1173,10 +1212,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .dado-d20-centro{
- width:62px;
- height:62px;
+ width:64px;
+ height:64px;
  border-radius:14px;
- border:1.5px solid #7dd3fc;
+ border:1.5px solid var(--oro-luz);
  background:radial-gradient(circle at 35% 30%,#38bdf866 0%,#0b223dE6 75%);
  box-shadow:0 0 22px #38bdf888,inset 0 0 12px #fff0bd55;
  display:flex;
@@ -1231,9 +1270,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin:5px auto 0;
  height:12px;
  background:#060c16;
- border:1px solid #59799e;
- border-radius:10px;
+ border:1px solid #6b8eb8;
+ border-radius:4px;
  overflow:hidden;
+ box-shadow:inset 0 1px 3px #000000aa;
 }
 
 .barra-hp-llena{
@@ -1252,19 +1292,22 @@ button{
  border:1px solid var(--oro-luz);
  background:linear-gradient(135deg,#e6c278 0%,#ba8b43 58%,#8e662b 100%);
  color:#070e1a;padding:11px 12px;font-family:Georgia,serif;font-weight:bold;
- cursor:pointer;border-radius:8px;transition:transform .18s,filter .18s;
+ cursor:pointer;border-radius:8px;
+ box-shadow:inset 0 1px 0 #fff0bd88,0 4px 12px #02050c88;
+ transition:transform .18s,filter .18s;
 }
 button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px)}
 button.jefe-btn{background:linear-gradient(135deg,#d64b4b,#7c1d1d);border-color:#f59b93;color:#fff}
 button.secundario-btn{background:linear-gradient(135deg,#1d3654,#102034);border-color:#7ea1c4;color:#e8f0f8}
-button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not-allowed;transform:none;filter:none}
+button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not-allowed;transform:none;filter:none;box-shadow:none}
 
 .grid-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
 
 .tarjeta{
- background:linear-gradient(180deg,#172c48,#0e1b2f);
+ background:linear-gradient(180deg,#1a3154 0%,#0e1b2f 100%);
  border:1px solid var(--borde-suave);border-radius:12px;padding:15px;
  display:flex;flex-direction:column;justify-content:space-between;
+ box-shadow:inset 0 1px 0 #ffffff14,0 8px 18px #02050c77;
 }
 .tarjeta.activa,.tarjeta.completa{border-color:var(--oro)}
 .tarjeta h3{margin:0 0 6px;color:var(--oro-luz);font-size:16px}
@@ -1345,7 +1388,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 }
 
 .log-box{
- background:#060c16;border:1px solid #3b587d;border-radius:8px;
+ background:#060c16;border:1px solid #486b96;border-radius:8px;
  padding:10px 12px;margin-top:10px;max-height:155px;overflow-y:auto;font-size:13px;
 }
 .log-box p{margin:4px 0;font-size:13px;color:var(--texto)}
@@ -1516,6 +1559,11 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="hud-item"><span><span class="ui-ico" data-ico="ciclo">⏳</span> CICLO <span class="ui-ico" data-ico="cristales">💎</span></span><strong id="hudCicloCristal">Listo</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="posada">🍺</span> POSADA</span><strong id="hudPosadaBuff">Normal</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="arbol">🎄</span> ÁRBOL</span><strong id="hudRegalos">1/4</strong></div>
+  <div class="hud-audio">
+   <button type="button" class="btn-audio-hud" id="btnToggleMusica" onclick="toggleMusica()"><span class="ui-ico" data-ico="aurora">🎵</span> MÚSICA: OFF</button>
+   <button type="button" class="secundario-btn btn-audio-hud" onclick="cambiarTemaMusica()" title="Cambiar pista musical">⏭️</button>
+   <span class="pista-audio-lbl" id="lblTemaMusica">Tema: Reino</span>
+  </div>
  </section>
 
  <nav class="nav-secciones">
@@ -1850,7 +1898,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
  </footer>
 </div>
 
-<!-- MODAL DE SALA INTERIOR ESTILO CORAZÓN DE MELÓN (VER SALA Y RECOLECTAR PUNTOS) -->
+<!-- MODAL DE SALA INTERIOR -->
 <div class="modal-interior" id="modalInterior" onclick="if(event.target===this)cerrarInterior()">
  <div class="caja-interior" id="cajaInterior">
   <div class="encabezado-interior">
@@ -1866,6 +1914,125 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
 <script>
 const COOLDOWN_CRISTAL_MS=25000;
+
+/* SISTEMA DE MÚSICA: SOPORTA ARCHIVOS LOCALES + SINTETIZADOR AMBIENTAL DE RESPALDO */
+const temasMusicales=[
+ {id:"reino",nombre:"Reino",archivo:"musica-reino.mp3",notas:[261.63,329.63,392.00,493.88,587.33],tempoMs:760,tipo:"sine"},
+ {id:"castillo",nombre:"Castillo ∞",archivo:"musica-castillo.mp3",notas:[293.66,369.99,440.00,554.37,659.25],tempoMs:680,tipo:"triangle"},
+ {id:"arbol",nombre:"Gran Árbol",archivo:"musica-arbol.mp3",notas:[329.63,392.00,493.88,659.25,783.99],tempoMs:820,tipo:"sine"},
+ {id:"batalla",nombre:"Mazmorra",archivo:"musica-batalla.mp3",notas:[146.83,174.61,220.00,261.63,293.66],tempoMs:380,tipo:"sawtooth"}
+];
+
+let musicaActiva=false;
+let indiceTema=0;
+let audioElemento=null;
+let audioCtx=null;
+let timerSynth=null;
+let pasoNota=0;
+
+function actualizarBotonMusica(){
+ const btn=document.getElementById("btnToggleMusica");
+ const lbl=document.getElementById("lblTemaMusica");
+ const tema=temasMusicales[indiceTema]||temasMusicales[0];
+ if(lbl)lbl.textContent="Tema: "+tema.nombre;
+ if(btn){
+  btn.innerHTML=iconoUiHtml("aurora","🎵")+" "+(musicaActiva?"MÚSICA: ON":"MÚSICA: OFF");
+  btn.style.filter=musicaActiva?"brightness(1.08)":"none";
+ }
+}
+
+function detenerAudioInterno(){
+ if(timerSynth){
+  clearInterval(timerSynth);
+  timerSynth=null;
+ }
+ if(audioElemento){
+  audioElemento.pause();
+  audioElemento.currentTime=0;
+ }
+}
+
+function iniciarSintetizadorTema(tema){
+ const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+ if(!AudioContextClass)return;
+ if(!audioCtx)audioCtx=new AudioContextClass();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+
+ if(timerSynth)clearInterval(timerSynth);
+ pasoNota=0;
+ timerSynth=setInterval(()=>{
+  if(!musicaActiva || !audioCtx)return;
+  const freq=tema.notas[pasoNota % tema.notas.length];
+  pasoNota++;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type=tema.tipo||"sine";
+  osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+  const volMax=tema.id==="batalla"?0.024:0.032;
+  gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(volMax,audioCtx.currentTime+0.06);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+(tema.tempoMs/1000)*0.92);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime+(tema.tempoMs/1000));
+ },tema.tempoMs);
+}
+
+function reproducirTemaActual(){
+ detenerAudioInterno();
+ if(!musicaActiva){
+  actualizarBotonMusica();
+  return;
+ }
+ const tema=temasMusicales[indiceTema]||temasMusicales[0];
+ if(!audioElemento){
+  audioElemento=new Audio();
+  audioElemento.loop=true;
+  audioElemento.volume=0.35;
+ }
+ audioElemento.onerror=function(){
+  if(musicaActiva)iniciarSintetizadorTema(tema);
+ };
+ audioElemento.src=tema.archivo;
+ const promesa=audioElemento.play();
+ if(promesa && typeof promesa.catch==="function"){
+  promesa.catch(()=>{
+   if(musicaActiva)iniciarSintetizadorTema(tema);
+  });
+ }
+ actualizarBotonMusica();
+}
+
+function toggleMusica(){
+ musicaActiva=!musicaActiva;
+ if(musicaActiva){
+  reproducirTemaActual();
+  flotar("Música activada");
+ }else{
+  detenerAudioInterno();
+  actualizarBotonMusica();
+  flotar("Música pausada");
+ }
+}
+
+function cambiarTemaMusica(){
+ indiceTema=(indiceTema+1)%temasMusicales.length;
+ if(!musicaActiva)musicaActiva=true;
+ reproducirTemaActual();
+ const tema=temasMusicales[indiceTema];
+ flotar("Tema: "+tema.nombre);
+}
+
+function sincronizarMusicaPorSeccion(secId){
+ if(!musicaActiva)return;
+ const mapaSec={reino:0,reinado:1,recuerdos:2,combate:3};
+ const nuevoIdx=mapaSec[secId];
+ if(typeof nuevoIdx==="number" && nuevoIdx!==indiceTema){
+  indiceTema=nuevoIdx;
+  reproducirTemaActual();
+ }
+}
 
 const mapaIconosRecursos={
  corona:{src:"icono-corona.png",alt:"Dos Coronas ∞",emoji:"👑∞👑"},
@@ -1929,6 +2096,7 @@ function aplicarIconosEnDOM(){
   const fb=el.textContent||"";
   el.innerHTML="<img src='"+cfg.src+"' alt='"+cfg.alt+"' class='icono-ui' onerror=\"this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline'\"><span style='display:none'>"+fb+"</span>";
  });
+ actualizarBotonMusica();
 }
 
 const estadoInicial={
@@ -2639,6 +2807,7 @@ function irSeccion(secId){
  juego.seccionActiva=secId;
  guardarJuego();
  aplicarSecciones();
+ sincronizarMusicaPorSeccion(secId);
 }
 
 function aplicarSecciones(){
