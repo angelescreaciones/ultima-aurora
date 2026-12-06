@@ -726,6 +726,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   url("arbol-cerca.gif");
 }
 
+.sala-interior.fondo-arbol-reina{
+ background-image:
+  linear-gradient(180deg,#05101822 0%,#06131c44 65%,#040b1199 100%),
+  url("arbol-reina.gif"),
+  url("arbol-cerca.gif");
+}
+
 .sala-interior.fondo-posada{
  background-image:
   linear-gradient(180deg,#140c0722 0%,#1d110a44 65%,#0d070499 100%),
@@ -738,9 +745,24 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   url("interior-posada.gif");
 }
 
+.sala-interior.fondo-posada-brindis{
+ background-image:
+  linear-gradient(180deg,#140c0722 0%,#1d110a44 65%,#0d070499 100%),
+  url("posada-brindis.gif"),
+  url("interior-posada.gif"),
+  url("interior-cabana.gif");
+}
+
 .sala-interior.fondo-torre{
  background-image:
   linear-gradient(180deg,#060f1d22 0%,#07142644 65%,#040b1499 100%),
+  url("interior-torre.gif");
+}
+
+.sala-interior.fondo-mirador{
+ background-image:
+  linear-gradient(180deg,#060f1d22 0%,#07142644 65%,#040b1499 100%),
+  url("mirador-torre.gif"),
   url("interior-torre.gif");
 }
 
@@ -750,15 +772,36 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
   url("interior-cabana.gif");
 }
 
+.sala-interior.fondo-cabana-hogar{
+ background-image:
+  linear-gradient(180deg,#140d0822 0%,#1c120b44 65%,#0d080599 100%),
+  url("cabana-hogar.gif"),
+  url("interior-cabana.gif");
+}
+
 .sala-interior.fondo-taller{
  background-image:
   linear-gradient(180deg,#080f2222 0%,#0b152d44 65%,#060b1899 100%),
   url("interior-taller.gif");
 }
 
+.sala-interior.fondo-taller-mesa{
+ background-image:
+  linear-gradient(180deg,#080f2222 0%,#0b152d44 65%,#060b1899 100%),
+  url("taller-mesa.gif"),
+  url("interior-taller.gif");
+}
+
 .sala-interior.fondo-castillo{
  background-image:
   linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
+  url("interior-castillo.gif");
+}
+
+.sala-interior.fondo-castillo-pedestal{
+ background-image:
+  linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
+  url("castillo-pedestal.gif"),
   url("interior-castillo.gif");
 }
 
@@ -905,6 +948,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  align-items:center;
  justify-content:space-between;
  gap:10px;
+ flex-wrap:wrap;
 }
 
 .caja-dato{
@@ -2185,6 +2229,7 @@ try{
 }
 
 let edificioAbierto=null;
+let subEscenaSala=null;
 let recolectadosSala={};
 let mensajeSalaActual="Tocá un punto dentro de la sala para mirar o recolectar.";
 let posadaImagenVerificada=false;
@@ -2207,6 +2252,14 @@ const configuracionSalas={
   titulo:"Sala del Gran Árbol · Santuario de Cartas",
   fondo:"fondo-arbol",
   archivo:"arbol-cerca.gif",
+  subEscenas:{
+   reina:{
+    fondo:"fondo-arbol-reina",
+    archivo:"arbol-reina.gif (respaldo: arbol-cerca.gif)",
+    titulo:"Gran Árbol · Vista POV de la Carta de la Reina",
+    aviso:"Vista POV frente al Gran Árbol: espacio reservado para las cartas dedicadas a vos como Reina (se subirán más adelante)."
+   }
+  },
   puntos:[
    {
     id:"arbol-cristal",
@@ -2222,8 +2275,9 @@ const configuracionSalas={
     x:68,y:42,
     texto:()=>iconoUiHtml("carta","💌")+" Espacio de Carta de la Reina",
     recolectable:false,
+    abreSubEscena:"reina",
     recompensa:()=>{},
-    aviso:"Espacio reservado en el Gran Árbol para las cartas dedicadas a vos como Reina (se subirán más adelante)."
+    aviso:"Vista POV frente al Gran Árbol: espacio reservado para las cartas dedicadas a vos como Reina (se subirán más adelante)."
    }
   ]
  },
@@ -2231,6 +2285,14 @@ const configuracionSalas={
   titulo:"Posada de la Aurora · Descanso de la Party",
   fondo:"fondo-posada",
   archivo:"interior-posada.gif",
+  subEscenas:{
+   brindis:{
+    fondo:"fondo-posada-brindis",
+    archivo:"posada-brindis.gif (respaldo: interior-posada.gif)",
+    titulo:"Posada de la Aurora · Brindis POV con la Party",
+    aviso:"Brindaste con tu jarra junto a los Guardianes en la posada: +6 Alimentos y +15 XP de campaña."
+   }
+  },
   puntos:[
    {
     id:"posada-descanso",
@@ -2250,11 +2312,12 @@ const configuracionSalas={
     x:68,y:52,
     texto:()=>iconoUiHtml("posada","🍺")+" Brindar con la Party (+6 "+iconoHtml("alimentos")+" / +15 XP)",
     recolectable:true,
+    abreSubEscena:"brindis",
     recompensa:()=>{
      juego.alimentos+=6;
      ganarXP(15);
     },
-    aviso:"Brindis en la posada junto al Gran Árbol: +6 Alimentos y +15 XP de campaña."
+    aviso:"Brindaste con tu jarra junto a los Guardianes en la posada: +6 Alimentos y +15 XP de campaña."
    }
   ]
  },
@@ -2262,6 +2325,14 @@ const configuracionSalas={
   titulo:"Sala de la Cabaña de Provisiones",
   fondo:"fondo-cabana",
   archivo:"interior-cabana.gif",
+  subEscenas:{
+   hogar:{
+    fondo:"fondo-cabana-hogar",
+    archivo:"cabana-hogar.gif (respaldo: interior-cabana.gif)",
+    titulo:"Cabaña de Provisiones · Vista POV del Hogar",
+    aviso:"Desde la perspectiva POV de la cabaña, el fuego del hogar y las provisiones mantienen lista a la party."
+   }
+  },
   puntos:[
    {
     id:"cabana-alimento",
@@ -2274,10 +2345,11 @@ const configuracionSalas={
    {
     id:"cabana-mirar",
     x:68,y:56,
-    texto:()=>iconoUiHtml("cabana","🏠")+" Mirar el Hogar",
+    texto:()=>iconoUiHtml("cabana","🏠")+" Mirar el Hogar (POV)",
     recolectable:false,
+    abreSubEscena:"hogar",
     recompensa:()=>{},
-    aviso:"El calor de la cabaña prepara a la party antes de bajar a la mazmorra."
+    aviso:"Desde la perspectiva POV de la cabaña, el fuego del hogar y las provisiones mantienen lista a la party."
    }
   ]
  },
@@ -2285,6 +2357,14 @@ const configuracionSalas={
   titulo:"Sala de la Torre de la Guardia",
   fondo:"fondo-torre",
   archivo:"interior-torre.gif",
+  subEscenas:{
+   mirador:{
+    fondo:"fondo-mirador",
+    archivo:"mirador-torre.gif (respaldo: interior-torre.gif)",
+    titulo:"Mirador de la Torre de la Guardia",
+    aviso:"Desde lo alto del mirador se vigilan los caminos helados y la aurora de la campaña."
+   }
+  },
   puntos:[
    {
     id:"torre-piedra",
@@ -2299,8 +2379,9 @@ const configuracionSalas={
     x:70,y:44,
     texto:()=>iconoUiHtml("escudo","🛡️")+" Mirar el Mirador",
     recolectable:false,
+    abreSubEscena:"mirador",
     recompensa:()=>{},
-    aviso:"Desde lo alto de la torre se vigilan los caminos helados de la campaña."
+    aviso:"Desde lo alto del mirador se vigilan los caminos helados y la aurora de la campaña."
    }
   ]
  },
@@ -2308,6 +2389,14 @@ const configuracionSalas={
   titulo:"Sala del Taller de la Reliquia",
   fondo:"fondo-taller",
   archivo:"interior-taller.gif",
+  subEscenas:{
+   mesa:{
+    fondo:"fondo-taller-mesa",
+    archivo:"taller-mesa.gif (respaldo: interior-taller.gif)",
+    titulo:"Taller de la Reliquia · Mesa POV de las Dos Coronas",
+    aviso:"Vista POV sobre la mesa del taller: los cristales y grabados de las Dos Coronas del Infinito brillan en la penumbra."
+   }
+  },
   puntos:[
    {
     id:"taller-madera",
@@ -2321,10 +2410,11 @@ const configuracionSalas={
    {
     id:"taller-mirar",
     x:69,y:48,
-    texto:()=>iconoUiHtml("taller","✨")+" Mirar Mesa de las Dos Coronas",
+    texto:()=>iconoUiHtml("taller","✨")+" Mirar Mesa de las Dos Coronas (POV)",
     recolectable:false,
+    abreSubEscena:"mesa",
     recompensa:()=>{},
-    aviso:"Sobre la mesa descansan los grabados de las Dos Coronas del Infinito y las reliquias del Castillo."
+    aviso:"Vista POV sobre la mesa del taller: los cristales y grabados de las Dos Coronas del Infinito brillan en la penumbra."
    }
   ]
  },
@@ -2332,14 +2422,23 @@ const configuracionSalas={
   titulo:"Sala del Castillo · Cámara de las Dos Coronas (∞)",
   fondo:"fondo-castillo",
   archivo:"interior-castillo.gif",
+  subEscenas:{
+   pedestal:{
+    fondo:"fondo-castillo-pedestal",
+    archivo:"castillo-pedestal.gif (respaldo: interior-castillo.gif)",
+    titulo:"Castillo · Vista POV del Pedestal del Infinito",
+    aviso:"Vista POV frente al pedestal del Castillo: las Dos Coronas del Infinito (Rey y Reina) custodian la campaña."
+   }
+  },
   puntos:[
    {
     id:"castillo-reliquia",
     x:50,y:54,
-    texto:()=>iconoHtml("corona")+" Inspeccionar Pedestal del Infinito",
+    texto:()=>iconoHtml("corona")+" Inspeccionar Pedestal del Infinito (POV)",
     recolectable:false,
+    abreSubEscena:"pedestal",
     recompensa:()=>{},
-    aviso:"El salón mayor resguarda las 5 reliquias y las Dos Coronas del Infinito (Rey y Reina)."
+    aviso:"Vista POV frente al pedestal del Castillo: las Dos Coronas del Infinito (Rey y Reina) custodian la campaña."
    }
   ]
  }
@@ -2871,6 +2970,7 @@ function aplicarVista(){
 
 function abrirInterior(idEdificio){
  edificioAbierto=idEdificio;
+ subEscenaSala=null;
  const cfg=configuracionSalas[idEdificio];
  mensajeSalaActual=cfg ? "Tocá un punto dentro de la sala para mirar o recolectar." : "";
  document.getElementById("modalInterior").classList.add("abierto");
@@ -2880,7 +2980,16 @@ function abrirInterior(idEdificio){
 
 function cerrarInterior(){
  edificioAbierto=null;
+ subEscenaSala=null;
  document.getElementById("modalInterior").classList.remove("abierto");
+}
+
+function volverSubEscenaSala(){
+ subEscenaSala=null;
+ const cfg=configuracionSalas[edificioAbierto];
+ mensajeSalaActual=cfg ? "Volviste al interior de la sala." : "";
+ renderizarInterior();
+ if(edificioAbierto==="posada")verificarFondoPosada();
 }
 
 function interactuarPuntoSala(idEdificio,idPunto){
@@ -2888,6 +2997,10 @@ function interactuarPuntoSala(idEdificio,idPunto){
  if(!cfg)return;
  const punto=cfg.puntos.find(p=>p.id===idPunto);
  if(!punto)return;
+
+ if(punto.abreSubEscena){
+  subEscenaSala=punto.abreSubEscena;
+ }
 
  if(punto.recolectable){
   if(punto.cooldownMs){
@@ -2953,9 +3066,13 @@ function renderizarInterior(){
  const estado=document.getElementById("interiorEstado");
  const cont=document.getElementById("contenidoInterior");
  const construido=edificioAbierto==="castillo" || !!juego.edificios[edificioAbierto];
- const archivoMostrado=(edificioAbierto==="posada" && !posadaImagenVerificada)?"interior-cabana.gif (respaldo)":cfg.archivo;
+ const subCfg=(subEscenaSala && cfg.subEscenas && cfg.subEscenas[subEscenaSala])?cfg.subEscenas[subEscenaSala]:null;
+ const claseFondo=subCfg?subCfg.fondo:cfg.fondo;
+ const archivoMostrado=subCfg
+  ?subCfg.archivo
+  :((edificioAbierto==="posada" && !posadaImagenVerificada)?"interior-cabana.gif (respaldo)":cfg.archivo);
 
- titulo.textContent=cfg.titulo;
+ titulo.textContent=subCfg?subCfg.titulo:cfg.titulo;
  estado.textContent=(construido?"Sala habilitada en la campaña":"Sala explorada libremente")+" · "+archivoMostrado;
 
  const puntosHtml=cfg.puntos.map(p=>{
@@ -2981,15 +3098,18 @@ function renderizarInterior(){
  }).join("");
 
  const extraCastillo=edificioAbierto==="castillo"?renderizarReliquiasEnCastillo():"";
- const clasePosadaLista=(edificioAbierto==="posada" && posadaImagenVerificada)?" posada-imagen-lista":"";
+ const clasePosadaLista=(edificioAbierto==="posada" && !subCfg && posadaImagenVerificada)?" posada-imagen-lista":"";
 
  cont.innerHTML=
-  "<div class='sala-interior "+cfg.fondo+clasePosadaLista+"'>"+
+  "<div class='sala-interior "+claseFondo+clasePosadaLista+"'>"+
    puntosHtml+
   "</div>"+
   "<div class='aviso-sala'>"+
    "<span>"+mensajeSalaActual+"</span>"+
-   (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">ACTIVAR EDIFICIO</button>":"")+
+   "<div style='display:flex;gap:8px;flex-wrap:wrap'>"+
+    (subCfg?"<button type='button' class='secundario-btn' onclick=\"volverSubEscenaSala()\">Volver al interior</button>":"")+
+    (!construido && catalogoEdificios.some(e=>e.id===edificioAbierto)?"<button onclick=\"construirEdificio('"+edificioAbierto+"');renderizarInterior()\">ACTIVAR EDIFICIO</button>":"")+
+   "</div>"+
   "</div>"+
   extraCastillo;
 }
