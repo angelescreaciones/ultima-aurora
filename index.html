@@ -103,7 +103,7 @@ h2 .icono-ui{
  margin:0 auto 2px;
 }
 
-/* PANTALLA DE ENTRADA Y ELECCIÓN DE GUARDIANES EN DOS PASOS */
+/* PANTALLA DE ENTRADA (PORTADA INDEPENDIENTE) Y ELECCIÓN DE GUARDIANES */
 .pantalla-entrada{
  min-height:100vh;
  display:flex;
@@ -113,7 +113,11 @@ h2 .icono-ui{
  position:relative;
  background:
   linear-gradient(180deg,#050b14cc 0%,#081426cc 55%,#050a12e6 100%),
-  url("entrada-reino.gif") center/cover no-repeat;
+  url("portada-reino.gif"),
+  url("entrada-reino.gif");
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
 }
 
 .caja-entrada{
@@ -274,6 +278,27 @@ h2 .icono-ui{
  box-shadow:inset 0 0 20px #00000088;
 }
 
+.retrato-pj.fondo-pj-guardian{
+ background:
+  linear-gradient(180deg,#08172b66 0%,#06101ecc 100%),
+  url("fondo-pj-guardian.gif") center/cover no-repeat,
+  radial-gradient(circle at 50% 25%,#1b4d46 0%,#091626 85%);
+}
+
+.retrato-pj.fondo-pj-explorador{
+ background:
+  linear-gradient(180deg,#18140966 0%,#0b111ecc 100%),
+  url("fondo-pj-explorador.gif") center/cover no-repeat,
+  radial-gradient(circle at 50% 25%,#4a3519 0%,#0a1220 85%);
+}
+
+.retrato-pj.fondo-pj-arquero{
+ background:
+  linear-gradient(180deg,#09192e66 0%,#060d1acc 100%),
+  url("fondo-pj-arquero.gif") center/cover no-repeat,
+  radial-gradient(circle at 50% 25%,#1d3f6e 0%,#08101d 85%);
+}
+
 .retrato-pj img{
  width:100%;
  height:100%;
@@ -282,11 +307,15 @@ h2 .icono-ui{
  transform:scale(1.1);
  transform-origin:top center;
  filter:drop-shadow(0 6px 10px #00000099);
+ position:relative;
+ z-index:1;
 }
 
 .retrato-pj .respaldo-arte{
  font-size:48px;
  display:none;
+ position:relative;
+ z-index:1;
 }
 
 .carta-pj h3{margin:0 0 4px;color:var(--oro-luz);font-size:17px}
@@ -1532,10 +1561,10 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
 <body>
 
-<!-- PANTALLA DE ENTRADA EN DOS PASOS: 1. SÍMBOLO DE LAS DOS CORONAS (∞) -> 2. ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
+<!-- PANTALLA DE ENTRADA EN DOS PASOS: 1. PORTADA DEL REINO -> 2. ELECCIÓN DE GUARDIÁN Y SEXO DE COMPAÑEROS -->
 <section class="pantalla-entrada" id="pantallaEntrada">
 
- <!-- PASO 1: BIENVENIDA A LA CAMPAÑA NAVIDEÑA DE MAZMORRAS -->
+ <!-- PASO 1: PORTADA DE BIENVENIDA A LA CAMPAÑA NAVIDEÑA -->
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
   <small><span class="ui-ico" data-ico="d20">🎲</span> CAMPAÑA NAVIDEÑA · MAZMORRAS Y DOS CORONAS (∞)</small>
   <div class="emblema-portada">
@@ -1573,7 +1602,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <div class="grid-eleccion">
    <article class="carta-pj elegido" id="card-elegir-guardian" onclick="elegirEntrada('guardian')">
     <div>
-     <div class="retrato-pj">
+     <div class="retrato-pj fondo-pj-guardian">
       <img id="img-elegir-guardian" src="pj-guardian.gif" alt="Guardián del Escudo">
       <span class="respaldo-arte">🛡️</span>
      </div>
@@ -1585,7 +1614,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
    <article class="carta-pj" id="card-elegir-explorador" onclick="elegirEntrada('explorador')">
     <div>
-     <div class="retrato-pj">
+     <div class="retrato-pj fondo-pj-explorador">
       <img id="img-elegir-explorador" src="pj-explorador.gif" alt="Explorador de la Aurora">
       <span class="respaldo-arte">🧭</span>
      </div>
@@ -1597,7 +1626,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
    <article class="carta-pj" id="card-elegir-arquero" onclick="elegirEntrada('arquero')">
     <div>
-     <div class="retrato-pj">
+     <div class="retrato-pj fondo-pj-arquero">
       <img id="img-elegir-arquero" src="pj-arquero.gif" alt="Arquera Invernal">
       <span class="respaldo-arte">🏹</span>
      </div>
@@ -1609,7 +1638,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   </div>
 
   <div class="acciones-entrada">
-   <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()"><span class="ui-ico" data-ico="ciclo">⬅️</span> VOLVER A LA ENTRADA</button>
+   <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()"><span class="ui-ico" data-ico="ciclo">⬅️</span> VOLVER A LA PORTADA</button>
    <button class="btn-entrar" onclick="entrarAlReino()"><span class="ui-ico" data-ico="d20">🎲</span> COMENZAR AVENTURA</button>
   </div>
  </div>
