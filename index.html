@@ -112,12 +112,14 @@ h2 .icono-ui{
  padding:24px 16px;
  position:relative;
  background:
-  linear-gradient(180deg,#050b14cc 0%,#081426cc 55%,#050a12e6 100%),
+  linear-gradient(180deg,#050b1488 0%,#08142666 55%,#050a12b8 100%),
   url("portada-reino.gif"),
   url("entrada-reino.gif");
  background-position:center;
  background-size:cover;
  background-repeat:no-repeat;
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
 }
 
 .caja-entrada{
@@ -280,21 +282,21 @@ h2 .icono-ui{
 
 .retrato-pj.fondo-pj-guardian{
  background:
-  linear-gradient(180deg,#08172b66 0%,#06101ecc 100%),
+  linear-gradient(180deg,#08172b33 0%,#06101e55 100%),
   url("fondo-pj-guardian.gif") center/cover no-repeat,
   radial-gradient(circle at 50% 25%,#1b4d46 0%,#091626 85%);
 }
 
 .retrato-pj.fondo-pj-explorador{
  background:
-  linear-gradient(180deg,#18140966 0%,#0b111ecc 100%),
+  linear-gradient(180deg,#18140933 0%,#0b111e55 100%),
   url("fondo-pj-explorador.gif") center/cover no-repeat,
   radial-gradient(circle at 50% 25%,#4a3519 0%,#0a1220 85%);
 }
 
 .retrato-pj.fondo-pj-arquero{
  background:
-  linear-gradient(180deg,#09192e66 0%,#060d1acc 100%),
+  linear-gradient(180deg,#09192e33 0%,#060d1a55 100%),
   url("fondo-pj-arquero.gif") center/cover no-repeat,
   radial-gradient(circle at 50% 25%,#1d3f6e 0%,#08101d 85%);
 }
@@ -481,8 +483,33 @@ main{max-width:1380px;margin:auto;padding:10px 14px 24px}
  position:relative;
 }
 
+/* MAPA A TAMAÑO COMPLETO Y NÍTIDO EN #sec-reino */
+#sec-reino{
+ width:100%;
+}
+
 #sec-reino .panel{
- padding:14px;
+ background:transparent;
+ border:none;
+ box-shadow:none;
+ padding:8px 0 0;
+ margin-top:6px;
+}
+
+#sec-reino .panel > h2,
+#sec-reino .panel > .banner-historia,
+#sec-reino .panel > .selector-personajes,
+#sec-reino .panel > .controles-movimiento,
+#sec-reino .panel > .log-box{
+ max-width:1380px;
+ margin-left:auto;
+ margin-right:auto;
+}
+
+#sec-reino .panel > h2,
+#sec-reino .panel > .selector-personajes{
+ padding-left:14px;
+ padding-right:14px;
 }
 
 h2{
@@ -558,6 +585,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin:0 auto 12px;
  display:block;
  box-shadow:0 10px 26px #00000099;
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
 }
 
 .cartel-coronacion h3{
@@ -606,16 +635,22 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .mundo-juego{
  position:relative;
  width:100%;
- height:clamp(500px,72vh,760px);
- border-radius:14px;
- border:1.5px solid var(--oro);
+ aspect-ratio:16 / 9;
+ max-height:82vh;
+ min-height:420px;
+ border-radius:0;
+ border-top:1.5px solid var(--oro);
+ border-bottom:1.5px solid var(--oro);
+ border-left:none;
+ border-right:none;
  overflow:hidden;
  cursor:crosshair;
  background:
-  linear-gradient(180deg,#07132444 0%,#0b1b3044 65%,#07101d88 100%),
-  url("entrada-reino.gif") center/cover no-repeat,
+  url("entrada-reino.gif") center center / cover no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
- box-shadow:inset 0 0 42px #040912aa,0 12px 26px #02050c99;
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
+ box-shadow:0 12px 30px #02050caa;
  user-select:none;
  touch-action:none;
 }
@@ -648,8 +683,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border-radius:10px;
  border:1px dashed #e6c27888;
  background:#071120d6;
- opacity:.82;
- filter:grayscale(30%);
+ opacity:.88;
+ filter:grayscale(20%);
  box-shadow:0 4px 12px #00000088;
  transition:opacity .3s,filter .3s,transform .25s,border-color .25s,box-shadow .25s,background .25s;
 }
@@ -750,92 +785,61 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  background-color:#060e19;
  margin-bottom:12px;
  overflow:hidden;
- box-shadow:inset 0 0 42px #04091299,0 10px 24px #02050c99;
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
+ box-shadow:0 10px 24px #02050c99;
 }
 
 .sala-interior.fondo-arbol{
- background-image:
-  linear-gradient(180deg,#05101822 0%,#06131c44 65%,#040b1199 100%),
-  url("arbol-cerca.gif");
+ background-image:url("arbol-cerca.gif");
 }
 
 .sala-interior.fondo-arbol-reina{
- background-image:
-  linear-gradient(180deg,#05101822 0%,#06131c44 65%,#040b1199 100%),
-  url("arbol-reina.gif"),
-  url("arbol-cerca.gif");
+ background-image:url("arbol-reina.gif"),url("arbol-cerca.gif");
 }
 
 .sala-interior.fondo-posada{
- background-image:
-  linear-gradient(180deg,#140c0722 0%,#1d110a44 65%,#0d070499 100%),
-  url("interior-cabana.gif");
+ background-image:url("interior-cabana.gif");
 }
 
 .sala-interior.fondo-posada.posada-imagen-lista{
- background-image:
-  linear-gradient(180deg,#140c0722 0%,#1d110a44 65%,#0d070499 100%),
-  url("interior-posada.gif");
+ background-image:url("interior-posada.gif");
 }
 
 .sala-interior.fondo-posada-brindis{
- background-image:
-  linear-gradient(180deg,#140c0722 0%,#1d110a44 65%,#0d070499 100%),
-  url("posada-brindis.gif"),
-  url("interior-posada.gif"),
-  url("interior-cabana.gif");
+ background-image:url("posada-brindis.gif"),url("interior-posada.gif"),url("interior-cabana.gif");
 }
 
 .sala-interior.fondo-torre{
- background-image:
-  linear-gradient(180deg,#060f1d22 0%,#07142644 65%,#040b1499 100%),
-  url("interior-torre.gif");
+ background-image:url("interior-torre.gif");
 }
 
 .sala-interior.fondo-mirador{
- background-image:
-  linear-gradient(180deg,#060f1d22 0%,#07142644 65%,#040b1499 100%),
-  url("mirador-torre.gif"),
-  url("interior-torre.gif");
+ background-image:url("mirador-torre.gif"),url("interior-torre.gif");
 }
 
 .sala-interior.fondo-cabana{
- background-image:
-  linear-gradient(180deg,#140d0822 0%,#1c120b44 65%,#0d080599 100%),
-  url("interior-cabana.gif");
+ background-image:url("interior-cabana.gif");
 }
 
 .sala-interior.fondo-cabana-hogar{
- background-image:
-  linear-gradient(180deg,#140d0822 0%,#1c120b44 65%,#0d080599 100%),
-  url("cabana-hogar.gif"),
-  url("interior-cabana.gif");
+ background-image:url("cabana-hogar.gif"),url("interior-cabana.gif");
 }
 
 .sala-interior.fondo-taller{
- background-image:
-  linear-gradient(180deg,#080f2222 0%,#0b152d44 65%,#060b1899 100%),
-  url("interior-taller.gif");
+ background-image:url("interior-taller.gif");
 }
 
 .sala-interior.fondo-taller-mesa{
- background-image:
-  linear-gradient(180deg,#080f2222 0%,#0b152d44 65%,#060b1899 100%),
-  url("taller-mesa.gif"),
-  url("interior-taller.gif");
+ background-image:url("taller-mesa.gif"),url("interior-taller.gif");
 }
 
 .sala-interior.fondo-castillo{
- background-image:
-  linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
-  url("interior-castillo.gif");
+ background-image:url("interior-castillo.gif");
 }
 
 .sala-interior.fondo-castillo-pedestal{
- background-image:
-  linear-gradient(180deg,#060f1f22 0%,#09183044 65%,#050b1699 100%),
-  url("castillo-pedestal.gif"),
-  url("interior-castillo.gif");
+ background-image:url("castillo-pedestal.gif"),url("interior-castillo.gif");
 }
 
 .banner-sala-seccion{
@@ -852,19 +856,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  background-size:cover;
  background-repeat:no-repeat;
  background-color:#071222;
- box-shadow:inset 0 0 36px #030812aa,0 10px 24px #02050c88;
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
+ box-shadow:0 10px 24px #02050c88;
 }
 
 .banner-sala-seccion.castillo-vista{
- background-image:
-  linear-gradient(180deg,#060f1f33 0%,#09183066 55%,#050b16d9 100%),
-  url("interior-castillo.gif");
+ background-image:url("interior-castillo.gif");
 }
 
 .banner-sala-seccion.arbol-vista{
- background-image:
-  linear-gradient(180deg,#06131c33 0%,#091e2b66 55%,#040b12d9 100%),
-  url("arbol-cerca.gif");
+ background-image:url("arbol-cerca.gif");
 }
 
 .banner-sala-contenido{
@@ -876,8 +878,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:12px;
- background:linear-gradient(90deg,#060f1cd9,#09192ec4);
- border:1px solid #e6c27855;
+ background:linear-gradient(90deg,#060f1ce8,#09192ee0);
+ border:1px solid #e6c27866;
  border-radius:10px;
  padding:10px 12px;
 }
@@ -1098,23 +1100,15 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  flex-direction:column;
  justify-content:space-between;
  background:
-  linear-gradient(180deg,#050d1866 0%,#08162833 45%,#050b1499 100%),
   url("escena-batalla.gif") center bottom/cover no-repeat,
   linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%);
- box-shadow:inset 0 0 46px #03070fd4,0 14px 30px #02050cb8;
-}
-
-.escena-combate::before{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- z-index:1;
- background:radial-gradient(circle at 50% 42%,#38bdf824 0%,transparent 54%);
+ filter:contrast(1.04) saturate(1.06);
+ image-rendering:-webkit-optimize-contrast;
+ box-shadow:0 14px 30px #02050cb8;
 }
 
 .escena-combate.en-batalla{
- box-shadow:inset 0 0 54px #e6c27829,0 14px 32px #02050cc8;
+ box-shadow:0 14px 32px #02050cc8;
 }
 
 .escena-combate.temblor-fuerte{
@@ -1902,7 +1896,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
     <h2><span class="ui-ico" data-ico="d20">🎲</span> Encuentro de Mazmorra · Party de los 3 Guardianes</h2>
-    <p>Elegí la bestia del acto y lanzá tu acción de campaña: cada golpe realiza una <strong>tirada de d20</strong> con posibilidad de impacto crítico helado junto a los tres Guardianes en tamaño normal.</p>
+    <p>Elegí la bestia del acto y lanzá tu acción de campaña: cada golpe realiza una <strong>tirada de d20</strong> con posibilidad de impacto crítico helado junto a los tres Guardianes en tamaño normal (difícil pero justo: los rivales cargan un golpe fuerte cada 3 turnos).</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
@@ -2724,7 +2718,7 @@ const rivales=[
   nombre:"Oso Gigante de la Escarcha",
   img:"bestia-oso.gif",
   emoji:"🐻",
-  hp:130,atk:21,xp:25,cristales:2,madera:10
+  hp:130,atk:23,xp:25,cristales:2,madera:10
  },
  {
   key:"muneco",
@@ -2737,7 +2731,7 @@ const rivales=[
   nombre:"Muñeco de Nieve Terrorífico",
   img:"bestia-muneco.gif",
   emoji:"⛄",
-  hp:185,atk:28,xp:35,cristales:3,madera:12
+  hp:185,atk:31,xp:35,cristales:3,madera:12
  },
  {
   key:"jefeBestia",
@@ -2750,7 +2744,7 @@ const rivales=[
   nombre:"Coloso de la Bestia Invernal",
   img:"jefe-bestia.gif",
   emoji:"👑",
-  hp:275,atk:36,xp:55,cristales:5,madera:18
+  hp:275,atk:40,xp:55,cristales:5,madera:18
  }
 ];
 
@@ -3532,7 +3526,7 @@ function iniciarPelea(rivalKey){
  };
  document.getElementById("logBatalla").innerHTML="";
  const notaDescanso=tieneDescanso?" · "+iconoUiHtml("posada","🍺")+" Descanso de Posada aplicado (+25 HP / +20 ESC)":"";
- logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · "+iconoHtml("tropas")+" Tropas: "+totalEjercito()+notaDescanso+"): ¡La party de 3 Guardianes liderada por "+pj.nombre+" entra a la mazmorra contra "+r.nombre+"!");
+ logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Escudo: "+escudoMax+" · "+iconoHtml("tropas")+" Tropas: "+totalEjercito()+notaDescanso+"): ¡La party de 3 Guardianes liderada por "+pj.nombre+" entra a la mazmorra contra "+r.nombre+"! (Cada 3 turnos carga un golpe fuerte).");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
@@ -3636,10 +3630,10 @@ function turnoAtaque(modo){
   setTimeout(()=>{
    pelea.turnosRival=(pelea.turnosRival||0)+1;
    const cargaInvernal=(pelea.turnosRival%3===0);
-   const baseRival=cargaInvernal?Math.round(r.atk*1.35):r.atk;
-   let danoRival=Math.max(9,baseRival-Math.floor(poder.def*0.28));
+   const baseRival=cargaInvernal?Math.round(r.atk*1.45):r.atk;
+   let danoRival=Math.max(10,baseRival-Math.floor(poder.def*0.28));
    if(pelea.escudoTurno){
-    danoRival=Math.max(4,Math.floor(danoRival*0.4));
+    danoRival=Math.max(4,Math.floor(danoRival*0.3));
     pelea.escudoTurno=false;
    }
    animarElemento("bandoEnemigo","embestida-enemigo");
@@ -3657,7 +3651,9 @@ function turnoAtaque(modo){
     animarElemento("bandoAliado","golpeado");
     if(cargaInvernal)sacudirArenaFuerte();
     const detEscudo=absorbido>0?" ("+iconoUiHtml("escudo","🛡️")+" escudo absorbió "+absorbido+")":"";
-    logBatalla((cargaInvernal?iconoUiHtml("ciclo","🌨️")+" ¡Golpe de Escarcha cargado! ":iconoUiHtml("ataque","💢")+" ")+r.nombre+" contraataca e inflige "+danoRival+" de daño"+detEscudo+".");
+    const proximoCargado=((pelea.turnosRival+1)%3===0);
+    const avisoCarga=proximoCargado?" · ⚠️ "+r.nombre+" reúne escarcha para un golpe cargado en el próximo turno.":"";
+    logBatalla((cargaInvernal?iconoUiHtml("ciclo","🌨️")+" ¡Golpe de Escarcha cargado! ":iconoUiHtml("ataque","💢")+" ")+r.nombre+" contraataca e inflige "+danoRival+" de daño"+detEscudo+"."+avisoCarga);
     actualizarPeleaUI();
 
     if(pelea.hpAliado<=0){
