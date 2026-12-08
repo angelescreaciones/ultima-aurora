@@ -483,33 +483,8 @@ main{max-width:1380px;margin:auto;padding:10px 14px 24px}
  position:relative;
 }
 
-/* MAPA A TAMAÑO COMPLETO Y NÍTIDO EN #sec-reino */
 #sec-reino{
  width:100%;
-}
-
-#sec-reino .panel{
- background:transparent;
- border:none;
- box-shadow:none;
- padding:8px 0 0;
- margin-top:6px;
-}
-
-#sec-reino .panel > h2,
-#sec-reino .panel > .banner-historia,
-#sec-reino .panel > .selector-personajes,
-#sec-reino .panel > .controles-movimiento,
-#sec-reino .panel > .log-box{
- max-width:1380px;
- margin-left:auto;
- margin-right:auto;
-}
-
-#sec-reino .panel > h2,
-#sec-reino .panel > .selector-personajes{
- padding-left:14px;
- padding-right:14px;
 }
 
 h2{
@@ -602,7 +577,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin:12px 0;
 }
 
-/* ESCENA DEL REINO + EDIFICIOS INTERACTIVOS */
+/* ESCENA DEL REINO COMPLETA, PROPORCIONAL Y NÍTIDA */
 .selector-personajes{
  display:flex;
  flex-wrap:wrap;
@@ -634,19 +609,18 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .mundo-juego{
  position:relative;
- width:100%;
+ width:auto;
+ max-width:100%;
+ height:min(74vh,640px);
+ min-height:360px;
  aspect-ratio:16 / 9;
- max-height:82vh;
- min-height:420px;
- border-radius:0;
- border-top:1.5px solid var(--oro);
- border-bottom:1.5px solid var(--oro);
- border-left:none;
- border-right:none;
+ margin:10px auto 0;
+ border-radius:14px;
+ border:1.5px solid var(--oro);
  overflow:hidden;
  cursor:crosshair;
  background:
-  url("entrada-reino.gif") center center / cover no-repeat,
+  url("entrada-reino.gif") center center / 100% 100% no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  filter:contrast(1.04) saturate(1.06);
  image-rendering:-webkit-optimize-contrast;
@@ -780,7 +754,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  border-radius:14px;
  border:1px solid var(--oro);
  background-position:center;
- background-size:cover;
+ background-size:100% 100%;
  background-repeat:no-repeat;
  background-color:#060e19;
  margin-bottom:12px;
@@ -1010,7 +984,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
 }
 
-/* SPRITES CHIBI DE LOS GUARDIANES EN LA ALDEA */
+/* SPRITES CHIBI DE LOS GUARDIANES SOBRE EL SUELO DE LA ALDEA */
 .personaje-movil{
  position:absolute;z-index:6;transform:translate(-50%,-50%);
  text-align:center;pointer-events:none;
@@ -1018,11 +992,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .personaje-movil.seleccionado .marco-sprite{
  filter:drop-shadow(0 0 14px #fff0bdcc);
- transform:scale(1.1);
+ transform:scale(1.08);
 }
 
 .marco-sprite{
- width:68px;height:82px;
+ width:64px;height:76px;
  display:flex;align-items:center;justify-content:center;
  overflow:visible;transition:transform .2s,filter .2s;
  position:relative;
@@ -1032,8 +1006,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  content:"";
  position:absolute;
  bottom:2px;
- width:40px;
- height:9px;
+ width:38px;
+ height:8px;
  border-radius:50%;
  background:radial-gradient(circle,#e6c27888 0%,#04091288 70%,transparent 100%);
  pointer-events:none;
@@ -1045,7 +1019,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;z-index:1;
 }
 
-.marco-sprite .emoji-fallback{font-size:34px;display:none;position:relative;z-index:1}
+.marco-sprite .emoji-fallback{font-size:32px;display:none;position:relative;z-index:1}
 
 .personaje-movil.caminando .marco-sprite{
  animation:pasoCaminar .28s ease-in-out infinite alternate;
@@ -1053,7 +1027,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 @keyframes pasoCaminar{
  from{transform:translateY(0) rotate(-3deg)}
- to{transform:translateY(-6px) rotate(3deg)}
+ to{transform:translateY(-5px) rotate(3deg)}
 }
 
 .nombre-pj{
@@ -1519,6 +1493,11 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 }
 
 @media (max-width:680px){
+ .mundo-juego{
+  width:100%;
+  height:auto;
+  min-height:220px;
+ }
  .arena-luchadores{
   grid-template-columns:1fr;
   gap:14px;
@@ -1549,7 +1528,7 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
   min-height:310px;
  }
  .marco-sprite{
-  width:56px;height:68px;
+  width:52px;height:62px;
  }
 }
 
@@ -1744,8 +1723,8 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
      <div class="objetivo-camino" id="objetivoCamino"></div>
 
-     <!-- GUARDIANES CHIBI EN EL CAMINO EMPEDRADO Y NIEVE INFERIOR -->
-     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:34%;top:78%">
+     <!-- GUARDIANES CHIBI SOBRE EL SUELO DE LA PLAZA -->
+     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:30%;top:80%">
       <div class="marco-sprite">
        <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi">
        <span class="emoji-fallback">🛡️</span>
@@ -1753,7 +1732,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-guardian">Guardián Escudo</div>
      </div>
 
-     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:81%">
+     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:83%">
       <div class="marco-sprite">
        <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi">
        <span class="emoji-fallback">🧭</span>
@@ -1761,7 +1740,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-explorador">Explorador</div>
      </div>
 
-     <div class="personaje-movil" id="pj-arquero" style="left:66%;top:78%">
+     <div class="personaje-movil" id="pj-arquero" style="left:70%;top:80%">
       <div class="marco-sprite">
        <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi">
        <span class="emoji-fallback">🏹</span>
@@ -1783,10 +1762,10 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
 
       <div class="pad-direcciones">
        <span class="vacio-pad"></span>
-       <button onclick="moverPaso(0,-5)">▲</button>
+       <button onclick="moverPaso(0,-4)">▲</button>
        <span class="vacio-pad"></span>
        <button onclick="moverPaso(-5,0)">◀</button>
-       <button onclick="moverPaso(0,5)">▼</button>
+       <button onclick="moverPaso(0,4)">▼</button>
        <button onclick="moverPaso(5,0)">▶</button>
       </div>
      </div>
@@ -2219,9 +2198,9 @@ const estadoInicial={
  generoCompaneros:"mezcla",
  cooldownsSala:{},
  personajes:{
-  guardian:{x:34,y:78},
-  explorador:{x:50,y:81},
-  arquero:{x:66,y:78}
+  guardian:{x:30,y:80},
+  explorador:{x:50,y:83},
+  arquero:{x:70,y:80}
  },
  edificios:{
   arbol:false,
@@ -3381,7 +3360,7 @@ function moverPersonajeHacia(destX,destY){
 function moverPorClic(ev){
  const rect=document.getElementById("mundoJuego").getBoundingClientRect();
  const xPct=Math.max(12,Math.min(88,((ev.clientX-rect.left)/rect.width)*100));
- const yPct=Math.max(58,Math.min(85,((ev.clientY-rect.top)/rect.height)*100));
+ const yPct=Math.max(72,Math.min(86,((ev.clientY-rect.top)/rect.height)*100));
  moverPersonajeHacia(xPct,yPct);
 }
 
@@ -3389,7 +3368,7 @@ function moverPaso(dxPct,dyPct){
  const p=juego.personajes[juego.pjActivo];
  moverPersonajeHacia(
   Math.max(12,Math.min(88,p.x+dxPct)),
-  Math.max(58,Math.min(85,p.y+dyPct))
+  Math.max(72,Math.min(86,p.y+dyPct))
  );
 }
 
@@ -3399,8 +3378,8 @@ document.addEventListener("keydown",e=>{
   return;
  }
  if(!juego.entradaCompletada || juego.seccionActiva!=="reino")return;
- if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")moverPaso(0,-5);
- if(e.key==="ArrowDown"||e.key==="s"||e.key==="S")moverPaso(0,5);
+ if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")moverPaso(0,-4);
+ if(e.key==="ArrowDown"||e.key==="s"||e.key==="S")moverPaso(0,4);
  if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")moverPaso(-5,0);
  if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")moverPaso(5,0);
 });
