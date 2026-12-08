@@ -2414,7 +2414,7 @@ const configuracionSalas={
     fondo:"fondo-arbol-reina",
     archivo:"arbol-reina.gif (respaldo: arbol-cerca.gif)",
     titulo:"Gran Árbol · Vista POV de la Carta de la Reina",
-    aviso:"Vista POV frente al Gran Árbol: espacio reservado para las cartas dedicadas a vos como Reina (se subirán más adelante)."
+    aviso:"Vista POV frente al Gran Árbol: tocá el botón nuevamente para ir a Cartas de la Reina."
    }
   },
   puntos:[
@@ -2430,11 +2430,12 @@ const configuracionSalas={
    {
     id:"arbol-mirar",
     x:68,y:42,
-    texto:()=>iconoUiHtml("carta","💌")+" Ir a Cartas de la Reina",
+    texto:()=>iconoUiHtml("carta","💌")+" Carta de la Reina (POV)",
     recolectable:false,
+    abreSubEscena:"reina",
+    irACartasSiYaEnSubEscena:"reina",
     recompensa:()=>{},
-    onAccion:()=>irACartasDeLaReina(),
-    aviso:"Abriendo la sección de Cartas de la Reina en el Gran Árbol."
+    aviso:"Vista POV frente al Gran Árbol: tocá el botón nuevamente para ir a Cartas de la Reina."
    }
   ]
  },
@@ -3168,6 +3169,11 @@ function interactuarPuntoSala(idEdificio,idPunto){
  const punto=cfg.puntos.find(p=>p.id===idPunto);
  if(!punto)return;
 
+ if(punto.irACartasSiYaEnSubEscena && subEscenaSala===punto.irACartasSiYaEnSubEscena){
+  irACartasDeLaReina();
+  return;
+ }
+
  if(typeof punto.onAccion==="function"){
   punto.onAccion();
   return;
@@ -3251,13 +3257,15 @@ function renderizarInterior(){
  estado.textContent=(construido?"Sala habilitada en la campaña":"Sala explorada libremente")+" · "+archivoMostrado;
 
  const puntosHtml=cfg.puntos.map(p=>{
-  if(subEscenaSala && p.abreSubEscena===subEscenaSala)return "";
+  if(!p.irACartasSiYaEnSubEscena && subEscenaSala && p.abreSubEscena===subEscenaSala)return "";
 
   let claseExtra="";
   let etiqueta=typeof p.texto==="function"?p.texto():p.texto;
   let deshabilitado=!construido;
 
-  if(construido && p.recolectable){
+  if(construido && p.irACartasSiYaEnSubEscena && subEscenaSala===p.irACartasSiYaEnSubEscena){
+   etiqueta=iconoUiHtml("carta","💌")+" Abrir Cartas de la Reina";
+  }else if(construido && p.recolectable){
    if(p.cooldownMs){
     const rest=segundosRestantesPunto(p.id);
     if(rest>0){
