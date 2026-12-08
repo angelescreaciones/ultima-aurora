@@ -95,14 +95,6 @@ h2 .icono-ui{
  vertical-align:middle;
 }
 
-.icono-d20-img{
- width:32px;
- height:32px;
- object-fit:contain;
- display:block;
- margin:0 auto 2px;
-}
-
 /* PANTALLA DE ENTRADA */
 .pantalla-entrada{
  min-height:100vh;
@@ -1061,7 +1053,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 /* ESCENA DE BATALLA */
 .escena-combate{
  position:relative;
- min-height:420px;
+ min-height:430px;
  border-radius:14px;
  border:1.5px solid var(--oro);
  overflow:hidden;
@@ -1071,6 +1063,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  flex-direction:column;
  justify-content:space-between;
  background:
+  linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),
   url("escena-batalla.gif") center bottom/cover no-repeat,
   linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%);
  filter:contrast(1.04) saturate(1.06);
@@ -1098,7 +1091,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  justify-content:space-between;
  align-items:center;
  gap:8px;
- background:linear-gradient(90deg,#081426eb,#0d1f38eb);
+ background:linear-gradient(90deg,#081426f0,#0d1f38f0);
  border:1px solid var(--oro);
  border-radius:8px;
  padding:7px 12px;
@@ -1113,7 +1106,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  display:grid;
  grid-template-columns:1.35fr auto 1fr;
  align-items:flex-end;
- gap:12px;
+ gap:14px;
  margin-top:auto;
  padding-top:18px;
 }
@@ -1130,7 +1123,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  text-align:center;
  position:relative;
  z-index:2;
- transition:transform .25s ease;
+ transition:transform .25s ease,opacity .25s ease;
+}
+
+.bando-visual.sin-combate .barra-sobre-pj,
+.bando-visual.sin-combate .barra-hp,
+.bando-visual.sin-combate #escudoTextoAliado{
+ opacity:.32;
 }
 
 .bando-visual.embestida-aliado{animation:embestidaDerecha .52s cubic-bezier(.22,.8,.36,1)}
@@ -1217,12 +1216,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .silueta-guardian-equipo span.etiqueta-mini{
  font-size:9.5px;
  color:var(--oro-luz);
- background:#060e1ad9;
- border:1px solid #e6c27855;
+ background:#060e1ae6;
+ border:1px solid #e6c27877;
  border-radius:8px;
  padding:1px 6px;
  margin-top:4px;
  white-space:nowrap;
+ box-shadow:0 2px 6px #00000099;
 }
 
 .silueta-combate{
@@ -1248,50 +1248,129 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  filter:drop-shadow(0 10px 16px #000000d9);
 }
 
-.silueta-combate .fallback-batalla{font-size:52px;display:none}
-
-.respaldo-tropas-batalla{
- margin-top:4px;
- font-size:11px;
- color:var(--pino);
- background:#060e1ac9;
- border:1px solid #69d9a455;
- display:inline-block;
- padding:2px 8px;
- border-radius:10px;
+.silueta-combate .fallback-batalla{
+ font-size:52px;
+ display:none;
+ filter:drop-shadow(0 6px 12px #000000cc);
 }
 
+#nombreBatallaEnemigo{
+ display:inline-block;
+ color:#fff0bd !important;
+ background:#071222d9;
+ border:1px solid #e6c27855;
+ border-radius:8px;
+ padding:2px 9px;
+ text-shadow:0 2px 8px #000000e6;
+}
+
+/* DADO D20 CENTRAL */
 .nucleo-centro-arena{
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
- gap:4px;
- min-width:84px;
+ gap:6px;
+ min-width:96px;
  z-index:4;
 }
 
 .dado-d20-centro{
- width:64px;
- height:64px;
- border-radius:14px;
- border:1.5px solid var(--oro-luz);
- background:radial-gradient(circle at 35% 30%,#38bdf866 0%,#0b223dE6 75%);
- box-shadow:0 0 22px #38bdf888,inset 0 0 12px #fff0bd55;
+ position:relative;
+ width:78px;
+ height:78px;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  color:#fff;
- line-height:1;
+ line-height:1.1;
+ filter:drop-shadow(0 0 18px #38bdf899) drop-shadow(0 6px 14px #000000cc);
+ transition:transform .25s ease;
 }
 
-.dado-d20-centro small{font-size:8.5px;letter-spacing:1px;color:#bae6fd}
-.dado-d20-centro strong{font-size:16px;color:#fff;margin-top:1px}
+.dado-d20-centro.tirando{
+ animation:giroDadoD20 .52s cubic-bezier(.22,.8,.36,1);
+}
+
+@keyframes giroDadoD20{
+ 0%{transform:rotate(0deg) scale(.85)}
+ 45%{transform:rotate(190deg) scale(1.22)}
+ 80%{transform:rotate(340deg) scale(1.06)}
+ 100%{transform:rotate(360deg) scale(1)}
+}
+
+.dado-d20-marco{
+ position:absolute;
+ inset:0;
+ clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+ background:
+  linear-gradient(155deg,#7dd3fc55 0%,#0c2a4dEE 48%,#061324F5 100%);
+ border:none;
+ box-shadow:inset 0 0 16px #fff0bd66;
+ z-index:1;
+}
+
+.dado-d20-marco::before{
+ content:"";
+ position:absolute;
+ inset:2px;
+ clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+ background:radial-gradient(circle at 50% 35%,#1d4b7a99 0%,#07162bE6 85%);
+ z-index:1;
+}
+
+.dado-d20-marco::after{
+ content:"";
+ position:absolute;
+ inset:12px;
+ clip-path:polygon(50% 0%,93% 75%,7% 75%);
+ border-top:1px solid #e6c27899;
+ background:linear-gradient(180deg,#38bdf828 0%,transparent 100%);
+ z-index:2;
+}
+
+.icono-d20-img{
+ position:absolute;
+ inset:6px;
+ width:calc(100% - 12px);
+ height:calc(100% - 12px);
+ object-fit:contain;
+ z-index:2;
+ pointer-events:none;
+ filter:drop-shadow(0 2px 6px #000000aa);
+}
+
+.dado-d20-valor{
+ position:relative;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:2px 6px;
+ border-radius:8px;
+ background:#050e1c99;
+}
+
+.dado-d20-valor small{
+ font-size:8px;
+ letter-spacing:1.2px;
+ color:#bae6fd;
+ text-transform:uppercase;
+}
+
+.dado-d20-valor strong{
+ font-size:18px;
+ color:var(--oro-luz);
+ text-shadow:0 2px 8px #000000;
+ margin-top:1px;
+}
 
 .proyectil-fx{
  font-size:34px;
- min-height:44px;
+ min-height:42px;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -1345,7 +1424,16 @@ button{
 button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px)}
 button.jefe-btn{background:linear-gradient(135deg,#d64b4b,#7c1d1d);border-color:#f59b93;color:#fff}
 button.secundario-btn{background:linear-gradient(135deg,#1d3654,#102034);border-color:#7ea1c4;color:#e8f0f8}
-button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not-allowed;transform:none;filter:none;box-shadow:none}
+button:disabled{
+ background:linear-gradient(135deg,#253852,#18263b);
+ border-color:#6886ab88;
+ color:#d7e4f2;
+ opacity:.82;
+ cursor:not-allowed;
+ transform:none;
+ filter:none;
+ box-shadow:none;
+}
 
 .grid-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
 
@@ -1471,6 +1559,10 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
  .nucleo-centro-arena{
   flex-direction:row;
   gap:10px;
+ }
+ .dado-d20-centro{
+  width:64px;
+  height:64px;
  }
  .proyectil-fx{
   min-width:auto;
@@ -1851,7 +1943,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
      </div>
 
      <div class="arena-luchadores">
-      <div class="bando-visual" id="bandoAliado">
+      <div class="bando-visual sin-combate" id="bandoAliado">
        <div class="fila-escuadron">
         <div class="silueta-guardian-equipo lider" id="equipo-guardian">
          <div class="barra-sobre-pj"><div class="barra-sobre-pj-llena esc" id="miniEsc-guardian"></div></div>
@@ -1884,21 +1976,25 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       </div>
 
       <div class="nucleo-centro-arena">
-       <div class="dado-d20-centro">
+       <div class="dado-d20-centro" id="dadoD20Centro">
+        <div class="dado-d20-marco"></div>
         <img src="icono-d20.png" alt="Dado d20" class="icono-d20-img" onerror="this.style.display='none'">
-        <strong id="valorD20Arena">d20</strong>
+        <div class="dado-d20-valor">
+         <small id="etiquetaD20Arena">TIRADA</small>
+         <strong id="valorD20Arena">d20</strong>
+        </div>
        </div>
        <div class="proyectil-fx" id="proyectilFx"></div>
       </div>
 
-      <div class="bando-visual" id="bandoEnemigo">
+      <div class="bando-visual sin-combate" id="bandoEnemigo">
        <div class="barra-sobre-pj"><div class="barra-sobre-pj-llena esc" id="miniEsc-enemigo"></div></div>
        <div class="barra-sobre-pj"><div class="barra-sobre-pj-llena hp" id="miniHp-enemigo"></div></div>
        <div class="silueta-combate">
         <img id="imgBatallaEnemigo" src="bestia-oso.gif" alt="Bestia de mazmorra" onerror="mostrarRespaldo(this)">
         <span class="fallback-batalla" id="emojiBatallaEnemigo">🐻</span>
        </div>
-       <strong id="nombreBatallaEnemigo" style="color:#ffb3b3;font-size:14px">Sin bestia activa</strong>
+       <strong id="nombreBatallaEnemigo" style="font-size:14px">Sin bestia activa</strong>
        <div id="hpTextoEnemigo" style="font-size:12px;color:#fff;margin-top:16px">0 / 0 HP</div>
        <div class="barra-hp"><div class="barra-hp-llena enemigo" id="barraHpEnemigo"></div></div>
       </div>
@@ -3594,6 +3690,14 @@ function animarElemento(idEl,claseAnim){
  el.classList.add(claseAnim);
 }
 
+function animarDadoD20(){
+ const dado=document.getElementById("dadoD20Centro");
+ if(!dado)return;
+ dado.classList.remove("tirando");
+ void dado.offsetWidth;
+ dado.classList.add("tirando");
+}
+
 function sacudirArenaFuerte(){
  const arena=document.getElementById("escenaCombate");
  if(!arena)return;
@@ -3649,6 +3753,7 @@ function turnoAtaque(modo){
  const dano=Math.max(10,Math.round((poder.atk*mult+bonusDado)*multCritico)-6);
  if(critico)textoAccion+=iconoUiHtml("aurora","⚡")+" ¡CRÍTICO INVERNAL! ";
 
+ animarDadoD20();
  animarElemento("bandoAliado","embestida-aliado");
  animarProyectil(iconoFxHtml(tipoFx,fallbackFx),"aliado");
 
@@ -3757,7 +3862,17 @@ function actualizarPeleaUI(){
  document.getElementById("cintaPoderBatalla").textContent="Poder: "+poder.atk+" ATK · "+poder.def+" DEF · Tropas: "+tAct+" · d20";
 
  const dadoEl=document.getElementById("valorD20Arena");
+ const etqDadoEl=document.getElementById("etiquetaD20Arena");
  if(dadoEl)dadoEl.textContent=pelea.ultimoD20 || "d20";
+ if(etqDadoEl){
+  const num=Number(pelea.ultimoD20);
+  etqDadoEl.textContent=!Number.isNaN(num) && num>=18?"CRÍTICO":(!Number.isNaN(num)?"DADO":"TIRADA");
+ }
+
+ const bandoAliadoEl=document.getElementById("bandoAliado");
+ const bandoEnemigoEl=document.getElementById("bandoEnemigo");
+ if(bandoAliadoEl)bandoAliadoEl.classList.toggle("sin-combate",!pelea.rivalKey);
+ if(bandoEnemigoEl)bandoEnemigoEl.classList.toggle("sin-combate",!pelea.rivalKey);
 
  const escena=document.getElementById("escenaCombate");
  if(escena)escena.classList.toggle("en-batalla",!!pelea.activa);
