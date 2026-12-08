@@ -605,7 +605,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin:12px 0;
 }
 
-/* ESCENA DEL REINO GRANDE Y PROTAGONISTA */
+/* ESCENA DEL REINO GRANDE Y COMPLETA */
 .selector-personajes{
  display:flex;
  flex-wrap:wrap;
@@ -651,15 +651,15 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  width:100%;
  max-width:100%;
- height:calc(100vh - 178px);
- min-height:460px;
+ height:min(76vh,760px);
+ min-height:540px;
  margin:4px auto 0;
  border-radius:12px;
  border:1.5px solid var(--oro);
  overflow:hidden;
  cursor:crosshair;
  background:
-  url("entrada-reino.gif") center center / cover no-repeat,
+  url("entrada-reino.gif") center center / 100% 100% no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  filter:contrast(1.04) saturate(1.06);
  image-rendering:-webkit-optimize-contrast;
@@ -980,7 +980,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}
 }
 
-/* SPRITES CHIBI SOBRE EL SUELO */
+/* SPRITES CHIBI ANCLADOS AL SUELO DE NIEVE */
 .personaje-movil{
  position:absolute;z-index:6;transform:translate(-50%,-50%);
  text-align:center;pointer-events:none;
@@ -988,12 +988,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .personaje-movil.seleccionado .marco-sprite{
  filter:drop-shadow(0 0 14px #fff0bdcc);
- transform:scale(1.08);
+ transform:scale(1.06);
 }
 
 .marco-sprite{
- width:72px;height:86px;
- display:flex;align-items:center;justify-content:center;
+ width:74px;height:82px;
+ display:flex;align-items:flex-end;justify-content:center;
+ padding-bottom:6px;
  overflow:visible;transition:transform .2s,filter .2s;
  position:relative;
 }
@@ -1001,17 +1002,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .marco-sprite::after{
  content:"";
  position:absolute;
- bottom:2px;
- width:42px;
- height:9px;
+ bottom:3px;
+ width:44px;
+ height:8px;
  border-radius:50%;
- background:radial-gradient(circle,#e6c27888 0%,#04091288 70%,transparent 100%);
+ background:radial-gradient(circle,#02060de6 0%,#06101e88 65%,transparent 100%);
  pointer-events:none;
 }
 
 .marco-sprite img{
  max-width:100%;max-height:100%;object-fit:contain;
- filter:drop-shadow(0 6px 10px #000000cc);
+ filter:drop-shadow(0 5px 8px #000000cc);
  position:relative;z-index:1;
 }
 
@@ -1460,8 +1461,8 @@ button:disabled{background:#445468;border-color:#64778e;color:#c2d0de;cursor:not
 @media (max-width:680px){
  .mundo-juego{
   width:100%;
-  height:56vw;
-  min-height:260px;
+  height:74vw;
+  min-height:360px;
  }
  .arena-luchadores{
   grid-template-columns:1fr;
@@ -1687,8 +1688,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
      <div class="objetivo-camino" id="objetivoCamino"></div>
 
-     <!-- GUARDIANES CHIBI SOBRE EL SUELO DE LA PLAZA -->
-     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:30%;top:80%">
+     <!-- GUARDIANES CHIBI SOBRE EL SUELO DE NIEVE -->
+     <div class="personaje-movil seleccionado" id="pj-guardian" style="left:30%;top:82%">
       <div class="marco-sprite">
        <img id="img-chibi-guardian" src="pj-chibi-guardian.gif" alt="Guardián del Escudo chibi">
        <span class="emoji-fallback">🛡️</span>
@@ -1696,7 +1697,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-guardian">Guardián Escudo</div>
      </div>
 
-     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:83%">
+     <div class="personaje-movil" id="pj-explorador" style="left:50%;top:85%">
       <div class="marco-sprite">
        <img id="img-chibi-explorador" src="pj-chibi-explorador.gif" alt="Explorador de la Aurora chibi">
        <span class="emoji-fallback">🧭</span>
@@ -1704,7 +1705,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <div class="nombre-pj" id="label-chibi-explorador">Explorador</div>
      </div>
 
-     <div class="personaje-movil" id="pj-arquero" style="left:70%;top:80%">
+     <div class="personaje-movil" id="pj-arquero" style="left:70%;top:82%">
       <div class="marco-sprite">
        <img id="img-chibi-arquero" src="pj-chibi-arquero.gif" alt="Arquera Invernal chibi">
        <span class="emoji-fallback">🏹</span>
@@ -2160,9 +2161,9 @@ const estadoInicial={
  generoCompaneros:"mezcla",
  cooldownsSala:{},
  personajes:{
-  guardian:{x:30,y:80},
-  explorador:{x:50,y:83},
-  arquero:{x:70,y:80}
+  guardian:{x:30,y:82},
+  explorador:{x:50,y:85},
+  arquero:{x:70,y:82}
  },
  edificios:{
   arbol:false,
@@ -3413,7 +3414,7 @@ function moverPersonajeHacia(destX,destY){
 function moverPorClic(ev){
  const rect=document.getElementById("mundoJuego").getBoundingClientRect();
  const xPct=Math.max(12,Math.min(88,((ev.clientX-rect.left)/rect.width)*100));
- const yPct=Math.max(72,Math.min(86,((ev.clientY-rect.top)/rect.height)*100));
+ const yPct=Math.max(76,Math.min(89,((ev.clientY-rect.top)/rect.height)*100));
  moverPersonajeHacia(xPct,yPct);
 }
 
@@ -3421,7 +3422,7 @@ function moverPaso(dxPct,dyPct){
  const p=juego.personajes[juego.pjActivo];
  moverPersonajeHacia(
   Math.max(12,Math.min(88,p.x+dxPct)),
-  Math.max(72,Math.min(86,p.y+dyPct))
+  Math.max(76,Math.min(89,p.y+dyPct))
  );
 }
 
