@@ -1484,7 +1484,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
   </div>
   <h1>EL REINO DE LA ÚLTIMA AURORA</h1>
   <p class="subtitulo-entrada">
-   Campaña táctica de mazmorras y escarcha: sostené a tus tropas con alimentos, cumplí los requisitos de fuerza de cada acto, enfrentá bestias con tiradas de d20 y encendé las luces del Gran Árbol junto a las Dos Coronas del Infinito.
+   Campaña táctica de mazmorras y escarcha: cumplí los objetivos de cada día, sostené a tus tropas con raciones, enfrentá jefes con lectura de turnos y tiradas de d20, y encendé las luces del Gran Árbol junto a las Dos Coronas del Infinito.
   </p>
   <button class="btn-entrar" onclick="irPasoSeleccion()"><span class="ui-ico" data-ico="d20">🎲</span> INICIAR CAMPAÑA</button>
  </div>
@@ -1563,8 +1563,8 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
   <div class="hud-item"><span><span class="hud-ico" data-ico="corona">👑</span> RELIQUIAS</span><strong id="hudReliquias">0/5</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="escudo">🛡️</span> LÍDER PARTY</span><strong id="hudGuardian">Guardián del Escudo</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="dia">📅</span> DÍA</span><strong id="hudDia">Día 1</strong></div>
-  <div class="hud-item"><span><span class="ui-ico" data-ico="tropas">⚔️</span> TROPAS</span><strong id="hudEjercito">10</strong></div>
-  <div class="hud-item"><span><span class="ui-ico" data-ico="alimentos">🍞</span> RACIÓN/DÍA</span><strong id="hudRacionDia">-3🍞</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="tropas">⚔️</span> TROPAS</span><strong id="hudEjercito">10/10</strong></div>
+  <div class="hud-item"><span><span class="ui-ico" data-ico="alimentos">🍞</span> RACIÓN/DÍA</span><strong id="hudRacionDia">-4🍞</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="campana">✨</span> CAMPAÑA</span><strong id="hudReinado">Nv. 1</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="prosperidad">🌟</span> PROSPERIDAD</span><strong id="hudProsperidad">45%</strong></div>
   <div class="hud-item"><span><span class="ui-ico" data-ico="madera">🪵</span> MADERA</span><strong id="hudMadera">18</strong></div>
@@ -1598,7 +1598,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
     <div class="banner-historia">
      <div>
       <strong id="tituloHistoria">Acto I · La Primera Escarcha</strong>
-      <p id="textoHistoria">La nieve cubre la plaza de las Dos Coronas (∞): sostené tus tropas con alimentos, reclutá fuerza y preparate para el Oso Gigante (req. 14 tropas en Día 2+).</p>
+      <p id="textoHistoria">Meta del Día 1: activá al menos 1 edificio y caminá 15 pasos antes de pasar de día. Sostené las raciones de tus tropas (1 cada 3 tropas).</p>
      </div>
      <button onclick="avanzarDia()"><span class="ui-ico" data-ico="dia">🌅</span> PASAR AL DÍA SIGUIENTE</button>
     </div>
@@ -1703,7 +1703,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
     </div>
 
     <div class="log-box" id="bitacoraJuego">
-     <p><span class="ui-ico" data-ico="d20">🎲</span> Día 1 · Comienza la campaña bajo las Dos Coronas del Infinito (👑∞👑). Cada día tus tropas consumen raciones de Alimentos (1 cada 4 tropas) y las mazmorras exigen fuerza de tropa.</p>
+     <p><span class="ui-ico" data-ico="d20">🎲</span> Día 1 · Cumplí la misión del día antes de avanzar. Cada tropa consume raciones (1 cada 3 tropas) y cada jefe exige estrategia.</p>
     </div>
    </div>
   </section>
@@ -1712,7 +1712,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
   <section class="seccion-juego" id="sec-reinado">
    <div class="panel">
     <h2><span class="ui-ico" data-ico="castillo">🏰</span> Castillo de las Dos Coronas (∞) · Decretos y Refuerzos</h2>
-    <p>Cada tropa aporta fuerza ofensiva, defensa y contención frente a las bestias, pero exige raciones diarias y cumple requisitos mínimos para cada encuentro de mazmorra.</p>
+    <p>Las tropas sostienen la línea frontal y el daño de la party, pero consumen 1 ración cada 3 tropas al cambiar de día y deben alcanzar el mínimo exigido por cada jefe.</p>
 
     <div class="banner-sala-seccion castillo-vista">
      <div class="banner-sala-contenido">
@@ -1727,7 +1727,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
     <div class="vinculo-espacios">
      <div>
       <strong><span class="ui-ico" data-ico="tropas">⚔️</span> Reclutar Refuerzos de la Campaña (+3 Tropas)</strong>
-      <span>Cuesta 10 Alimentos, 4 Madera y 1 Cristal · Sube el umbral de fuerza de la party y consume +1 ración cada 4 tropas al cambiar de día.</span>
+      <span>Cuesta 10 Alimentos, 4 Madera y 1 Cristal · Sube la fuerza de la party, pero aumenta las raciones diarias de la tropa.</span>
      </div>
      <button onclick="reclutarRefuerzos()"><span class="ui-ico" data-ico="tropas">⚔️</span> RECLUTAR (+3 TROPAS)</button>
     </div>
@@ -1806,7 +1806,7 @@ footer{text-align:center;color:#8c9daf;padding:18px 14px 30px;font-size:12px}
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
     <h2><span class="ui-ico" data-ico="d20">🎲</span> Encuentro de Mazmorra · Party de los 3 Guardianes</h2>
-    <p>Cada bestia exige <strong>tropas mínimas</strong> y un poder sólido. Las tropas aportan ataque, defensa y absorción de golpes en la arena; cada 3 turnos los rivales cargan un golpe fuerte.</p>
+    <p>Cada jefe exige <strong>tropas mínimas</strong> y estrategia por turnos: cubrite con <strong>Guardia y Escudo</strong> cuando anuncie escarcha cargada, y reservá <strong>Golpe de Aurora</strong> para rematar o romper ritmo (se recarga en 2 turnos).</p>
 
     <div class="botones" id="botonesBestiasCapitulo"></div>
 
@@ -2188,7 +2188,10 @@ function totalEjercito(){
 
 function racionDiariaNecesaria(){
  const tropas=totalEjercito();
- return tropas>0?Math.max(1,Math.ceil(tropas/4)):0;
+ if(tropas<=0)return 0;
+ const base=Math.max(2,Math.ceil(tropas/3));
+ const ahorroTorre=juego.edificios.torre?1:0;
+ return Math.max(1,base-ahorroTorre);
 }
 
 function tropasEfectivas(){
@@ -2416,10 +2419,10 @@ const configuracionSalas={
 };
 
 const capitulosHistoria=[
- {diaMin:1,titulo:"Acto I · La Primera Escarcha",texto:"Reuní recursos, sostené a tus tropas y reclutá refuerzos: el Oso Gigante (Día 2+) exige al menos 14 tropas activas."},
- {diaMin:2,titulo:"Acto II · Mazmorra del Bosque Nevado",texto:"El Oso Gigante aguarda con fuerza (req. 14 tropas). Asegurá raciones y escudos antes de entrar."},
- {diaMin:3,titulo:"Acto III · Cripta de Cascabeles",texto:"El Muñeco de Nieve Terrorífico exige mayor firmeza (req. 20 tropas y buen poder de tropa)."},
- {diaMin:4,titulo:"Acto IV · Sanctum de la Última Aurora",texto:"El Coloso de la Bestia Invernal exige una tropa aguerrida (req. 28 tropas) para el cierre final."}
+ {diaMin:1,titulo:"Acto I · La Primera Escarcha",texto:"Meta del Día 1: activá al menos 1 edificio y caminá 15 pasos antes de avanzar. Sostené las raciones (1 cada 3 tropas)."},
+ {diaMin:2,titulo:"Acto II · Mazmorra del Bosque Nevado",texto:"Meta del Día 2: vencé al Oso Gigante (req. 14 tropas). Cubrite cuando anuncie escarcha cargada."},
+ {diaMin:3,titulo:"Acto III · Cripta de Cascabeles",texto:"Meta del Día 3: vencé al Muñeco de Nieve Terrorífico (req. 20 tropas). Administrá escudos y raciones."},
+ {diaMin:4,titulo:"Acto IV · Sanctum de la Última Aurora",texto:"Meta del Día 4: vencé al Coloso de la Bestia Invernal (req. 28 tropas) para cerrar la campaña."}
 ];
 
 const catalogoEdificios=[
@@ -2663,7 +2666,7 @@ const rivales=[
   nombre:"Oso Gigante de la Escarcha",
   img:"bestia-oso.gif",
   emoji:"🐻",
-  hp:165,atk:28,xp:25,cristales:2,madera:8
+  hp:180,atk:30,xp:25,cristales:2,madera:8
  },
  {
   key:"muneco",
@@ -2677,7 +2680,7 @@ const rivales=[
   nombre:"Muñeco de Nieve Terrorífico",
   img:"bestia-muneco.gif",
   emoji:"⛄",
-  hp:230,atk:36,xp:35,cristales:3,madera:10
+  hp:250,atk:38,xp:35,cristales:3,madera:10
  },
  {
   key:"jefeBestia",
@@ -2691,7 +2694,7 @@ const rivales=[
   nombre:"Coloso de la Bestia Invernal",
   img:"jefe-bestia.gif",
   emoji:"👑",
-  hp:330,atk:46,xp:55,cristales:4,madera:14
+  hp:355,atk:48,xp:55,cristales:4,madera:14
  }
 ];
 
@@ -2706,6 +2709,7 @@ let pelea={
  hpEnemigo:0,
  hpEnemigoMax:0,
  escudoTurno:false,
+ enfriamientoEspecial:0,
  turnosRival:0,
  ultimoD20:"d20"
 };
@@ -3092,7 +3096,36 @@ function obtenerCapituloActual(){
  return cap;
 }
 
+function verificarRequisitosDia(){
+ const faltantes=[];
+ const tAct=tropasEfectivas();
+
+ if(juego.dia===1){
+  const hayEdificio=Object.values(juego.edificios||{}).some(Boolean);
+  if(!hayEdificio)faltantes.push("activar al menos 1 edificio en la plaza");
+  if((juego.pasos||0)<15)faltantes.push("dar al menos 15 pasos ("+(juego.pasos||0)+"/15)");
+ }else if(juego.dia===2){
+  if(!juego.bestiasVencidas.oso)faltantes.push("vencer al Oso Gigante en Mazmorra");
+  if(tAct<14)faltantes.push("tener al menos 14 tropas activas ("+tAct+"/14)");
+ }else if(juego.dia===3){
+  if(!juego.bestiasVencidas.muneco)faltantes.push("vencer al Muñeco de Nieve Terrorífico");
+  if(tAct<20)faltantes.push("tener al menos 20 tropas activas ("+tAct+"/20)");
+ }else if(juego.dia>=4 && !juego.bestiasVencidas.jefeBestia){
+  faltantes.push("vencer al Coloso de la Bestia Invernal en el Acto IV");
+ }
+
+ return faltantes;
+}
+
 function avanzarDia(){
+ const pendientes=verificarRequisitosDia();
+ if(pendientes.length>0){
+  const msg="Para pasar del Día "+juego.dia+" necesitás: "+pendientes.join(" y ")+".";
+  flotar("Misión del Día "+juego.dia+" pendiente");
+  logJuego(iconoUiHtml("ciclo","🔒")+" "+msg);
+  return;
+ }
+
  juego.dia++;
  juego.botinDia=0;
  recolectadosSala={};
@@ -3119,7 +3152,7 @@ function avanzarDia(){
   }else{
    const faltan=racion-juego.alimentos;
    juego.alimentos=0;
-   const perdida=Math.min(totalEjercito(),Math.max(1,faltan));
+   const perdida=Math.min(totalEjercito(),Math.max(1,Math.min(2,faltan)));
    juego.tropasFatigadas=Math.min(totalEjercito(),(juego.tropasFatigadas||0)+perdida);
    notaRacion=" · ⚠️ Faltaron raciones ("+faltan+" "+iconoHtml("alimentos")+"): "+perdida+" tropa(s) entraron en fatiga.";
   }
@@ -3175,7 +3208,7 @@ function reclutarRefuerzos(){
  guardarJuego();
  actualizarHUD();
  flotar("+3 Tropas de refuerzo");
- logJuego(iconoHtml("tropas")+" Reclutaste +3 Tropas en el Castillo (+2 Guardias, +1 Explorador; consumo diario sube a "+racionDiariaNecesaria()+" "+iconoHtml("alimentos")+").");
+ logJuego(iconoHtml("tropas")+" Reclutaste +3 Tropas en el Castillo (+2 Guardias, +1 Explorador; consumo diario: "+racionDiariaNecesaria()+" "+iconoHtml("alimentos")+").");
 }
 
 function seleccionarPersonaje(id){
@@ -3409,7 +3442,7 @@ function promulgarDecreto(tipo){
 
 function calcularPoder(){
  const tropas=tropasEfectivas();
- let atk=20+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.taller?6:0)+Math.floor(tropas*1.1);
+ let atk=19+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.taller?6:0)+Math.floor(tropas*1.1);
  let def=12+juego.decretos*2+juego.reinadoNivel*2+(juego.edificios.torre?5:0)+Math.floor(tropas*0.9);
  piezas.forEach(p=>{
   if(p.ok()){
@@ -3479,7 +3512,7 @@ function iniciarPelea(rivalKey){
 
  const poder=calcularPoder();
  const tieneDescanso=!!juego.descansoPosadaActivo;
- const hpMax=115+poder.def*2+tropasActivas*2+(tieneDescanso?25:0);
+ const hpMax=112+poder.def*2+tropasActivas*2+(tieneDescanso?25:0);
  const escudoMax=45+poder.def+(tieneDescanso?20:0);
  if(tieneDescanso){
   juego.descansoPosadaActivo=false;
@@ -3498,12 +3531,13 @@ function iniciarPelea(rivalKey){
   hpEnemigo:r.hp,
   hpEnemigoMax:r.hp,
   escudoTurno:false,
+  enfriamientoEspecial:0,
   turnosRival:0,
   ultimoD20:"d20"
  };
  document.getElementById("logBatalla").innerHTML="";
  const notaDescanso=tieneDescanso?" · "+iconoUiHtml("posada","🍺")+" Descanso de Posada (+25 HP / +20 ESC)":"";
- logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Tropas activas: "+tropasActivas+" · Escudo: "+escudoMax+notaDescanso+"): ¡La party liderada por "+pj.nombre+" enfrenta a "+r.nombre+"! Cada 3 turnos carga un golpe fuerte.");
+ logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Tropas activas: "+tropasActivas+" · Escudo: "+escudoMax+notaDescanso+"): ¡La party liderada por "+pj.nombre+" enfrenta a "+r.nombre+"! Cada 3 turnos ejecuta un Golpe Cargado.");
  actualizarPeleaUI();
  renderizarBotonesBestias();
 }
@@ -3534,6 +3568,11 @@ function sacudirArenaFuerte(){
 
 function turnoAtaque(modo){
  if(!pelea.activa || pelea.ocupada)return;
+ if(modo==="especial" && (pelea.enfriamientoEspecial||0)>0){
+  flotar("Golpe de Aurora en recarga ("+pelea.enfriamientoEspecial+"t)");
+  return;
+ }
+
  pelea.ocupada=true;
  actualizarPeleaUI();
  renderizarBotonesBestias();
@@ -3545,26 +3584,31 @@ function turnoAtaque(modo){
  pelea.ultimoD20=String(d20);
  const critico=d20>=18;
 
+ if((pelea.enfriamientoEspecial||0)>0){
+  pelea.enfriamientoEspecial=Math.max(0,pelea.enfriamientoEspecial-1);
+ }
+
  let mult=1.0;
  let tipoFx=critico?"d20":"ataque";
  let fallbackFx=critico?"🎲":"⚔️";
  let textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · Ataque de party: ";
 
  if(modo==="defensiva"){
-  mult=0.72;
+  mult=0.68;
   tipoFx="escudo";
   fallbackFx="🛡️";
   pelea.escudoTurno=true;
   pelea.escudoAliado=Math.min(pelea.escudoAliadoMax,pelea.escudoAliado+25);
-  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("escudo","🛡️")+" Guardia y Escudo (+25): ";
+  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("escudo","🛡️")+" Guardia y Escudo (+25 ESC, cubre golpe): ";
  }else if(modo==="especial"){
-  mult=1.5;
+  mult=1.55;
   tipoFx="aurora";
   fallbackFx="✨";
-  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("aurora","✨")+" Golpe de Aurora ("+pj.especial+"): ";
+  pelea.enfriamientoEspecial=2;
+  textoAccion=iconoUiHtml("d20","🎲")+" Tirada d20 ["+d20+"] · "+iconoUiHtml("aurora","✨")+" Golpe de Aurora ("+pj.especial+", 2t recarga): ";
  }
 
- const bonusDado=Math.round((d20-10)*0.8);
+ const bonusDado=Math.round((d20-10)*0.85);
  const multCritico=critico?1.35:1;
  const dano=Math.max(10,Math.round((poder.atk*mult+bonusDado)*multCritico)-6);
  if(critico)textoAccion+=iconoUiHtml("aurora","⚡")+" ¡CRÍTICO INVERNAL! ";
@@ -3607,10 +3651,10 @@ function turnoAtaque(modo){
   setTimeout(()=>{
    pelea.turnosRival=(pelea.turnosRival||0)+1;
    const cargaInvernal=(pelea.turnosRival%3===0);
-   const baseRival=cargaInvernal?Math.round(r.atk*1.45):r.atk;
-   let danoRival=Math.max(10,baseRival-Math.floor(poder.def*0.24));
+   const baseRival=cargaInvernal?Math.round(r.atk*1.55):r.atk;
+   let danoRival=Math.max(11,baseRival-Math.floor(poder.def*0.24));
    if(pelea.escudoTurno){
-    danoRival=Math.max(4,Math.floor(danoRival*0.32));
+    danoRival=Math.max(4,Math.floor(danoRival*0.25));
     pelea.escudoTurno=false;
    }
    animarElemento("bandoEnemigo","embestida-enemigo");
@@ -3638,7 +3682,7 @@ function turnoAtaque(modo){
     const detEscudo=absorbido>0?" ("+iconoUiHtml("escudo","🛡️")+" escudo absorbió "+absorbido+")":"";
     const detTropas=bajasTropas>0?" · "+iconoHtml("tropas")+" -"+bajasTropas+" tropa(s) en la contención":"";
     const proximoCargado=((pelea.turnosRival+1)%3===0);
-    const avisoCarga=proximoCargado?" · ⚠️ "+r.nombre+" reúne escarcha para un golpe cargado en el próximo turno.":"";
+    const avisoCarga=proximoCargado?" · ⚠️ ALERTA: "+r.nombre+" cargará un Golpe de Escarcha en el próximo turno (usá Guardia y Escudo).":"";
     logBatalla((cargaInvernal?iconoUiHtml("ciclo","🌨️")+" ¡Golpe de Escarcha cargado! ":iconoUiHtml("ataque","💢")+" ")+r.nombre+" contraataca e inflige "+danoRival+" de daño"+detEscudo+detTropas+"."+avisoCarga);
     actualizarHUD();
 
@@ -3737,7 +3781,12 @@ function actualizarPeleaUI(){
  const habilitado=pelea.activa && !pelea.ocupada;
  document.getElementById("btnGolpeBasico").disabled=!habilitado;
  document.getElementById("btnGolpeEscudo").disabled=!habilitado;
- document.getElementById("btnGolpeEspecial").disabled=!habilitado;
+ const btnEsp=document.getElementById("btnGolpeEspecial");
+ if(btnEsp){
+  const cd=pelea.enfriamientoEspecial||0;
+  btnEsp.disabled=!habilitado || cd>0;
+  btnEsp.innerHTML=iconoUiHtml("aurora","✨")+" "+(cd>0?"AURORA EN RECARGA ("+cd+"T)":"GOLPE DE AURORA (1.55x + d20)");
+ }
  actualizarCoronacionFinal();
 }
 
@@ -3934,7 +3983,7 @@ function reiniciarJuego(){
  localStorage.removeItem("auroraCoronaGuardianes");
  juego=JSON.parse(JSON.stringify(estadoInicial));
  recolectadosSala={};
- pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:50,escudoAliadoMax:50,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,turnosRival:0,ultimoD20:"d20"};
+ pelea={activa:false,ocupada:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:50,escudoAliadoMax:50,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,enfriamientoEspecial:0,turnosRival:0,ultimoD20:"d20"};
  cerrarInterior();
  aplicarVista();
  flotar("Campaña reiniciada");
