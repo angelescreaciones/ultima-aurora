@@ -577,7 +577,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  margin:12px 0;
 }
 
-/* ESCENA DEL REINO COMPLETA, PROPORCIONAL Y NÍTIDA */
+/* ESCENA DEL REINO COMPLETA, AMPLIA, PROPORCIONAL Y NÍTIDA */
 .selector-personajes{
  display:flex;
  flex-wrap:wrap;
@@ -611,10 +611,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;
  width:auto;
  max-width:100%;
- height:min(74vh,640px);
- min-height:360px;
+ height:min(80vh,760px);
+ min-height:380px;
  aspect-ratio:16 / 9;
- margin:10px auto 0;
+ margin:12px auto 0;
  border-radius:14px;
  border:1.5px solid var(--oro);
  overflow:hidden;
@@ -996,7 +996,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .marco-sprite{
- width:64px;height:76px;
+ width:72px;height:86px;
  display:flex;align-items:center;justify-content:center;
  overflow:visible;transition:transform .2s,filter .2s;
  position:relative;
@@ -1006,8 +1006,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  content:"";
  position:absolute;
  bottom:2px;
- width:38px;
- height:8px;
+ width:42px;
+ height:9px;
  border-radius:50%;
  background:radial-gradient(circle,#e6c27888 0%,#04091288 70%,transparent 100%);
  pointer-events:none;
@@ -1019,7 +1019,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  position:relative;z-index:1;
 }
 
-.marco-sprite .emoji-fallback{font-size:32px;display:none;position:relative;z-index:1}
+.marco-sprite .emoji-fallback{font-size:34px;display:none;position:relative;z-index:1}
 
 .personaje-movil.caminando .marco-sprite{
  animation:pasoCaminar .28s ease-in-out infinite alternate;
@@ -1715,7 +1715,7 @@ footer{text-align:center;color:#8c9daf;padding:22px 14px 36px;font-size:12px}
       <span class="accion-ed">Entrar a la sala</span>
      </div>
 
-     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:20%;top:52%" onclick="event.stopPropagation();abrirInterior('arbol')">
+     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:25%;top:58%" onclick="event.stopPropagation();abrirInterior('arbol')">
       <span class="icono-ed"><span class="ui-ico" data-ico="arbol">🎄</span></span>
       <span class="rotulo-ed">Gran Árbol</span>
       <span class="accion-ed">Entrar a la sala</span>
