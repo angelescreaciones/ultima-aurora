@@ -1953,7 +1953,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
   <section class="seccion-juego" id="sec-recuerdos">
    <div class="panel">
     <h2><span class="ui-ico" data-ico="arbol">🎄</span> Cartas de la Reina · Santuario del Gran Árbol</h2>
-    <p>Imágenes de las <strong>Cartas de la Reina</strong> (formato vertical 2:3 para PC y celular) desbloqueadas en el <strong>Gran Árbol</strong> y al vencer a cada bestia.</p>
+    <p>Imágenes de las <strong>Cartas de la Reina</strong> (formato vertical 2:3 PNG para PC y celular) desbloqueadas en el <strong>Gran Árbol</strong> y al vencer a cada bestia.</p>
 
     <div class="banner-sala-seccion arbol-vista">
      <div class="banner-sala-contenido">
@@ -2923,7 +2923,7 @@ const recuerdos=[
   regalo:"Carta de la Reina · Día 1 · Gran Árbol",
   resumen:"Carta de la Reina · Luz 1 encendida en el Gran Árbol",
   carta:"",
-  foto:"carta-reina-1.jpg"
+  foto:"carta-reina-1.png"
  },
  {
   id:"r2",
@@ -2931,7 +2931,7 @@ const recuerdos=[
   regalo:"Carta de la Reina · Acto II",
   resumen:"Carta de la Reina · Se enciende al vencer al Oso Gigante",
   carta:"",
-  foto:"carta-reina-2.jpg"
+  foto:"carta-reina-2.png"
  },
  {
   id:"r3",
@@ -2939,7 +2939,7 @@ const recuerdos=[
   regalo:"Carta de la Reina · Acto III",
   resumen:"Carta de la Reina · Se enciende al vencer al Muñeco Terrorífico",
   carta:"",
-  foto:"carta-reina-3.jpg"
+  foto:"carta-reina-3.png"
  },
  {
   id:"r4",
@@ -2947,7 +2947,7 @@ const recuerdos=[
   regalo:"Carta de la Reina · Acto IV",
   resumen:"Carta de la Reina · Se enciende al vencer al Coloso Invernal",
   carta:"",
-  foto:"carta-reina-4.jpg"
+  foto:"carta-reina-4.png"
  }
 ];
 
@@ -4076,7 +4076,7 @@ function actualizarRecuerdos(){
  if(actual.foto){
   img.style.display="block";
   img.src=actual.foto;
-  nota.textContent="Carta de la Reina ("+actual.foto+") · Formato vertical 2:3 para PC y celular.";
+  nota.textContent="Carta de la Reina ("+actual.foto+") · Formato vertical 2:3 PNG para PC y celular.";
   img.onerror=function(){
    this.style.display="none";
    nota.textContent="Subí '"+actual.foto+"' a tu repositorio para mostrar esta Carta de la Reina.";
