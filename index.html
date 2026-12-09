@@ -1568,7 +1568,15 @@ button:disabled{
  box-shadow:inset 0 1px 0 #fff0bd22,0 8px 20px #02050c88;
 }
 .cofre-regalo img{
- max-width:100%;max-height:340px;object-fit:contain;border-radius:10px;margin-top:10px;border:1px solid var(--oro);display:none;
+ width:100%;
+ max-width:520px;
+ max-height:72vh;
+ aspect-ratio:2 / 3;
+ object-fit:contain;
+ border-radius:10px;
+ margin:10px auto 0;
+ border:1px solid var(--oro);
+ display:none;
 }
 
 .flotante{
@@ -1904,8 +1912,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
     <div class="vinculo-espacios">
      <div>
-      <strong><span class="ui-ico" data-ico="carta">💌</span> Cartas de la Reina y Regalos en el Gran Árbol</strong>
-      <span>Espacio reservado para las cartas de la Reina que subirás más adelante y los regalos de cada encuentro.</span>
+      <strong><span class="ui-ico" data-ico="carta">💌</span> Cartas de la Reina en el Gran Árbol</strong>
+      <span>Imágenes de las Cartas de la Reina desbloqueadas en la campaña y al vencer a cada bestia.</span>
      </div>
      <button class="secundario-btn" onclick="irACartasDeLaReina()"><span class="ui-ico" data-ico="carta">💌</span> IR A CARTAS DE LA REINA</button>
     </div>
@@ -1941,11 +1949,11 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
    </div>
   </section>
 
-  <!-- SECCIÓN 3: CARTAS Y REGALOS EN EL GRAN ÁRBOL -->
+  <!-- SECCIÓN 3: CARTAS DE LA REINA EN EL GRAN ÁRBOL -->
   <section class="seccion-juego" id="sec-recuerdos">
    <div class="panel">
-    <h2><span class="ui-ico" data-ico="arbol">🎄</span> Gran Árbol de la Aurora · Cartas de la Reina y Regalos</h2>
-    <p>Espacio preparado para las cartas dedicadas a vos como <strong>Reina</strong> (que subirás más adelante) y los cofres del <strong>Gran Árbol</strong> (<code>foto2.jpg</code>, <code>foto3.jpg</code>, <code>foto4.jpg</code>) al vencer a cada bestia.</p>
+    <h2><span class="ui-ico" data-ico="arbol">🎄</span> Cartas de la Reina · Santuario del Gran Árbol</h2>
+    <p>Imágenes de las <strong>Cartas de la Reina</strong> (formato vertical 2:3 para PC y celular) desbloqueadas en el <strong>Gran Árbol</strong> y al vencer a cada bestia.</p>
 
     <div class="banner-sala-seccion arbol-vista">
      <div class="banner-sala-contenido">
@@ -1963,11 +1971,12 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
     <div class="grid-tarjetas" id="gridRecuerdos"></div>
 
     <div class="cofre-regalo" id="bloqueCartaReina">
+     <small style="display:block;letter-spacing:1.5px;color:var(--oro);font-weight:bold;margin-bottom:4px">CARTAS DE LA REINA</small>
      <h3 id="recuerdoTitulo" style="margin:0 0 6px;color:var(--oro-luz)"></h3>
      <p id="recuerdoRegaloEtiqueta" style="font-size:12px;color:var(--pino);font-weight:bold"></p>
-     <p id="recuerdoCarta" style="font-style:italic;color:#f5efe0"></p>
+     <p id="recuerdoCarta" style="font-style:italic;color:#f5efe0;display:none"></p>
      <p id="recuerdoFotoNota" style="font-size:12px"></p>
-     <img id="recuerdoImg" alt="Regalo navideño del Gran Árbol">
+     <img id="recuerdoImg" alt="Carta de la Reina en el Gran Árbol">
     </div>
    </div>
   </section>
@@ -2406,7 +2415,7 @@ function irACartasDeLaReina(){
 
 const configuracionSalas={
  arbol:{
-  titulo:"Sala del Gran Árbol · Santuario de Cartas",
+  titulo:"Sala del Gran Árbol · Cartas de la Reina",
   fondo:"fondo-arbol",
   archivo:"arbol-cerca.gif",
   subEscenas:{
@@ -2613,7 +2622,7 @@ const capitulosHistoria=[
 const catalogoEdificios=[
  {
   id:"arbol",mapaId:"ed-mapa-arbol",nombre:iconoUiHtml("arbol","🎄")+" Gran Árbol de la Aurora",
-  desc:()=>"Guarda cartas de la Reina y regalos; suma "+iconoHtml("prosperidad")+" Prosperidad +8%, +18 XP y +1 "+iconoHtml("cristales")+" cada nuevo día.",
+  desc:()=>"Guarda las Cartas de la Reina; suma "+iconoHtml("prosperidad")+" Prosperidad +8%, +18 XP y +1 "+iconoHtml("cristales")+" cada nuevo día.",
   costoTxt:()=>"Costo: 16 "+iconoHtml("madera")+" · 8 "+iconoHtml("cristales"),
   costo:{madera:16,cristales:8},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+8);ganarXP(18);}
  },
@@ -2845,7 +2854,7 @@ const rivales=[
   tropasRequeridas:14,
   capituloEtiqueta:"Encuentro del Acto II",
   recuerdoId:"r2",
-  regaloNombre:"Luz 2 del Gran Árbol · Regalo Bosque Nevado",
+  regaloNombre:"Luz 2 del Gran Árbol · Carta de la Reina (Acto II)",
   botonTexto:"ACTO II · OSO GIGANTE (REQ. 14 TROPAS)",
   claseBtn:"",
   nombre:"Oso Gigante de la Escarcha",
@@ -2859,7 +2868,7 @@ const rivales=[
   tropasRequeridas:20,
   capituloEtiqueta:"Encuentro del Acto III",
   recuerdoId:"r3",
-  regaloNombre:"Luz 3 del Gran Árbol · Regalo Luces y Escarcha",
+  regaloNombre:"Luz 3 del Gran Árbol · Carta de la Reina (Acto III)",
   botonTexto:"ACTO III · MUÑECO TERRORÍFICO (REQ. 20 TROPAS)",
   claseBtn:"",
   nombre:"Muñeco de Nieve Terrorífico",
@@ -2873,7 +2882,7 @@ const rivales=[
   tropasRequeridas:28,
   capituloEtiqueta:"Encuentro Final del Acto IV",
   recuerdoId:"r4",
-  regaloNombre:"Luz 4 del Gran Árbol · Regalo Estrella de Navidad",
+  regaloNombre:"Luz 4 del Gran Árbol · Carta de la Reina (Acto IV)",
   botonTexto:"FINAL ACTO IV · COLOSO INVERNAL (REQ. 28 TROPAS)",
   claseBtn:"jefe-btn",
   nombre:"Coloso de la Bestia Invernal",
@@ -2910,35 +2919,35 @@ const piezas=[
 const recuerdos=[
  {
   id:"r1",
-  titulo:iconoUiHtml("carta","💌")+" Luz 1 · Carta de la Reina (Pendiente de subir)",
-  regalo:"Espacio reservado para Carta de la Reina · Día 1",
-  resumen:"Luz 1 encendida en el Gran Árbol · Subirás la carta más adelante",
-  carta:"[Espacio reservado para subir la Carta 1 de la Reina más adelante — Luz 1 encendida en el Gran Árbol junto a las Dos Coronas del Infinito 👑∞👑]",
-  foto:""
+  titulo:iconoUiHtml("carta","💌")+" Carta de la Reina · Luz 1",
+  regalo:"Carta de la Reina · Día 1 · Gran Árbol",
+  resumen:"Carta de la Reina · Luz 1 encendida en el Gran Árbol",
+  carta:"",
+  foto:"carta-reina-1.jpg"
  },
  {
   id:"r2",
-  titulo:iconoUiHtml("regalo","🎁")+" Luz 2 · Carta de la Reina (Pendiente de subir)",
-  regalo:"Espacio de Carta de la Reina y Regalo · Acto II",
-  resumen:"Se enciende al vencer al Oso Gigante (Acto II)",
-  carta:"[Espacio reservado para subir la Carta 2 de la Reina más adelante — Regalo del Gran Árbol desbloqueado al vencer al Oso Gigante]",
-  foto:"foto2.jpg"
+  titulo:iconoUiHtml("carta","💌")+" Carta de la Reina · Luz 2",
+  regalo:"Carta de la Reina · Acto II",
+  resumen:"Carta de la Reina · Se enciende al vencer al Oso Gigante",
+  carta:"",
+  foto:"carta-reina-2.jpg"
  },
  {
   id:"r3",
-  titulo:iconoUiHtml("regalo","🎁")+" Luz 3 · Carta de la Reina (Pendiente de subir)",
-  regalo:"Espacio de Carta de la Reina y Regalo · Acto III",
-  resumen:"Se enciende al vencer al Muñeco Terrorífico (Acto III)",
-  carta:"[Espacio reservado para subir la Carta 3 de la Reina más adelante — Regalo del Gran Árbol desbloqueado al vencer al Muñeco Terrorífico]",
-  foto:"foto3.jpg"
+  titulo:iconoUiHtml("carta","💌")+" Carta de la Reina · Luz 3",
+  regalo:"Carta de la Reina · Acto III",
+  resumen:"Carta de la Reina · Se enciende al vencer al Muñeco Terrorífico",
+  carta:"",
+  foto:"carta-reina-3.jpg"
  },
  {
   id:"r4",
-  titulo:iconoUiHtml("regalo","🎁")+" Luz 4 · Carta de la Reina (Pendiente de subir)",
-  regalo:"Espacio de Carta de la Reina y Regalo Mayor · Acto IV",
-  resumen:"Se enciende al vencer al Coloso Invernal (Acto IV)",
-  carta:"[Espacio reservado para subir la Carta 4 de la Reina más adelante — Regalo mayor del Gran Árbol al completar el Acto IV]",
-  foto:"foto4.jpg"
+  titulo:iconoUiHtml("carta","💌")+" Carta de la Reina · Luz 4",
+  regalo:"Carta de la Reina · Acto IV",
+  resumen:"Carta de la Reina · Se enciende al vencer al Coloso Invernal",
+  carta:"",
+  foto:"carta-reina-4.jpg"
  }
 ];
 
@@ -3860,7 +3869,7 @@ function turnoAtaque(modo){
     logBatalla(iconoUiHtml("campana","🏆")+" ¡VICTORIA DE CAMPAÑA! El Coloso Invernal cayó y las luces del Gran Árbol brillan junto a las Dos Coronas del Infinito.");
     flotar("¡CAMPAÑA GANADA!");
    }else{
-    logBatalla(iconoUiHtml("campana","🏆")+" ¡ENCUENTRO SUPERADO! Venciste a "+r.nombre+" (+ "+r.xp+" XP) y encendiste en el Gran Árbol: "+r.regaloNombre+".");
+    logBatalla(iconoUiHtml("campana","🏆")+" ¡ENCUENTRO SUPERADO! Venciste a "+r.nombre+" (+ "+r.xp+" XP) y desbloqueaste en el Gran Árbol: "+r.regaloNombre+".");
     flotar("¡ENCUENTRO GANADO!");
    }
    actualizarPeleaUI();
@@ -4045,7 +4054,7 @@ function actualizarRecuerdos(){
   const card=document.createElement("article");
   card.className="tarjeta"+(ok?" completa":"");
   card.innerHTML="<div><h3>"+r.titulo+"</h3><p>"+r.resumen+"</p></div>"+
-   "<button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"ABRIR ESPACIO Y REGALO":"LUZ APAGADA")+"</button>";
+   "<button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"VER CARTA DE LA REINA":"LUZ APAGADA")+"</button>";
   grid.appendChild(card);
  });
  document.getElementById("hudRegalos").textContent=ganados+"/"+recuerdos.length;
@@ -4056,21 +4065,25 @@ function actualizarRecuerdos(){
 
  const actual=recuerdos.find(r=>r.id===juego.recuerdoActual && recuerdoDesbloqueado(r.id))||recuerdos[0];
  document.getElementById("recuerdoTitulo").innerHTML=actual.titulo;
- document.getElementById("recuerdoRegaloEtiqueta").innerHTML=iconoUiHtml("arbol","🎄")+" "+actual.regalo;
- document.getElementById("recuerdoCarta").textContent=actual.carta;
+ document.getElementById("recuerdoRegaloEtiqueta").innerHTML=iconoUiHtml("carta","💌")+" "+actual.regalo;
+
+ const elCarta=document.getElementById("recuerdoCarta");
+ elCarta.textContent=actual.carta||"";
+ elCarta.style.display=actual.carta?"block":"none";
+
  const img=document.getElementById("recuerdoImg");
  const nota=document.getElementById("recuerdoFotoNota");
  if(actual.foto){
   img.style.display="block";
   img.src=actual.foto;
-  nota.textContent="Foto del regalo del Gran Árbol: "+actual.foto+" (subila a tu repo en GitHub para mostrarla; la carta de la Reina queda lista para agregar más adelante).";
+  nota.textContent="Carta de la Reina ("+actual.foto+") · Formato vertical 2:3 para PC y celular.";
   img.onerror=function(){
    this.style.display="none";
-   nota.textContent="Aún no subiste '"+actual.foto+"' a GitHub. Cuando la agregues, aparecerá aquí.";
+   nota.textContent="Subí '"+actual.foto+"' a tu repositorio para mostrar esta Carta de la Reina.";
   };
  }else{
   img.style.display="none";
-  nota.textContent="Espacio reservado para la carta de la Reina que subirás más adelante.";
+  nota.textContent="";
  }
 }
 
