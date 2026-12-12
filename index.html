@@ -108,6 +108,21 @@ h2 .icono-ui{
  image-rendering:-webkit-optimize-contrast;
 }
 
+.audio-flotante-entrada{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:45;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ background:linear-gradient(180deg,#152b47eb 0%,#0b1627eb 100%);
+ border:1px solid var(--oro);
+ border-radius:10px;
+ padding:5px 8px;
+ box-shadow:0 8px 20px #00000099;
+}
+
 .caja-entrada{
  width:100%;
  max-width:960px;
@@ -442,7 +457,7 @@ body.en-mapa header{display:none}
 .pista-audio-lbl{
  font-size:9px;
  color:var(--oro-luz);
- max-width:58px;
+ max-width:64px;
  white-space:nowrap;
  overflow:hidden;
  text-overflow:ellipsis;
@@ -1718,6 +1733,12 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 <!-- PANTALLA DE ENTRADA EN DOS PASOS -->
 <section class="pantalla-entrada" id="pantallaEntrada">
 
+ <div class="audio-flotante-entrada">
+  <button type="button" class="btn-audio-hud" id="btnToggleMusicaEntrada" onclick="toggleMusica()"><span class="ui-ico" data-ico="aurora">🎵</span> OFF</button>
+  <button type="button" class="secundario-btn btn-audio-hud" onclick="cambiarTemaMusica()" title="Cambiar pista">⏭️</button>
+  <span class="pista-audio-lbl" id="lblTemaMusicaEntrada">Inicio</span>
+ </div>
+
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
   <div class="envoltorio-cartel-portada">
    <img src="cartel-portada-aurora.png" alt="El Reino de la Última Aurora · Campaña Navideña · Mazmorras y Dos Coronas (∞)" class="imagen-cartel-portada">
@@ -1813,7 +1834,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
   <div class="hud-audio">
    <button type="button" class="btn-audio-hud" id="btnToggleMusica" onclick="toggleMusica()"><span class="ui-ico" data-ico="aurora">🎵</span> OFF</button>
    <button type="button" class="secundario-btn btn-audio-hud" onclick="cambiarTemaMusica()" title="Cambiar pista">⏭️</button>
-   <span class="pista-audio-lbl" id="lblTemaMusica">Reino</span>
+   <span class="pista-audio-lbl" id="lblTemaMusica">Inicio</span>
   </div>
  </section>
 
@@ -2190,30 +2211,194 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 <script>
 const COOLDOWN_CRISTAL_MS=25000;
 
-/* SISTEMA DE MÚSICA */
+/* SISTEMA DE MÚSICA MP3 POR ZONA + RESPALDO WEB AUDIO Y SFX */
 const temasMusicales=[
- {id:"reino",nombre:"Reino",archivo:"musica-reino.mp3",notas:[261.63,329.63,392.00,493.88,587.33],tempoMs:760,tipo:"sine"},
- {id:"castillo",nombre:"Castillo ∞",archivo:"musica-castillo.mp3",notas:[293.66,369.99,440.00,554.37,659.25],tempoMs:680,tipo:"triangle"},
- {id:"arbol",nombre:"Gran Árbol",archivo:"musica-arbol.mp3",notas:[329.63,392.00,493.88,659.25,783.99],tempoMs:820,tipo:"sine"},
- {id:"batalla",nombre:"Mazmorra",archivo:"musica-batalla.mp3",notas:[146.83,174.61,220.00,261.63,293.66],tempoMs:380,tipo:"sawtooth"}
+ {
+  id:"inicio",
+  nombre:"Inicio",
+  archivo:"musica-inicio.mp3",
+  tempoMs:450,
+  tipoMelodia:"sine",
+  tipoAcorde:"triangle",
+  pulsoGrave:130.81,
+  acordes:[
+   [261.63,329.63,392.00,493.88],
+   [293.66,349.23,440.00,523.25],
+   [196.00,246.94,293.66,392.00],
+   [261.63,329.63,392.00,523.25]
+  ],
+  melodia:[523.25,659.25,783.99,659.25,587.33,523.25,493.88,523.25,659.25,783.99,880.00,783.99,659.25,587.33,523.25,523.25]
+ },
+ {
+  id:"reino",
+  nombre:"Mapa",
+  archivo:"musica-reino.mp3",
+  tempoMs:420,
+  tipoMelodia:"sine",
+  tipoAcorde:"triangle",
+  pulsoGrave:130.81,
+  acordes:[
+   [261.63,329.63,392.00,493.88],
+   [220.00,261.63,329.63,392.00],
+   [174.61,220.00,261.63,349.23],
+   [196.00,246.94,293.66,392.00]
+  ],
+  melodia:[523.25,493.88,440.00,392.00,329.63,392.00,440.00,493.88,587.33,523.25,493.88,392.00,349.23,329.63,293.66,392.00]
+ },
+ {
+  id:"castillo",
+  nombre:"Castillo ∞",
+  archivo:"musica-castillo.mp3",
+  tempoMs:460,
+  tipoMelodia:"triangle",
+  tipoAcorde:"sine",
+  pulsoGrave:146.83,
+  acordes:[
+   [293.66,369.99,440.00,587.33],
+   [246.94,293.66,369.99,493.88],
+   [220.00,277.18,329.63,440.00],
+   [196.00,246.94,293.66,392.00]
+  ],
+  melodia:[587.33,659.25,739.99,659.25,587.33,493.88,440.00,493.88,554.37,659.25,587.33,440.00,392.00,440.00,493.88,587.33]
+ },
+ {
+  id:"arbol",
+  nombre:"Gran Árbol",
+  archivo:"musica-arbol.mp3",
+  tempoMs:480,
+  tipoMelodia:"sine",
+  tipoAcorde:"sine",
+  pulsoGrave:164.81,
+  acordes:[
+   [329.63,392.00,493.88,659.25],
+   [261.63,329.63,392.00,523.25],
+   [293.66,349.23,440.00,587.33],
+   [246.94,329.63,392.00,493.88]
+  ],
+  melodia:[659.25,783.99,987.77,783.99,659.25,523.25,587.33,659.25,783.99,880.00,783.99,659.25,587.33,523.25,493.88,659.25]
+ },
+ {
+  id:"batalla",
+  nombre:"Mazmorra",
+  archivo:"musica-batalla.mp3",
+  tempoMs:230,
+  tipoMelodia:"sawtooth",
+  tipoAcorde:"triangle",
+  pulsoGrave:73.42,
+  acordes:[
+   [146.83,174.61,220.00,293.66],
+   [130.81,164.81,196.00,261.63],
+   [116.54,146.83,174.61,233.08],
+   [110.00,138.59,164.81,220.00]
+  ],
+  melodia:[293.66,349.23,293.66,440.00,392.00,349.23,329.63,293.66,261.63,329.63,261.63,392.00,349.23,329.63,293.66,220.00]
+ }
 ];
 
-let musicaActiva=false;
+let musicaActiva=true;
 let indiceTema=0;
 let audioElemento=null;
 let audioCtx=null;
 let timerSynth=null;
 let pasoNota=0;
+let archivoActualSrc="";
+let pendienteDesbloqueoAutoplay=false;
+
+function asegurarAudioCtx(){
+ const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+ if(!AudioContextClass)return null;
+ if(!audioCtx)audioCtx=new AudioContextClass();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ return audioCtx;
+}
+
+function reproducirTono(ctx,freq,durSeg,tipo,vol,delaySeg=0,freqFin=null){
+ if(!ctx || !freq)return;
+ const inicio=ctx.currentTime+Math.max(0,delaySeg);
+ const fin=inicio+Math.max(0.03,durSeg);
+ const osc=ctx.createOscillator();
+ const gain=ctx.createGain();
+ osc.type=tipo||"sine";
+ osc.frequency.setValueAtTime(freq,inicio);
+ if(freqFin){
+  osc.frequency.exponentialRampToValueAtTime(Math.max(20,freqFin),fin);
+ }
+ gain.gain.setValueAtTime(0.0001,inicio);
+ gain.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol),inicio+0.015);
+ gain.gain.exponentialRampToValueAtTime(0.0001,fin);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start(inicio);
+ osc.stop(fin+0.02);
+}
+
+/* EFECTOS DE SONIDO CORTOS (d20, ATAQUES, RECOLECCIÓN) */
+function reproducirSFX(tipo){
+ const ctx=asegurarAudioCtx();
+ if(!ctx)return;
+
+ if(tipo==="d20"){
+  [0,0.05,0.1,0.15,0.21].forEach((d,idx)=>{
+   const f=520+idx*110+(Math.random()*90);
+   reproducirTono(ctx,f,0.055,"triangle",0.055,d);
+  });
+  reproducirTono(ctx,980,0.14,"sine",0.06,0.27,1240);
+  return;
+ }
+
+ if(tipo==="ataque"){
+  reproducirTono(ctx,240,0.09,"sawtooth",0.07,0,95);
+  reproducirTono(ctx,580,0.07,"triangle",0.045,0.02,210);
+  return;
+ }
+
+ if(tipo==="especial"){
+  reproducirTono(ctx,440,0.12,"sine",0.065,0,880);
+  reproducirTono(ctx,659.25,0.16,"triangle",0.06,0.07,1318.5);
+  reproducirTono(ctx,160,0.14,"sawtooth",0.05,0.12,75);
+  return;
+ }
+
+ if(tipo==="escudo"){
+  reproducirTono(ctx,330,0.14,"triangle",0.065,0,495);
+  reproducirTono(ctx,523.25,0.18,"sine",0.055,0.06,659.25);
+  return;
+ }
+
+ if(tipo==="golpe_enemigo"){
+  reproducirTono(ctx,155,0.16,"sawtooth",0.075,0,58);
+  return;
+ }
+
+ if(tipo==="recoleccion"){
+  reproducirTono(ctx,587.33,0.09,"sine",0.06,0);
+  reproducirTono(ctx,880,0.14,"triangle",0.06,0.08,1174.66);
+  return;
+ }
+
+ if(tipo==="victoria"){
+  [523.25,659.25,783.99,1046.5].forEach((n,i)=>{
+   reproducirTono(ctx,n,0.18,"triangle",0.065,i*0.1);
+  });
+ }
+}
 
 function actualizarBotonMusica(){
- const btn=document.getElementById("btnToggleMusica");
- const lbl=document.getElementById("lblTemaMusica");
  const tema=temasMusicales[indiceTema]||temasMusicales[0];
- if(lbl)lbl.textContent=tema.nombre;
- if(btn){
-  btn.innerHTML=iconoUiHtml("aurora","🎵")+" "+(musicaActiva?"ON":"OFF");
-  btn.style.filter=musicaActiva?"brightness(1.08)":"none";
- }
+ const textoEstado=iconoUiHtml("aurora","🎵")+" "+(musicaActiva?"ON":"OFF");
+
+ ["btnToggleMusica","btnToggleMusicaEntrada"].forEach(id=>{
+  const btn=document.getElementById(id);
+  if(btn){
+   btn.innerHTML=textoEstado;
+   btn.style.filter=musicaActiva?"brightness(1.08)":"none";
+  }
+ });
+
+ ["lblTemaMusica","lblTemaMusicaEntrada"].forEach(id=>{
+  const lbl=document.getElementById(id);
+  if(lbl)lbl.textContent=tema.nombre;
+ });
 }
 
 function detenerAudioInterno(){
@@ -2223,67 +2408,97 @@ function detenerAudioInterno(){
  }
  if(audioElemento){
   audioElemento.pause();
-  audioElemento.currentTime=0;
  }
 }
 
-function iniciarSintetizadorTema(tema){
- const AudioContextClass=window.AudioContext || window.webkitAudioContext;
- if(!AudioContextClass)return;
- if(!audioCtx)audioCtx=new AudioContextClass();
- if(audioCtx.state==="suspended")audioCtx.resume();
+function iniciarSecuenciadorRespaldo(tema){
+ const ctx=asegurarAudioCtx();
+ if(!ctx)return;
 
  if(timerSynth)clearInterval(timerSynth);
  pasoNota=0;
+ const pasoDurSeg=tema.tempoMs/1000;
+ const esBatalla=tema.id==="batalla";
+
  timerSynth=setInterval(()=>{
   if(!musicaActiva || !audioCtx)return;
-  const freq=tema.notas[pasoNota % tema.notas.length];
+  if(audioCtx.state==="suspended")audioCtx.resume();
+
+  const idxAcorde=Math.floor(pasoNota/4)%(tema.acordes.length);
+  const acorde=tema.acordes[idxAcorde];
+  const notaMelodia=tema.melodia[pasoNota%(tema.melodia.length)];
+
+  if(pasoNota%4===0 && acorde){
+   acorde.forEach((f,i)=>{
+    reproducirTono(audioCtx,f,pasoDurSeg*3.7,tema.tipoAcorde,esBatalla?0.015:0.018,i*0.012);
+   });
+  }
+
+  if(tema.pulsoGrave && pasoNota%2===0){
+   const freqBajo=pasoNota%4===0?tema.pulsoGrave:tema.pulsoGrave*1.25;
+   reproducirTono(audioCtx,freqBajo,pasoDurSeg*1.4,"sine",esBatalla?0.036:0.024);
+  }
+
+  reproducirTono(audioCtx,notaMelodia,pasoDurSeg*0.88,tema.tipoMelodia,esBatalla?0.028:0.032);
   pasoNota++;
-  const osc=audioCtx.createOscillator();
-  const gain=audioCtx.createGain();
-  osc.type=tema.tipo||"sine";
-  osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
-  const volMax=tema.id==="batalla"?0.024:0.032;
-  gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(volMax,audioCtx.currentTime+0.06);
-  gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+(tema.tempoMs/1000)*0.92);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime+(tema.tempoMs/1000));
  },tema.tempoMs);
 }
 
-function reproducirTemaActual(){
- detenerAudioInterno();
+function reproducirTemaActual(forzarDesdeInicio=false){
  if(!musicaActiva){
+  detenerAudioInterno();
   actualizarBotonMusica();
   return;
  }
+
  const tema=temasMusicales[indiceTema]||temasMusicales[0];
+ if(timerSynth){
+  clearInterval(timerSynth);
+  timerSynth=null;
+ }
+
  if(!audioElemento){
   audioElemento=new Audio();
   audioElemento.loop=true;
-  audioElemento.volume=0.35;
+  audioElemento.volume=0.42;
  }
+
  audioElemento.onerror=function(){
-  if(musicaActiva)iniciarSintetizadorTema(tema);
+  if(musicaActiva)iniciarSecuenciadorRespaldo(tema);
  };
- audioElemento.src=tema.archivo;
+
+ if(archivoActualSrc!==tema.archivo || forzarDesdeInicio){
+  archivoActualSrc=tema.archivo;
+  audioElemento.src=tema.archivo;
+  audioElemento.currentTime=0;
+ }
+
  const promesa=audioElemento.play();
- if(promesa && typeof promesa.catch==="function"){
-  promesa.catch(()=>{
-   if(musicaActiva)iniciarSintetizadorTema(tema);
+ if(promesa && typeof promesa.then==="function"){
+  promesa.then(()=>{
+   pendienteDesbloqueoAutoplay=false;
+  }).catch(()=>{
+   pendienteDesbloqueoAutoplay=true;
   });
  }
  actualizarBotonMusica();
 }
 
+function activarAudioAlPrimerToque(){
+ if(!musicaActiva || !pendienteDesbloqueoAutoplay)return;
+ pendienteDesbloqueoAutoplay=false;
+ reproducirTemaActual(false);
+}
+
+["pointerdown","keydown"].forEach(ev=>{
+ document.addEventListener(ev,activarAudioAlPrimerToque,{passive:true});
+});
+
 function toggleMusica(){
  musicaActiva=!musicaActiva;
  if(musicaActiva){
-  reproducirTemaActual();
-  flotar("Música activada");
+  reproducirTemaActual(false);
+  flotar("Música: "+temasMusicales[indiceTema].nombre);
  }else{
   detenerAudioInterno();
   actualizarBotonMusica();
@@ -2294,19 +2509,46 @@ function toggleMusica(){
 function cambiarTemaMusica(){
  indiceTema=(indiceTema+1)%temasMusicales.length;
  if(!musicaActiva)musicaActiva=true;
- reproducirTemaActual();
+ reproducirTemaActual(true);
  const tema=temasMusicales[indiceTema];
- flotar("Tema: "+tema.nombre);
+ flotar("Pista: "+tema.nombre+" ("+tema.archivo+")");
 }
 
-function sincronizarMusicaPorSeccion(secId){
- if(!musicaActiva)return;
- const mapaSec={reino:0,reinado:1,recuerdos:2,combate:3};
- const nuevoIdx=mapaSec[secId];
- if(typeof nuevoIdx==="number" && nuevoIdx!==indiceTema){
+function activarTemaPorId(idTema){
+ const nuevoIdx=temasMusicales.findIndex(t=>t.id===idTema);
+ if(nuevoIdx===-1)return;
+ if(nuevoIdx!==indiceTema){
   indiceTema=nuevoIdx;
-  reproducirTemaActual();
+  if(musicaActiva){
+   reproducirTemaActual(true);
+  }else{
+   actualizarBotonMusica();
+  }
+ }else if(musicaActiva && audioElemento && audioElemento.paused && !timerSynth){
+  reproducirTemaActual(false);
  }
+}
+
+function sincronizarMusicaPorContexto(){
+ if(!juego.entradaCompletada){
+  activarTemaPorId("inicio");
+  return;
+ }
+ if(edificioAbierto==="castillo"){
+  activarTemaPorId("castillo");
+  return;
+ }
+ if(edificioAbierto==="arbol"){
+  activarTemaPorId("arbol");
+  return;
+ }
+ const mapaSec={
+  reino:"reino",
+  reinado:"castillo",
+  recuerdos:"arbol",
+  combate:"batalla"
+ };
+ activarTemaPorId(mapaSec[juego.seccionActiva]||"reino");
 }
 
 const mapaIconosRecursos={
@@ -3186,7 +3428,6 @@ function irSeccion(secId){
  juego.seccionActiva=secId;
  guardarJuego();
  aplicarSecciones();
- sincronizarMusicaPorSeccion(secId);
 }
 
 function aplicarSecciones(){
@@ -3197,6 +3438,7 @@ function aplicarSecciones(){
  });
  actualizarPeleaUI();
  aplicarIconosEnDOM();
+ sincronizarMusicaPorContexto();
 }
 
 function aplicarVista(){
@@ -3212,6 +3454,7 @@ function aplicarVista(){
   entrada.style.display="flex";
   app.style.display="none";
   volverPortadaReino();
+  sincronizarMusicaPorContexto();
  }
  aplicarIconosEnDOM();
 }
@@ -3233,6 +3476,7 @@ function abrirInterior(idEdificio){
  mensajeSalaActual=cfg ? "Tocá un punto dentro de la sala para mirar o recolectar." : "";
  document.getElementById("modalInterior").classList.add("abierto");
  renderizarInterior();
+ sincronizarMusicaPorContexto();
  if(idEdificio==="posada")verificarFondoPosada();
 }
 
@@ -3240,6 +3484,7 @@ function cerrarInterior(){
  edificioAbierto=null;
  subEscenaSala=null;
  document.getElementById("modalInterior").classList.remove("abierto");
+ sincronizarMusicaPorContexto();
 }
 
 function abrirZoomCarta(){
@@ -3296,6 +3541,7 @@ function interactuarPuntoSala(idEdificio,idPunto){
    }
    juego.cooldownsSala[idPunto]=Date.now()+punto.cooldownMs;
    punto.recompensa();
+   reproducirSFX("recoleccion");
    guardarJuego();
    actualizarHUD();
    flotar("+XP y cristales");
@@ -3312,6 +3558,7 @@ function interactuarPuntoSala(idEdificio,idPunto){
   }
   recolectadosSala[idPunto]=true;
   punto.recompensa();
+  reproducirSFX("recoleccion");
   guardarJuego();
   actualizarHUD();
   flotar("+12 XP de campaña");
@@ -3493,6 +3740,7 @@ function llamarBotinAereo(){
  juego.alimentos+=4;
  juego.cristales+=1;
  ganarXP(8);
+ reproducirSFX("recoleccion");
  guardarJuego();
  actualizarHUD();
  flotar("¡Botín Aéreo! +4 🪵 +3 🪨 +4 🍞 +1 💎");
@@ -3519,6 +3767,7 @@ function reclutarRefuerzos(){
  juego.ejercito.guardias+=2;
  juego.ejercito.exploradores+=1;
  ganarXP(12);
+ reproducirSFX("recoleccion");
  guardarJuego();
  actualizarHUD();
  flotar("+3 Tropas de refuerzo");
@@ -3546,6 +3795,7 @@ function buscarRecursos(){
  juego.alimentos+=bAlim;
  juego.cristales+=bCristal;
  ganarXP(5);
+ reproducirSFX("recoleccion");
 
  guardarJuego();
  actualizarHUD();
@@ -3582,6 +3832,7 @@ function construirEdificio(id){
  }
  juego.edificios[id]=true;
  ed.accion();
+ reproducirSFX("recoleccion");
 
  guardarJuego();
  actualizarHUD();
@@ -3740,18 +3991,21 @@ function promulgarDecreto(tipo){
   juego.prosperidad=Math.min(100,juego.prosperidad+9);
   juego.alimentos+=6;juego.cristales+=2+bonusCristalReliquia;
   ganarXP(20);
+  reproducirSFX("recoleccion");
   flotar("Decreto de Luces");
   logJuego(iconoUiHtml("aurora","✨")+" Decreto de las Dos Coronas (∞) 'Noche de Luces': +9% "+iconoHtml("prosperidad")+", +6 "+iconoHtml("alimentos")+", +"+(2+bonusCristalReliquia)+" "+iconoHtml("cristales")+".");
  }else if(tipo==="guardia"){
   juego.prosperidad=Math.min(100,juego.prosperidad+5);
   juego.madera+=8;
   ganarXP(20);
+  reproducirSFX("recoleccion");
   flotar("Decreto del Escudo");
   logJuego(iconoUiHtml("escudo","🛡️")+" Decreto de las Dos Coronas (∞) 'Ronda del Escudo': +8 "+iconoHtml("madera")+" y defensa reforzada.");
  }else if(tipo==="expedicion"){
   juego.prosperidad=Math.min(100,juego.prosperidad+6);
   juego.piedra+=8;
   ganarXP(25);
+  reproducirSFX("recoleccion");
   flotar("Decreto de Rutas Nevadas");
   logJuego(iconoUiHtml("ataque","🧭")+" Decreto de las Dos Coronas (∞) 'Rutas Nevadas': +8 "+iconoHtml("piedra")+" y ataque reforzado.");
  }
@@ -3855,6 +4109,7 @@ function iniciarPelea(rivalKey){
   ultimoD20:"d20"
  };
  document.getElementById("logBatalla").innerHTML="";
+ reproducirSFX("d20");
  const notaDescanso=tieneDescanso?" · "+iconoUiHtml("posada","🍺")+" Descanso de Posada (+25 HP / +20 ESC)":"";
  logBatalla(iconoUiHtml("d20","🎲")+" "+r.capituloEtiqueta+" (Tropas activas: "+tropasActivas+" · Escudo: "+escudoMax+notaDescanso+"): ¡La party liderada por "+pj.nombre+" enfrenta a "+r.nombre+"! Cada 3 turnos ejecuta un Golpe Cargado.");
  actualizarPeleaUI();
@@ -3940,6 +4195,13 @@ function turnoAtaque(modo){
  const dano=Math.max(10,Math.round((poder.atk*mult+bonusDado)*multCritico)-6);
  if(critico)textoAccion+=iconoUiHtml("aurora","⚡")+" ¡CRÍTICO INVERNAL! ";
 
+ reproducirSFX("d20");
+ setTimeout(()=>{
+  if(modo==="defensiva")reproducirSFX("escudo");
+  else if(modo==="especial")reproducirSFX("especial");
+  else reproducirSFX("ataque");
+ },180);
+
  animarDadoD20();
  animarElemento("bandoAliado","embestida-aliado");
  animarProyectil(iconoFxHtml(tipoFx,fallbackFx),"aliado");
@@ -3961,6 +4223,7 @@ function turnoAtaque(modo){
    juego.cristales+=r.cristales;
    juego.madera+=r.madera;
    ganarXP(r.xp);
+   reproducirSFX("victoria");
    guardarJuego();
    actualizarHUD();
    if(r.key==="jefeBestia"){
@@ -3989,6 +4252,7 @@ function turnoAtaque(modo){
    animarProyectil(iconoFxHtml("ciclo",cargaInvernal?"🌨️":"❄️"),"enemigo");
 
    setTimeout(()=>{
+    reproducirSFX("golpe_enemigo");
     let restante=danoRival;
     let absorbido=0;
     if(pelea.escudoAliado>0){
