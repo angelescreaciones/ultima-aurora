@@ -113,7 +113,6 @@ body{
 .acciones-entrada{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .btn-entrar{padding:14px 28px;font-size:15px;letter-spacing:1px;min-width:240px}
 
-/* VISTA PRINCIPAL */
 .app-juego{display:none}
 header{text-align:center;padding:8px 12px;background:radial-gradient(circle at 50% 0%,#264a7866 0%,transparent 65%),linear-gradient(180deg,#050a12 0%,#10223d 100%);border-bottom:1.5px solid var(--oro)}
 header h1{margin:0;font-size:clamp(18px,3vw,24px);color:var(--oro-luz)}
@@ -217,7 +216,6 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:6px;font-size:12px}
 .vacio-pad{visibility:hidden}
 
-/* BATALLA */
 .escena-combate{position:relative;min-height:430px;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center bottom/cover no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
 .cinta-batalla{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#081426f0,#0d1f38f0);border:1px solid var(--oro);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--oro-luz)}
 .arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr auto 1fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:18px}
@@ -346,8 +344,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  <header><h1>EL REINO DE LA ÚLTIMA AURORA</h1></header>
 
  <section class="hud-top">
-  <div class="hud-item alerta"><span>ENERGÍA</span><strong id="hudEnergia">4/4</strong></div>
-  <div class="hud-item alerta"><span>+1 ⚡ EN</span><strong id="hudTimerEnergia">04:00</strong></div>
+  <div class="hud-item alerta"><span>ENERGÍA</span><strong id="hudEnergia">8/8</strong></div>
+  <div class="hud-item alerta"><span>+1 ⚡ EN</span><strong id="hudTimerEnergia">01:00</strong></div>
   <div class="hud-item"><span>EXPLORAR</span><strong id="hudCdExplorar">Listo</strong></div>
   <div class="hud-item"><span>RELIQUIAS</span><strong id="hudReliquias">0/5</strong></div>
   <div class="hud-item"><span>DÍA</span><strong id="hudDia">Día 1</strong></div>
@@ -386,7 +384,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
      <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="secundario-btn" onclick="abrirCinematicaIntro()">🎬 CINEMÁTICA</button>
       <button class="secundario-btn" onclick="abrirGuiaRapida()">❓ GUÍA</button>
-      <button class="secundario-btn" id="btnDescansoPosada" onclick="descansoPosada()">🍺 RACIÓN RÁPIDA (+2 ⚡)</button>
+      <button class="secundario-btn" id="btnDescansoPosada" onclick="descansoPosada()">🍺 RACIÓN RÁPIDA (+4 ⚡)</button>
       <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
      </div>
     </div>
@@ -407,7 +405,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
      <div class="botin-aereo-mapa" id="botinAereoMapa" onclick="event.stopPropagation();llamarBotinAereo()"><span class="icono-ed">📦</span><span class="rotulo-botin">Botín (1⚡)</span></div>
      <div class="edificio-mapa castillo-mapa" id="ed-mapa-castillo" style="left:53%;top:23%" onclick="event.stopPropagation();abrirInterior('castillo')"><span class="icono-ed">👑∞👑</span><span class="rotulo-ed">Castillo · Dos Coronas ∞</span><span class="accion-ed">Entrar al castillo</span></div>
      <div class="edificio-mapa" id="ed-mapa-torre" style="left:14%;top:28%" onclick="event.stopPropagation();abrirInterior('torre')"><span class="icono-ed">🛡️</span><span class="rotulo-ed">Torre Guardia</span><span class="accion-ed">Activar para entrar</span></div>
-     <div class="edificio-mapa" id="ed-mapa-posada" style="left:38%;top:38%" onclick="event.stopPropagation();abrirInterior('posada')"><span class="icono-ed">🍺</span><span class="rotulo-ed">Posada (-20% ⚡)</span><span class="accion-ed">Activar para entrar</span></div>
+     <div class="edificio-mapa" id="ed-mapa-posada" style="left:38%;top:38%" onclick="event.stopPropagation();abrirInterior('posada')"><span class="icono-ed">🍺</span><span class="rotulo-ed">Posada (-30% ⚡)</span><span class="accion-ed">Activar para entrar</span></div>
      <div class="edificio-mapa" id="ed-mapa-cabana" style="left:65%;top:41%" onclick="event.stopPropagation();abrirInterior('cabana')"><span class="icono-ed">🏠</span><span class="rotulo-ed">Cabaña Provisiones</span><span class="accion-ed">Activar para entrar</span></div>
      <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:43%" onclick="event.stopPropagation();abrirInterior('taller')"><span class="icono-ed">✨</span><span class="rotulo-ed">Taller Reliquia</span><span class="accion-ed">Activar para entrar</span></div>
      <div class="edificio-mapa" id="ed-mapa-arbol" style="left:25%;top:58%" onclick="event.stopPropagation();abrirInterior('arbol')"><span class="icono-ed">🎄</span><span class="rotulo-ed">Gran Árbol</span><span class="accion-ed">Activar para entrar</span></div>
@@ -430,7 +428,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       </div>
      </div>
     </div>
-    <div class="log-box" id="bitacoraJuego"><p>🎲 1 ⚡ cada 4 min (3.2 min con Posada). Explorar siempre garantiza al menos +1 del recurso más escaso.</p></div>
+    <div class="log-box" id="bitacoraJuego"><p>🎲 1 ⚡ cada 1 min (42 s con Posada). Explorar da +3 al recurso más escaso + 🪵/🪨/🍞.</p></div>
    </div>
   </section>
 
@@ -439,13 +437,13 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
     <h2>🏰 Castillo de las Dos Coronas (∞)</h2>
     <div class="banner-sala-seccion castillo-vista">
      <div class="banner-sala-contenido">
-      <div><strong>🏛️ Salón Real y Cámara de las Dos Coronas (∞)</strong><span>Refuerzos: 12 🍞, 5 🪵, 1 💎 (+3 tropas).</span></div>
+      <div><strong>🏛️ Salón Real y Cámara de las Dos Coronas (∞)</strong><span>Refuerzos: 6 🍞, 3 🪵, 1 💎 (+6 tropas).</span></div>
       <button class="secundario-btn" onclick="abrirInterior('castillo')">👑∞👑 ENTRAR A LA SALA</button>
      </div>
     </div>
     <div class="vinculo-espacios">
-     <div><strong>⚔️ Reclutar Refuerzos (+3 Tropas)</strong><span>Cuesta 12 Alimentos, 5 Madera y 1 Cristal.</span></div>
-     <button onclick="reclutarRefuerzos()">⚔️ RECLUTAR (+3 TROPAS)</button>
+     <div><strong>⚔️ Reclutar Refuerzos (+6 Tropas)</strong><span>Cuesta 6 Alimentos, 3 Madera y 1 Cristal.</span></div>
+     <button onclick="reclutarRefuerzos()">⚔️ RECLUTAR (+6 TROPAS)</button>
     </div>
     <div class="barra-fondo"><div class="barra-relleno" id="barraReinado"></div></div>
     <p id="textoNivelReinado">Nivel de Campaña 1 · XP: 0 / 120</p>
@@ -585,33 +583,33 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
 <script>
 const BALANCE_RITMO = {
-  maxEnergia: 4,
-  minutosBase: 4,
-  descuentoPosada: 0.8,
+  maxEnergia: 8,
+  minutosBase: 1,
+  descuentoPosada: 0.7,
   costoExplorar: 1,
-  cdExplorarMs: 45000,
+  cdExplorarMs: 8000,
   costoBotin: 1,
-  cdRacionRapidaMs: 600000
+  cdRacionRapidaMs: 60000
 };
 
 const ROSTER_GENERO = {
   mezcla: {
     nota: "Mezcla: conserva a la Arquera Invernal junto a Guardián del Escudo y Explorador de la Aurora.",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",   chibi: "pj-chibi-guardian.gif",   fallbackImg: "pj-guardian.gif",   fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif", chibi: "pj-chibi-explorador.gif", fallbackImg: "pj-explorador.gif", fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",    chibi: "pj-chibi-arquero.gif",    fallbackImg: "pj-arquero.gif",    fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   masculino: {
     nota: "Masculino: toda la party en variante masculina (usa base si aún no subiste -m).",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",   chibi: "pj-chibi-guardian.gif",   fallbackImg: "pj-guardian.gif",   fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif", chibi: "pj-chibi-explorador.gif", fallbackImg: "pj-explorador.gif", fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",  chibi: "pj-chibi-arquero-m.gif",  fallbackImg: "pj-arquero.gif",    fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",   chibi: "pj-chibi-arquero-m.gif",   fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   femenino: {
     nota: "Femenino: toda la party en variante femenina (usa base si aún no subiste -f).",
-    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",   chibi: "pj-chibi-guardian-f.gif",   fallbackImg: "pj-guardian.gif",   fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-exploradora-f.gif",chibi: "pj-chibi-exploradora-f.gif",fallbackImg: "pj-explorador.gif", fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",      chibi: "pj-chibi-arquero.gif",      fallbackImg: "pj-arquero.gif",    fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",  chibi: "pj-chibi-guardian-f.gif",  fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-explorador-f.gif",chibi: "pj-chibi-explorador-f.gif",fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   }
 };
 
@@ -736,14 +734,14 @@ function abrirCinematicaIntro(){
     :"No se encontró intro-aurora.mp4 en la carpeta del juego (o bloqueó la carga).";
    mostrarFallbackCinematica(msg);
   },true);
-  vid.play().catch(()=>{/* si el navegador bloquea autoplay con audio, quedan los controles visibles */});
+  vid.play().catch(()=>{});
  }
 }
 
 const estadoInicial={
  entradaCompletada:false,seccionActiva:"reino",dia:1,
  madera:16,piedra:13,alimentos:16,cristales:5,
- energia:4,ultimaRecargaEnergia:0,cdExplorarHasta:0,cdRacionHasta:0,
+ energia:8,ultimaRecargaEnergia:0,cdExplorarHasta:0,cdRacionHasta:0,
  reinadoNivel:1,xp:0,prosperidad:45,pasos:0,decretos:0,victorias:0,botinDia:0,
  tropasFatigadas:0,pjActivo:"guardian",generoCompaneros:"mezcla",
  personajes:{guardian:{x:30,y:82},explorador:{x:50,y:85},arquero:{x:70,y:82}},
@@ -776,11 +774,11 @@ const recuerdos=[
  {id:"r4",titulo:"💌 Carta de la Reina · Luz 4",regalo:"Acto IV",resumen:"Se enciende al vencer al Coloso Invernal",foto:"carta-reina-4.png"}
 ];
 const catalogoEdificios=[
- {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol",desc:"Cartas de la Reina y +1 💎 diario.",costoTxt:"16 🪵 · 8 💎",costo:{madera:16,cristales:8},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+8);ganarXP(18);}},
- {id:"posada",mapaId:"ed-mapa-posada",nombre:"🍺 Posada",desc:"-20% tiempo de recuperación de energía.",costoTxt:"14 🪵 · 10 🍞",costo:{madera:14,alimentos:10},accion:()=>{juego.alimentos+=5;ganarXP(18);}},
- {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña",desc:"+5 🍞 extra cada día.",costoTxt:"18 🪵 · 12 🪨",costo:{madera:18,piedra:12},accion:()=>{juego.alimentos+=7;ganarXP(18);}},
- {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre Guardia",desc:"+3 Guardias y -1 ración.",costoTxt:"14 🪵 · 20 🪨",costo:{madera:14,piedra:20},accion:()=>{juego.ejercito.guardias+=3;ganarXP(22);}},
- {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller Reliquia",desc:"+2 Arqueros y +6 ATK.",costoTxt:"16 🪨 · 12 💎",costo:{piedra:16,cristales:12},accion:()=>{juego.ejercito.arqueros+=2;ganarXP(25);}}
+ {id:"arbol",mapaId:"ed-mapa-arbol",nombre:"🎄 Gran Árbol",desc:"Cartas de la Reina y +2 💎 diario.",costoTxt:"16 🪵 · 8 💎",costo:{madera:16,cristales:8},accion:()=>{juego.prosperidad=Math.min(100,juego.prosperidad+8);ganarXP(18);}},
+ {id:"posada",mapaId:"ed-mapa-posada",nombre:"🍺 Posada",desc:"-30% tiempo de recuperación de energía.",costoTxt:"14 🪵 · 10 🍞",costo:{madera:14,alimentos:10},accion:()=>{juego.alimentos+=6;ganarXP(18);}},
+ {id:"cabana",mapaId:"ed-mapa-cabana",nombre:"🏠 Cabaña",desc:"+8 🍞 extra cada día.",costoTxt:"18 🪵 · 12 🪨",costo:{madera:18,piedra:12},accion:()=>{juego.alimentos+=8;ganarXP(18);}},
+ {id:"torre",mapaId:"ed-mapa-torre",nombre:"🛡️ Torre Guardia",desc:"+4 Guardias y -1 ración.",costoTxt:"14 🪵 · 20 🪨",costo:{madera:14,piedra:20},accion:()=>{juego.ejercito.guardias+=4;ganarXP(22);}},
+ {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller Reliquia",desc:"+3 Arqueros y +6 ATK.",costoTxt:"16 🪨 · 12 💎",costo:{piedra:16,cristales:12},accion:()=>{juego.ejercito.arqueros+=3;ganarXP(25);}}
 ];
 
 let pelea={activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
@@ -854,7 +852,7 @@ function actualizarHeraldo(){
  const el=document.getElementById("textoHeraldo");
  if(!el)return;
  const r=racionDiariaNecesaria();
- if(juego.energia===0)el.innerHTML="<strong>Maestre Braulio:</strong> Sin energía ahora mismo. Esperá el temporizador o usá Ración Rápida si tenés provisiones.";
+ if(juego.energia===0)el.innerHTML="<strong>Maestre Braulio:</strong> Sin energía ahora mismo. En 1 min recargás o usá Ración Rápida.";
  else if(juego.alimentos<r)el.innerHTML="<strong>Maestre Braulio:</strong> Ojo con el cierre del día: necesitás "+r+" 🍞 para evitar fatiga en las tropas.";
  else if(juego.dia===1&&(!Object.values(juego.edificios).some(Boolean)||juego.pasos<15))el.innerHTML="<strong>Maestre Braulio:</strong> Activá 1 edificio en el Castillo y caminá 15 pasos para habilitar el próximo día.";
  else el.innerHTML="<strong>Maestre Braulio:</strong> La party está lista. Revisá el Castillo o entrá a la Mazmorra cuando quieras.";
@@ -866,7 +864,7 @@ function abrirGuiaRapida(){
  document.getElementById("interiorEstado").textContent="Reglas esenciales para avanzar sin trabarte";
  document.getElementById("contenidoInterior").innerHTML=
   "<div class='heraldo-guia' style='margin-bottom:12px'><img src='heraldo-aurora.gif' alt='Maestre Braulio' onerror='reintentarImagen(this)'><p><strong>Maestre Braulio:</strong> «Cada decisión cuenta en el norte. Guardá raciones y combiná escudos con tu golpe de aurora.»</p></div>"+
-  "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>1. Energía (⚡):</strong> Recupera 1 punto cada 4 min (3.2 min con Posada). Usala en Explorar y Botín.</span></div>"+
+  "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>1. Energía (⚡):</strong> Máximo 8, recupera 1 cada 1 min (42 s con Posada).</span></div>"+
   "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>2. Cierre de día:</strong> Activá 1 edificio, caminá 15 pasos y reservá 🍞 para evitar fatiga.</span></div>"+
   "<div class='aviso-sala'><span><strong>3. Mazmorra:</strong> Alterná Guardia (+22 ESC), Golpe de Aurora (CD 2) y reclutá tropas en el Castillo.</span></div>";
  document.getElementById("modalInterior").classList.add("abierto");
@@ -886,30 +884,30 @@ function procesarRecuperacion(){
  const cdE=Math.max(0,Math.ceil(((juego.cdExplorarHasta||0)-ahora)/1000));
  document.getElementById("hudCdExplorar").textContent=cdE?cdE+"s":"Listo";
  document.getElementById("btnExplorar").disabled=cdE>0||juego.energia<BALANCE_RITMO.costoExplorar;
- document.getElementById("btnBotinAereo").disabled=juego.botinDia>=1||juego.energia<BALANCE_RITMO.costoBotin;
+ document.getElementById("btnBotinAereo").disabled=(juego.botinDia||0)>=2||juego.energia<BALANCE_RITMO.costoBotin;
  const cdR=Math.max(0,Math.ceil(((juego.cdRacionHasta||0)-ahora)/1000));
- document.getElementById("btnDescansoPosada").disabled=cdR>0||juego.energia>=BALANCE_RITMO.maxEnergia||juego.alimentos<6||juego.cristales<1;
+ document.getElementById("btnDescansoPosada").disabled=cdR>0||juego.energia>=BALANCE_RITMO.maxEnergia||juego.alimentos<3||juego.cristales<1;
 }
 function gastarEnergia(cant){const ahora=Date.now();if(juego.energia>=BALANCE_RITMO.maxEnergia)juego.ultimaRecargaEnergia=ahora;juego.energia=Math.max(0,juego.energia-cant);}
 function descansoPosada(){
  procesarRecuperacion();const ahora=Date.now();
- if(ahora<(juego.cdRacionHasta||0)||juego.alimentos<6||juego.cristales<1){flotar("Sin recursos o en enfriamiento");return;}
- juego.alimentos-=6;juego.cristales-=1;juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+2);juego.cdRacionHasta=ahora+BALANCE_RITMO.cdRacionRapidaMs;
- guardarJuego();actualizarHUD();flotar("+2 ⚡");
+ if(ahora<(juego.cdRacionHasta||0)||juego.alimentos<3||juego.cristales<1){flotar("Sin recursos o en enfriamiento");return;}
+ juego.alimentos-=3;juego.cristales-=1;juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+4);juego.cdRacionHasta=ahora+BALANCE_RITMO.cdRacionRapidaMs;
+ guardarJuego();actualizarHUD();flotar("+4 ⚡");
 }
 function buscarRecursos(){
  procesarRecuperacion();const ahora=Date.now();
  if(juego.energia<BALANCE_RITMO.costoExplorar||ahora<(juego.cdExplorarHasta||0)){flotar("Energía o enfriamiento pendiente");return;}
  gastarEnergia(BALANCE_RITMO.costoExplorar);juego.cdExplorarHasta=ahora+BALANCE_RITMO.cdExplorarMs;
  const menor=["madera","piedra","alimentos"].sort((a,b)=>juego[a]-juego[b])[0];
- juego[menor]+=1;juego.madera+=1;juego.piedra+=1;juego.alimentos+=1;if(Math.random()<0.35)juego.cristales+=1;
- ganarXP(5);guardarJuego();actualizarHUD();flotar("Exploración (+1 "+menor+")");
+ juego[menor]+=3;juego.madera+=3;juego.piedra+=3;juego.alimentos+=4;juego.cristales+=1;
+ ganarXP(10);guardarJuego();actualizarHUD();flotar("Exploración generosa (+3 "+menor+")");
 }
 function llamarBotinAereo(){
  procesarRecuperacion();
- if(juego.botinDia>=1||juego.energia<BALANCE_RITMO.costoBotin){flotar("Botín no disponible");return;}
- gastarEnergia(BALANCE_RITMO.costoBotin);juego.botinDia=1;juego.madera+=3;juego.piedra+=2;juego.alimentos+=3;juego.cristales+=1;
- ganarXP(8);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo!");
+ if((juego.botinDia||0)>=2||juego.energia<BALANCE_RITMO.costoBotin){flotar("Botín no disponible");return;}
+ gastarEnergia(BALANCE_RITMO.costoBotin);juego.botinDia=(juego.botinDia||0)+1;juego.madera+=8;juego.piedra+=7;juego.alimentos+=9;juego.cristales+=3;
+ ganarXP(16);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo doble!");
 }
 
 function irPasoSeleccion(){document.getElementById("pasoPortadaReino").style.display="none";document.getElementById("pasoSeleccionPersonaje").style.display="block";aplicarGeneroCompaneros();actualizarSeleccionVisual();}
@@ -941,9 +939,9 @@ function abrirInterior(id){
  edificioAbierto=id;
  const racion=racionDiariaNecesaria(),tropas=tropasEfectivas(),totalT=totalEjercito(),luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
  const cfg={
-  arbol:{img:"arbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +1 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá la reliquia de la aurora."},
-  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -20% (3.2 min)",nota:"Descansá con Ración Rápida (6 🍞 + 1 💎 -> +2 ⚡) si tenés enfriamiento libre."},
-  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +5 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
+  arbol:{img:"arbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá la reliquia de la aurora."},
+  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Descansá con Ración Rápida (3 🍞 + 1 💎 -> +4 ⚡) si tenés enfriamiento libre."},
+  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
   torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
   taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Forjá mejoras de campaña o consultá tus reliquias encastradas."},
   castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias del infinito y reclutamiento."}
@@ -958,19 +956,19 @@ function abrirInterior(id){
    "<div class='grid-tarjetas' style='margin-top:0'>"+recuerdos.map(r=>{const ok=recuerdoDesbloqueado(r.id);return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+r.titulo+"</strong><span style='font-size:12px;color:var(--muted)'>"+r.resumen+"</span><button type='button' "+(ok?"onclick=\"cerrarInterior();abrirRecuerdo('"+r.id+"');irSeccion('recuerdos');\"":"disabled")+">"+(ok?"ABRIR CARTA":"BLOQUEADA")+"</button></div>";}).join("")+"</div>";
  }else if(id==="posada"){
   const cdOk=Date.now()>=(juego.cdRacionHasta||0);
-  const puedeRacion=cdOk&&juego.energia<BALANCE_RITMO.maxEnergia&&juego.alimentos>=6&&juego.cristales>=1;
-  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' "+(puedeRacion?"onclick='descansoPosada();abrirInterior(\"posada\")'":"disabled")+">🍺 RACIÓN RÁPIDA (+2 ⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();buscarRecursos()'>🔍 EXPLORAR (1⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reino\")'>🗺️ VOLVER AL MAPA</button></div>";
+  const puedeRacion=cdOk&&juego.energia<BALANCE_RITMO.maxEnergia&&juego.alimentos>=3&&juego.cristales>=1;
+  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' "+(puedeRacion?"onclick='descansoPosada();abrirInterior(\"posada\")'":"disabled")+">🍺 RACIÓN RÁPIDA (+4 ⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();buscarRecursos()'>🔍 EXPLORAR (1⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reino\")'>🗺️ VOLVER AL MAPA</button></div>";
  }else if(id==="cabana"){
-  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' onclick='cerrarInterior();avanzarDia()'>🌅 PASAR AL DÍA SIGUIENTE</button><button type='button' class='secundario-btn' onclick='reclutarRefuerzos();abrirInterior(\"cabana\")'>⚔️ RECLUTAR (+3 TROPAS)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER RECURSOS</button></div>";
+  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' onclick='cerrarInterior();avanzarDia()'>🌅 PASAR AL DÍA SIGUIENTE</button><button type='button' class='secundario-btn' onclick='reclutarRefuerzos();abrirInterior(\"cabana\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER RECURSOS</button></div>";
  }else if(id==="torre"){
   const{rival,listo}=rivalDelDia();
   extraHtml="<div class='aviso-sala' style='margin-bottom:12px'><span><strong>Encuentro del día:</strong> "+rival.nombre+" (Día "+rival.diaRequerido+" · "+rival.tropasRequeridas+" tropas)</span><span>"+(listo?"✓ Listo para pelear":"Pendiente de requisitos")+"</span></div>"+
-   "<div class='botones' style='margin-bottom:12px'><button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 "+(listo?"PELEAR AHORA":"VER MAZMORRA")+"</button><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+3 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"guardia\");abrirInterior(\"torre\")'>🛡️ DECRETO GUARDIA</button></div>";
+   "<div class='botones' style='margin-bottom:12px'><button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 "+(listo?"PELEAR AHORA":"VER MAZMORRA")+"</button><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"guardia\");abrirInterior(\"torre\")'>🛡️ DECRETO GUARDIA</button></div>";
  }else if(id==="taller"||id==="castillo"){
   const piezasHtml=piezas.map(p=>{const ok=p.ok();return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+p.nombre+"</strong><span style='font-size:12px;color:var(--muted)'>"+p.desc+"</span><span style='font-size:12px;color:"+(ok?"var(--pino)":"var(--oro)")+"'>"+(ok?"✓ Encastrada ("+p.bonus+")":"Pendiente · "+p.bonus)+"</span></div>";}).join("");
   const coronaHtml=id==="castillo"?"<div class='corona-reliquia-box' style='margin-top:0;margin-bottom:12px'><div style='flex:1;min-width:200px'><strong>👑∞👑 Dos Coronas del Infinito</strong><span style='font-size:12.5px;color:var(--muted)'>Reliquias encastradas: "+piezas.filter(p=>p.ok()).length+" / "+piezas.length+"</span></div><div class='marco-corona-completa'><img src='reliquia-completa.gif' alt='Dos Coronas del Infinito' onerror='reintentarImagen(this)'></div></div>":"";
   const btnsHtml=id==="castillo"
-   ?"<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+3 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER PANEL COMPLETO</button><button type='button' class='secundario-btn' onclick='irACartasDeLaReina()'>💌 CARTAS DE LA REINA</button>"
+   ?"<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER PANEL COMPLETO</button><button type='button' class='secundario-btn' onclick='irACartasDeLaReina()'>💌 CARTAS DE LA REINA</button>"
    :"<button type='button' onclick='promulgarDecreto(\"expedicion\");abrirInterior(\"taller\")'>✨ DECRETO EXPEDICIÓN</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 CÁMARA DE RELIQUIAS</button>";
   extraHtml=coronaHtml+"<div class='botones' style='margin-bottom:12px'>"+btnsHtml+"</div><div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
  }
@@ -992,14 +990,14 @@ function cerrarZoomCarta(){document.getElementById("modalCartaZoom").classList.r
 
 function avanzarDia(){
  if(juego.dia===1&&(!Object.values(juego.edificios).some(Boolean)||juego.pasos<15)){flotar("Activá 1 edificio y caminá 15 pasos");return;}
- juego.dia++;juego.botinDia=0;juego.madera+=3;juego.piedra+=2;juego.alimentos+=3+(juego.edificios.cabana?5:0);
- if(juego.edificios.arbol)juego.cristales+=1;
+ juego.dia++;juego.botinDia=0;juego.madera+=6;juego.piedra+=5;juego.alimentos+=7+(juego.edificios.cabana?8:0);
+ if(juego.edificios.arbol)juego.cristales+=2;
  const r=racionDiariaNecesaria();
  if(juego.alimentos>=r){juego.alimentos-=r;juego.tropasFatigadas=Math.max(0,juego.tropasFatigadas-1);}
  else{juego.alimentos=0;juego.tropasFatigadas=Math.min(totalEjercito(),juego.tropasFatigadas+2);logJuego("⚠️ Ración insuficiente: tropas fatigadas (+2).");}
- ganarXP(12);guardarJuego();actualizarHUD();flotar("Día "+juego.dia);
+ ganarXP(16);guardarJuego();actualizarHUD();flotar("Día "+juego.dia);
 }
-function reclutarRefuerzos(){if(juego.alimentos<12||juego.madera<5||juego.cristales<1){flotar("Faltan recursos");return;}juego.alimentos-=12;juego.madera-=5;juego.cristales-=1;juego.ejercito.guardias+=2;juego.ejercito.exploradores+=1;guardarJuego();actualizarHUD();flotar("+3 Tropas");}
+function reclutarRefuerzos(){if(juego.alimentos<6||juego.madera<3||juego.cristales<1){flotar("Faltan recursos");return;}juego.alimentos-=6;juego.madera-=3;juego.cristales-=1;juego.ejercito.guardias+=4;juego.ejercito.exploradores+=2;guardarJuego();actualizarHUD();flotar("+6 Tropas");}
 function seleccionarPersonaje(id){juego.pjActivo=id;guardarJuego();actualizarHUD();}
 function construirEdificio(id){
  const ed=catalogoEdificios.find(e=>e.id===id);if(!ed||juego.edificios[id])return;
@@ -1010,7 +1008,7 @@ function construirEdificio(id){
 function moverPersonajeHacia(x,y){const p=juego.personajes[juego.pjActivo];p.x=x;p.y=y;juego.pasos+=3;guardarJuego();actualizarHUD();}
 function moverPorClic(ev){const r=document.getElementById("mundoJuego").getBoundingClientRect();moverPersonajeHacia(Math.max(12,Math.min(88,((ev.clientX-r.left)/r.width)*100)),Math.max(76,Math.min(89,((ev.clientY-r.top)/r.height)*100)));}
 function moverPaso(dx,dy){const p=juego.personajes[juego.pjActivo];moverPersonajeHacia(Math.max(12,Math.min(88,p.x+dx)),Math.max(76,Math.min(89,p.y+dy)));}
-function promulgarDecreto(t){juego.decretos++;if(t==="fiesta"){juego.prosperidad=Math.min(100,juego.prosperidad+9);juego.alimentos+=5;juego.cristales+=1;}if(t==="guardia")juego.madera+=6;if(t==="expedicion")juego.piedra+=6;ganarXP(20);guardarJuego();actualizarHUD();}
+function promulgarDecreto(t){juego.decretos++;if(t==="fiesta"){juego.prosperidad=Math.min(100,juego.prosperidad+9);juego.alimentos+=7;juego.cristales+=2;}if(t==="guardia")juego.madera+=9;if(t==="expedicion")juego.piedra+=9;ganarXP(24);guardarJuego();actualizarHUD();}
 function calcularPoder(){const t=tropasEfectivas();return{atk:17+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.taller?6:0)+Math.floor(t*1.05),def:10+juego.decretos*2+juego.reinadoNivel*2+(juego.edificios.torre?5:0)+Math.floor(t*0.85)};}
 
 function iniciarPelea(k){
