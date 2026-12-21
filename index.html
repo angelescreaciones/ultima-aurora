@@ -240,7 +240,14 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .banner-sala-seccion{position:relative;min-height:220px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
 .banner-sala-seccion.castillo-vista{background-image:url("interior-castillo.gif")}
-.banner-sala-seccion.arbol-vista{background-image:url("árbol-cerca.gif")}
+.banner-sala-seccion.arbol-vista{
+ background-image:
+  linear-gradient(180deg,#07122238,#071222a8),
+  url("arbol-cerca.gif"),
+  url("árbol-cerca.gif"),
+  url("árbol-reina.gif"),
+  url("entrada-reino.gif");
+}
 .banner-sala-contenido{position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(90deg,#060f1ce8,#09192ee0);border:1px solid #e6c27866;border-radius:10px;padding:10px 12px}
 .banner-sala-contenido strong{display:block;color:var(--oro-luz);font-size:15px;margin-bottom:2px}
 .banner-sala-contenido span{font-size:12.5px;color:#e4eef8}
@@ -540,7 +547,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
      <div class="edificio-mapa" id="ed-mapa-posada" style="left:38%;top:38%" onclick="event.stopPropagation();abrirInterior('posada')"><span class="icono-ed">🍺</span><span class="rotulo-ed">Posada (-30% ⚡)</span><span class="accion-ed">Activar para entrar</span></div>
      <div class="edificio-mapa" id="ed-mapa-cabana" style="left:65%;top:41%" onclick="event.stopPropagation();abrirInterior('cabana')"><span class="icono-ed">🏠</span><span class="rotulo-ed">Cabaña Provisiones</span><span class="accion-ed">Activar para entrar</span></div>
      <div class="edificio-mapa" id="ed-mapa-taller" style="left:84%;top:43%" onclick="event.stopPropagation();abrirInterior('taller')"><span class="icono-ed">✨</span><span class="rotulo-ed">Taller Reliquia</span><span class="accion-ed">Activar para entrar</span></div>
-     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:25%;top:58%" onclick="event.stopPropagation();abrirInterior('arbol')"><span class="icono-ed">🎄</span><span class="rotulo-ed">Gran Árbol</span><span class="accion-ed">Activar para entrar</span></div>
+     <div class="edificio-mapa" id="ed-mapa-arbol" style="left:25%;top:58%" onclick="event.stopPropagation();abrirInterior('arbol')"><span class="icono-ed">🎄</span><span class="rotulo-ed">Gran Árbol</span><span class="accion-ed">Ver o activar</span></div>
      <div class="objetivo-camino" id="objetivoCamino"></div>
 
      <div class="personaje-movil seleccionado" id="pj-guardian" style="left:30%;top:82%"><div class="marco-sprite"><img src="pj-chibi-guardian.gif" alt="Guardián chibi" data-fallback="pj-chibi-guardian.gif"></div><div class="nombre-pj">Guardián Escudo</div></div>
@@ -737,7 +744,7 @@ const ROSTER_GENERO = {
     nota: "Masculino: usa las variantes masculinas subidas en el repo.",
     guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",     combate: "pj-combate-guardian.gif",     chibi: "pj-chibi-guardian.gif",     fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
     explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",   combate: "pj-combate-explorador.gif",   chibi: "pj-chibi-explorador.gif",   fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",    combate: "pj-combate-arquero-m.gif",    chibi: "pj-chibi-arquero-m.gif",    fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero-m.gif",    combate: "pj-combate-arquero-m.gif",    chibi: "pj-chibi-arquero-m.gif",    fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   femenino: {
     nota: "Femenino: usa las variantes femeninas subidas en el repo.",
@@ -747,7 +754,10 @@ const ROSTER_GENERO = {
   }
 };
 
-/* Orden: [0] Escena principal · [1] Escena secundaria */
+function assetUrl(nombre){
+ return encodeURI(nombre);
+}
+
 const SUBESCENAS_SALA = {
   posada: [
     {
@@ -923,27 +933,28 @@ function asignarSpriteSeguro(img, src, fallback){
  const fb=fallback||img.dataset.fallback||src;
  img.dataset.fallback=fb;
  img.onerror=function(){
-  if(this.dataset.fbApplied!=="1"&&fb&&this.getAttribute("src")!==fb){
+  if(this.dataset.fbApplied!=="1"&&fb&&this.getAttribute("src")!==assetUrl(fb)){
    this.dataset.fbApplied="1";
-   this.src=fb;
+   this.src=assetUrl(fb);
    return;
   }
   reintentarImagen(this);
  };
- if(img.dataset.targetSrc!==src){
-  img.dataset.targetSrc=src;
-  img.dataset.baseSrc=src;
+ const encoded=assetUrl(src);
+ if(img.dataset.targetSrc!==encoded){
+  img.dataset.targetSrc=encoded;
+  img.dataset.baseSrc=encoded;
   img.dataset.reintentos="0";
   img.dataset.fbApplied="0";
-  img.src=src;
+  img.src=encoded;
  }
 }
 
 function reintentarImagen(img){
  const fb=img.dataset.fallback;
- if(fb&&img.dataset.fbApplied!=="1"&&img.getAttribute("src")!==fb){
+ if(fb&&img.dataset.fbApplied!=="1"&&img.getAttribute("src")!==assetUrl(fb)){
   img.dataset.fbApplied="1";
-  img.src=fb;
+  img.src=assetUrl(fb);
   return;
  }
  const base=(img.dataset.baseSrc||img.getAttribute("src")||"").split("?")[0];
@@ -1331,11 +1342,12 @@ function recolectarHotspot(salaId, hotspotId){
 }
 
 function abrirInterior(id){
- if(id!=="castillo"&&!juego.edificios[id]){flotar("Activá el edificio primero");irSeccion("reinado");return;}
+ const estaActivado=id==="castillo"||!!juego.edificios[id];
+ if(!estaActivado&&id!=="arbol"){flotar("Activá el edificio primero");irSeccion("reinado");return;}
  edificioAbierto=id;
  const racion=racionDiariaNecesaria(),tropas=tropasEfectivas(),totalT=totalEjercito(),luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
  const cfg={
-  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o tocá el botón de escena secundaria dentro del árbol."},
+  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:(estaActivado?"Activado · ":"Pendiente de activar · ")+"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:estaActivado?"Encendé luces con las Cartas de la Reina o tocá el botón de escena secundaria dentro del árbol.":"Podés explorar el árbol ahora y activar su bendición (16 🪵 · 8 💎) cuando quieras."},
   posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Escena principal de la posada. Tocá un punto o pasá a la escena secundaria."},
   cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
   torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
@@ -1364,18 +1376,21 @@ function abrirInterior(id){
 
  const fondoSala=subActual?subActual.img:s.img;
  const fallbackSala=subActual&&subActual.fallbackImg?subActual.fallbackImg:s.img;
- const salaHtml="<div class='sala-interior' style='background-image:url(\""+fondoSala+"\"),url(\""+fallbackSala+"\")'>"+hotspotsBaseHtml+hotspotSubescenaHtml+"</div>";
+ const salaHtml="<div class='sala-interior' style='background-image:url(\""+assetUrl(fondoSala)+"\"),url(\""+assetUrl(fallbackSala)+"\"),url(\"entrada-reino.gif\")'>"+hotspotsBaseHtml+hotspotSubescenaHtml+"</div>";
 
  const dialogoVnHtml=subActual
   ?"<div class='caja-dialogo-vn'>"+
-     "<img class='retrato-vn' src='"+subActual.retrato+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'>"+
+     "<img class='retrato-vn' src='"+assetUrl(subActual.retrato)+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'>"+
      "<div class='texto-vn' id='dialogoVnActual'><strong>"+subActual.hablante+"</strong><p>"+subActual.dialogo+"</p></div>"+
    "</div>"
   :"";
 
  let extraHtml="";
  if(id==="arbol"){
-  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' onclick='irACartasDeLaReina()'>💌 IR A CARTAS DE LA REINA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 VER RELIQUIAS</button></div>"+
+  const btnActivar=!estaActivado
+   ?"<button type='button' onclick=\"construirEdificio('arbol');abrirInterior('arbol')\">🎄 ACTIVAR GRAN ÁRBOL (16 🪵 · 8 💎)</button>"
+   :"";
+  extraHtml="<div class='botones' style='margin-bottom:12px'>"+btnActivar+"<button type='button' onclick='irACartasDeLaReina()'>💌 IR A CARTAS DE LA REINA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 VER RELIQUIAS</button></div>"+
    "<div class='grid-tarjetas' style='margin-top:0'>"+recuerdos.map(r=>{const ok=recuerdoDesbloqueado(r.id);return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+r.titulo+"</strong><span style='font-size:12px;color:var(--muted)'>"+r.resumen+"</span><button type='button' "+(ok?"onclick=\"cerrarInterior();abrirRecuerdo('"+r.id+"');irSeccion('recuerdos');\"":"disabled")+">"+(ok?"ABRIR CARTA":"BLOQUEADA")+"</button></div>";}).join("")+"</div>";
  }else if(id==="posada"){
   const cdOk=Date.now()>=(juego.cdRacionHasta||0);
@@ -1609,7 +1624,7 @@ function actualizarHUD(){
  });
  document.getElementById("gridDecretos").innerHTML=["fiesta","guardia","expedicion"].map(t=>"<article class='tarjeta'><div><h3>Decreto · "+t.toUpperCase()+"</h3><p>Potencia tu reino y tropas.</p></div><button onclick=\"promulgarDecreto('"+t+"')\">PROMULGAR</button></article>").join("");
  const ge=document.getElementById("gridEdificios");ge.innerHTML="";
- catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
+ catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok||ed.id==="arbol"?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
  actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
 }
 function reiniciarJuego(){localStorage.removeItem("auroraCampanaV1");juego=JSON.parse(JSON.stringify(estadoInicial));juego.ultimaRecargaEnergia=Date.now();aplicarVista();}
