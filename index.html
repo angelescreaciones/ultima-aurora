@@ -650,7 +650,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <div class="nucleo-centro-arena">
        <div class="dado-d20-centro">
         <div class="dado-d20-marco"></div>
-        <img src="Icono-d20.png.png" alt="Dado d20" class="icono-d20-img" data-fallback="icono-d20.png" onerror="reintentarImagen(this)">
+        <img src="icono-d20.png.png" alt="Dado d20" class="icono-d20-img" data-fallback="icono-d20.png.png" onerror="reintentarImagen(this)">
         <div class="dado-d20-valor"><small>TIRADA</small><strong id="valorD20Arena">d20</strong></div>
        </div>
       </div>
@@ -729,21 +729,21 @@ const BALANCE_RITMO = {
 const ROSTER_GENERO = {
   mezcla: {
     nota: "Mezcla: conserva a la Arquera Invernal junto a Guardián del Escudo y Explorador de la Aurora.",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    combate: "pj-combate-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  combate: "pj-combate-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     combate: "pj-combate-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",     combate: "pj-combate-guardian.gif",     chibi: "pj-chibi-guardian.gif",     fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",   combate: "pj-combate-explorador.gif",   chibi: "pj-chibi-explorador.gif",   fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",      combate: "pj-combate-arquero.gif",      chibi: "pj-chibi-arquero.gif",      fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   masculino: {
     nota: "Masculino: usa las variantes masculinas subidas en el repo.",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    combate: "pj-combate-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  combate: "pj-combate-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",   combate: "pj-combate-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",     combate: "pj-combate-guardian.gif",     chibi: "pj-chibi-guardian.gif",     fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",   combate: "pj-combate-explorador.gif",   chibi: "pj-chibi-explorador.gif",   fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",    combate: "pj-combate-arquero-m.gif",    chibi: "pj-chibi-arquero-m.gif",    fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   femenino: {
     nota: "Femenino: usa las variantes femeninas subidas en el repo.",
-    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",  combate: "pj-combate-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-explorador-f.gif",combate: "pj-combate-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     combate: "pj-combate-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",   combate: "pj-combate-guardian-f.gif",   chibi: "pj-chibi-guardian-f.gif",   fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-explorador-f.gif", combate: "pj-combate-explorador-f.gif", chibi: "pj-chibi-explorador-f.gif", fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",      combate: "pj-combate-arquero.gif",      chibi: "pj-chibi-arquero.gif",      fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   }
 };
 
@@ -797,7 +797,7 @@ const SUBESCENAS_SALA = {
       img: "taller-mesa.gif",
       fallbackImg: "interior-taller.gif",
       hablante: "Arquera Invernal",
-      retrato: "pj-arquero-m.gif",
+      retrato: "pj-arquero.gif",
       dialogo: "«Los engarces de aurora vibran suave cuando acercás las piezas del pedestal sobre la mesa.»",
       hotspots: [
         { id: "taller_yunque", label: "⚒️ Mesa de reliquias", x: 50, y: 63, recompensa: { cristales: 2, xp: 14 }, respuesta: "Puliste una esquirla de aurora en la mesa (+2 💎, +14 XP)." },
