@@ -129,9 +129,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-historia strong,.vinculo-espacios strong{color:var(--oro-luz);font-size:14px;display:block}
 .banner-historia p,.vinculo-espacios span{font-size:12.5px;color:var(--muted)}
 
-.heraldo-guia{display:flex;align-items:center;gap:10px;margin-top:6px;padding:7px 11px;border-radius:10px;background:linear-gradient(90deg,#0f223bEB,#091424EB);border:1px solid #e6c27866}
-.heraldo-guia img{width:42px;height:42px;border-radius:8px;object-fit:contain;border:1px solid var(--oro);background:#071222;flex:0 0 auto}
-.heraldo-guia p{margin:0;font-size:12px;color:#eef5fc;flex:1}
+.heraldo-guia{display:flex;align-items:center;gap:12px;margin-top:6px;padding:7px 12px;border-radius:10px;background:linear-gradient(90deg,#0f223bEB,#091424EB);border:1px solid #e6c27877}
+.heraldo-guia img{width:56px;height:56px;border-radius:10px;object-fit:cover;object-position:top center;border:1px solid var(--oro);background:#071222;flex:0 0 auto;box-shadow:0 0 12px #e6c27833}
+.heraldo-guia p{margin:0;font-size:12.5px;color:#eef5fc;flex:1;line-height:1.45}
 
 .cartel-coronacion{display:none;margin-top:14px;background:linear-gradient(135deg,#264166 0%,#122238 55%,#0b1526 100%);border:1.5px solid var(--oro-luz);border-radius:14px;padding:18px;text-align:center}
 .cartel-coronacion.visible{display:block;animation:fadeSeccion .35s ease}
@@ -369,8 +369,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
     </div>
 
     <div class="heraldo-guia">
-     <img src="pj-explorador.gif" alt="Heraldo guía" onerror="reintentarImagen(this)">
-     <p id="textoHeraldo"><strong>Heraldo:</strong> Activá un edificio en el Castillo, caminá 15 pasos y guardá comida para el cierre del día.</p>
+     <img src="heraldo-aurora.gif" alt="Maestre Braulio, Heraldo de la Aurora" onerror="reintentarImagen(this)">
+     <p id="textoHeraldo"><strong>Maestre Braulio:</strong> Activá un edificio en el Castillo, caminá 15 pasos y guardá comida para el cierre del día.</p>
     </div>
 
     <div class="selector-personajes">
@@ -629,9 +629,9 @@ if(!juego.ultimaRecargaEnergia)juego.ultimaRecargaEnergia=Date.now();
 
 const datosPersonajes={guardian:{nombre:"Guardián del Escudo"},explorador:{nombre:"Explorador de la Aurora"},arquero:{nombre:"Arquera Invernal"}};
 const rivales=[
- {key:"oso",diaRequerido:2,tropasRequeridas:15,botonTexto:"ACTO II · OSO GIGANTE",claseBtn:"",nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.gif",hp:215,atk:36,xp:28,cristales:2,madera:8},
- {key:"muneco",diaRequerido:3,tropasRequeridas:21,botonTexto:"ACTO III · MUÑECO TERRORÍFICO",claseBtn:"",nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.gif",hp:295,atk:45,xp:38,cristales:3,madera:10},
- {key:"jefeBestia",diaRequerido:4,tropasRequeridas:29,botonTexto:"FINAL · COLOSO INVERNAL",claseBtn:"jefe-btn",nombre:"Coloso de la Bestia Invernal",img:"jefe-bestia.gif",hp:410,atk:56,xp:60,cristales:4,madera:14}
+ {key:"oso",recuerdoId:"r2",diaRequerido:2,tropasRequeridas:15,botonTexto:"ACTO II · OSO GIGANTE",claseBtn:"",nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.gif",hp:215,atk:36,xp:28,cristales:2,madera:8},
+ {key:"muneco",recuerdoId:"r3",diaRequerido:3,tropasRequeridas:21,botonTexto:"ACTO III · MUÑECO TERRORÍFICO",claseBtn:"",nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.gif",hp:295,atk:45,xp:38,cristales:3,madera:10},
+ {key:"jefeBestia",recuerdoId:"r4",diaRequerido:4,tropasRequeridas:29,botonTexto:"FINAL · COLOSO INVERNAL",claseBtn:"jefe-btn",nombre:"Coloso de la Bestia Invernal",img:"jefe-bestia.gif",hp:410,atk:56,xp:60,cristales:4,madera:14}
 ];
 const piezas=[
  {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.gif",desc:"Nivel 3 o 2 decretos.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=3||juego.decretos>=2},
@@ -665,11 +665,27 @@ function tropasEfectivas(){return Math.max(0,totalEjercito()-Math.min(totalEjerc
 function racionDiariaNecesaria(){const t=totalEjercito();return t?Math.max(2,Math.ceil(t/2.4)-(juego.edificios.torre?1:0)):0;}
 function ganarXP(c){juego.xp+=c;let r=120+(juego.reinadoNivel-1)*70;while(juego.xp>=r){juego.xp-=r;juego.reinadoNivel++;r=120+(juego.reinadoNivel-1)*70;}}
 
+function actualizarHeraldo(){
+ const el=document.getElementById("textoHeraldo");
+ if(!el)return;
+ const r=racionDiariaNecesaria();
+ if(juego.energia===0){
+  el.innerHTML="<strong>Maestre Braulio:</strong> Sin energía ahora mismo. Esperá el temporizador o usá Ración Rápida si tenés provisiones.";
+ }else if(juego.alimentos<r){
+  el.innerHTML="<strong>Maestre Braulio:</strong> Ojo con el cierre del día: necesitás "+r+" 🍞 para evitar fatiga en las tropas.";
+ }else if(juego.dia===1&&(!Object.values(juego.edificios).some(Boolean)||juego.pasos<15)){
+  el.innerHTML="<strong>Maestre Braulio:</strong> Activá 1 edificio en el Castillo y caminá 15 pasos para habilitar el próximo día.";
+ }else{
+  el.innerHTML="<strong>Maestre Braulio:</strong> La party está lista. Revisá el Castillo o entrá a la Mazmorra cuando quieras.";
+ }
+}
+
 function abrirGuiaRapida(){
  edificioAbierto=null;
- document.getElementById("interiorTitulo").textContent="🧭 Guía Rápida de Campaña";
+ document.getElementById("interiorTitulo").textContent="🧭 Guía Rápida · Maestre Braulio";
  document.getElementById("interiorEstado").textContent="Reglas esenciales para avanzar sin trabarte";
  document.getElementById("contenidoInterior").innerHTML=
+  "<div class='heraldo-guia' style='margin-bottom:12px'><img src='heraldo-aurora.gif' alt='Maestre Braulio' onerror='reintentarImagen(this)'><p><strong>Maestre Braulio:</strong> «Cada decisión cuenta en el norte. Guardá raciones y combiná escudos con tu golpe de aurora.»</p></div>"+
   "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>1. Energía (⚡):</strong> Recupera 1 punto cada 4 min (3.2 min con Posada). Usala en Explorar y Botín.</span></div>"+
   "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>2. Cierre de día:</strong> Activá 1 edificio, caminá 15 pasos y reservá 🍞 para evitar fatiga.</span></div>"+
   "<div class='aviso-sala'><span><strong>3. Mazmorra:</strong> Alterná Guardia (+22 ESC), Golpe de Aurora (CD 2) y reclutá tropas en el Castillo.</span></div>";
@@ -868,7 +884,7 @@ function actualizarHUD(){
  document.getElementById("gridDecretos").innerHTML=["fiesta","guardia","expedicion"].map(t=>"<article class='tarjeta'><div><h3>Decreto · "+t.toUpperCase()+"</h3><p>Potencia tu reino y tropas.</p></div><button onclick=\"promulgarDecreto('"+t+"')\">PROMULGAR</button></article>").join("");
  const ge=document.getElementById("gridEdificios");ge.innerHTML="";
  catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
- actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();
+ actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
 }
 function reiniciarJuego(){localStorage.removeItem("auroraCampanaV1");juego=JSON.parse(JSON.stringify(estadoInicial));juego.ultimaRecargaEnergia=Date.now();aplicarVista();}
 setInterval(procesarRecuperacion,1000);
