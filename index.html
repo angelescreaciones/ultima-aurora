@@ -294,41 +294,47 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:6px;font-size:12px}
 .vacio-pad{visibility:hidden}
 
-.escena-combate{position:relative;aspect-ratio:16 / 9;min-height:420px;max-height:68vh;width:100%;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center center/100% 100% no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
+.escena-combate{position:relative;aspect-ratio:16 / 9;min-height:460px;max-height:78vh;width:100%;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center center/100% 100% no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
 .cinta-batalla{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#081426f0,#0d1f38f0);border:1px solid var(--oro);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--oro-luz)}
-.arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr auto 1.15fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:18px}
+.arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr auto 1.35fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:34px;max-height:calc(100% - 54px)}
 .fila-escuadron{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:8px}
-.bando-visual{text-align:center;position:relative;z-index:2}
+.bando-visual{text-align:center;position:relative;z-index:2;max-height:100%;display:flex;flex-direction:column;justify-content:flex-end}
 .bando-visual.sin-combate .barra-hp{opacity:.32}
 .silueta-guardian-equipo{width:118px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px}
 .silueta-guardian-equipo img{width:100%;height:128px;object-fit:contain;object-position:bottom center;transform:scale(1.14);transform-origin:bottom center}
 .silueta-guardian-equipo span.etiqueta-mini{font-size:9.5px;color:var(--oro-luz);background:#060e1ae6;border:1px solid #e6c27877;border-radius:8px;padding:1px 6px;margin-top:4px;white-space:nowrap}
 
 .silueta-combate{
- --escala-base:1.26;
- --escala-golpe:1.38;
- width:225px;
- height:245px;
+ --escala-base:1.12;
+ --escala-golpe:1.22;
+ width:215px;
+ height:225px;
+ max-height:44vh;
  margin:0 auto 6px;
  display:flex;
  align-items:flex-end;
  justify-content:center;
+ overflow:visible;
 }
 .silueta-combate.es-bestia-2{
- --escala-base:1.42;
- --escala-golpe:1.56;
- width:255px;
- height:275px;
+ --escala-base:1.24;
+ --escala-golpe:1.36;
+ width:250px;
+ height:265px;
+ max-height:49vh;
 }
 .silueta-combate.es-jefe{
- --escala-base:1.62;
- --escala-golpe:1.78;
- width:300px;
- height:320px;
+ --escala-base:1.36;
+ --escala-golpe:1.48;
+ width:295px;
+ height:310px;
+ max-height:54vh;
 }
 .silueta-combate img{
  width:100%;
  height:100%;
+ max-width:100%;
+ max-height:100%;
  object-fit:contain;
  object-position:bottom center;
  transform:scale(var(--escala-base));
@@ -472,15 +478,15 @@ button:disabled{background:linear-gradient(135deg,#253852,#18263b);border-color:
 footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
 @media (max-width:640px){
- .arena-luchadores{grid-template-columns:1fr;align-items:center;gap:10px}
- .silueta-combate{width:165px;height:180px}
- .silueta-combate.es-bestia-2{width:190px;height:208px}
- .silueta-combate.es-jefe{width:222px;height:242px}
+ .arena-luchadores{grid-template-columns:1fr;align-items:center;gap:10px;padding-top:16px;max-height:none}
+ .silueta-combate{width:160px;height:175px;max-height:34vh}
+ .silueta-combate.es-bestia-2{width:185px;height:202px;max-height:38vh}
+ .silueta-combate.es-jefe{width:215px;height:234px;max-height:42vh}
  .silueta-guardian-equipo{width:88px;height:126px}
  .silueta-guardian-equipo img{height:94px}
  .sala-interior{min-height:240px;max-height:58vh}
  .mundo-juego{min-height:240px;max-height:62vh;aspect-ratio:16 / 10}
- .escena-combate{min-height:300px;max-height:64vh;aspect-ratio:16 / 10}
+ .escena-combate{min-height:360px;max-height:none;aspect-ratio:auto}
  .banner-sala-seccion{aspect-ratio:16 / 10;max-height:260px}
  .escena-final-img{max-height:52vh}
 }
