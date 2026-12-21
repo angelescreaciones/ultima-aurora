@@ -243,7 +243,6 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-sala-seccion.arbol-vista{
  background-image:
   linear-gradient(180deg,#07122238,#071222a8),
-  url("arbol-cerca.gif"),
   url("árbol-cerca.gif"),
   url("árbol-reina.gif"),
   url("entrada-reino.gif");
@@ -323,7 +322,54 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  object-position:bottom center;
  transform:scale(var(--escala-base));
  transform-origin:bottom center;
- transition:transform .2s ease;
+ transition:transform .25s ease,filter .25s ease,opacity .25s ease;
+}
+
+.bando-visual.derrotado .silueta-combate img{
+ filter:grayscale(100%) brightness(0.32) contrast(1.1);
+ opacity:0.65;
+ transform:scale(calc(var(--escala-base) * 0.96));
+}
+.bando-visual.derrotado::after{
+ content:"";
+ position:absolute;
+ inset:-6px;
+ border-radius:14px;
+ background:radial-gradient(circle at 50% 60%,#03070f55 0%,#02050ad9 75%);
+ pointer-events:none;
+ z-index:2;
+}
+.sello-victoria{
+ display:none;
+ position:absolute;
+ left:50%;
+ top:44%;
+ transform:translate(-50%,-50%) rotate(-12deg) scale(0.85);
+ z-index:5;
+ pointer-events:none;
+ padding:7px 14px;
+ border-radius:999px;
+ border:2px solid var(--oro-luz);
+ background:radial-gradient(circle at 30% 25%,#fff0bd 0%,#e6c278 55%,#92692c 100%);
+ color:#070e1a;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1.4px;
+ text-transform:uppercase;
+ box-shadow:0 8px 22px #000000cc,0 0 16px #e6c27888;
+ white-space:nowrap;
+}
+.bando-visual.derrotado .sello-victoria{
+ display:block;
+ animation:selloVictoriaEntra .36s cubic-bezier(.2,1.4,.4,1) forwards;
+}
+@keyframes selloVictoriaEntra{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(-24deg) scale(1.45)}
+ 100%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+}
+.botones button.vencida{
+ opacity:0.62;
+ filter:grayscale(55%);
 }
 
 @keyframes golpeSacudida{
@@ -663,6 +709,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       </div>
 
       <div class="bando-visual sin-combate" id="bandoEnemigo">
+       <div class="sello-victoria" id="selloVictoriaEnemigo">⚔️ DERROTADA</div>
        <div class="silueta-combate"><img id="imgBatallaEnemigo" src="bestia-oso.gif" alt="Bestia" onerror="reintentarImagen(this)"></div>
        <strong id="nombreBatallaEnemigo" style="font-size:14px">Sin bestia activa</strong>
        <div id="hpTextoEnemigo" style="font-size:12px;color:#fff;margin-top:12px">0 / 0 HP</div>
@@ -723,6 +770,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 </div>
 
 <script>
+const CLAVE_GUARDADO = "auroraCampanaV1";
+
 const BALANCE_RITMO = {
   maxEnergia: 8,
   minutosBase: 1,
@@ -1079,23 +1128,49 @@ function abrirCinematicaIntro(){
  }
 }
 
-const estadoInicial={
- entradaCompletada:false,seccionActiva:"reino",dia:1,
- madera:16,piedra:13,alimentos:16,cristales:5,
- energia:8,ultimaRecargaEnergia:0,cdExplorarHasta:0,cdRacionHasta:0,
- reinadoNivel:1,xp:0,prosperidad:45,pasos:0,decretos:0,victorias:0,botinDia:0,
- tropasFatigadas:0,pjActivo:"guardian",generoCompaneros:"mezcla",
- personajes:{guardian:{x:30,y:82},explorador:{x:50,y:85},arquero:{x:70,y:82}},
- edificios:{arbol:false,posada:false,cabana:false,torre:false,taller:false},
- ejercito:{guardias:5,arqueros:3,exploradores:2},
- bestiasVencidas:{oso:false,muneco:false,jefeBestia:false},
- recuerdoActual:"r1",
- hallazgosSala:{}
-};
-let juego;
-try{juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraCampanaV1")||"{}")};}catch(e){juego=JSON.parse(JSON.stringify(estadoInicial));}
-if(!juego.ultimaRecargaEnergia)juego.ultimaRecargaEnergia=Date.now();
-if(!juego.hallazgosSala||typeof juego.hallazgosSala!=="object")juego.hallazgosSala={};
+function crearEstadoInicial(){
+ return {
+  entradaCompletada:false,seccionActiva:"reino",dia:1,
+  madera:16,piedra:13,alimentos:16,cristales:5,
+  energia:8,ultimaRecargaEnergia:Date.now(),cdExplorarHasta:0,cdRacionHasta:0,
+  reinadoNivel:1,xp:0,prosperidad:45,pasos:0,decretos:0,victorias:0,botinDia:0,
+  tropasFatigadas:0,pjActivo:"guardian",generoCompaneros:"mezcla",
+  personajes:{guardian:{x:30,y:82},explorador:{x:50,y:85},arquero:{x:70,y:82}},
+  edificios:{arbol:false,posada:false,cabana:false,torre:false,taller:false},
+  ejercito:{guardias:5,arqueros:3,exploradores:2},
+  bestiasVencidas:{oso:false,muneco:false,jefeBestia:false},
+  recuerdoActual:"r1",
+  hallazgosSala:{}
+ };
+}
+
+function crearPeleaInicial(){
+ return {activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
+}
+
+function cargarJuego(){
+ const base=crearEstadoInicial();
+ try{
+  const raw=localStorage.getItem(CLAVE_GUARDADO);
+  if(!raw)return base;
+  const saved=JSON.parse(raw);
+  return {
+   ...base,...saved,
+   personajes:{...base.personajes,...(saved.personajes||{})},
+   edificios:{...base.edificios,...(saved.edificios||{})},
+   ejercito:{...base.ejercito,...(saved.ejercito||{})},
+   bestiasVencidas:{...base.bestiasVencidas,...(saved.bestiasVencidas||{})},
+   hallazgosSala:{...(saved.hallazgosSala||{})}
+  };
+ }catch(e){return base;}
+}
+
+let juego=cargarJuego();
+let pelea=crearPeleaInicial();
+
+function guardarJuego(){
+ try{localStorage.setItem(CLAVE_GUARDADO,JSON.stringify(juego));}catch(e){}
+}
 
 const datosPersonajes={guardian:{nombre:"Guardián del Escudo"},explorador:{nombre:"Explorador de la Aurora"},arquero:{nombre:"Arquera Invernal"}};
 const rivales=[
@@ -1124,9 +1199,6 @@ const catalogoEdificios=[
  {id:"taller",mapaId:"ed-mapa-taller",nombre:"✨ Taller Reliquia",desc:"+3 Arqueros y +6 ATK.",costoTxt:"16 🪨 · 12 💎",costo:{piedra:16,cristales:12},accion:()=>{juego.ejercito.arqueros+=3;ganarXP(25);}}
 ];
 
-let pelea={activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
-
-function guardarJuego(){localStorage.setItem("auroraCampanaV1",JSON.stringify(juego));}
 function flotar(t){const d=document.createElement("div");d.className="flotante";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 function logJuego(m){const b=document.getElementById("bitacoraJuego");const p=document.createElement("p");p.innerHTML=m;b.prepend(p);}
 function logBatalla(m){const b=document.getElementById("logBatalla");const p=document.createElement("p");p.innerHTML=m;b.prepend(p);}
@@ -1548,9 +1620,11 @@ function turnoAtaque(modo){
 function renderizarBotonesBestias(){
  const c=document.getElementById("botonesBestiasCapitulo");c.innerHTML="";
  rivales.forEach(r=>{
+  const vencida=!!juego.bestiasVencidas[r.key];
   const b=document.createElement("button");if(r.claseBtn)b.className=r.claseBtn;
+  if(vencida)b.classList.add("vencida");
   b.disabled=juego.dia<r.diaRequerido||tropasEfectivas()<r.tropasRequeridas;
-  b.textContent=r.botonTexto+" (Día "+r.diaRequerido+" · "+r.tropasRequeridas+" tropas)";
+  b.textContent=(vencida?"✓ ":"")+r.botonTexto+" (Día "+r.diaRequerido+" · "+r.tropasRequeridas+" tropas)";
   b.onclick=()=>iniciarPelea(r.key);c.appendChild(b);
  });
 }
@@ -1558,8 +1632,28 @@ function actualizarPeleaUI(){
  const r=pelea.rivalKey?rivales.find(x=>x.key===pelea.rivalKey):null;
  const imgE=document.getElementById("imgBatallaEnemigo");
  const cajaE=imgE?imgE.closest(".silueta-combate"):null;
+ const bandoE=document.getElementById("bandoEnemigo");
+ const selloE=document.getElementById("selloVictoriaEnemigo");
  if(cajaE)cajaE.classList.toggle("es-jefe",pelea.rivalKey==="jefeBestia");
- if(r){imgE.src=r.img;document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;document.getElementById("bandoEnemigo").classList.remove("sin-combate");document.getElementById("bandoAliado").classList.remove("sin-combate");document.getElementById("hpTextoAliado").textContent=pelea.hpAliado+" / "+pelea.hpAliadoMax+" HP · ESC "+pelea.escudoAliado;document.getElementById("hpTextoEnemigo").textContent=pelea.hpEnemigo+" / "+pelea.hpEnemigoMax+" HP";}
+ if(r){
+  imgE.src=r.img;
+  document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
+  bandoE.classList.remove("sin-combate");
+  document.getElementById("bandoAliado").classList.remove("sin-combate");
+  document.getElementById("hpTextoAliado").textContent=pelea.hpAliado+" / "+pelea.hpAliadoMax+" HP · ESC "+pelea.escudoAliado;
+  document.getElementById("hpTextoEnemigo").textContent=pelea.hpEnemigo+" / "+pelea.hpEnemigoMax+" HP";
+ }else{
+  imgE.src="bestia-oso.gif";
+  document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
+  bandoE.classList.add("sin-combate");
+  bandoE.classList.remove("derrotado");
+  document.getElementById("bandoAliado").classList.add("sin-combate");
+  document.getElementById("hpTextoAliado").textContent="Listos para el encuentro";
+  document.getElementById("hpTextoEnemigo").textContent="0 / 0 HP";
+ }
+ const estaDerrotada=!pelea.activa&&r&&(pelea.hpEnemigo<=0||!!juego.bestiasVencidas[r.key]);
+ if(bandoE)bandoE.classList.toggle("derrotado",estaDerrotada);
+ if(selloE)selloE.textContent=r&&r.key==="jefeBestia"?"👑 COLOSO CAÍDO":"⚔️ DERROTADA";
  document.getElementById("valorD20Arena").textContent=pelea.ultimoD20||"d20";
  document.getElementById("barraHpAliado").style.width=((pelea.hpAliado/Math.max(1,pelea.hpAliadoMax))*100)+"%";
  document.getElementById("barraHpEnemigo").style.width=((pelea.hpEnemigo/Math.max(1,pelea.hpEnemigoMax))*100)+"%";
@@ -1627,7 +1721,29 @@ function actualizarHUD(){
  catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok||ed.id==="arbol"?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
  actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
 }
-function reiniciarJuego(){localStorage.removeItem("auroraCampanaV1");juego=JSON.parse(JSON.stringify(estadoInicial));juego.ultimaRecargaEnergia=Date.now();aplicarVista();}
+function reiniciarJuego(){
+ try{localStorage.removeItem(CLAVE_GUARDADO);}catch(e){}
+ juego=crearEstadoInicial();
+ pelea=crearPeleaInicial();
+ subescenaActiva={};
+ edificioAbierto=null;
+ pausadoPorVideo=false;
+ indiceTema=0;
+ const logB=document.getElementById("logBatalla");
+ if(logB)logB.innerHTML="<p>Elegí una bestia para iniciar el encuentro.</p>";
+ const bitJ=document.getElementById("bitacoraJuego");
+ if(bitJ)bitJ.innerHTML="<p>🎲 1 ⚡ cada 1 min (42 s con Posada). Explorar da +3 al recurso más escaso + 🪵/🪨/🍞.</p>";
+ const bandoE=document.getElementById("bandoEnemigo");
+ if(bandoE)bandoE.classList.remove("derrotado");
+ const cartel=document.getElementById("cartelCoronacion");
+ if(cartel)cartel.classList.remove("visible");
+ guardarJuego();
+ aplicarVista();
+ actualizarHUD();
+ renderizarBotonesBestias();
+ actualizarPeleaUI();
+ flotar("Partida reiniciada a 0");
+}
 setInterval(procesarRecuperacion,1000);
 aplicarVista();
 </script>
