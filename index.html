@@ -311,7 +311,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
   <div class="envoltorio-cartel-portada">
    <img src="cartel-portada-aurora.png" alt="El Reino de la Última Aurora" class="imagen-cartel-portada" onerror="reintentarImagen(this)">
-   <button type="button" class="btn-iniciar-sobre-cartel" onclick="entrarAlReino()">INICIAR CAMPAÑA</button>
+   <button type="button" class="btn-iniciar-sobre-cartel" onclick="irPasoSeleccion()">INICIAR CAMPAÑA</button>
   </div>
   <div class="acciones-portada-extra">
    <button type="button" class="btn-pop-cinematica" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
@@ -649,15 +649,30 @@ function sincronizarMusicaPorContexto(){
 }
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(musicaActiva&&!pausadoPorVideo&&pendienteDesbloqueo)reproducirTemaActual(false);},{passive:true}));
 
+function mostrarFallbackCinematica(){
+ const box=document.querySelector(".video-cinematica-box");
+ const fb=document.getElementById("fallbackCinematica");
+ if(box)box.style.display="none";
+ if(fb)fb.style.display="flex";
+}
+
 function abrirCinematicaIntro(){
  edificioAbierto=null;
  if(musicaActiva&&audioElemento&&!audioElemento.paused){audioElemento.pause();pausadoPorVideo=true;}
  document.getElementById("interiorTitulo").textContent="🎬 Estreno · El Reino de la Última Aurora";
  document.getElementById("interiorEstado").textContent="Archivo: intro-aurora.mp4";
  document.getElementById("contenidoInterior").innerHTML=
-  "<div class='video-cinematica-box'><video id='videoIntroAurora' src='intro-aurora.mp4' controls autoplay playsinline preload='metadata'></video></div>"+
-  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();entrarAlReino();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
+  "<div class='video-cinematica-box'>"+
+   "<video id='videoIntroAurora' src='intro-aurora.mp4' controls autoplay playsinline preload='metadata' onerror='mostrarFallbackCinematica()'></video>"+
+  "</div>"+
+  "<div id='fallbackCinematica' style='display:none;margin-top:12px' class='aviso-sala'>"+
+   "<div><strong>No se pudo cargar intro-aurora.mp4</strong><div style='font-size:12px;color:var(--muted)'>Verificá que el archivo esté en la misma carpeta que index.html. Podés pasar directo a la campaña.</div></div>"+
+   "<button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ INICIAR CAMPAÑA</button>"+
+  "</div>"+
+  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ INICIAR CAMPAÑA</button></div>";
  document.getElementById("modalInterior").classList.add("abierto");
+ const vid=document.getElementById("videoIntroAurora");
+ if(vid&&vid.networkState===HTMLMediaElement.NETWORK_NO_SOURCE){mostrarFallbackCinematica();}
 }
 
 const estadoInicial={
@@ -713,6 +728,27 @@ function totalEjercito(){return Math.max(0,(juego.ejercito.guardias||0)+(juego.e
 function tropasEfectivas(){return Math.max(0,totalEjercito()-Math.min(totalEjercito(),Number(juego.tropasFatigadas||0)));}
 function racionDiariaNecesaria(){const t=totalEjercito();return t?Math.max(2,Math.ceil(t/2.4)-(juego.edificios.torre?1:0)):0;}
 function ganarXP(c){juego.xp+=c;let r=120+(juego.reinadoNivel-1)*70;while(juego.xp>=r){juego.xp-=r;juego.reinadoNivel++;r=120+(juego.reinadoNivel-1)*70;}}
+
+function rivalDelDia(){
+ const pendientes=rivales.filter(r=>!juego.bestiasVencidas[r.key]);
+ const candidato=pendientes.find(r=>juego.dia>=r.diaRequerido)||pendientes[0]||rivales[rivales.length-1];
+ const listo=juego.dia>=candidato.diaRequerido&&tropasEfectivas()>=candidato.tropasRequeridas;
+ return{rival:candidato,listo};
+}
+
+function combateRapidoTorre(){
+ const{rival,listo}=rivalDelDia();
+ if(!listo){
+  flotar("Falta Día "+rival.diaRequerido+" o "+rival.tropasRequeridas+" tropas");
+  cerrarInterior();
+  irSeccion("combate");
+  return;
+ }
+ cerrarInterior();
+ irSeccion("combate");
+ iniciarPelea(rival.key);
+ flotar("¡Encuentro iniciado: "+rival.nombre+"!");
+}
 
 function actualizarHeraldo(){
  const el=document.getElementById("textoHeraldo");
@@ -781,11 +817,18 @@ function llamarBotinAereo(){
  ganarXP(8);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo!");
 }
 
+function irPasoSeleccion(){document.getElementById("pasoPortadaReino").style.display="none";document.getElementById("pasoSeleccionPersonaje").style.display="block";actualizarSeleccionVisual();}
 function volverPortadaReino(){document.getElementById("pasoSeleccionPersonaje").style.display="none";document.getElementById("pasoPortadaReino").style.display="block";}
 function elegirSexoCompaneros(m){juego.generoCompaneros=m;["mezcla","masculino","femenino"].forEach(x=>document.getElementById("sexo-"+x).classList.toggle("activo",x===m));guardarJuego();}
-function elegirEntrada(id){juego.pjActivo=id;guardarJuego();}
+function elegirEntrada(id){juego.pjActivo=id;actualizarSeleccionVisual();guardarJuego();}
+function actualizarSeleccionVisual(){
+ ["guardian","explorador","arquero"].forEach(id=>{
+  const c=document.getElementById("card-elegir-"+id);
+  if(c)c.classList.toggle("elegido",id===juego.pjActivo);
+ });
+}
 function entrarAlReino(){juego.entradaCompletada=true;guardarJuego();aplicarVista();}
-function volverEntrada(){juego.entradaCompletada=false;guardarJuego();aplicarVista();}
+function volverEntrada(){juego.entradaCompletada=false;guardarJuego();aplicarVista();irPasoSeleccion();}
 function irSeccion(s){juego.seccionActiva=s;guardarJuego();aplicarSecciones();}
 function irACartasDeLaReina(){cerrarInterior();juego.recuerdoActual="r1";guardarJuego();irSeccion("recuerdos");}
 
@@ -803,10 +846,106 @@ function aplicarVista(){
 function abrirInterior(id){
  if(id!=="castillo"&&!juego.edificios[id]){flotar("Activá el edificio primero");irSeccion("reinado");return;}
  edificioAbierto=id;
- const cfg={arbol:"arbol-cerca.gif",posada:"interior-posada.gif",cabana:"interior-cabana.gif",torre:"interior-torre.gif",taller:"interior-taller.gif",castillo:"interior-castillo.gif"};
- document.getElementById("interiorTitulo").textContent="Sala · "+id.toUpperCase();
- document.getElementById("interiorEstado").textContent=id==="posada"?"Bonificación activa: -20% tiempo de recuperación de energía":"Sala habilitada";
- document.getElementById("contenidoInterior").innerHTML="<div class='sala-interior' style='background-image:url(\""+(cfg[id]||"interior-castillo.gif")+"\")'></div><div class='aviso-sala'><span>"+(id==="posada"?"La Posada reduce el enfriamiento de energía a 3.2 min.":"Sala operativa.")+"</span></div>";
+ const racion=racionDiariaNecesaria();
+ const tropas=tropasEfectivas();
+ const totalT=totalEjercito();
+ const luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
+ const cfg={
+  arbol:{img:"arbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +1 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá la reliquia de la aurora."},
+  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -20% (3.2 min)",nota:"Descansá con Ración Rápida (6 🍞 + 1 💎 -> +2 ⚡) si tenés enfriamiento libre."},
+  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +5 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
+  torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
+  taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Forjá mejoras de campaña o consultá tus reliquias encastradas."},
+  castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias del infinito y reclutamiento."}
+ };
+ const s=cfg[id]||cfg.castillo;
+ document.getElementById("interiorTitulo").textContent=s.titulo;
+ document.getElementById("interiorEstado").textContent=s.estado;
+
+ let extraHtml="";
+ if(id==="arbol"){
+  const cartasHtml=recuerdos.map(r=>{
+   const ok=recuerdoDesbloqueado(r.id);
+   return "<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'>"+
+    "<strong>"+r.titulo+"</strong>"+
+    "<span style='font-size:12px;color:var(--muted)'>"+r.resumen+"</span>"+
+    "<button type='button' "+(ok?"onclick=\"cerrarInterior();abrirRecuerdo('"+r.id+"');irSeccion('recuerdos');\"":"disabled")+">"+(ok?"ABRIR CARTA":"BLOQUEADA")+"</button>"+
+    "</div>";
+  }).join("");
+  extraHtml=
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' onclick='irACartasDeLaReina()'>💌 IR A CARTAS DE LA REINA</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 VER RELIQUIAS</button>"+
+   "</div>"+
+   "<div class='grid-tarjetas' style='margin-top:0'>"+cartasHtml+"</div>";
+ }else if(id==="posada"){
+  const ahora=Date.now();
+  const cdOk=ahora>=(juego.cdRacionHasta||0);
+  const puedeRacion=cdOk&&juego.energia<BALANCE_RITMO.maxEnergia&&juego.alimentos>=6&&juego.cristales>=1;
+  extraHtml=
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' "+(puedeRacion?"onclick='descansoPosada();abrirInterior(\"posada\")'":"disabled")+">🍺 RACIÓN RÁPIDA (+2 ⚡)</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();buscarRecursos()'>🔍 EXPLORAR (1⚡)</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reino\")'>🗺️ VOLVER AL MAPA</button>"+
+   "</div>";
+ }else if(id==="cabana"){
+  extraHtml=
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' onclick='cerrarInterior();avanzarDia()'>🌅 PASAR AL DÍA SIGUIENTE</button>"+
+    "<button type='button' class='secundario-btn' onclick='reclutarRefuerzos();abrirInterior(\"cabana\")'>⚔️ RECLUTAR (+3 TROPAS)</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER RECURSOS</button>"+
+   "</div>";
+ }else if(id==="torre"){
+  const{rival,listo}=rivalDelDia();
+  extraHtml=
+   "<div class='aviso-sala' style='margin-bottom:12px'><span><strong>Encuentro del día:</strong> "+rival.nombre+" (Día "+rival.diaRequerido+" · "+rival.tropasRequeridas+" tropas)</span><span>"+(listo?"✓ Listo para pelear":"Pendiente de requisitos")+"</span></div>"+
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 "+(listo?"PELEAR AHORA":"VER MAZMORRA")+"</button>"+
+    "<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+3 TROPAS)</button>"+
+    "<button type='button' class='secundario-btn' onclick='promulgarDecreto(\"guardia\");abrirInterior(\"torre\")'>🛡️ DECRETO GUARDIA</button>"+
+   "</div>";
+ }else if(id==="taller"){
+  const piezasHtml=piezas.map(p=>{
+   const ok=p.ok();
+   return "<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'>"+
+    "<strong>"+p.nombre+"</strong>"+
+    "<span style='font-size:12px;color:var(--muted)'>"+p.desc+"</span>"+
+    "<span style='font-size:12px;color:"+(ok?"var(--pino)":"var(--oro)")+"'>"+(ok?"✓ Encastrada ("+p.bonus+")":"Pendiente · "+p.bonus)+"</span>"+
+    "</div>";
+  }).join("");
+  extraHtml=
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' onclick='promulgarDecreto(\"expedicion\");abrirInterior(\"taller\")'>✨ DECRETO EXPEDICIÓN</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 CÁMARA DE RELIQUIAS</button>"+
+   "</div>"+
+   "<div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
+ }else if(id==="castillo"){
+  const piezasHtml=piezas.map(p=>{
+   const ok=p.ok();
+   return "<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'>"+
+    "<strong>"+p.nombre+"</strong>"+
+    "<span style='font-size:12px;color:var(--muted)'>"+p.desc+"</span>"+
+    "<span style='font-size:12px;color:"+(ok?"var(--pino)":"var(--oro)")+"'>"+(ok?"✓ Encastrada ("+p.bonus+")":"Pendiente · "+p.bonus)+"</span>"+
+    "</div>";
+  }).join("");
+  extraHtml=
+   "<div class='corona-reliquia-box' style='margin-top:0;margin-bottom:12px'>"+
+    "<div style='flex:1;min-width:200px'><strong>👑∞👑 Dos Coronas del Infinito</strong><span style='font-size:12.5px;color:var(--muted)'>Reliquias encastradas: "+piezas.filter(p=>p.ok()).length+" / "+piezas.length+"</span></div>"+
+    "<div class='marco-corona-completa'><img src='reliquia-completa.gif' alt='Dos Coronas del Infinito' onerror='reintentarImagen(this)'></div>"+
+   "</div>"+
+   "<div class='botones' style='margin-bottom:12px'>"+
+    "<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+3 TROPAS)</button>"+
+    "<button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button>"+
+    "<button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER PANEL COMPLETO</button>"+
+    "<button type='button' class='secundario-btn' onclick='irACartasDeLaReina()'>💌 CARTAS DE LA REINA</button>"+
+   "</div>"+
+   "<div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
+ }
+
+ document.getElementById("contenidoInterior").innerHTML=
+  "<div class='sala-interior' style='background-image:url(\""+s.img+"\")'></div>"+
+  "<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+
+  extraHtml;
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
