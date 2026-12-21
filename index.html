@@ -122,9 +122,8 @@ header{text-align:center;padding:8px 12px;background:radial-gradient(circle at 5
 header h1{margin:0;font-size:clamp(18px,3vw,24px);color:var(--oro-luz)}
 body.en-mapa header{display:none}
 
-.hud-top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;padding:4px 8px;background:#060d18f5;backdrop-filter:blur(8px);border-bottom:1px solid var(--oro);overflow-x:auto;scrollbar-width:none}
-.hud-top::-webkit-scrollbar{display:none}
-.hud-item{background:linear-gradient(180deg,#1c3454 0%,#0d1a2e 100%);border:1px solid #678ab588;border-radius:6px;padding:3px 6px;min-width:54px;flex:0 0 auto;text-align:center}
+.hud-top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;padding:4px 8px;background:#060d18f5;backdrop-filter:blur(8px);border-bottom:1px solid var(--oro)}
+.hud-item{background:linear-gradient(180deg,#1c3454 0%,#0d1a2e 100%);border:1px solid #678ab588;border-radius:6px;padding:3px 7px;min-width:58px;flex:0 0 auto;text-align:center}
 .hud-item.alerta{border-color:#f59e0b;box-shadow:0 0 8px #f59e0b55}
 .hud-item span{display:block;font-size:8px;color:var(--oro);white-space:nowrap}
 .hud-item strong{font-size:11.5px;color:#fff;white-space:nowrap}
@@ -152,13 +151,17 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-historia strong,.vinculo-espacios strong{color:var(--oro-luz);font-size:14px;display:block}
 .banner-historia p,.vinculo-espacios span{font-size:12.5px;color:var(--muted)}
 
+.requisitos-acto{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.req-pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #e6c27866;background:#071222d9;color:var(--oro-luz)}
+.req-pill.ok{border-color:#69d9a488;color:var(--pino)}
+
 .heraldo-guia{display:flex;align-items:center;gap:12px;margin-top:6px;padding:7px 12px;border-radius:10px;background:linear-gradient(90deg,#0f223bEB,#091424EB);border:1px solid #e6c27877}
 .heraldo-guia img{width:72px;height:72px;border-radius:10px;object-fit:cover;object-position:50% 18%;border:1px solid var(--oro);background:#071222;flex:0 0 auto;box-shadow:0 0 14px #e6c2783a}
 .heraldo-guia p{margin:0;font-size:12.5px;color:#eef5fc;flex:1;line-height:1.45}
 
 .cartel-coronacion{display:none;margin-top:14px;background:linear-gradient(135deg,#264166 0%,#122238 55%,#0b1526 100%);border:1.5px solid var(--oro-luz);border-radius:14px;padding:18px;text-align:center}
 .cartel-coronacion.visible{display:block;animation:fadeSeccion .35s ease}
-.escena-final-img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1px solid var(--oro);margin:0 auto 12px;display:block}
+.escena-final-img{width:auto;max-width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:12px;border:1px solid var(--oro);margin:0 auto 12px;display:block;background:#050b14}
 
 .selector-personajes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .btn-pj{flex:1;min-width:120px;padding:6px 10px;border-radius:8px;border:1px solid var(--borde-suave);background:linear-gradient(180deg,#142742,#0d192c);color:var(--texto);font-family:Georgia,serif;font-weight:bold;font-size:12px;cursor:pointer}
@@ -166,7 +169,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .mundo-juego{
  position:relative;width:100%;height:min(76vh,760px);min-height:540px;margin:4px auto 0;border-radius:12px;border:1.5px solid var(--oro);
- overflow:hidden;cursor:crosshair;background:url("entrada-reino.gif") center center / 100% 100% no-repeat,linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
+ overflow:hidden;cursor:crosshair;
+ background:
+  linear-gradient(180deg,#050b1429 0%,#06101e1a 55%,#050b1499 100%),
+  url("entrada-reino.gif") center center / cover no-repeat,
+  linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  user-select:none;touch-action:none;
 }
 
@@ -176,27 +183,27 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .luz:nth-child(3n){background:#69d9a4;animation-delay:.8s}
 @keyframes parpadeoLuz{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
 
-.botin-aereo-mapa{position:absolute;z-index:7;left:77%;top:25%;transform:translate(-50%,-50%);cursor:pointer;padding:6px 10px;border-radius:12px;border:1.5px solid var(--oro-luz);background:radial-gradient(circle at 50% 35%,#2b4c78e8,#081528f0);text-align:center;animation:caidaYFloteBotin 2.6s ease-in-out infinite}
+.botin-aereo-mapa{position:absolute;z-index:7;left:77%;top:25%;transform:translate(-50%,-50%);cursor:pointer;padding:6px 10px;border-radius:12px;border:1.5px solid var(--oro-luz);background:radial-gradient(circle at 50% 35%,#2b4c78e8,#081528f0);text-align:center;animation:caidaYFloteBotin 2.6s ease-in-out infinite;box-shadow:0 8px 20px #000000aa}
 .botin-aereo-mapa .rotulo-botin{display:block;font-size:10px;font-weight:bold;color:var(--oro-luz);margin-top:2px}
 @keyframes caidaYFloteBotin{0%,100%{transform:translate(-50%,-56px) scale(.95)}50%{transform:translate(-50%,-44px) scale(1.03)}}
 
-.edificio-mapa{position:absolute;z-index:7;transform:translate(-50%,-50%);text-align:center;cursor:pointer;padding:6px 10px;border-radius:10px;border:1px dashed #e6c27888;background:#071120d6;opacity:.88;filter:grayscale(20%)}
-.edificio-mapa.castillo-mapa,.edificio-mapa.activo{opacity:1;filter:none;border:1.5px solid var(--oro-luz);background:linear-gradient(180deg,#1a3458EB 0%,#0b192eEB 100%)}
+.edificio-mapa{position:absolute;z-index:7;transform:translate(-50%,-50%);text-align:center;cursor:pointer;padding:6px 11px;border-radius:10px;border:1px dashed #e6c27899;background:#071120e6;opacity:.92;filter:grayscale(12%);box-shadow:0 8px 20px #000000b3}
+.edificio-mapa.castillo-mapa,.edificio-mapa.activo{opacity:1;filter:none;border:1.5px solid var(--oro-luz);background:linear-gradient(180deg,#1a3458f2 0%,#0b192ef2 100%)}
 .edificio-mapa .icono-ed{font-size:20px;display:block;line-height:1.1}
-.edificio-mapa .rotulo-ed{font-size:10px;color:#f2f6fb;font-weight:bold;margin-top:2px}
-.edificio-mapa .accion-ed{display:block;font-size:9px;color:var(--oro-luz);margin-top:1px}
+.edificio-mapa .rotulo-ed{font-size:10.5px;color:#f2f6fb;font-weight:bold;margin-top:2px;white-space:nowrap}
+.edificio-mapa .accion-ed{display:block;font-size:9px;color:var(--oro-luz);margin-top:1px;white-space:nowrap}
 
 .modal-interior{display:none;position:fixed;inset:0;z-index:80;background:#03070fd9;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}
 .modal-interior.abierto{display:flex;animation:fadeSeccion .22s ease}
-.caja-interior{width:100%;max-width:840px;max-height:92vh;overflow-y:auto;border-radius:16px;border:1.5px solid var(--oro);padding:20px;background:linear-gradient(180deg,#142640 0%,#08101c 100%)}
+.caja-interior{width:100%;max-width:1120px;max-height:95vh;overflow-y:auto;border-radius:16px;border:1.5px solid var(--oro);padding:20px;background:linear-gradient(180deg,#142640 0%,#08101c 100%)}
 .encabezado-interior{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--borde-suave);padding-bottom:10px;margin-bottom:12px}
 .encabezado-interior h3{margin:0;font-size:21px;color:var(--oro-luz)}
 
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-color:#060e19;margin-bottom:10px;overflow:hidden}
-.fondo-sala-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
+.sala-interior{position:relative;width:100%;aspect-ratio:16 / 9;min-height:500px;max-height:70vh;border-radius:14px;border:1px solid var(--oro);background-color:#050b14;margin-bottom:10px;overflow:hidden}
+.fondo-sala-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;pointer-events:none}
 
 .hotspot-sala{
  position:absolute;z-index:4;transform:translate(-50%,-50%);
@@ -208,47 +215,19 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  white-space:nowrap;
 }
 .hotspot-sala:hover{background:linear-gradient(135deg,#e6c278,#b6853c);color:#060c16}
-.hotspot-sala.recolectado{
- border-color:#69d9a488;
- background:#081726d9;
- color:var(--pino);
- opacity:.86;
-}
-.hotspot-sala.hotspot-subescena{
- border-color:#7dd3fc;
- background:linear-gradient(180deg,#16385ee8,#0a1a30f2);
- color:#e0f2fe;
- box-shadow:0 6px 18px #000000b8,0 0 14px #38bdf866;
-}
-.hotspot-sala.hotspot-subescena:hover{
- background:linear-gradient(135deg,#7dd3fc,#38bdf8);
- color:#06101e;
-}
+.hotspot-sala.recolectado{border-color:#69d9a488;background:#081726d9;color:var(--pino);opacity:.86}
+.hotspot-sala.hotspot-subescena{border-color:#7dd3fc;background:linear-gradient(180deg,#16385ee8,#0a1a30f2);color:#e0f2fe;box-shadow:0 6px 18px #000000b8,0 0 14px #38bdf866}
+.hotspot-sala.hotspot-subescena:hover{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#06101e}
 
-.caja-dialogo-vn{
- display:flex;gap:12px;align-items:center;flex-wrap:wrap;
- background:linear-gradient(90deg,#0b1b32f5,#071120f5);
- border:1px solid var(--oro);border-left:4px solid var(--oro-luz);
- border-radius:12px;padding:12px 14px;margin-bottom:12px;
-}
-.retrato-vn{
- width:68px;height:68px;border-radius:10px;object-fit:cover;object-position:50% 18%;
- border:1px solid var(--oro);background:#071222;flex:0 0 auto;
-}
+.caja-dialogo-vn{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#0b1b32f5,#071120f5);border:1px solid var(--oro);border-left:4px solid var(--oro-luz);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.retrato-vn{width:68px;height:68px;border-radius:10px;object-fit:cover;object-position:50% 18%;border:1px solid var(--oro);background:#071222;flex:0 0 auto}
 .texto-vn{flex:1;min-width:200px}
 .texto-vn strong{display:block;color:var(--oro-luz);font-size:13.5px;margin-bottom:3px}
 .texto-vn p{margin:0;font-size:13px;color:#f2f6fb;line-height:1.5}
 
-.banner-sala-seccion{position:relative;min-height:220px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
+.banner-sala-seccion{position:relative;min-height:300px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
 .banner-sala-seccion.castillo-vista{background-image:url("interior-castillo.gif")}
-.banner-sala-seccion.arbol-vista{
- background-image:
-  linear-gradient(180deg,#07122238,#071222a8),
-  url("árbol-cerca.gif"),
-  url("arbol-cerca.gif"),
-  url("árbol-reina.gif"),
-  url("entrada-reino.gif");
-}
+.banner-sala-seccion.arbol-vista{background-image:linear-gradient(180deg,#07122238,#071222a8),url("árbol-cerca.gif"),url("arbol-cerca.gif"),url("árbol-reina.gif"),url("entrada-reino.gif")}
 .banner-sala-contenido{position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(90deg,#060f1ce8,#09192ee0);border:1px solid #e6c27866;border-radius:10px;padding:10px 12px}
 .banner-sala-contenido strong{display:block;color:var(--oro-luz);font-size:15px;margin-bottom:2px}
 .banner-sala-contenido span{font-size:12.5px;color:#e4eef8}
@@ -259,29 +238,16 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .objetivo-camino.pulso{animation:pulsoCamino .65s ease-out}
 @keyframes pulsoCamino{0%{opacity:.95;transform:translate(-50%,-50%) scale(.35)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
 
-.huella-paso{
- position:absolute;z-index:5;width:16px;height:10px;border-radius:50%;
- transform:translate(-50%,-50%);pointer-events:none;
- background:radial-gradient(circle,#fff0bdcc 0%,#38bdf866 60%,transparent 100%);
- border:1px solid #fff0bd88;
- animation:huellaDesvanece .95s ease-out forwards;
-}
-@keyframes huellaDesvanece{
- 0%{opacity:.92;transform:translate(-50%,-50%) scale(.75)}
- 100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
-}
+.huella-paso{position:absolute;z-index:5;width:16px;height:10px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,#fff0bdcc 0%,#38bdf866 60%,transparent 100%);border:1px solid #fff0bd88;animation:huellaDesvanece .95s ease-out forwards}
+@keyframes huellaDesvanece{0%{opacity:.92;transform:translate(-50%,-50%) scale(.75)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
 
 .personaje-movil{position:absolute;z-index:6;transform:translate(-50%,-50%);text-align:center;pointer-events:none;transition:left .32s ease,top .32s ease}
 .personaje-movil.seleccionado .marco-sprite{filter:drop-shadow(0 0 14px #fff0bdcc);transform:scale(1.06)}
 .personaje-movil.caminando .marco-sprite{animation:pasoChibi .34s ease-in-out 2}
-@keyframes pasoChibi{
- 0%,100%{transform:translateY(0) rotate(0deg)}
- 35%{transform:translateY(-6px) rotate(-4deg)}
- 70%{transform:translateY(-3px) rotate(4deg)}
-}
+@keyframes pasoChibi{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-6px) rotate(-4deg)}70%{transform:translateY(-3px) rotate(4deg)}}
 .marco-sprite{width:74px;height:82px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;position:relative;transition:transform .2s ease}
 .marco-sprite img{max-width:100%;max-height:100%;object-fit:contain}
-.nombre-pj{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:9px;background:#071120d9;border:1px solid var(--borde-suave);font-size:10px;color:#fff;white-space:nowrap}
+.nombre-pj{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:9px;background:#071120e6;border:1px solid var(--borde-suave);font-size:10px;color:#fff;white-space:nowrap}
 
 .nieve-capa{position:absolute;inset:-20px 0 0;pointer-events:none;z-index:8;background-image:radial-gradient(3px 3px at 25px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 95px 110px,#fff 98%,transparent),radial-gradient(3px 3px at 175px 60px,#fff 98%,transparent),radial-gradient(2px 2px at 235px 150px,#fff 98%,transparent);background-size:260px 180px;animation:nieveCae 8s linear infinite}
 @keyframes nieveCae{from{transform:translateY(-20px)}to{transform:translateY(180px)}}
@@ -301,109 +267,25 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .silueta-guardian-equipo img{width:100%;height:128px;object-fit:contain;object-position:bottom center;transform:scale(1.14);transform-origin:bottom center}
 .silueta-guardian-equipo span.etiqueta-mini{font-size:9.5px;color:var(--oro-luz);background:#060e1ae6;border:1px solid #e6c27877;border-radius:8px;padding:1px 6px;margin-top:4px;white-space:nowrap}
 
-.silueta-combate{
- --escala-base:1.26;
- --escala-golpe:1.38;
- width:225px;
- height:245px;
- margin:0 auto 6px;
- display:flex;
- align-items:flex-end;
- justify-content:center;
-}
-.silueta-combate.es-jefe{
- --escala-base:1.34;
- --escala-golpe:1.48;
- width:260px;
- height:280px;
-}
-.silueta-combate img{
- width:100%;
- height:100%;
- object-fit:contain;
- object-position:bottom center;
- transform:scale(var(--escala-base));
- transform-origin:bottom center;
- transition:transform .25s ease,filter .25s ease,opacity .25s ease;
-}
+.silueta-combate{--escala-base:1.26;--escala-golpe:1.38;width:225px;height:245px;margin:0 auto 6px;display:flex;align-items:flex-end;justify-content:center}
+.silueta-combate.es-jefe{--escala-base:1.34;--escala-golpe:1.48;width:260px;height:280px}
+.silueta-combate img{width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(var(--escala-base));transform-origin:bottom center;transition:transform .25s ease,filter .25s ease,opacity .25s ease}
 
-.bando-visual.derrotado .silueta-combate img{
- filter:grayscale(100%) brightness(0.32) contrast(1.1);
- opacity:0.65;
- transform:scale(calc(var(--escala-base) * 0.96));
-}
-.bando-visual.derrotado::after{
- content:"";
- position:absolute;
- inset:-6px;
- border-radius:14px;
- background:radial-gradient(circle at 50% 60%,#03070f55 0%,#02050ad9 75%);
- pointer-events:none;
- z-index:2;
-}
-.sello-victoria{
- display:none;
- position:absolute;
- left:50%;
- top:44%;
- transform:translate(-50%,-50%) rotate(-12deg) scale(0.85);
- z-index:5;
- pointer-events:none;
- padding:7px 14px;
- border-radius:999px;
- border:2px solid var(--oro-luz);
- background:radial-gradient(circle at 30% 25%,#fff0bd 0%,#e6c278 55%,#92692c 100%);
- color:#070e1a;
- font-size:12px;
- font-weight:bold;
- letter-spacing:1.4px;
- text-transform:uppercase;
- box-shadow:0 8px 22px #000000cc,0 0 16px #e6c27888;
- white-space:nowrap;
-}
-.bando-visual.derrotado .sello-victoria{
- display:block;
- animation:selloVictoriaEntra .36s cubic-bezier(.2,1.4,.4,1) forwards;
-}
-@keyframes selloVictoriaEntra{
- 0%{opacity:0;transform:translate(-50%,-50%) rotate(-24deg) scale(1.45)}
- 100%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
-}
-.botones button.vencida{
- opacity:0.62;
- filter:grayscale(55%);
-}
+.bando-visual.derrotado .silueta-combate img{filter:grayscale(100%) brightness(0.32) contrast(1.1);opacity:0.65;transform:scale(calc(var(--escala-base) * 0.96))}
+.bando-visual.derrotado::after{content:"";position:absolute;inset:-6px;border-radius:14px;background:radial-gradient(circle at 50% 60%,#03070f55 0%,#02050ad9 75%);pointer-events:none;z-index:2}
+.sello-victoria{display:none;position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(0.85);z-index:5;pointer-events:none;padding:7px 14px;border-radius:999px;border:2px solid var(--oro-luz);background:radial-gradient(circle at 30% 25%,#fff0bd 0%,#e6c278 55%,#92692c 100%);color:#070e1a;font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;box-shadow:0 8px 22px #000000cc,0 0 16px #e6c27888;white-space:nowrap}
+.bando-visual.derrotado .sello-victoria{display:block;animation:selloVictoriaEntra .36s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes selloVictoriaEntra{0%{opacity:0;transform:translate(-50%,-50%) rotate(-24deg) scale(1.45)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+.botones button.vencida{opacity:0.62;filter:grayscale(55%)}
 
-@keyframes golpeSacudida{
- 0%,100%{transform:translateX(0) rotate(0deg)}
- 20%{transform:translateX(-11px) rotate(-2deg)}
- 45%{transform:translateX(10px) rotate(2deg)}
- 70%{transform:translateX(-6px)}
-}
-@keyframes impactoEnemigo{
- 0%{transform:scale(var(--escala-base));filter:brightness(1)}
- 35%{transform:scale(var(--escala-golpe));filter:brightness(2.2) drop-shadow(0 0 18px #fff0bd)}
- 100%{transform:scale(var(--escala-base));filter:brightness(1)}
-}
-@keyframes destelloAurora{
- 0%{opacity:0;transform:scale(.6)}
- 35%{opacity:1;transform:scale(1.12)}
- 100%{opacity:0;transform:scale(1.4)}
-}
+@keyframes golpeSacudida{0%,100%{transform:translateX(0) rotate(0deg)}20%{transform:translateX(-11px) rotate(-2deg)}45%{transform:translateX(10px) rotate(2deg)}70%{transform:translateX(-6px)}}
+@keyframes impactoEnemigo{0%{transform:scale(var(--escala-base));filter:brightness(1)}35%{transform:scale(var(--escala-golpe));filter:brightness(2.2) drop-shadow(0 0 18px #fff0bd)}100%{transform:scale(var(--escala-base));filter:brightness(1)}}
+@keyframes destelloAurora{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.12)}100%{opacity:0;transform:scale(1.4)}}
 .sacudir-aliado{animation:golpeSacudida .36s ease}
 .impacto-enemigo{animation:impactoEnemigo .4s ease}
 .escudo-activo-arena{box-shadow:0 0 24px #38bdf8cc,inset 0 0 16px #38bdf866;border-radius:14px}
-.destello-mazmorra{
- position:absolute;inset:0;pointer-events:none;z-index:5;
- background:radial-gradient(circle at 68% 58%,#fff0bd88 0%,#38bdf844 35%,transparent 70%);
- animation:destelloAurora .48s ease-out forwards;
-}
-.dano-flotante{
- position:absolute;top:24%;z-index:7;pointer-events:none;
- font-weight:bold;font-size:18px;color:#fff0bd;
- text-shadow:0 2px 10px #000,0 0 12px #e6c278;
- animation:flotanteSubir .95s ease forwards;
-}
+.destello-mazmorra{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle at 68% 58%,#fff0bd88 0%,#38bdf844 35%,transparent 70%);animation:destelloAurora .48s ease-out forwards}
+.dano-flotante{position:absolute;top:24%;z-index:7;pointer-events:none;font-weight:bold;font-size:18px;color:#fff0bd;text-shadow:0 2px 10px #000,0 0 12px #e6c278;animation:flotanteSubir .95s ease forwards}
 .dano-flotante.enemigo-dmg{right:18%}
 .dano-flotante.aliado-dmg{left:18%;color:#ff9b9b}
 
@@ -467,6 +349,9 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  .silueta-combate,.silueta-combate.es-jefe{width:165px;height:180px}
  .silueta-guardian-equipo{width:88px;height:126px}
  .silueta-guardian-equipo img{height:94px}
+ .sala-interior{min-height:300px;max-height:58vh}
+ .mundo-juego{min-height:460px;height:68vh}
+ .escena-final-img{max-height:52vh}
 }
 </style>
 </head>
@@ -566,7 +451,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
     <div class="banner-historia">
      <div>
       <strong id="tituloHistoria">Acto I · La Primera Escarcha</strong>
-      <p id="textoHistoria">Meta Día 1: activá 1 edificio, caminá 15 pasos y administrá tu energía.</p>
+      <p id="textoHistoria">Completá los requisitos del Día 1 para habilitar el Acto II.</p>
+      <div class="requisitos-acto" id="requisitosActo"></div>
      </div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="secundario-btn" onclick="abrirCinematicaIntro()">🎬 CINEMÁTICA</button>
@@ -722,8 +608,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
     <div class="botones">
      <button id="btnGolpeBasico" onclick="turnoAtaque('ofensiva')" disabled>⚔️ TIRADA DE ATAQUE (d20)</button>
-     <button class="secundario-btn" id="btnGolpeEscudo" onclick="turnoAtaque('defensiva')" disabled>🛡️ GUARDIA (+22 ESC)</button>
-     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ GOLPE DE AURORA (CD 2)</button>
+     <button class="secundario-btn" id="btnGolpeEscudo" onclick="turnoAtaque('defensiva')" disabled>🛡️ GUARDIA (+18 ESC)</button>
+     <button id="btnGolpeEspecial" onclick="turnoAtaque('especial')" disabled>✨ GOLPE DE AURORA (CD 3)</button>
     </div>
 
     <div class="cartel-coronacion" id="cartelCoronacion">
@@ -805,197 +691,45 @@ const ROSTER_GENERO = {
   }
 };
 
-function assetUrl(nombre){
- return encodeURI(nombre);
-}
-
+function assetUrl(nombre){return encodeURI(nombre);}
 function candidatosImagen(nombre, respaldo){
  const sinTilde=nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const lista=[nombre];
  if(sinTilde!==nombre)lista.push(sinTilde);
- if(respaldo){
-  lista.push(respaldo);
-  const respSinTilde=respaldo.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  if(respSinTilde!==respaldo)lista.push(respSinTilde);
- }
+ if(respaldo){lista.push(respaldo);const r=respaldo.normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(r!==respaldo)lista.push(r);}
  lista.push("entrada-reino.gif");
  return [...new Set(lista)];
 }
-
 function rotarFallbackSala(img){
  const lista=(img.dataset.fallbacks||"").split("|").filter(Boolean);
  const idx=Number(img.dataset.fbIdx||"0")+1;
- if(idx<lista.length){
-  img.dataset.fbIdx=String(idx);
-  img.src=assetUrl(lista[idx]);
- }
+ if(idx<lista.length){img.dataset.fbIdx=String(idx);img.src=assetUrl(lista[idx]);}
 }
 
 const SUBESCENAS_SALA = {
   posada: [
-    {
-      id: "salon",
-      label: "Salón de la posada",
-      img: "interior-posada.gif",
-      fallbackImg: "posada-brindis.gif",
-      hablante: "Explorador de la Aurora",
-      retrato: "pj-explorador.gif",
-      dialogo: "«Acá guardan las conservas selladas con cera azul; si querés brindar con la guardia, pasá a la escena secundaria.»",
-      hotspots: [
-        { id: "posada_barril", label: "🛢️ Barril sellado", x: 45, y: 68, recompensa: { alimentos: 5, madera: 2 }, respuesta: "Recuperaste provisiones intactas (+5 🍞, +2 🪵)." },
-        { id: "posada_linterna", label: "🏮 Linterna de viaje", x: 74, y: 48, recompensa: { cristales: 1, xp: 10 }, respuesta: "Ajustaste el aceite de la linterna (+1 💎, +10 XP)." }
-      ]
-    },
-    {
-      id: "brindis",
-      label: "Brindis con la guardia",
-      img: "posada-brindis.gif",
-      fallbackImg: "interior-posada.gif",
-      hablante: "Guardia de la Aurora",
-      retrato: "pj-guardian.gif",
-      dialogo: "«¡Por las Dos Coronas! Levantá la copa y calentá los huesos antes de volver a la nieve.»",
-      hotspots: [
-        { id: "posada_brindis", label: "🍻 Brindar con la guardia", x: 52, y: 62, recompensa: { alimentos: 4, xp: 12 }, respuesta: "Compartiste el brindis con la guardia (+4 🍞, +12 XP)." },
-        { id: "posada_hogar", label: "🔥 Fogón del brindis", x: 24, y: 54, recompensa: { energia: 1, xp: 8 }, respuesta: "El calor del brindis recarga tu aliento (+1 ⚡, +8 XP)." },
-        { id: "posada_nota", label: "📜 Tablón de avisos", x: 78, y: 44, recompensa: { cristales: 1, xp: 8 }, respuesta: "Encontraste un cristal de señal clavado en el tablón (+1 💎, +8 XP)." }
-      ]
-    }
+    {id:"salon",label:"Salón de la posada",img:"interior-posada.gif",fallbackImg:"posada-brindis.gif",hablante:"Explorador de la Aurora",retrato:"pj-explorador.gif",dialogo:"«Acá guardan las conservas selladas con cera azul; si querés brindar con la guardia, pasá a la escena secundaria.»",hotspots:[{id:"posada_barril",label:"🛢️ Barril sellado",x:45,y:68,recompensa:{alimentos:5,madera:2},respuesta:"Recuperaste provisiones intactas (+5 🍞, +2 🪵)."},{id:"posada_linterna",label:"🏮 Linterna de viaje",x:74,y:48,recompensa:{cristales:1,xp:10},respuesta:"Ajustaste el aceite de la linterna (+1 💎, +10 XP)."}]},
+    {id:"brindis",label:"Brindis con la guardia",img:"posada-brindis.gif",fallbackImg:"interior-posada.gif",hablante:"Guardia de la Aurora",retrato:"pj-guardian.gif",dialogo:"«¡Por las Dos Coronas! Levantá la copa y calentá los huesos antes de volver a la nieve.»",hotspots:[{id:"posada_brindis",label:"🍻 Brindar con la guardia",x:52,y:62,recompensa:{alimentos:4,xp:12},respuesta:"Compartiste el brindis con la guardia (+4 🍞, +12 XP)."},{id:"posada_hogar",label:"🔥 Fogón del brindis",x:24,y:54,recompensa:{energia:1,xp:8},respuesta:"El calor del brindis recarga tu aliento (+1 ⚡, +8 XP)."},{id:"posada_nota",label:"📜 Tablón de avisos",x:78,y:44,recompensa:{cristales:1,xp:8},respuesta:"Encontraste un cristal de señal clavado en el tablón (+1 💎, +8 XP)."}]}
   ],
   taller: [
-    {
-      id: "interior",
-      label: "Sala del taller",
-      img: "interior-taller.gif",
-      fallbackImg: "taller-mesa.gif",
-      hablante: "Maestre Braulio",
-      retrato: "heraldo-aurora.gif",
-      dialogo: "«Cada encastre limpio reduce el temblor de la mazmorra. La mesa de forja está en la escena secundaria.»",
-      hotspots: [
-        { id: "taller_vitrina", label: "🔮 Prisma menor", x: 52, y: 46, recompensa: { cristales: 2, piedra: 2 }, respuesta: "Rescataste un prisma menor del estante (+2 💎, +2 🪨)." }
-      ]
-    },
-    {
-      id: "mesa",
-      label: "Mesa de forja",
-      img: "taller-mesa.gif",
-      fallbackImg: "interior-taller.gif",
-      hablante: "Arquera Invernal",
-      retrato: "pj-arquero.gif",
-      dialogo: "«Los engarces de aurora vibran suave cuando acercás las piezas del pedestal sobre la mesa.»",
-      hotspots: [
-        { id: "taller_yunque", label: "⚒️ Mesa de reliquias", x: 50, y: 63, recompensa: { cristales: 2, xp: 14 }, respuesta: "Puliste una esquirla de aurora en la mesa (+2 💎, +14 XP)." },
-        { id: "taller_cajon", label: "🧰 Cajón de herramientas", x: 25, y: 68, recompensa: { piedra: 4, madera: 3 }, respuesta: "Juntaste remaches y piedra tallada (+4 🪨, +3 🪵)." },
-        { id: "taller_plano", label: "📐 Plano de las coronas", x: 76, y: 42, recompensa: { xp: 16 }, respuesta: "Estudiaste los grabados del infinito (+16 XP)." }
-      ]
-    }
+    {id:"interior",label:"Sala del taller",img:"interior-taller.gif",fallbackImg:"taller-mesa.gif",hablante:"Maestre Braulio",retrato:"heraldo-aurora.gif",dialogo:"«Cada encastre limpio reduce el temblor de la mazmorra. La mesa de forja está en la escena secundaria.»",hotspots:[{id:"taller_vitrina",label:"🔮 Prisma menor",x:52,y:46,recompensa:{cristales:2,piedra:2},respuesta:"Rescataste un prisma menor del estante (+2 💎, +2 🪨)."}]},
+    {id:"mesa",label:"Mesa de forja",img:"taller-mesa.gif",fallbackImg:"interior-taller.gif",hablante:"Arquera Invernal",retrato:"pj-arquero.gif",dialogo:"«Los engarces de aurora vibran suave cuando acercás las piezas del pedestal sobre la mesa.»",hotspots:[{id:"taller_yunque",label:"⚒️ Mesa de reliquias",x:50,y:63,recompensa:{cristales:2,xp:14},respuesta:"Puliste una esquirla de aurora en la mesa (+2 💎, +14 XP)."},{id:"taller_cajon",label:"🧰 Cajón de herramientas",x:25,y:68,recompensa:{piedra:4,madera:3},respuesta:"Juntaste remaches y piedra tallada (+4 🪨, +3 🪵)."},{id:"taller_plano",label:"📐 Plano de las coronas",x:76,y:42,recompensa:{xp:16},respuesta:"Estudiaste los grabados del infinito (+16 XP)."}]}
   ],
   cabana: [
-    {
-      id: "interior_cabana",
-      label: "Despensa de la cabaña",
-      img: "interior-cabana.gif",
-      fallbackImg: "cabaña-hogar.gif",
-      hablante: "Guardián del Escudo",
-      retrato: "pj-guardian.gif",
-      dialogo: "«Las alacenas resistieron la escarcha. Si querés calor junto al fuego, pasá a la escena secundaria.»",
-      hotspots: [
-        { id: "cabana_frasco", label: "🫙 Frasco de miel", x: 35, y: 58, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "Sumaste reservas de invierno (+3 🍞, +1 💎)." }
-      ]
-    },
-    {
-      id: "hogar",
-      label: "Hogar de la cabaña",
-      img: "cabaña-hogar.gif",
-      fallbackImg: "interior-cabana.gif",
-      hablante: "Explorador de la Aurora",
-      retrato: "pj-explorador.gif",
-      dialogo: "«Si ordenamos las bolsas junto al hogar, el cierre del día no nos toma desprevenidos.»",
-      hotspots: [
-        { id: "cabana_pan", label: "🍞 Cesta de pan", x: 48, y: 64, recompensa: { alimentos: 5, xp: 8 }, respuesta: "Guardaste pan recién horneado (+5 🍞, +8 XP)." },
-        { id: "cabana_lena", label: "🪵 Atado de leña", x: 77, y: 58, recompensa: { madera: 5 }, respuesta: "Separaste leña seca para el campamento (+5 🪵)." }
-      ]
-    }
+    {id:"interior_cabana",label:"Despensa de la cabaña",img:"interior-cabana.gif",fallbackImg:"cabaña-hogar.gif",hablante:"Guardián del Escudo",retrato:"pj-guardian.gif",dialogo:"«Las alacenas resistieron la escarcha. Si querés calor junto al fuego, pasá a la escena secundaria.»",hotspots:[{id:"cabana_frasco",label:"🫙 Frasco de miel",x:35,y:58,recompensa:{alimentos:3,cristales:1},respuesta:"Sumaste reservas de invierno (+3 🍞, +1 💎)."}]},
+    {id:"hogar",label:"Hogar de la cabaña",img:"cabaña-hogar.gif",fallbackImg:"interior-cabana.gif",hablante:"Explorador de la Aurora",retrato:"pj-explorador.gif",dialogo:"«Si ordenamos las bolsas junto al hogar, el cierre del día no nos toma desprevenidos.»",hotspots:[{id:"cabana_pan",label:"🍞 Cesta de pan",x:48,y:64,recompensa:{alimentos:5,xp:8},respuesta:"Guardaste pan recién horneado (+5 🍞, +8 XP)."},{id:"cabana_lena",label:"🪵 Atado de leña",x:77,y:58,recompensa:{madera:5},respuesta:"Separaste leña seca para el campamento (+5 🪵)."}]}
   ],
   torre: [
-    {
-      id: "interior_torre",
-      label: "Sala interior de la torre",
-      img: "interior-torre.gif",
-      fallbackImg: "mirador-torre.gif",
-      hablante: "Arquera Invernal",
-      retrato: "pj-arquero.gif",
-      dialogo: "«Los estandartes siguen firmes. Subí al mirador desde la escena secundaria para vigilar el norte.»",
-      hotspots: [
-        { id: "torre_aljaba", label: "🏹 Aljaba de escarcha", x: 68, y: 56, recompensa: { cristales: 2, xp: 8 }, respuesta: "Recolectaste puntas cristalinas (+2 💎, +8 XP)." }
-      ]
-    },
-    {
-      id: "mirador",
-      label: "Mirador de la torre",
-      img: "mirador-torre.gif",
-      fallbackImg: "interior-torre.gif",
-      hablante: "Guardián del Escudo",
-      retrato: "pj-guardian.gif",
-      dialogo: "«Desde el mirador se vigila el paso de las bestias; revisá el armero antes de bajar.»",
-      hotspots: [
-        { id: "torre_armero", label: "⚔️ Arcón de guardia", x: 54, y: 62, recompensa: { piedra: 4, xp: 10 }, respuesta: "Aseguraste placas de refuerzo (+4 🪨, +10 XP)." },
-        { id: "torre_cuerno", label: "📯 Cuerno de aviso", x: 26, y: 45, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "La guardia responde al llamado con víveres (+3 🍞, +1 💎)." }
-      ]
-    }
+    {id:"interior_torre",label:"Sala interior de la torre",img:"interior-torre.gif",fallbackImg:"mirador-torre.gif",hablante:"Arquera Invernal",retrato:"pj-arquero.gif",dialogo:"«Los estandartes siguen firmes. Subí al mirador desde la escena secundaria para vigilar el norte.»",hotspots:[{id:"torre_aljaba",label:"🏹 Aljaba de escarcha",x:68,y:56,recompensa:{cristales:2,xp:8},respuesta:"Recolectaste puntas cristalinas (+2 💎, +8 XP)."}]},
+    {id:"mirador",label:"Mirador de la torre",img:"mirador-torre.gif",fallbackImg:"interior-torre.gif",hablante:"Guardián del Escudo",retrato:"pj-guardian.gif",dialogo:"«Desde el mirador se vigila el paso de las bestias; revisá el armero antes de bajar.»",hotspots:[{id:"torre_armero",label:"⚔️ Arcón de guardia",x:54,y:62,recompensa:{piedra:4,xp:10},respuesta:"Aseguraste placas de refuerzo (+4 🪨, +10 XP)."},{id:"torre_cuerno",label:"📯 Cuerno de aviso",x:26,y:45,recompensa:{alimentos:3,cristales:1},respuesta:"La guardia responde al llamado con víveres (+3 🍞, +1 💎)."}]}
   ],
   arbol: [
-    {
-      id: "cerca",
-      label: "Raíces del Gran Árbol",
-      img: "árbol-cerca.gif",
-      fallbackImg: "árbol-reina.gif",
-      hablante: "Maestre Braulio",
-      retrato: "heraldo-aurora.gif",
-      dialogo: "«Las cartas de la Reina reposan cerca de las raíces más altas.»",
-      hotspots: [
-        { id: "arbol_estrella", label: "⭐ Adorno caído", x: 50, y: 44, recompensa: { cristales: 2, xp: 12 }, respuesta: "Recogiste un adorno luminoso del suelo (+2 💎, +12 XP)." },
-        { id: "arbol_cofre", label: "💌 Sobre lacrado", x: 72, y: 68, recompensa: { alimentos: 2, xp: 10 }, respuesta: "Hallaste una nota cálida entre las agujas (+2 🍞, +10 XP)." }
-      ]
-    },
-    {
-      id: "reina",
-      label: "Altar de la Reina",
-      img: "árbol-reina.gif",
-      fallbackImg: "árbol-cerca.gif",
-      hablante: "Arquera Invernal",
-      retrato: "pj-arquero.gif",
-      dialogo: "«La luz del altar responde a cada carta desbloqueada.»",
-      hotspots: [
-        { id: "arbol_gema", label: "💠 Escarcha de aurora", x: 45, y: 55, recompensa: { cristales: 2, xp: 14 }, respuesta: "El altar te cede una esquirla pura (+2 💎, +14 XP)." }
-      ]
-    }
+    {id:"cerca",label:"Raíces del Gran Árbol",img:"árbol-cerca.gif",fallbackImg:"árbol-reina.gif",hablante:"Maestre Braulio",retrato:"heraldo-aurora.gif",dialogo:"«Las cartas de la Reina reposan cerca de las raíces más altas.»",hotspots:[{id:"arbol_estrella",label:"⭐ Adorno caído",x:50,y:44,recompensa:{cristales:2,xp:12},respuesta:"Recogiste un adorno luminoso del suelo (+2 💎, +12 XP)."},{id:"arbol_cofre",label:"💌 Sobre lacrado",x:72,y:68,recompensa:{alimentos:2,xp:10},respuesta:"Hallaste una nota cálida entre las agujas (+2 🍞, +10 XP)."}]},
+    {id:"reina",label:"Altar de la Reina",img:"árbol-reina.gif",fallbackImg:"árbol-cerca.gif",hablante:"Arquera Invernal",retrato:"pj-arquero.gif",dialogo:"«La luz del altar responde a cada carta desbloqueada.»",hotspots:[{id:"arbol_gema",label:"💠 Escarcha de aurora",x:45,y:55,recompensa:{cristales:2,xp:14},respuesta:"El altar te cede una esquirla pura (+2 💎, +14 XP)."}]}
   ],
   castillo: [
-    {
-      id: "salon_real",
-      label: "Trono de la Aurora",
-      img: "interior-castillo.gif",
-      fallbackImg: "castillo-pedestal.gif",
-      hablante: "Maestre Braulio",
-      retrato: "heraldo-aurora.gif",
-      dialogo: "«Aquí se sellan los decretos y se custodían las Dos Coronas.»",
-      hotspots: [
-        { id: "castillo_sello", label: "🏵️ Sello del archivo", x: 32, y: 58, recompensa: { cristales: 2, xp: 15 }, respuesta: "Registraste el sello en el archivo real (+2 💎, +15 XP)." },
-        { id: "castillo_mesa", label: "🍷 Mesa del consejo", x: 68, y: 64, recompensa: { alimentos: 4, madera: 3 }, respuesta: "Tomaste raciones del consejo (+4 🍞, +3 🪵)." }
-      ]
-    },
-    {
-      id: "pedestal",
-      label: "Pedestal del Infinito",
-      img: "castillo-pedestal.gif",
-      fallbackImg: "reliquia-completa.gif",
-      hablante: "Guardián del Escudo",
-      retrato: "pj-guardian.gif",
-      dialogo: "«El pedestal guarda el eco de las cinco reliquias.»",
-      hotspots: [
-        { id: "castillo_pedestal_eco", label: "✨ Eco de coronas", x: 50, y: 52, recompensa: { cristales: 2, xp: 12 }, respuesta: "Recogiste el eco dorado del pedestal (+2 💎, +12 XP)." }
-      ]
-    }
+    {id:"salon_real",label:"Trono de la Aurora",img:"interior-castillo.gif",fallbackImg:"castillo-pedestal.gif",hablante:"Maestre Braulio",retrato:"heraldo-aurora.gif",dialogo:"«Aquí se sellan los decretos y se custodían las Dos Coronas.»",hotspots:[{id:"castillo_sello",label:"🏵️ Sello del archivo",x:32,y:58,recompensa:{cristales:2,xp:15},respuesta:"Registraste el sello en el archivo real (+2 💎, +15 XP)."},{id:"castillo_mesa",label:"🍷 Mesa del consejo",x:68,y:64,recompensa:{alimentos:4,madera:3},respuesta:"Tomaste raciones del consejo (+4 🍞, +3 🪵)."}]},
+    {id:"pedestal",label:"Pedestal del Infinito",img:"castillo-pedestal.gif",fallbackImg:"reliquia-completa.gif",hablante:"Guardián del Escudo",retrato:"pj-guardian.gif",dialogo:"«El pedestal guarda el eco de las cinco reliquias.»",hotspots:[{id:"castillo_pedestal_eco",label:"✨ Eco de coronas",x:50,y:52,recompensa:{cristales:2,xp:12},respuesta:"Recogiste el eco dorado del pedestal (+2 💎, +12 XP)."}]}
   ]
 };
 
@@ -1006,30 +740,16 @@ function asignarSpriteSeguro(img, src, fallback){
  const fb=fallback||img.dataset.fallback||src;
  img.dataset.fallback=fb;
  img.onerror=function(){
-  if(this.dataset.fbApplied!=="1"&&fb&&this.getAttribute("src")!==assetUrl(fb)){
-   this.dataset.fbApplied="1";
-   this.src=assetUrl(fb);
-   return;
-  }
+  if(this.dataset.fbApplied!=="1"&&fb&&this.getAttribute("src")!==assetUrl(fb)){this.dataset.fbApplied="1";this.src=assetUrl(fb);return;}
   reintentarImagen(this);
  };
  const encoded=assetUrl(src);
- if(img.dataset.targetSrc!==encoded){
-  img.dataset.targetSrc=encoded;
-  img.dataset.baseSrc=encoded;
-  img.dataset.reintentos="0";
-  img.dataset.fbApplied="0";
-  img.src=encoded;
- }
+ if(img.dataset.targetSrc!==encoded){img.dataset.targetSrc=encoded;img.dataset.baseSrc=encoded;img.dataset.reintentos="0";img.dataset.fbApplied="0";img.src=encoded;}
 }
 
 function reintentarImagen(img){
  const fb=img.dataset.fallback;
- if(fb&&img.dataset.fbApplied!=="1"&&img.getAttribute("src")!==assetUrl(fb)){
-  img.dataset.fbApplied="1";
-  img.src=assetUrl(fb);
-  return;
- }
+ if(fb&&img.dataset.fbApplied!=="1"&&img.getAttribute("src")!==assetUrl(fb)){img.dataset.fbApplied="1";img.src=assetUrl(fb);return;}
  const base=(img.dataset.baseSrc||img.getAttribute("src")||"").split("?")[0];
  if(!base)return;
  img.dataset.baseSrc=base;
@@ -1065,10 +785,8 @@ function activarTemaPorId(id){
  if(i===-1)return;
  const cambio=i!==indiceTema;
  indiceTema=i;
- if(musicaActiva&&!pausadoPorVideo){
-  if(cambio||!audioElemento||audioElemento.paused)reproducirTemaActual(cambio);
-  else actualizarBotonMusica();
- }else{actualizarBotonMusica();}
+ if(musicaActiva&&!pausadoPorVideo){if(cambio||!audioElemento||audioElemento.paused)reproducirTemaActual(cambio);else actualizarBotonMusica();}
+ else{actualizarBotonMusica();}
 }
 function sincronizarMusicaPorContexto(){
  if(pausadoPorVideo)return;
@@ -1081,72 +799,31 @@ function sincronizarMusicaPorContexto(){
 ["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(musicaActiva&&!pausadoPorVideo&&pendienteDesbloqueo)reproducirTemaActual(false);},{passive:true}));
 
 function mostrarFallbackCinematica(motivo){
- const box=document.querySelector(".video-cinematica-box");
- const fb=document.getElementById("fallbackCinematica");
- const txt=document.getElementById("motivoFallbackVideo");
- if(box)box.style.display="none";
- if(txt&&motivo)txt.textContent=motivo;
- if(fb)fb.style.display="flex";
+ const box=document.querySelector(".video-cinematica-box"),fb=document.getElementById("fallbackCinematica"),txt=document.getElementById("motivoFallbackVideo");
+ if(box)box.style.display="none";if(txt&&motivo)txt.textContent=motivo;if(fb)fb.style.display="flex";
 }
-
 function reintentarVideoIntro(){
- const box=document.querySelector(".video-cinematica-box");
- const fb=document.getElementById("fallbackCinematica");
- const vid=document.getElementById("videoIntroAurora");
- if(fb)fb.style.display="none";
- if(box)box.style.display="block";
- if(vid){
-  vid.dataset.retry="1";
-  vid.load();
-  vid.play().catch(()=>{});
- }
+ const box=document.querySelector(".video-cinematica-box"),fb=document.getElementById("fallbackCinematica"),vid=document.getElementById("videoIntroAurora");
+ if(fb)fb.style.display="none";if(box)box.style.display="block";
+ if(vid){vid.dataset.retry="1";vid.load();vid.play().catch(()=>{});}
 }
-
-function finalizarVideoYSeleccionar(){
- cerrarInterior();
- irPasoSeleccion();
- musicaActiva=true;
- pendienteDesbloqueo=false;
- indiceTema=0;
- reproducirTemaActual(true);
-}
-
+function finalizarVideoYSeleccionar(){cerrarInterior();irPasoSeleccion();musicaActiva=true;pendienteDesbloqueo=false;indiceTema=0;reproducirTemaActual(true);}
 function abrirCinematicaIntro(){
  edificioAbierto=null;
  if(musicaActiva&&audioElemento&&!audioElemento.paused){audioElemento.pause();pausadoPorVideo=true;}
  document.getElementById("interiorTitulo").textContent="🎬 Estreno · El Reino de la Última Aurora";
  document.getElementById("interiorEstado").textContent="Archivo: intro-aurora.mp4";
  document.getElementById("contenidoInterior").innerHTML=
-  "<div class='video-cinematica-box'>"+
-   "<video id='videoIntroAurora' controls autoplay playsinline preload='metadata'>"+
-    "<source src='intro-aurora.mp4' type='video/mp4'>"+
-   "</video>"+
-  "</div>"+
-  "<div id='fallbackCinematica' style='display:none;margin-top:12px' class='aviso-sala'>"+
-   "<div><strong>No se pudo reproducir intro-aurora.mp4</strong><div id='motivoFallbackVideo' style='font-size:12px;color:var(--muted)'>Verificá que el archivo exista junto a index.html y esté codificado en H.264/AAC.</div></div>"+
-   "<div style='display:flex;gap:8px;flex-wrap:wrap'>"+
-    "<button type='button' class='secundario-btn' onclick='reintentarVideoIntro()'>🔁 REINTENTAR</button>"+
-    "<button type='button' onclick='finalizarVideoYSeleccionar()'>⚔️ INICIAR CAMPAÑA</button>"+
-   "</div>"+
-  "</div>"+
+  "<div class='video-cinematica-box'><video id='videoIntroAurora' controls autoplay playsinline preload='metadata'><source src='intro-aurora.mp4' type='video/mp4'></video></div>"+
+  "<div id='fallbackCinematica' style='display:none;margin-top:12px' class='aviso-sala'><div><strong>No se pudo reproducir intro-aurora.mp4</strong><div id='motivoFallbackVideo' style='font-size:12px;color:var(--muted)'>Verificá que el archivo exista junto a index.html.</div></div><div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' class='secundario-btn' onclick='reintentarVideoIntro()'>🔁 REINTENTAR</button><button type='button' onclick='finalizarVideoYSeleccionar()'>⚔️ INICIAR CAMPAÑA</button></div></div>"+
   "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='finalizarVideoYSeleccionar()'>⚔️ INICIAR CAMPAÑA</button></div>";
  document.getElementById("modalInterior").classList.add("abierto");
-
  const vid=document.getElementById("videoIntroAurora");
  if(vid){
-  vid.addEventListener("ended",()=>{finalizarVideoYSeleccionar();});
+  vid.addEventListener("ended",()=>finalizarVideoYSeleccionar());
   vid.addEventListener("error",()=>{
-   if(vid.dataset.retry!=="1"){
-    vid.dataset.retry="1";
-    vid.src="intro-aurora.mp4?v="+Date.now();
-    vid.load();
-    return;
-   }
-   const code=vid.error?vid.error.code:0;
-   const msg=code===4
-    ?"El navegador no soporta el formato/códec de intro-aurora.mp4 o el archivo está vacío."
-    :"No se encontró intro-aurora.mp4 en la carpeta del juego (o bloqueó la carga).";
-   mostrarFallbackCinematica(msg);
+   if(vid.dataset.retry!=="1"){vid.dataset.retry="1";vid.src="intro-aurora.mp4?v="+Date.now();vid.load();return;}
+   mostrarFallbackCinematica("No se pudo cargar intro-aurora.mp4.");
   },true);
   vid.play().catch(()=>{});
  }
@@ -1163,44 +840,27 @@ function crearEstadoInicial(){
   edificios:{arbol:false,posada:false,cabana:false,torre:false,taller:false},
   ejercito:{guardias:5,arqueros:3,exploradores:2},
   bestiasVencidas:{oso:false,muneco:false,jefeBestia:false},
-  recuerdoActual:"r1",
-  hallazgosSala:{}
+  recuerdoActual:"r1",hallazgosSala:{}
  };
 }
-
-function crearPeleaInicial(){
- return {activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
-}
-
+function crearPeleaInicial(){return {activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};}
 function cargarJuego(){
  const base=crearEstadoInicial();
  try{
   const raw=localStorage.getItem(CLAVE_GUARDADO);
   if(!raw)return base;
   const saved=JSON.parse(raw);
-  return {
-   ...base,...saved,
-   personajes:{...base.personajes,...(saved.personajes||{})},
-   edificios:{...base.edificios,...(saved.edificios||{})},
-   ejercito:{...base.ejercito,...(saved.ejercito||{})},
-   bestiasVencidas:{...base.bestiasVencidas,...(saved.bestiasVencidas||{})},
-   hallazgosSala:{...(saved.hallazgosSala||{})}
-  };
+  return {...base,...saved,personajes:{...base.personajes,...(saved.personajes||{})},edificios:{...base.edificios,...(saved.edificios||{})},ejercito:{...base.ejercito,...(saved.ejercito||{})},bestiasVencidas:{...base.bestiasVencidas,...(saved.bestiasVencidas||{})},hallazgosSala:{...(saved.hallazgosSala||{})}};
  }catch(e){return base;}
 }
-
-let juego=cargarJuego();
-let pelea=crearPeleaInicial();
-
-function guardarJuego(){
- try{localStorage.setItem(CLAVE_GUARDADO,JSON.stringify(juego));}catch(e){}
-}
+let juego=cargarJuego(),pelea=crearPeleaInicial();
+function guardarJuego(){try{localStorage.setItem(CLAVE_GUARDADO,JSON.stringify(juego));}catch(e){}}
 
 const datosPersonajes={guardian:{nombre:"Guardián del Escudo"},explorador:{nombre:"Explorador de la Aurora"},arquero:{nombre:"Arquera Invernal"}};
 const rivales=[
- {key:"oso",recuerdoId:"r2",diaRequerido:2,tropasRequeridas:15,botonTexto:"ACTO II · OSO GIGANTE",claseBtn:"",nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.gif",hp:215,atk:36,xp:28,cristales:2,madera:8},
- {key:"muneco",recuerdoId:"r3",diaRequerido:3,tropasRequeridas:21,botonTexto:"ACTO III · MUÑECO TERRORÍFICO",claseBtn:"",nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.gif",hp:295,atk:45,xp:38,cristales:3,madera:10},
- {key:"jefeBestia",recuerdoId:"r4",diaRequerido:4,tropasRequeridas:29,botonTexto:"FINAL · COLOSO INVERNAL",claseBtn:"jefe-btn",nombre:"Coloso de la Bestia Invernal",img:"jefe-bestia.gif",hp:410,atk:56,xp:60,cristales:4,madera:14}
+ {key:"oso",recuerdoId:"r2",diaRequerido:2,tropasRequeridas:15,botonTexto:"ACTO II · OSO GIGANTE",claseBtn:"",nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.gif",hp:340,atk:52,def:10,xp:28,cristales:2,madera:8},
+ {key:"muneco",recuerdoId:"r3",diaRequerido:3,tropasRequeridas:21,botonTexto:"ACTO III · MUÑECO TERRORÍFICO",claseBtn:"",nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.gif",hp:470,atk:66,def:16,xp:38,cristales:3,madera:10},
+ {key:"jefeBestia",recuerdoId:"r4",diaRequerido:4,tropasRequeridas:29,botonTexto:"FINAL · COLOSO INVERNAL",claseBtn:"jefe-btn",nombre:"Coloso de la Bestia Invernal",img:"jefe-bestia.gif",hp:650,atk:82,def:22,xp:60,cristales:4,madera:14}
 ];
 const piezas=[
  {id:"p1",nombre:"1. Cimiento del Castillo",img:"reliquia-cimiento.gif",desc:"Nivel 3 o 2 decretos.",bonus:"+2 DEF",ok:()=>juego.reinadoNivel>=3||juego.decretos>=2},
@@ -1235,42 +895,21 @@ function aplicarGeneroCompaneros(){
  const modo=ROSTER_GENERO[juego.generoCompaneros]?juego.generoCompaneros:"mezcla";
  const roster=ROSTER_GENERO[modo];
  ["mezcla","masculino","femenino"].forEach(x=>{const b=document.getElementById("sexo-"+x);if(b)b.classList.toggle("activo",x===modo);});
- const nota=document.querySelector(".nota-sexo");
- if(nota)nota.textContent=roster.nota;
-
+ const nota=document.querySelector(".nota-sexo");if(nota)nota.textContent=roster.nota;
  ["guardian","explorador","arquero"].forEach(id=>{
-  const cfg=roster[id];
-  datosPersonajes[id]={nombre:cfg.nombre};
+  const cfg=roster[id];datosPersonajes[id]={nombre:cfg.nombre};
   const card=document.getElementById("card-elegir-"+id);
-  if(card){
-   const h3=card.querySelector("h3");
-   const tag=card.querySelector(".tag-rol");
-   const img=card.querySelector(".retrato-pj img");
-   if(h3)h3.textContent=cfg.nombre;
-   if(tag)tag.textContent=cfg.rol;
-   asignarSpriteSeguro(img,cfg.img,cfg.fallbackImg);
-  }
+  if(card){card.querySelector("h3").textContent=cfg.nombre;card.querySelector(".tag-rol").textContent=cfg.rol;asignarSpriteSeguro(card.querySelector(".retrato-pj img"),cfg.img,cfg.fallbackImg);}
   const selBtn=document.getElementById("sel-"+id);
-  if(selBtn){
-   const ic=id==="guardian"?"🛡️ ":id==="explorador"?"🧭 ":"🏹 ";
-   selBtn.textContent=ic+cfg.nombre;
-  }
+  if(selBtn)selBtn.textContent=(id==="guardian"?"🛡️ ":id==="explorador"?"🧭 ":"🏹 ")+cfg.nombre;
   const pjMapa=document.getElementById("pj-"+id);
-  if(pjMapa){
-   const lbl=pjMapa.querySelector(".nombre-pj");
-   const imgM=pjMapa.querySelector(".marco-sprite img");
-   if(lbl)lbl.textContent=cfg.corto;
-   asignarSpriteSeguro(imgM,cfg.chibi,cfg.fallbackChibi);
-  }
+  if(pjMapa){pjMapa.querySelector(".nombre-pj").textContent=cfg.corto;asignarSpriteSeguro(pjMapa.querySelector(".marco-sprite img"),cfg.chibi,cfg.fallbackChibi);}
  });
-
  const orden=["guardian","explorador","arquero"];
  document.querySelectorAll("#bandoAliado .silueta-guardian-equipo").forEach((box,i)=>{
-  const id=orden[i];if(!id)return;
-  const cfg=roster[id];
+  const id=orden[i];if(!id)return;const cfg=roster[id];
   asignarSpriteSeguro(box.querySelector("img"),cfg.combate||cfg.img,cfg.fallbackImg);
-  const tagB=box.querySelector(".etiqueta-mini");
-  if(tagB)tagB.textContent=cfg.corto.split(" ")[0];
+  box.querySelector(".etiqueta-mini").textContent=cfg.corto.split(" ")[0];
  });
 }
 
@@ -1280,16 +919,44 @@ function rivalDelDia(){
  const listo=juego.dia>=candidato.diaRequerido&&tropasEfectivas()>=candidato.tropasRequeridas;
  return{rival:candidato,listo};
 }
-
 function combateRapidoTorre(){
  const{rival,listo}=rivalDelDia();
  if(!listo){flotar("Falta Día "+rival.diaRequerido+" o "+rival.tropasRequeridas+" tropas");cerrarInterior();irSeccion("combate");return;}
  cerrarInterior();irSeccion("combate");iniciarPelea(rival.key);flotar("¡Encuentro iniciado: "+rival.nombre+"!");
 }
 
+function actualizarActoHistoria(){
+ const tit=document.getElementById("tituloHistoria");
+ const txt=document.getElementById("textoHistoria");
+ const reqBox=document.getElementById("requisitosActo");
+ if(!tit||!txt)return;
+
+ const dia=Number(juego.dia)||1;
+ const edificiosActivos=Object.values(juego.edificios||{}).filter(Boolean).length;
+ const pasos=Number(juego.pasos)||0;
+ const tropas=tropasEfectivas();
+
+ const planes={
+  1:{titulo:"Acto I · La Primera Escarcha",meta:"Completá los requisitos del Día 1 para habilitar el Acto II.",checks:[{label:"Edificios",actual:edificiosActivos,objetivo:1},{label:"Pasos",actual:pasos,objetivo:15},{label:"Día",actual:dia,objetivo:2}]},
+  2:{titulo:"Acto II · El Rastro del Oso",meta:"Prepará la party para enfrentar al Oso Gigante en la Mazmorra.",checks:[{label:"Día",actual:dia,objetivo:2},{label:"Tropas",actual:tropas,objetivo:15},{label:"Edificios",actual:edificiosActivos,objetivo:2}]},
+  3:{titulo:"Acto III · La Noche del Muñeco",meta:"Reforzá el frente y encendé luces antes del Muñeco Terrorífico.",checks:[{label:"Día",actual:dia,objetivo:3},{label:"Tropas",actual:tropas,objetivo:21},{label:"Pasos",actual:pasos,objetivo:30}]},
+  4:{titulo:"Acto IV · El Despertar del Coloso",meta:"Reuní el contingente final para desafiar al Coloso Invernal.",checks:[{label:"Día",actual:dia,objetivo:4},{label:"Tropas",actual:tropas,objetivo:29},{label:"Edificios",actual:edificiosActivos,objetivo:3}]}
+ };
+
+ const plan=planes[Math.min(4,Math.max(1,dia))];
+ tit.textContent=plan.titulo;
+ txt.textContent=plan.meta;
+ if(!reqBox)return;
+ reqBox.innerHTML=plan.checks.map(c=>{
+  const falta=Math.max(0,c.objetivo-c.actual);
+  const ok=falta===0;
+  const texto=ok?`✓ ${c.label}: ${c.actual}/${c.objetivo}`:`Faltan ${falta} ${c.label.toLowerCase()} (${c.actual}/${c.objetivo})`;
+  return `<span class="req-pill${ok?" ok":""}">${texto}</span>`;
+ }).join("");
+}
+
 function actualizarHeraldo(){
- const el=document.getElementById("textoHeraldo");
- if(!el)return;
+ const el=document.getElementById("textoHeraldo");if(!el)return;
  const r=racionDiariaNecesaria();
  if(juego.energia===0)el.innerHTML="<strong>Maestre Braulio:</strong> Sin energía ahora mismo. En 1 min recargás o usá Ración Rápida.";
  else if(juego.alimentos<r)el.innerHTML="<strong>Maestre Braulio:</strong> Ojo con el cierre del día: necesitás "+r+" 🍞 para evitar fatiga en las tropas.";
@@ -1305,11 +972,11 @@ function abrirGuiaRapida(){
   "<div class='heraldo-guia' style='margin-bottom:12px'><img src='heraldo-aurora.gif' alt='Maestre Braulio' onerror='reintentarImagen(this)'><p><strong>Maestre Braulio:</strong> «Cada decisión cuenta en el norte. Guardá raciones y combiná escudos con tu golpe de aurora.»</p></div>"+
   "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>1. Energía (⚡):</strong> Máximo 8, recupera 1 cada 1 min (42 s con Posada).</span></div>"+
   "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>2. Cierre de día:</strong> Activá 1 edificio, caminá 15 pasos y reservá 🍞 para evitar fatiga.</span></div>"+
-  "<div class='aviso-sala'><span><strong>3. Mazmorra:</strong> Alterná Guardia (+22 ESC), Golpe de Aurora (CD 2) y reclutá tropas en el Castillo.</span></div>";
+  "<div class='aviso-sala'><span><strong>3. Mazmorra:</strong> Alterná Guardia (+18 ESC), Golpe de Aurora (CD 3) y reclutá tropas en el Castillo.</span></div>";
  document.getElementById("modalInterior").classList.add("abierto");
 }
 
-function intervaloEnergiaMs(){const mult=juego.edificios.posada?BALANCE_RITMO.descuentoPosada:1;return BALANCE_RITMO.minutosBase*60*1000*mult;}
+function intervaloEnergiaMs(){return BALANCE_RITMO.minutosBase*60*1000*(juego.edificios.posada?BALANCE_RITMO.descuentoPosada:1);}
 function procesarRecuperacion(){
  const ahora=Date.now(),intMs=intervaloEnergiaMs();
  if(juego.energia<BALANCE_RITMO.maxEnergia){
@@ -1349,28 +1016,13 @@ function llamarBotinAereo(){
  ganarXP(16);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo doble!");
 }
 
-function irPasoSeleccion(){
- document.getElementById("pasoPortadaReino").style.display="none";
- document.getElementById("pasoSeleccionPersonaje").style.display="block";
- aplicarGeneroCompaneros();
- actualizarSeleccionVisual();
- activarTemaPorId("inicio");
-}
+function irPasoSeleccion(){document.getElementById("pasoPortadaReino").style.display="none";document.getElementById("pasoSeleccionPersonaje").style.display="block";aplicarGeneroCompaneros();actualizarSeleccionVisual();activarTemaPorId("inicio");}
 function volverPortadaReino(){document.getElementById("pasoSeleccionPersonaje").style.display="none";document.getElementById("pasoPortadaReino").style.display="block";}
 function elegirSexoCompaneros(m){juego.generoCompaneros=ROSTER_GENERO[m]?m:"mezcla";aplicarGeneroCompaneros();guardarJuego();actualizarHUD();}
 function elegirEntrada(id){juego.pjActivo=id;actualizarSeleccionVisual();guardarJuego();}
-function actualizarSeleccionVisual(){
- ["guardian","explorador","arquero"].forEach(id=>{const c=document.getElementById("card-elegir-"+id);if(c)c.classList.toggle("elegido",id===juego.pjActivo);});
-}
+function actualizarSeleccionVisual(){["guardian","explorador","arquero"].forEach(id=>{const c=document.getElementById("card-elegir-"+id);if(c)c.classList.toggle("elegido",id===juego.pjActivo);});}
 function entrarAlReino(){juego.entradaCompletada=true;guardarJuego();aplicarVista();}
-function volverEntrada(){
- cerrarInterior();
- cerrarZoomCarta();
- juego.entradaCompletada=false;
- guardarJuego();
- aplicarVista();
- irPasoSeleccion();
-}
+function volverEntrada(){cerrarInterior();cerrarZoomCarta();juego.entradaCompletada=false;guardarJuego();aplicarVista();irPasoSeleccion();}
 function irSeccion(s){juego.seccionActiva=s;guardarJuego();aplicarSecciones();}
 function irACartasDeLaReina(){cerrarInterior();juego.recuerdoActual="r1";guardarJuego();irSeccion("recuerdos");}
 
@@ -1382,59 +1034,28 @@ function aplicarSecciones(){
 function aplicarVista(){
  const e=document.getElementById("pantallaEntrada"),a=document.getElementById("appJuego");
  aplicarGeneroCompaneros();
- if(juego.entradaCompletada){
-  document.body.classList.remove("en-entrada");
-  e.style.display="none";
-  a.style.display="block";
-  aplicarSecciones();
-  actualizarHUD();
- }else{
-  document.body.classList.remove("en-mapa");
-  document.body.classList.add("en-entrada");
-  a.style.display="none";
-  e.style.display="flex";
-  e.scrollTop=0;
-  window.scrollTo(0,0);
-  volverPortadaReino();
-  sincronizarMusicaPorContexto();
- }
+ if(juego.entradaCompletada){document.body.classList.remove("en-entrada");e.style.display="none";a.style.display="block";aplicarSecciones();actualizarHUD();}
+ else{document.body.classList.remove("en-mapa");document.body.classList.add("en-entrada");a.style.display="none";e.style.display="flex";e.scrollTop=0;window.scrollTo(0,0);volverPortadaReino();sincronizarMusicaPorContexto();}
 }
 
 function alternarSubescena(salaId){
- const lista=SUBESCENAS_SALA[salaId]||[];
- if(lista.length<2)return;
+ const lista=SUBESCENAS_SALA[salaId]||[];if(lista.length<2)return;
  const actualIdx=Math.max(0,lista.findIndex(s=>s.id===subescenaActiva[salaId]));
- subescenaActiva[salaId]=lista[(actualIdx+1)%lista.length].id;
- abrirInterior(salaId);
+ subescenaActiva[salaId]=lista[(actualIdx+1)%lista.length].id;abrirInterior(salaId);
 }
-
 function recolectarHotspot(salaId, hotspotId){
- const lista=SUBESCENAS_SALA[salaId]||[];
- const idx=Math.max(0,lista.findIndex(s=>s.id===subescenaActiva[salaId]));
- const sub=lista[idx]||lista[0];
- const hs=sub&&sub.hotspots.find(h=>h.id===hotspotId);
- if(!hs)return;
+ const lista=SUBESCENAS_SALA[salaId]||[];const idx=Math.max(0,lista.findIndex(s=>s.id===subescenaActiva[salaId]));
+ const sub=lista[idx]||lista[0];const hs=sub&&sub.hotspots.find(h=>h.id===hotspotId);if(!hs)return;
  juego.hallazgosSala=juego.hallazgosSala||{};
- if(juego.hallazgosSala[hotspotId]){
-  flotar("Ya recolectaste ese rincón");
-  return;
- }
- juego.hallazgosSala[hotspotId]=true;
- const r=hs.recompensa||{};
- const partes=[];
+ if(juego.hallazgosSala[hotspotId]){flotar("Ya recolectaste ese rincón");return;}
+ juego.hallazgosSala[hotspotId]=true;const r=hs.recompensa||{};const partes=[];
  if(r.madera){juego.madera+=r.madera;partes.push("+"+r.madera+" 🪵");}
  if(r.piedra){juego.piedra+=r.piedra;partes.push("+"+r.piedra+" 🪨");}
  if(r.alimentos){juego.alimentos+=r.alimentos;partes.push("+"+r.alimentos+" 🍞");}
  if(r.cristales){juego.cristales+=r.cristales;partes.push("+"+r.cristales+" 💎");}
  if(r.energia){juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+r.energia);partes.push("+"+r.energia+" ⚡");}
  if(r.xp){ganarXP(r.xp);partes.push("+"+r.xp+" XP");}
- guardarJuego();
- actualizarHUD();
- logJuego("✨ "+sub.label+" · "+hs.label+": "+hs.respuesta);
- flotar(partes.join(" · ")||"Hallazgo registrado");
- abrirInterior(salaId);
- const vn=document.getElementById("dialogoVnActual");
- if(vn)vn.innerHTML="<strong>"+hs.label+"</strong><p>"+hs.respuesta+"</p>";
+ guardarJuego();actualizarHUD();logJuego("✨ "+sub.label+" · "+hs.label+": "+hs.respuesta);flotar(partes.join(" · ")||"Hallazgo registrado");abrirInterior(salaId);
 }
 
 function abrirInterior(id){
@@ -1443,87 +1064,42 @@ function abrirInterior(id){
  edificioAbierto=id;
  const racion=racionDiariaNecesaria(),tropas=tropasEfectivas(),totalT=totalEjercito(),luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
  const cfg={
-  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:(estaActivado?"Activado · ":"Pendiente de activar · ")+"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:estaActivado?"Encendé luces con las Cartas de la Reina o tocá el botón de escena secundaria dentro del árbol.":"Podés explorar el árbol ahora y activar su bendición (16 🪵 · 8 💎) cuando quieras."},
-  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Escena principal de la posada. Tocá un punto o pasá a la escena secundaria."},
-  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
-  torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
-  taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Inspeccioná la sala o pasá a la mesa de forja en la escena secundaria."},
-  castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias del infinito y reclutamiento."}
+  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:(estaActivado?"Activado · ":"Pendiente de activar · ")+"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o tocá el botón de escena secundaria."},
+  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Escena principal de la posada."},
+  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞."},
+  torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá a la mazmorra."},
+  taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Inspeccioná la sala o la mesa de forja."},
+  castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias y reclutamiento."}
  };
  const s=cfg[id]||cfg.castillo;
  document.getElementById("interiorTitulo").textContent=s.titulo;
  document.getElementById("interiorEstado").textContent=s.estado;
-
  const subs=SUBESCENAS_SALA[id]||[];
  const idxActual=Math.max(0,subs.findIndex(x=>x.id===subescenaActiva[id]));
  const subActual=subs[idxActual]||subs[0];
  const esSecundaria=subs.length>1&&idxActual>0;
-
- const hotspotsBaseHtml=subActual
-  ?subActual.hotspots.map(h=>{
-    const done=!!(juego.hallazgosSala&&juego.hallazgosSala[h.id]);
-    return"<button type='button' class='hotspot-sala"+(done?" recolectado":"")+"' style='left:"+h.x+"%;top:"+h.y+"%' onclick=\"recolectarHotspot('"+id+"','"+h.id+"')\">"+(done?"✓ ":"")+h.label+"</button>";
-   }).join("")
-  :"";
-
- const hotspotSubescenaHtml=subs.length>1
-  ?"<button type='button' class='hotspot-sala hotspot-subescena' style='left:84%;top:83%' onclick=\"alternarSubescena('"+id+"')\">"+(esSecundaria?"↩️ Escena principal":"🔀 Escena secundaria")+"</button>"
-  :"";
-
+ const hotspotsBaseHtml=subActual?subActual.hotspots.map(h=>{const done=!!(juego.hallazgosSala&&juego.hallazgosSala[h.id]);return"<button type='button' class='hotspot-sala"+(done?" recolectado":"")+"' style='left:"+h.x+"%;top:"+h.y+"%' onclick=\"recolectarHotspot('"+id+"','"+h.id+"')\">"+(done?"✓ ":"")+h.label+"</button>";}).join("":"";
+ const hotspotSubescenaHtml=subs.length>1?"<button type='button' class='hotspot-sala hotspot-subescena' style='left:84%;top:83%' onclick=\"alternarSubescena('"+id+"')\">"+(esSecundaria?"↩️ Escena principal":"🔀 Escena secundaria")+"</button>":"";
  const fondoSala=subActual?subActual.img:s.img;
  const fallbackSala=subActual&&subActual.fallbackImg?subActual.fallbackImg:s.img;
  const cadenaFallbacks=candidatosImagen(fondoSala,fallbackSala).join("|");
- const salaHtml=
-  "<div class='sala-interior' data-sub='"+(subActual?subActual.id:id)+"'>"+
-   "<img class='fondo-sala-img' src='"+assetUrl(fondoSala)+"' data-fallbacks='"+cadenaFallbacks+"' data-fb-idx='0' alt='"+s.titulo+"' onerror='rotarFallbackSala(this)'>"+
-   hotspotsBaseHtml+hotspotSubescenaHtml+
-  "</div>";
-
- const dialogoVnHtml=subActual
-  ?"<div class='caja-dialogo-vn'>"+
-     "<img class='retrato-vn' src='"+assetUrl(subActual.retrato)+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'>"+
-     "<div class='texto-vn' id='dialogoVnActual'><strong>"+subActual.hablante+"</strong><p>"+subActual.dialogo+"</p></div>"+
-   "</div>"
-  :"";
-
+ const salaHtml="<div class='sala-interior' data-sub='"+(subActual?subActual.id:id)+"'><img class='fondo-sala-img' src='"+assetUrl(fondoSala)+"' data-fallbacks='"+cadenaFallbacks+"' data-fb-idx='0' alt='"+s.titulo+"' onerror='rotarFallbackSala(this)'>"+hotspotsBaseHtml+hotspotSubescenaHtml+"</div>";
+ const dialogoVnHtml=subActual?"<div class='caja-dialogo-vn'><img class='retrato-vn' src='"+assetUrl(subActual.retrato)+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'><div class='texto-vn' id='dialogoVnActual'><strong>"+subActual.hablante+"</strong><p>"+subActual.dialogo+"</p></div></div>":"";
  let extraHtml="";
  if(id==="arbol"){
-  const btnActivar=!estaActivado
-   ?"<button type='button' onclick=\"construirEdificio('arbol');abrirInterior('arbol')\">🎄 ACTIVAR GRAN ÁRBOL (16 🪵 · 8 💎)</button>"
-   :"";
-  extraHtml="<div class='botones' style='margin-bottom:12px'>"+btnActivar+"<button type='button' onclick='irACartasDeLaReina()'>💌 IR A CARTAS DE LA REINA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 VER RELIQUIAS</button></div>"+
-   "<div class='grid-tarjetas' style='margin-top:0'>"+recuerdos.map(r=>{const ok=recuerdoDesbloqueado(r.id);return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+r.titulo+"</strong><span style='font-size:12px;color:var(--muted)'>"+r.resumen+"</span><button type='button' "+(ok?"onclick=\"cerrarInterior();abrirRecuerdo('"+r.id+"');irSeccion('recuerdos');\"":"disabled")+">"+(ok?"ABRIR CARTA":"BLOQUEADA")+"</button></div>";}).join("")+"</div>";
- }else if(id==="posada"){
-  const cdOk=Date.now()>=(juego.cdRacionHasta||0);
-  const puedeRacion=cdOk&&juego.energia<BALANCE_RITMO.maxEnergia&&juego.alimentos>=3&&juego.cristales>=1;
-  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' "+(puedeRacion?"onclick='descansoPosada();abrirInterior(\"posada\")'":"disabled")+">🍺 RACIÓN RÁPIDA (+4 ⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();buscarRecursos()'>🔍 EXPLORAR (1⚡)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reino\")'>🗺️ VOLVER AL MAPA</button></div>";
- }else if(id==="cabana"){
-  extraHtml="<div class='botones' style='margin-bottom:12px'><button type='button' onclick='cerrarInterior();avanzarDia()'>🌅 PASAR AL DÍA SIGUIENTE</button><button type='button' class='secundario-btn' onclick='reclutarRefuerzos();abrirInterior(\"cabana\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER RECURSOS</button></div>";
+  const btnActivar=!estaActivado?"<button type='button' onclick=\"construirEdificio('arbol');abrirInterior('arbol')\">🎄 ACTIVAR GRAN ÁRBOL (16 🪵 · 8 💎)</button>":"";
+  extraHtml="<div class='botones' style='margin-bottom:12px'>"+btnActivar+"<button type='button' onclick='irACartasDeLaReina()'>💌 IR A CARTAS DE LA REINA</button></div>";
  }else if(id==="torre"){
   const{rival,listo}=rivalDelDia();
-  extraHtml="<div class='aviso-sala' style='margin-bottom:12px'><span><strong>Encuentro del día:</strong> "+rival.nombre+" (Día "+rival.diaRequerido+" · "+rival.tropasRequeridas+" tropas)</span><span>"+(listo?"✓ Listo para pelear":"Pendiente de requisitos")+"</span></div>"+
-   "<div class='botones' style='margin-bottom:12px'><button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 "+(listo?"PELEAR AHORA":"VER MAZMORRA")+"</button><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"guardia\");abrirInterior(\"torre\")'>🛡️ DECRETO GUARDIA</button></div>";
- }else if(id==="taller"||id==="castillo"){
-  const piezasHtml=piezas.map(p=>{const ok=p.ok();return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+p.nombre+"</strong><span style='font-size:12px;color:var(--muted)'>"+p.desc+"</span><span style='font-size:12px;color:"+(ok?"var(--pino)":"var(--oro)")+"'>"+(ok?"✓ Encastrada ("+p.bonus+")":"Pendiente · "+p.bonus)+"</span></div>";}).join("");
-  const coronaHtml=id==="castillo"?"<div class='corona-reliquia-box' style='margin-top:0;margin-bottom:12px'><div style='flex:1;min-width:200px'><strong>👑∞👑 Dos Coronas del Infinito</strong><span style='font-size:12.5px;color:var(--muted)'>Reliquias encastradas: "+piezas.filter(p=>p.ok()).length+" / "+piezas.length+"</span></div><div class='marco-corona-completa'><img src='reliquia-completa.gif' data-fallback='castillo-pedestal.gif' alt='Reliquia Completa del Castillo' onerror='reintentarImagen(this)'></div></div>":"";
-  const btnsHtml=id==="castillo"
-   ?"<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER PANEL COMPLETO</button><button type='button' class='secundario-btn' onclick='irACartasDeLaReina()'>💌 CARTAS DE LA REINA</button>"
-   :"<button type='button' onclick='promulgarDecreto(\"expedicion\");abrirInterior(\"taller\")'>✨ DECRETO EXPEDICIÓN</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 CÁMARA DE RELIQUIAS</button>";
-  extraHtml=coronaHtml+"<div class='botones' style='margin-bottom:12px'>"+btnsHtml+"</div><div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
+  extraHtml="<div class='aviso-sala' style='margin-bottom:12px'><span><strong>Encuentro del día:</strong> "+rival.nombre+" (Día "+rival.diaRequerido+" · "+rival.tropasRequeridas+" tropas)</span><span>"+(listo?"✓ Listo":"Pendiente")+"</span></div><div class='botones'><button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 PELEAR</button><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+6)</button></div>";
+ }else if(id==="castillo"){
+  extraHtml="<div class='botones'><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button></div>";
  }
-
  document.getElementById("contenidoInterior").innerHTML=salaHtml+dialogoVnHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
-function cerrarInterior(){
- const v=document.getElementById("videoIntroAurora");
- if(v){v.pause();v.currentTime=0;}
- edificioAbierto=null;
- document.getElementById("modalInterior").classList.remove("abierto");
- if(pausadoPorVideo){pausadoPorVideo=false;if(musicaActiva)reproducirTemaActual(false);}
- else{sincronizarMusicaPorContexto();}
-}
+function cerrarInterior(){const v=document.getElementById("videoIntroAurora");if(v){v.pause();v.currentTime=0;}edificioAbierto=null;document.getElementById("modalInterior").classList.remove("abierto");if(pausadoPorVideo){pausadoPorVideo=false;if(musicaActiva)reproducirTemaActual(false);}else{sincronizarMusicaPorContexto();}}
 function abrirZoomCarta(){const i=document.getElementById("recuerdoImg");if(!i.src||i.style.display==="none")return;document.getElementById("imgZoomCarta").src=i.src;document.getElementById("modalCartaZoom").classList.add("abierto");}
 function cerrarZoomCarta(){document.getElementById("modalCartaZoom").classList.remove("abierto");}
 
@@ -1545,140 +1121,85 @@ function construirEdificio(id){
  juego.edificios[id]=true;ed.accion();guardarJuego();actualizarHUD();flotar(ed.nombre+" activado");
 }
 function emitirPasosChibi(xDesde,yDesde,xHacia,yHacia){
- const mundo=document.getElementById("mundoJuego");
- const pjEl=document.getElementById("pj-"+juego.pjActivo);
- if(!mundo)return;
- const pasosHuella=3;
- for(let i=1;i<=pasosHuella;i++){
-  const t=i/pasosHuella;
-  const hx=xDesde+(xHacia-xDesde)*t;
-  const hy=yDesde+(yHacia-yDesde)*t;
-  const h=document.createElement("span");
-  h.className="huella-paso";
-  h.style.left=hx+"%";
-  h.style.top=(hy+5.5)+"%";
-  h.style.animationDelay=((i-1)*85)+"ms";
-  mundo.appendChild(h);
-  setTimeout(()=>h.remove(),1150);
+ const mundo=document.getElementById("mundoJuego"),pjEl=document.getElementById("pj-"+juego.pjActivo);if(!mundo)return;
+ for(let i=1;i<=3;i++){
+  const t=i/3,h=document.createElement("span");h.className="huella-paso";
+  h.style.left=(xDesde+(xHacia-xDesde)*t)+"%";h.style.top=(yDesde+(yHacia-yDesde)*t+5.5)+"%";h.style.animationDelay=((i-1)*85)+"ms";
+  mundo.appendChild(h);setTimeout(()=>h.remove(),1150);
  }
  const obj=document.getElementById("objetivoCamino");
- if(obj){
-  obj.style.left=xHacia+"%";
-  obj.style.top=yHacia+"%";
-  obj.classList.remove("pulso");
-  void obj.offsetWidth;
-  obj.classList.add("pulso");
- }
- if(pjEl){
-  pjEl.classList.remove("caminando");
-  void pjEl.offsetWidth;
-  pjEl.classList.add("caminando");
-  setTimeout(()=>pjEl.classList.remove("caminando"),720);
- }
+ if(obj){obj.style.left=xHacia+"%";obj.style.top=yHacia+"%";obj.classList.remove("pulso");void obj.offsetWidth;obj.classList.add("pulso");}
+ if(pjEl){pjEl.classList.remove("caminando");void pjEl.offsetWidth;pjEl.classList.add("caminando");setTimeout(()=>pjEl.classList.remove("caminando"),720);}
 }
-function moverPersonajeHacia(x,y){
- const p=juego.personajes[juego.pjActivo];
- const prevX=p.x,prevY=p.y;
- p.x=x;p.y=y;juego.pasos+=3;
- emitirPasosChibi(prevX,prevY,x,y);
- guardarJuego();actualizarHUD();
-}
+function moverPersonajeHacia(x,y){const p=juego.personajes[juego.pjActivo];const prevX=p.x,prevY=p.y;p.x=x;p.y=y;juego.pasos+=3;emitirPasosChibi(prevX,prevY,x,y);guardarJuego();actualizarHUD();}
 function moverPorClic(ev){const r=document.getElementById("mundoJuego").getBoundingClientRect();moverPersonajeHacia(Math.max(12,Math.min(88,((ev.clientX-r.left)/r.width)*100)),Math.max(76,Math.min(89,((ev.clientY-r.top)/r.height)*100)));}
 function moverPaso(dx,dy){const p=juego.personajes[juego.pjActivo];moverPersonajeHacia(Math.max(12,Math.min(88,p.x+dx)),Math.max(76,Math.min(89,p.y+dy)));}
 function promulgarDecreto(t){juego.decretos++;if(t==="fiesta"){juego.prosperidad=Math.min(100,juego.prosperidad+9);juego.alimentos+=7;juego.cristales+=2;}if(t==="guardia")juego.madera+=9;if(t==="expedicion")juego.piedra+=9;ganarXP(24);guardarJuego();actualizarHUD();}
-function calcularPoder(){const t=tropasEfectivas();return{atk:17+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.taller?6:0)+Math.floor(t*1.05),def:10+juego.decretos*2+juego.reinadoNivel*2+(juego.edificios.torre?5:0)+Math.floor(t*0.85)};}
 
+function calcularPoder(){
+ const t=tropasEfectivas();
+ return{atk:13+juego.decretos*2+juego.reinadoNivel*2+(juego.edificios.taller?4:0)+Math.floor(t*0.68),def:7+juego.decretos+juego.reinadoNivel+(juego.edificios.torre?4:0)+Math.floor(t*0.52)};
+}
 function animarEfectoArena(selector,clase,texto,claseDmg){
- const arena=document.querySelector(".escena-combate");
- const el=document.querySelector(selector);
+ const arena=document.querySelector(".escena-combate"),el=document.querySelector(selector);
  if(el){el.classList.remove(clase);void el.offsetWidth;el.classList.add(clase);setTimeout(()=>el.classList.remove(clase),460);}
- if(arena&&texto){
-  const tag=document.createElement("div");
-  tag.className="dano-flotante "+(claseDmg||"");
-  tag.textContent=texto;
-  arena.appendChild(tag);
-  setTimeout(()=>tag.remove(),980);
- }
+ if(arena&&texto){const tag=document.createElement("div");tag.className="dano-flotante "+(claseDmg||"");tag.textContent=texto;arena.appendChild(tag);setTimeout(()=>tag.remove(),980);}
 }
-function dispararDestelloAurora(){
- const arena=document.querySelector(".escena-combate");
- if(!arena)return;
- const fx=document.createElement("div");
- fx.className="destello-mazmorra";
- arena.appendChild(fx);
- setTimeout(()=>fx.remove(),520);
-}
-
+function dispararDestelloAurora(){const arena=document.querySelector(".escena-combate");if(!arena)return;const fx=document.createElement("div");fx.className="destello-mazmorra";arena.appendChild(fx);setTimeout(()=>fx.remove(),520);}
 function iniciarPelea(k){
  const r=rivales.find(x=>x.key===k);if(!r||juego.dia<r.diaRequerido||tropasEfectivas()<r.tropasRequeridas)return;
  const p=calcularPoder();
- pelea={activa:true,rivalKey:k,hpAliado:115+p.def*2,hpAliadoMax:115+p.def*2,escudoAliado:40+p.def,hpEnemigo:r.hp,hpEnemigoMax:r.hp,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
- dispararDestelloAurora();
- actualizarPeleaUI();renderizarBotonesBestias();
+ pelea={activa:true,rivalKey:k,hpAliado:95+p.def*2,hpAliadoMax:95+p.def*2,escudoAliado:24+Math.floor(p.def*0.6),hpEnemigo:r.hp,hpEnemigoMax:r.hp,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
+ dispararDestelloAurora();actualizarPeleaUI();renderizarBotonesBestias();
 }
 function turnoAtaque(modo){
  if(!pelea.activa)return;
  const r=rivales.find(x=>x.key===pelea.rivalKey),p=calcularPoder(),d20=1+Math.floor(Math.random()*20);
  pelea.ultimoD20=String(d20);
- if(modo==="defensiva"){
-  pelea.escudoTurno=true;pelea.escudoAliado+=22;
-  const bando=document.getElementById("bandoAliado");
-  if(bando){bando.classList.add("escudo-activo-arena");setTimeout(()=>bando.classList.remove("escudo-activo-arena"),900);}
- }
- if(modo==="especial"){if(pelea.cdEspecial>0)return;pelea.cdEspecial=2;dispararDestelloAurora();}
+ if(modo==="defensiva"){pelea.escudoTurno=true;pelea.escudoAliado+=18;const bando=document.getElementById("bandoAliado");if(bando){bando.classList.add("escudo-activo-arena");setTimeout(()=>bando.classList.remove("escudo-activo-arena"),900);}}
+ if(modo==="especial"){if(pelea.cdEspecial>0)return;pelea.cdEspecial=3;dispararDestelloAurora();}
  else if(pelea.cdEspecial>0)pelea.cdEspecial--;
- const mult=modo==="especial"?1.5:(modo==="defensiva"?0.65:1);
- const dmgEnemigo=Math.max(10,Math.round(p.atk*mult+(d20-10)));
+ const mult=modo==="especial"?1.45:(modo==="defensiva"?0.55:0.95);
+ const dmgEnemigo=Math.max(8,Math.round((p.atk*mult)+(d20-10)*1.4-(r.def||0)*0.65));
  pelea.hpEnemigo=Math.max(0,pelea.hpEnemigo-dmgEnemigo);
  animarEfectoArena("#imgBatallaEnemigo","impacto-enemigo","-"+dmgEnemigo,"enemigo-dmg");
- logBatalla("d20 ["+d20+"] · "+r.nombre+" HP: "+pelea.hpEnemigo);
+ logBatalla("d20 ["+d20+"] · "+r.nombre+" recibió "+dmgEnemigo+" (HP: "+pelea.hpEnemigo+")");
  if(pelea.hpEnemigo<=0){
   pelea.activa=false;juego.victorias++;juego.bestiasVencidas[r.key]=true;juego.recuerdoActual=r.recuerdoId;juego.cristales+=r.cristales;juego.madera+=r.madera;ganarXP(r.xp);
-  dispararDestelloAurora();
-  guardarJuego();actualizarHUD();
+  dispararDestelloAurora();guardarJuego();actualizarHUD();
  }else{
-  let dmg=Math.max(10,r.atk-(pelea.escudoTurno?22:0));pelea.escudoTurno=false;
+  const bonoRival=d20<=5?10:0;
+  let dmg=Math.max(14,r.atk+bonoRival-Math.floor(p.def*0.35)-(pelea.escudoTurno?24:0));pelea.escudoTurno=false;
   const absor=Math.min(pelea.escudoAliado,dmg);pelea.escudoAliado-=absor;dmg-=absor;
   pelea.hpAliado=Math.max(0,pelea.hpAliado-dmg);
   animarEfectoArena("#bandoAliado","sacudir-aliado","-"+dmg,"aliado-dmg");
+  logBatalla("👹 "+r.nombre+" contraatacó por "+dmg+" (ESC restante: "+pelea.escudoAliado+")");
   if(pelea.hpAliado<=0){pelea.activa=false;juego.tropasFatigadas=Math.min(totalEjercito(),juego.tropasFatigadas+1);logBatalla("💀 Party replegada (+1 fatiga).");}
  }
  actualizarPeleaUI();renderizarBotonesBestias();
 }
-
 function renderizarBotonesBestias(){
  const c=document.getElementById("botonesBestiasCapitulo");c.innerHTML="";
  rivales.forEach(r=>{
-  const vencida=!!juego.bestiasVencidas[r.key];
-  const b=document.createElement("button");if(r.claseBtn)b.className=r.claseBtn;
-  if(vencida)b.classList.add("vencida");
+  const vencida=!!juego.bestiasVencidas[r.key],b=document.createElement("button");
+  if(r.claseBtn)b.className=r.claseBtn;if(vencida)b.classList.add("vencida");
   b.disabled=juego.dia<r.diaRequerido||tropasEfectivas()<r.tropasRequeridas;
   b.textContent=(vencida?"✓ ":"")+r.botonTexto+" (Día "+r.diaRequerido+" · "+r.tropasRequeridas+" tropas)";
   b.onclick=()=>iniciarPelea(r.key);c.appendChild(b);
  });
 }
 function actualizarPeleaUI(){
- const r=pelea.rivalKey?rivales.find(x=>x.key===pelea.rivalKey):null;
- const imgE=document.getElementById("imgBatallaEnemigo");
- const cajaE=imgE?imgE.closest(".silueta-combate"):null;
- const bandoE=document.getElementById("bandoEnemigo");
- const selloE=document.getElementById("selloVictoriaEnemigo");
+ const r=pelea.rivalKey?rivales.find(x=>x.key===pelea.rivalKey):null,imgE=document.getElementById("imgBatallaEnemigo"),cajaE=imgE?imgE.closest(".silueta-combate"):null,bandoE=document.getElementById("bandoEnemigo"),selloE=document.getElementById("selloVictoriaEnemigo");
  if(cajaE)cajaE.classList.toggle("es-jefe",pelea.rivalKey==="jefeBestia");
  if(r){
-  asignarSpriteSeguro(imgE,r.img,"bestia-oso.gif");
-  document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
-  bandoE.classList.remove("sin-combate");
-  document.getElementById("bandoAliado").classList.remove("sin-combate");
+  asignarSpriteSeguro(imgE,r.img,"bestia-oso.gif");document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
+  bandoE.classList.remove("sin-combate");document.getElementById("bandoAliado").classList.remove("sin-combate");
   document.getElementById("hpTextoAliado").textContent=pelea.hpAliado+" / "+pelea.hpAliadoMax+" HP · ESC "+pelea.escudoAliado;
   document.getElementById("hpTextoEnemigo").textContent=pelea.hpEnemigo+" / "+pelea.hpEnemigoMax+" HP";
  }else{
-  asignarSpriteSeguro(imgE,"bestia-oso.gif","bestia-oso.gif");
-  document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
-  bandoE.classList.add("sin-combate");
-  bandoE.classList.remove("derrotado");
-  document.getElementById("bandoAliado").classList.add("sin-combate");
-  document.getElementById("hpTextoAliado").textContent="Listos para el encuentro";
-  document.getElementById("hpTextoEnemigo").textContent="0 / 0 HP";
+  asignarSpriteSeguro(imgE,"bestia-oso.gif","bestia-oso.gif");document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
+  bandoE.classList.add("sin-combate");bandoE.classList.remove("derrotado");document.getElementById("bandoAliado").classList.add("sin-combate");
+  document.getElementById("hpTextoAliado").textContent="Listos para el encuentro";document.getElementById("hpTextoEnemigo").textContent="0 / 0 HP";
  }
  const estaDerrotada=!pelea.activa&&r&&(pelea.hpEnemigo<=0||!!juego.bestiasVencidas[r.key]);
  if(bandoE)bandoE.classList.toggle("derrotado",estaDerrotada);
@@ -1689,41 +1210,29 @@ function actualizarPeleaUI(){
  document.getElementById("btnGolpeBasico").disabled=!pelea.activa;
  document.getElementById("btnGolpeEscudo").disabled=!pelea.activa;
  document.getElementById("btnGolpeEspecial").disabled=!pelea.activa||pelea.cdEspecial>0;
- const cartel=document.getElementById("cartelCoronacion");
- const fin=!!juego.bestiasVencidas.jefeBestia;
+ const cartel=document.getElementById("cartelCoronacion"),fin=!!juego.bestiasVencidas.jefeBestia;
  cartel.classList.toggle("visible",fin);
- if(fin){
-  const imgFinal=cartel.querySelector(".escena-final-img");
-  if(imgFinal)asignarSpriteSeguro(imgFinal,"escena-final.gif","castillo-pedestal.gif");
- }
+ if(fin){const imgFinal=cartel.querySelector(".escena-final-img");if(imgFinal)asignarSpriteSeguro(imgFinal,"escena-final.gif","castillo-pedestal.gif");}
 }
 function recuerdoDesbloqueado(id){return id==="r1"||(id==="r2"&&juego.bestiasVencidas.oso)||(id==="r3"&&juego.bestiasVencidas.muneco)||(id==="r4"&&juego.bestiasVencidas.jefeBestia);}
 function abrirRecuerdo(id){if(!recuerdoDesbloqueado(id))return;juego.recuerdoActual=id;guardarJuego();actualizarRecuerdos();}
-
 function actualizarRecuerdos(){
  const g=document.getElementById("gridRecuerdos");g.innerHTML="";let n=0;
  recuerdos.forEach(r=>{const ok=recuerdoDesbloqueado(r.id);if(ok)n++;const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+r.titulo+"</h3><p>"+r.resumen+"</p></div><button onclick=\"abrirRecuerdo('"+r.id+"')\" "+(ok?"":"disabled")+">"+(ok?"VER CARTA":"BLOQUEADA")+"</button>";g.appendChild(c);});
- document.getElementById("hudRegalos").textContent=n+"/4";
- document.getElementById("estadoLucesGranArbol").textContent="✨ Luces encendidas: "+n+" / 4";
+ document.getElementById("hudRegalos").textContent=n+"/4";document.getElementById("estadoLucesGranArbol").textContent="✨ Luces encendidas: "+n+" / 4";
  const act=recuerdos.find(r=>r.id===juego.recuerdoActual&&recuerdoDesbloqueado(r.id))||recuerdos[0];
- document.getElementById("recuerdoTitulo").textContent=act.titulo;
- document.getElementById("recuerdoRegaloEtiqueta").textContent="💌 "+act.regalo;
+ document.getElementById("recuerdoTitulo").textContent=act.titulo;document.getElementById("recuerdoRegaloEtiqueta").textContent="💌 "+act.regalo;
  const img=document.getElementById("recuerdoImg"),btn=document.getElementById("btnAmpliarCarta"),nota=document.getElementById("recuerdoFotoNota");
  img.style.display="block";img.src=act.foto;btn.style.display="inline-block";nota.textContent="Tocá la carta para leerla en tamaño grande.";
 }
-
 function actualizarPiezas(){
  const g=document.getElementById("gridPiezas");g.innerHTML="";let okCount=0;
  piezas.forEach(p=>{const ok=p.ok();if(ok)okCount++;const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><div class='ilustracion-pieza'><img src='"+p.img+"' alt='"+p.nombre+"' onerror='reintentarImagen(this)'></div><h3>"+p.nombre+"</h3><p>"+p.desc+"</p><p style='color:var(--oro)'>"+p.bonus+"</p></div><div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"En el castillo":"Pendiente")+"</div>";g.appendChild(c);});
- document.getElementById("hudReliquias").textContent=okCount+"/"+piezas.length;
- document.getElementById("estadoReliquiaCompleta").textContent="Reliquias encastradas: "+okCount+" / "+piezas.length;
- const pedestal=document.getElementById("imgReliquiaCompleta");
- if(pedestal)asignarSpriteSeguro(pedestal,"reliquia-completa.gif","castillo-pedestal.gif");
+ document.getElementById("hudReliquias").textContent=okCount+"/"+piezas.length;document.getElementById("estadoReliquiaCompleta").textContent="Reliquias encastradas: "+okCount+" / "+piezas.length;
+ const pedestal=document.getElementById("imgReliquiaCompleta");if(pedestal)asignarSpriteSeguro(pedestal,"reliquia-completa.gif","castillo-pedestal.gif");
 }
-
 function actualizarHUD(){
- procesarRecuperacion();
- aplicarGeneroCompaneros();
+ procesarRecuperacion();aplicarGeneroCompaneros();
  const tAct=tropasEfectivas(),tTot=totalEjercito();
  document.getElementById("hudDia").textContent="Día "+juego.dia;
  document.getElementById("hudEjercito").textContent=tAct+"/"+tTot;
@@ -1748,39 +1257,13 @@ function actualizarHUD(){
  document.getElementById("gridDecretos").innerHTML=["fiesta","guardia","expedicion"].map(t=>"<article class='tarjeta'><div><h3>Decreto · "+t.toUpperCase()+"</h3><p>Potencia tu reino y tropas.</p></div><button onclick=\"promulgarDecreto('"+t+"')\">PROMULGAR</button></article>").join("");
  const ge=document.getElementById("gridEdificios");ge.innerHTML="";
  catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok||ed.id==="arbol"?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
- actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
+ actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarActoHistoria();actualizarHeraldo();
 }
 function reiniciarJuego(){
- try{
-  localStorage.removeItem(CLAVE_GUARDADO);
-  Object.keys(localStorage).forEach(k=>{if(/^aurora/i.test(k))localStorage.removeItem(k);});
- }catch(e){}
- juego=crearEstadoInicial();
- pelea=crearPeleaInicial();
- subescenaActiva={};
- edificioAbierto=null;
- pausadoPorVideo=false;
- pendienteDesbloqueo=false;
- indiceTema=0;
- if(audioElemento){
-  audioElemento.pause();
-  audioElemento.currentTime=0;
-  archivoActualSrc="";
- }
- const logB=document.getElementById("logBatalla");
- if(logB)logB.innerHTML="<p>Elegí una bestia para iniciar el encuentro.</p>";
- const bitJ=document.getElementById("bitacoraJuego");
- if(bitJ)bitJ.innerHTML="<p>🎲 1 ⚡ cada 1 min (42 s con Posada). Explorar da +3 al recurso más escaso + 🪵/🪨/🍞.</p>";
- const bandoE=document.getElementById("bandoEnemigo");
- if(bandoE)bandoE.classList.remove("derrotado");
- const cartel=document.getElementById("cartelCoronacion");
- if(cartel)cartel.classList.remove("visible");
- guardarJuego();
- aplicarVista();
- actualizarHUD();
- renderizarBotonesBestias();
- actualizarPeleaUI();
- flotar("Partida reiniciada a 0");
+ try{localStorage.removeItem(CLAVE_GUARDADO);Object.keys(localStorage).forEach(k=>{if(/^aurora/i.test(k))localStorage.removeItem(k);});}catch(e){}
+ juego=crearEstadoInicial();pelea=crearPeleaInicial();subescenaActiva={};edificioAbierto=null;pausadoPorVideo=false;pendienteDesbloqueo=false;indiceTema=0;
+ if(audioElemento){audioElemento.pause();audioElemento.currentTime=0;archivoActualSrc="";}
+ guardarJuego();aplicarVista();actualizarHUD();renderizarBotonesBestias();actualizarPeleaUI();flotar("Partida reiniciada a 0");
 }
 setInterval(procesarRecuperacion,1000);
 aplicarVista();
