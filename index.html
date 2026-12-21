@@ -164,11 +164,11 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .btn-pj.activo{border:1.5px solid var(--oro-luz);background:linear-gradient(135deg,#284870,#162a45);color:var(--oro-luz)}
 
 .mundo-juego{
- position:relative;width:100%;height:min(76vh,760px);min-height:540px;margin:4px auto 0;border-radius:12px;border:1.5px solid var(--oro);
+ position:relative;width:100%;aspect-ratio:16 / 9;max-height:calc(100vh - 145px);min-height:360px;margin:4px auto 0;border-radius:12px;border:1.5px solid var(--oro);
  overflow:hidden;cursor:crosshair;
  background:
-  linear-gradient(180deg,#050b1429 0%,#06101e1a 55%,#050b1499 100%),
-  url("entrada-reino.gif") center center / cover no-repeat,
+  linear-gradient(180deg,#050b1429 0%,#06101e1a 55%,#050a1499 100%),
+  url("entrada-reino.gif") center center / 100% 100% no-repeat,
   linear-gradient(180deg,#0a192e 0%,#16324f 60%,#dceaf5 85%);
  user-select:none;touch-action:none;
 }
@@ -198,8 +198,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-.sala-interior{position:relative;width:100%;aspect-ratio:16 / 9;min-height:500px;max-height:70vh;border-radius:14px;border:1px solid var(--oro);background-color:#050b14;margin-bottom:10px;overflow:hidden}
-.fondo-sala-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;pointer-events:none}
+.sala-interior{position:relative;width:100%;aspect-ratio:16 / 9;min-height:360px;max-height:70vh;border-radius:14px;border:1px solid var(--oro);background-color:#050b14;margin-bottom:10px;overflow:hidden}
+.fondo-sala-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center;z-index:1;pointer-events:none}
 
 .hotspot-sala{
  position:absolute;z-index:4;transform:translate(-50%,-50%);
@@ -242,7 +242,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .texto-vn strong{display:block;color:var(--oro-luz);font-size:13.5px;margin-bottom:3px}
 .texto-vn p{margin:0;font-size:13px;color:#f2f6fb;line-height:1.5}
 
-.banner-sala-seccion{position:relative;min-height:300px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
+.banner-sala-seccion{position:relative;aspect-ratio:16 / 9;max-height:360px;width:100%;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center center;background-size:100% 100%;background-repeat:no-repeat;background-color:#071222}
 .banner-sala-seccion.castillo-vista{background-image:url("interior-castillo.gif")}
 .banner-sala-seccion.arbol-vista{
  background-image:
@@ -294,7 +294,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:6px;font-size:12px}
 .vacio-pad{visibility:hidden}
 
-.escena-combate{position:relative;min-height:460px;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center bottom/cover no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
+.escena-combate{position:relative;aspect-ratio:16 / 9;min-height:420px;max-height:68vh;width:100%;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center center/100% 100% no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
 .cinta-batalla{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#081426f0,#0d1f38f0);border:1px solid var(--oro);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--oro-luz)}
 .arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr auto 1.15fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:18px}
 .fila-escuadron{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:8px}
@@ -470,8 +470,10 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  .silueta-combate,.silueta-combate.es-jefe{width:165px;height:180px}
  .silueta-guardian-equipo{width:88px;height:126px}
  .silueta-guardian-equipo img{height:94px}
- .sala-interior{min-height:300px;max-height:58vh}
- .mundo-juego{min-height:460px;height:68vh}
+ .sala-interior{min-height:240px;max-height:58vh}
+ .mundo-juego{min-height:240px;max-height:62vh;aspect-ratio:16 / 10}
+ .escena-combate{min-height:300px;max-height:64vh;aspect-ratio:16 / 10}
+ .banner-sala-seccion{aspect-ratio:16 / 10;max-height:260px}
  .escena-final-img{max-height:52vh}
 }
 </style>
