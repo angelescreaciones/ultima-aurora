@@ -129,6 +129,10 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-historia strong,.vinculo-espacios strong{color:var(--oro-luz);font-size:14px;display:block}
 .banner-historia p,.vinculo-espacios span{font-size:12.5px;color:var(--muted)}
 
+.heraldo-guia{display:flex;align-items:center;gap:10px;margin-top:6px;padding:7px 11px;border-radius:10px;background:linear-gradient(90deg,#0f223bEB,#091424EB);border:1px solid #e6c27866}
+.heraldo-guia img{width:42px;height:42px;border-radius:8px;object-fit:contain;border:1px solid var(--oro);background:#071222;flex:0 0 auto}
+.heraldo-guia p{margin:0;font-size:12px;color:#eef5fc;flex:1}
+
 .cartel-coronacion{display:none;margin-top:14px;background:linear-gradient(135deg,#264166 0%,#122238 55%,#0b1526 100%);border:1.5px solid var(--oro-luz);border-radius:14px;padding:18px;text-align:center}
 .cartel-coronacion.visible{display:block;animation:fadeSeccion .35s ease}
 .escena-final-img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:1px solid var(--oro);margin:0 auto 12px;display:block}
@@ -280,9 +284,9 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  </div>
 
  <div class="caja-entrada" id="pasoSeleccionPersonaje" style="display:none">
-  <small>👑 PASO 2 · MODO DIFÍCIL (JUSTO)</small>
+  <small>👑 PASO 2 · PARTY DE LOS GUARDIANES</small>
   <h1>ELEGÍ A TU GUARDIÁN</h1>
-  <p class="subtitulo-entrada">Energía por minutos (4 min · 3.2 min con Posada), raciones exigentes y jefes duros sin bloqueos imposibles.</p>
+  <p class="subtitulo-entrada">Elegí el sexo de tus compañeros y seleccioná al Guardián que liderará la party.</p>
 
   <div class="selector-sexo-companeros">
    <span class="titulo-sexo">SEXO DE TUS COMPAÑEROS EN LA CAMPAÑA</span>
@@ -311,13 +315,13 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
   <div class="acciones-entrada">
    <button class="secundario-btn" style="padding:14px 20px" onclick="volverPortadaReino()">⬅️ VOLVER A LA PORTADA</button>
-   <button class="btn-entrar" onclick="entrarAlReino()">🎲 COMENZAR EN DIFÍCIL</button>
+   <button class="btn-entrar" onclick="entrarAlReino()">🎲 COMENZAR AVENTURA</button>
   </div>
  </div>
 </section>
 
 <div class="app-juego" id="appJuego">
- <header><h1>EL REINO DE LA ÚLTIMA AURORA · DIFÍCIL</h1></header>
+ <header><h1>EL REINO DE LA ÚLTIMA AURORA</h1></header>
 
  <section class="hud-top">
   <div class="hud-item alerta"><span>ENERGÍA</span><strong id="hudEnergia">4/4</strong></div>
@@ -351,16 +355,22 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  <main>
   <section class="seccion-juego visible" id="sec-reino">
    <div class="panel">
-    <h2>🗺️ Plaza de Campaña · Difícil (Justo)</h2>
+    <h2>🗺️ Plaza de Campaña</h2>
     <div class="banner-historia">
      <div>
-      <strong id="tituloHistoria">Acto I · La Primera Escarcha (Difícil)</strong>
-      <p id="textoHistoria">Meta Día 1: activá 1 edificio, caminá 15 pasos y gestioná tu energía (4 min por punto).</p>
+      <strong id="tituloHistoria">Acto I · La Primera Escarcha</strong>
+      <p id="textoHistoria">Meta Día 1: activá 1 edificio, caminá 15 pasos y administrá tu energía.</p>
      </div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="secundario-btn" onclick="abrirGuiaRapida()">❓ GUÍA</button>
       <button class="secundario-btn" id="btnDescansoPosada" onclick="descansoPosada()">🍺 RACIÓN RÁPIDA (+2 ⚡)</button>
       <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
      </div>
+    </div>
+
+    <div class="heraldo-guia">
+     <img src="pj-explorador.gif" alt="Heraldo guía" onerror="reintentarImagen(this)">
+     <p id="textoHeraldo"><strong>Heraldo:</strong> Activá un edificio en el Castillo, caminá 15 pasos y guardá comida para el cierre del día.</p>
     </div>
 
     <div class="selector-personajes">
@@ -397,7 +407,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       </div>
      </div>
     </div>
-    <div class="log-box" id="bitacoraJuego"><p>🎲 Modo Difícil (Justo) · 1 ⚡ cada 4 min (3.2 min con Posada). Explorar nunca deja tu almacén en 0.</p></div>
+    <div class="log-box" id="bitacoraJuego"><p>🎲 1 ⚡ cada 4 min (3.2 min con Posada). Explorar siempre garantiza al menos +1 del recurso más escaso.</p></div>
    </div>
   </section>
 
@@ -465,7 +475,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 
   <section class="seccion-juego" id="sec-combate">
    <div class="panel">
-    <h2>🎲 Encuentro de Mazmorra · Difícil</h2>
+    <h2>🎲 Encuentro de Mazmorra</h2>
     <div class="botones" id="botonesBestiasCapitulo"></div>
     <div class="escena-combate">
      <div class="cinta-batalla">
@@ -521,7 +531,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  </main>
 
  <footer>
-  <div>EL REINO DE LA ÚLTIMA AURORA · MODO DIFÍCIL (JUSTO) · DOS CORONAS (∞)</div>
+  <div>EL REINO DE LA ÚLTIMA AURORA · DOS CORONAS (∞)</div>
   <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
    <button class="secundario-btn" style="padding:7px 12px;font-size:11.5px" onclick="volverEntrada()">🛡️ CAMBIAR GUARDIÁN</button>
    <button class="secundario-btn" style="padding:7px 12px;font-size:11.5px" onclick="reiniciarJuego()">🔄 REINICIAR</button>
@@ -550,14 +560,14 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
 </div>
 
 <script>
-const DIF_DIFICIL = {
+const BALANCE_RITMO = {
   maxEnergia: 4,
-  minutosBase: 4,          // 4 min por punto (3.2 min con Posada)
+  minutosBase: 4,
   descuentoPosada: 0.8,
   costoExplorar: 1,
-  cdExplorarMs: 45000,     // 45s entre exploraciones
+  cdExplorarMs: 45000,
   costoBotin: 1,
-  cdRacionRapidaMs: 600000 // 10 min entre raciones rápidas
+  cdRacionRapidaMs: 600000
 };
 
 function reintentarImagen(img){
@@ -614,14 +624,10 @@ const estadoInicial={
  recuerdoActual:"r1"
 };
 let juego;
-try{juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraDificilV1")||"{}")};}catch(e){juego=JSON.parse(JSON.stringify(estadoInicial));}
+try{juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraCampanaV1")||"{}")};}catch(e){juego=JSON.parse(JSON.stringify(estadoInicial));}
 if(!juego.ultimaRecargaEnergia)juego.ultimaRecargaEnergia=Date.now();
 
-const datosPersonajes={
- guardian:{nombre:"Guardián del Escudo"},
- explorador:{nombre:"Explorador de la Aurora"},
- arquero:{nombre:"Arquera Invernal"}
-};
+const datosPersonajes={guardian:{nombre:"Guardián del Escudo"},explorador:{nombre:"Explorador de la Aurora"},arquero:{nombre:"Arquera Invernal"}};
 const rivales=[
  {key:"oso",diaRequerido:2,tropasRequeridas:15,botonTexto:"ACTO II · OSO GIGANTE",claseBtn:"",nombre:"Oso Gigante de la Escarcha",img:"bestia-oso.gif",hp:215,atk:36,xp:28,cristales:2,madera:8},
  {key:"muneco",diaRequerido:3,tropasRequeridas:21,botonTexto:"ACTO III · MUÑECO TERRORÍFICO",claseBtn:"",nombre:"Muñeco de Nieve Terrorífico",img:"bestia-muneco.gif",hp:295,atk:45,xp:38,cristales:3,madera:10},
@@ -650,7 +656,7 @@ const catalogoEdificios=[
 
 let pelea={activa:false,rivalKey:null,hpAliado:120,hpAliadoMax:120,escudoAliado:40,hpEnemigo:0,hpEnemigoMax:0,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
 
-function guardarJuego(){localStorage.setItem("auroraDificilV1",JSON.stringify(juego));}
+function guardarJuego(){localStorage.setItem("auroraCampanaV1",JSON.stringify(juego));}
 function flotar(t){const d=document.createElement("div");d.className="flotante";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 function logJuego(m){const b=document.getElementById("bitacoraJuego");const p=document.createElement("p");p.innerHTML=m;b.prepend(p);}
 function logBatalla(m){const b=document.getElementById("logBatalla");const p=document.createElement("p");p.innerHTML=m;b.prepend(p);}
@@ -659,70 +665,54 @@ function tropasEfectivas(){return Math.max(0,totalEjercito()-Math.min(totalEjerc
 function racionDiariaNecesaria(){const t=totalEjercito();return t?Math.max(2,Math.ceil(t/2.4)-(juego.edificios.torre?1:0)):0;}
 function ganarXP(c){juego.xp+=c;let r=120+(juego.reinadoNivel-1)*70;while(juego.xp>=r){juego.xp-=r;juego.reinadoNivel++;r=120+(juego.reinadoNivel-1)*70;}}
 
-function intervaloEnergiaMs(){
- const mult=juego.edificios.posada?DIF_DIFICIL.descuentoPosada:1;
- return DIF_DIFICIL.minutosBase*60*1000*mult;
+function abrirGuiaRapida(){
+ edificioAbierto=null;
+ document.getElementById("interiorTitulo").textContent="🧭 Guía Rápida de Campaña";
+ document.getElementById("interiorEstado").textContent="Reglas esenciales para avanzar sin trabarte";
+ document.getElementById("contenidoInterior").innerHTML=
+  "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>1. Energía (⚡):</strong> Recupera 1 punto cada 4 min (3.2 min con Posada). Usala en Explorar y Botín.</span></div>"+
+  "<div class='aviso-sala' style='margin-bottom:10px'><span><strong>2. Cierre de día:</strong> Activá 1 edificio, caminá 15 pasos y reservá 🍞 para evitar fatiga.</span></div>"+
+  "<div class='aviso-sala'><span><strong>3. Mazmorra:</strong> Alterná Guardia (+22 ESC), Golpe de Aurora (CD 2) y reclutá tropas en el Castillo.</span></div>";
+ document.getElementById("modalInterior").classList.add("abierto");
 }
+
+function intervaloEnergiaMs(){const mult=juego.edificios.posada?BALANCE_RITMO.descuentoPosada:1;return BALANCE_RITMO.minutosBase*60*1000*mult;}
 function procesarRecuperacion(){
  const ahora=Date.now(),intMs=intervaloEnergiaMs();
- if(juego.energia<DIF_DIFICIL.maxEnergia){
+ if(juego.energia<BALANCE_RITMO.maxEnergia){
   const diff=ahora-(juego.ultimaRecargaEnergia||ahora);
-  if(diff>=intMs){
-   const g=Math.floor(diff/intMs);
-   juego.energia=Math.min(DIF_DIFICIL.maxEnergia,juego.energia+g);
-   juego.ultimaRecargaEnergia=ahora-(diff%intMs);
-   guardarJuego();
-  }
+  if(diff>=intMs){const g=Math.floor(diff/intMs);juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+g);juego.ultimaRecargaEnergia=ahora-(diff%intMs);guardarJuego();}
  }else{juego.ultimaRecargaEnergia=ahora;}
-
- document.getElementById("hudEnergia").textContent=juego.energia+"/"+DIF_DIFICIL.maxEnergia;
+ document.getElementById("hudEnergia").textContent=juego.energia+"/"+BALANCE_RITMO.maxEnergia;
  const elT=document.getElementById("hudTimerEnergia");
- if(juego.energia>=DIF_DIFICIL.maxEnergia){elT.textContent="Llena";}
- else{
-  const rest=Math.max(0,intMs-(ahora-juego.ultimaRecargaEnergia));
-  const m=Math.floor(rest/60000),s=Math.floor((rest%60000)/1000);
-  elT.textContent=m+":"+String(s).padStart(2,"0");
- }
+ if(juego.energia>=BALANCE_RITMO.maxEnergia){elT.textContent="Llena";}
+ else{const rest=Math.max(0,intMs-(ahora-juego.ultimaRecargaEnergia));const m=Math.floor(rest/60000),s=Math.floor((rest%60000)/1000);elT.textContent=m+":"+String(s).padStart(2,"0");}
  const cdE=Math.max(0,Math.ceil(((juego.cdExplorarHasta||0)-ahora)/1000));
  document.getElementById("hudCdExplorar").textContent=cdE?cdE+"s":"Listo";
- document.getElementById("btnExplorar").disabled=cdE>0||juego.energia<DIF_DIFICIL.costoExplorar;
- document.getElementById("btnBotinAereo").disabled=juego.botinDia>=1||juego.energia<DIF_DIFICIL.costoBotin;
+ document.getElementById("btnExplorar").disabled=cdE>0||juego.energia<BALANCE_RITMO.costoExplorar;
+ document.getElementById("btnBotinAereo").disabled=juego.botinDia>=1||juego.energia<BALANCE_RITMO.costoBotin;
  const cdR=Math.max(0,Math.ceil(((juego.cdRacionHasta||0)-ahora)/1000));
- document.getElementById("btnDescansoPosada").disabled=cdR>0||juego.energia>=DIF_DIFICIL.maxEnergia||juego.alimentos<6||juego.cristales<1;
+ document.getElementById("btnDescansoPosada").disabled=cdR>0||juego.energia>=BALANCE_RITMO.maxEnergia||juego.alimentos<6||juego.cristales<1;
 }
-
-function gastarEnergia(cant){
- const ahora=Date.now();
- if(juego.energia>=DIF_DIFICIL.maxEnergia)juego.ultimaRecargaEnergia=ahora;
- juego.energia=Math.max(0,juego.energia-cant);
-}
+function gastarEnergia(cant){const ahora=Date.now();if(juego.energia>=BALANCE_RITMO.maxEnergia)juego.ultimaRecargaEnergia=ahora;juego.energia=Math.max(0,juego.energia-cant);}
 function descansoPosada(){
- procesarRecuperacion();
- const ahora=Date.now();
+ procesarRecuperacion();const ahora=Date.now();
  if(ahora<(juego.cdRacionHasta||0)||juego.alimentos<6||juego.cristales<1){flotar("Sin recursos o en enfriamiento");return;}
- juego.alimentos-=6;juego.cristales-=1;
- juego.energia=Math.min(DIF_DIFICIL.maxEnergia,juego.energia+2);
- juego.cdRacionHasta=ahora+DIF_DIFICIL.cdRacionRapidaMs;
- guardarJuego();actualizarHUD();flotar("+2 ⚡ (Ración Difícil)");
+ juego.alimentos-=6;juego.cristales-=1;juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+2);juego.cdRacionHasta=ahora+BALANCE_RITMO.cdRacionRapidaMs;
+ guardarJuego();actualizarHUD();flotar("+2 ⚡");
 }
 function buscarRecursos(){
- procesarRecuperacion();
- const ahora=Date.now();
- if(juego.energia<DIF_DIFICIL.costoExplorar||ahora<(juego.cdExplorarHasta||0)){flotar("Energía o enfriamiento pendiente");return;}
- gastarEnergia(DIF_DIFICIL.costoExplorar);
- juego.cdExplorarHasta=ahora+DIF_DIFICIL.cdExplorarMs;
- // Garantía anti-softlock: siempre entrega al menos +1 del recurso más bajo
+ procesarRecuperacion();const ahora=Date.now();
+ if(juego.energia<BALANCE_RITMO.costoExplorar||ahora<(juego.cdExplorarHasta||0)){flotar("Energía o enfriamiento pendiente");return;}
+ gastarEnergia(BALANCE_RITMO.costoExplorar);juego.cdExplorarHasta=ahora+BALANCE_RITMO.cdExplorarMs;
  const menor=["madera","piedra","alimentos"].sort((a,b)=>juego[a]-juego[b])[0];
- juego[menor]+=1;
- juego.madera+=1;juego.piedra+=1;juego.alimentos+=1;
- if(Math.random()<0.35)juego.cristales+=1;
+ juego[menor]+=1;juego.madera+=1;juego.piedra+=1;juego.alimentos+=1;if(Math.random()<0.35)juego.cristales+=1;
  ganarXP(5);guardarJuego();actualizarHUD();flotar("Exploración (+1 "+menor+")");
 }
 function llamarBotinAereo(){
  procesarRecuperacion();
- if(juego.botinDia>=1||juego.energia<DIF_DIFICIL.costoBotin){flotar("Botín no disponible");return;}
- gastarEnergia(DIF_DIFICIL.costoBotin);
- juego.botinDia=1;juego.madera+=3;juego.piedra+=2;juego.alimentos+=3;juego.cristales+=1;
+ if(juego.botinDia>=1||juego.energia<BALANCE_RITMO.costoBotin){flotar("Botín no disponible");return;}
+ gastarEnergia(BALANCE_RITMO.costoBotin);juego.botinDia=1;juego.madera+=3;juego.piedra+=2;juego.alimentos+=3;juego.cristales+=1;
  ganarXP(8);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo!");
 }
 
@@ -737,10 +727,7 @@ function irACartasDeLaReina(){cerrarInterior();juego.recuerdoActual="r1";guardar
 
 function aplicarSecciones(){
  document.body.classList.toggle("en-mapa",juego.seccionActiva==="reino");
- ["reino","reinado","recuerdos","combate"].forEach(k=>{
-  document.getElementById("tab-"+k).classList.toggle("activa",k===juego.seccionActiva);
-  document.getElementById("sec-"+k).classList.toggle("visible",k===juego.seccionActiva);
- });
+ ["reino","reinado","recuerdos","combate"].forEach(k=>{document.getElementById("tab-"+k).classList.toggle("activa",k===juego.seccionActiva);document.getElementById("sec-"+k).classList.toggle("visible",k===juego.seccionActiva);});
  actualizarPeleaUI();sincronizarMusicaPorContexto();
 }
 function aplicarVista(){
@@ -765,12 +752,11 @@ function cerrarZoomCarta(){document.getElementById("modalCartaZoom").classList.r
 
 function avanzarDia(){
  if(juego.dia===1&&(!Object.values(juego.edificios).some(Boolean)||juego.pasos<15)){flotar("Activá 1 edificio y caminá 15 pasos");return;}
- juego.dia++;juego.botinDia=0;
- juego.madera+=3;juego.piedra+=2;juego.alimentos+=3+(juego.edificios.cabana?5:0);
+ juego.dia++;juego.botinDia=0;juego.madera+=3;juego.piedra+=2;juego.alimentos+=3+(juego.edificios.cabana?5:0);
  if(juego.edificios.arbol)juego.cristales+=1;
  const r=racionDiariaNecesaria();
  if(juego.alimentos>=r){juego.alimentos-=r;juego.tropasFatigadas=Math.max(0,juego.tropasFatigadas-1);}
- else{juego.alimentos=0;juego.tropasFatigadas=Math.min(totalEjercito(),juego.tropasFatigadas+2);logJuego("⚠️ Racionamiento difícil: tropas fatigadas (+2).");}
+ else{juego.alimentos=0;juego.tropasFatigadas=Math.min(totalEjercito(),juego.tropasFatigadas+2);logJuego("⚠️ Ración insuficiente: tropas fatigadas (+2).");}
  ganarXP(12);guardarJuego();actualizarHUD();flotar("Día "+juego.dia);
 }
 function reclutarRefuerzos(){if(juego.alimentos<12||juego.madera<5||juego.cristales<1){flotar("Faltan recursos");return;}juego.alimentos-=12;juego.madera-=5;juego.cristales-=1;juego.ejercito.guardias+=2;juego.ejercito.exploradores+=1;guardarJuego();actualizarHUD();flotar("+3 Tropas");}
@@ -884,7 +870,7 @@ function actualizarHUD(){
  catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
  actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();
 }
-function reiniciarJuego(){localStorage.removeItem("auroraDificilV1");juego=JSON.parse(JSON.stringify(estadoInicial));juego.ultimaRecargaEnergia=Date.now();aplicarVista();}
+function reiniciarJuego(){localStorage.removeItem("auroraCampanaV1");juego=JSON.parse(JSON.stringify(estadoInicial));juego.ultimaRecargaEnergia=Date.now();aplicarVista();}
 setInterval(procesarRecuperacion,1000);
 aplicarVista();
 </script>
