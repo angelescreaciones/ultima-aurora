@@ -243,8 +243,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-sala-seccion.arbol-vista{
  background-image:
   linear-gradient(180deg,#07122238,#071222a8),
-  url("árbol-cerca.gif"),
-  url("árbol-reina.gif"),
+  url("%C3%A1rbol-cerca.gif"),
   url("entrada-reino.gif");
 }
 .banner-sala-contenido{position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(90deg,#060f1ce8,#09192ee0);border:1px solid #e6c27866;border-radius:10px;padding:10px 12px}
@@ -815,7 +814,7 @@ const SUBESCENAS_SALA = {
       img: "interior-posada.gif",
       fallbackImg: "posada-brindis.gif",
       hablante: "Explorador de la Aurora",
-      retrato: "pj-explorador-f.gif",
+      retrato: "pj-explorador.gif",
       dialogo: "«Acá guardan las conservas selladas con cera azul; si querés brindar con la guardia, pasá a la escena secundaria.»",
       hotspots: [
         { id: "posada_barril", label: "🛢️ Barril sellado", x: 45, y: 68, recompensa: { alimentos: 5, madera: 2 }, respuesta: "Recuperaste provisiones intactas (+5 🍞, +2 🪵)." },
@@ -828,7 +827,7 @@ const SUBESCENAS_SALA = {
       img: "posada-brindis.gif",
       fallbackImg: "interior-posada.gif",
       hablante: "Guardia de la Aurora",
-      retrato: "pj-guardian-f.gif",
+      retrato: "pj-guardian.gif",
       dialogo: "«¡Por las Dos Coronas! Levantá la copa y calentá los huesos antes de volver a la nieve.»",
       hotspots: [
         { id: "posada_brindis", label: "🍻 Brindar con la guardia", x: 52, y: 62, recompensa: { alimentos: 4, xp: 12 }, respuesta: "Compartiste el brindis con la guardia (+4 🍞, +12 XP)." },
@@ -1636,14 +1635,14 @@ function actualizarPeleaUI(){
  const selloE=document.getElementById("selloVictoriaEnemigo");
  if(cajaE)cajaE.classList.toggle("es-jefe",pelea.rivalKey==="jefeBestia");
  if(r){
-  imgE.src=r.img;
+  asignarSpriteSeguro(imgE,r.img,"bestia-oso.gif");
   document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;
   bandoE.classList.remove("sin-combate");
   document.getElementById("bandoAliado").classList.remove("sin-combate");
   document.getElementById("hpTextoAliado").textContent=pelea.hpAliado+" / "+pelea.hpAliadoMax+" HP · ESC "+pelea.escudoAliado;
   document.getElementById("hpTextoEnemigo").textContent=pelea.hpEnemigo+" / "+pelea.hpEnemigoMax+" HP";
  }else{
-  imgE.src="bestia-oso.gif";
+  asignarSpriteSeguro(imgE,"bestia-oso.gif","bestia-oso.gif");
   document.getElementById("nombreBatallaEnemigo").textContent="Sin bestia activa";
   bandoE.classList.add("sin-combate");
   bandoE.classList.remove("derrotado");
@@ -1722,13 +1721,22 @@ function actualizarHUD(){
  actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
 }
 function reiniciarJuego(){
- try{localStorage.removeItem(CLAVE_GUARDADO);}catch(e){}
+ try{
+  localStorage.removeItem(CLAVE_GUARDADO);
+  Object.keys(localStorage).forEach(k=>{if(/^aurora/i.test(k))localStorage.removeItem(k);});
+ }catch(e){}
  juego=crearEstadoInicial();
  pelea=crearPeleaInicial();
  subescenaActiva={};
  edificioAbierto=null;
  pausadoPorVideo=false;
+ pendienteDesbloqueo=false;
  indiceTema=0;
+ if(audioElemento){
+  audioElemento.pause();
+  audioElemento.currentTime=0;
+  archivoActualSrc="";
+ }
  const logB=document.getElementById("logBatalla");
  if(logB)logB.innerHTML="<p>Elegí una bestia para iniciar el encuentro.</p>";
  const bitJ=document.getElementById("bitacoraJuego");
