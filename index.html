@@ -195,7 +195,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-position:center;background-size:100% 100%;background-repeat:no-repeat;background-color:#060e19;margin-bottom:10px;overflow:hidden}
+.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-color:#060e19;margin-bottom:10px;overflow:hidden}
+.fondo-sala-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 
 .hotspot-sala{
  position:absolute;z-index:4;transform:translate(-50%,-50%);
@@ -243,7 +244,9 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .banner-sala-seccion.arbol-vista{
  background-image:
   linear-gradient(180deg,#07122238,#071222a8),
-  url("%C3%A1rbol-cerca.gif"),
+  url("árbol-cerca.gif"),
+  url("arbol-cerca.gif"),
+  url("árbol-reina.gif"),
   url("entrada-reino.gif");
 }
 .banner-sala-contenido{position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(90deg,#060f1ce8,#09192ee0);border:1px solid #e6c27866;border-radius:10px;padding:10px 12px}
@@ -804,6 +807,28 @@ const ROSTER_GENERO = {
 
 function assetUrl(nombre){
  return encodeURI(nombre);
+}
+
+function candidatosImagen(nombre, respaldo){
+ const sinTilde=nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const lista=[nombre];
+ if(sinTilde!==nombre)lista.push(sinTilde);
+ if(respaldo){
+  lista.push(respaldo);
+  const respSinTilde=respaldo.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(respSinTilde!==respaldo)lista.push(respSinTilde);
+ }
+ lista.push("entrada-reino.gif");
+ return [...new Set(lista)];
+}
+
+function rotarFallbackSala(img){
+ const lista=(img.dataset.fallbacks||"").split("|").filter(Boolean);
+ const idx=Number(img.dataset.fbIdx||"0")+1;
+ if(idx<lista.length){
+  img.dataset.fbIdx=String(idx);
+  img.src=assetUrl(lista[idx]);
+ }
 }
 
 const SUBESCENAS_SALA = {
@@ -1447,7 +1472,12 @@ function abrirInterior(id){
 
  const fondoSala=subActual?subActual.img:s.img;
  const fallbackSala=subActual&&subActual.fallbackImg?subActual.fallbackImg:s.img;
- const salaHtml="<div class='sala-interior' style='background-image:url(\""+assetUrl(fondoSala)+"\"),url(\""+assetUrl(fallbackSala)+"\"),url(\"entrada-reino.gif\")'>"+hotspotsBaseHtml+hotspotSubescenaHtml+"</div>";
+ const cadenaFallbacks=candidatosImagen(fondoSala,fallbackSala).join("|");
+ const salaHtml=
+  "<div class='sala-interior' data-sub='"+(subActual?subActual.id:id)+"'>"+
+   "<img class='fondo-sala-img' src='"+assetUrl(fondoSala)+"' data-fallbacks='"+cadenaFallbacks+"' data-fb-idx='0' alt='"+s.titulo+"' onerror='rotarFallbackSala(this)'>"+
+   hotspotsBaseHtml+hotspotSubescenaHtml+
+  "</div>";
 
  const dialogoVnHtml=subActual
   ?"<div class='caja-dialogo-vn'>"+
