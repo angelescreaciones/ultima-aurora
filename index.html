@@ -191,35 +191,45 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-@keyframes povEntrar{
- 0%{opacity:.35;transform:scale(1.1) translate3d(0,8px,0)}
- 100%{opacity:1;transform:scale(1.02) translate3d(0,0,0)}
+/* Subescenas interactivas estilo Corazón de Melón (sin efecto POV) */
+.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-position:center;background-size:100% 100%;background-repeat:no-repeat;background-color:#060e19;margin-bottom:10px;overflow:hidden}
+.barra-subescenas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn-subescena{padding:6px 11px;border-radius:8px;border:1px solid var(--borde-suave);background:linear-gradient(180deg,#142742,#0c1728);color:var(--muted);font-family:Georgia,serif;font-weight:bold;font-size:12px;cursor:pointer}
+.btn-subescena.activa{border-color:var(--oro-luz);background:linear-gradient(135deg,#e6c278 0%,#ba8b43 60%,#92692c 100%);color:#060c16}
+
+.hotspot-sala{
+ position:absolute;z-index:4;transform:translate(-50%,-50%);
+ padding:6px 11px;border-radius:999px;
+ border:1.5px solid var(--oro-luz);
+ background:linear-gradient(180deg,#132846ee,#071222f2);
+ color:var(--oro-luz);font-family:Georgia,serif;font-weight:bold;font-size:11.5px;
+ cursor:pointer;box-shadow:0 6px 18px #000000aa,0 0 12px #e6c27855;
+ white-space:nowrap;
 }
-@keyframes povRespirar{
- 0%,100%{transform:scale(1.02) translate3d(-1%,0,0)}
- 50%{transform:scale(1.05) translate3d(1%,-1.2%,0)}
+.hotspot-sala:hover{background:linear-gradient(135deg,#e6c278,#b6853c);color:#060c16}
+.hotspot-sala.recolectado{
+ border-color:#69d9a488;
+ background:#081726d9;
+ color:var(--pino);
+ opacity:.86;
 }
 
-.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-color:#060e19;margin-bottom:12px;overflow:hidden}
-.sala-interior::before{
- content:"";
- position:absolute;
- inset:-12px;
- background-image:var(--sala-img);
- background-position:center;
- background-size:cover;
- background-repeat:no-repeat;
- transform-origin:center;
- will-change:transform;
- animation:povEntrar .95s cubic-bezier(.22,1,.36,1) forwards,povRespirar 16s ease-in-out .95s infinite;
+.caja-dialogo-vn{
+ display:flex;gap:12px;align-items:center;
+ background:linear-gradient(90deg,#0b1b32f5,#071120f5);
+ border:1px solid var(--oro);border-left:4px solid var(--oro-luz);
+ border-radius:12px;padding:12px 14px;margin-bottom:12px;
 }
-@media (prefers-reduced-motion:reduce){
- .sala-interior::before{animation:none;transform:none}
+.retrato-vn{
+ width:68px;height:68px;border-radius:10px;object-fit:cover;object-position:50% 18%;
+ border:1px solid var(--oro);background:#071222;flex:0 0 auto;
 }
+.texto-vn strong{display:block;color:var(--oro-luz);font-size:13.5px;margin-bottom:3px}
+.texto-vn p{margin:0;font-size:13px;color:#f2f6fb;line-height:1.5}
 
 .banner-sala-seccion{position:relative;min-height:220px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
 .banner-sala-seccion.castillo-vista{background-image:url("interior-castillo.gif")}
-.banner-sala-seccion.arbol-vista{background-image:url("arbol-cerca.gif")}
+.banner-sala-seccion.arbol-vista{background-image:url("árbol-cerca.gif"),url("arbol-cerca.gif")}
 .banner-sala-contenido{position:relative;z-index:2;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(90deg,#060f1ce8,#09192ee0);border:1px solid #e6c27866;border-radius:10px;padding:10px 12px}
 .banner-sala-contenido strong{display:block;color:var(--oro-luz);font-size:15px;margin-bottom:2px}
 .banner-sala-contenido span{font-size:12.5px;color:#e4eef8}
@@ -617,9 +627,9 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
      <div class="arena-luchadores">
       <div class="bando-visual sin-combate" id="bandoAliado">
        <div class="fila-escuadron">
-        <div class="silueta-guardian-equipo"><img src="pj-guardian.gif" alt="Escudo" data-fallback="pj-guardian.gif"><span class="etiqueta-mini">Escudo</span></div>
-        <div class="silueta-guardian-equipo"><img src="pj-explorador.gif" alt="Explorador" data-fallback="pj-explorador.gif"><span class="etiqueta-mini">Explorador</span></div>
-        <div class="silueta-guardian-equipo"><img src="pj-arquero.gif" alt="Arquera" data-fallback="pj-arquero.gif"><span class="etiqueta-mini">Arquera</span></div>
+        <div class="silueta-guardian-equipo"><img src="pj-combate-guardian.gif" alt="Escudo" data-fallback="pj-guardian.gif"><span class="etiqueta-mini">Escudo</span></div>
+        <div class="silueta-guardian-equipo"><img src="pj-combate-explorador.gif" alt="Explorador" data-fallback="pj-explorador.gif"><span class="etiqueta-mini">Explorador</span></div>
+        <div class="silueta-guardian-equipo"><img src="pj-combate-arquero.gif" alt="Arquera" data-fallback="pj-arquero.gif"><span class="etiqueta-mini">Arquera</span></div>
        </div>
        <strong style="color:var(--oro-luz);font-size:14px">Party de los 3 Guardianes</strong>
        <div id="hpTextoAliado" style="font-size:12px;color:#fff;margin-top:4px">Listos para el encuentro</div>
@@ -629,7 +639,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <div class="nucleo-centro-arena">
        <div class="dado-d20-centro">
         <div class="dado-d20-marco"></div>
-        <img src="icono-d20.png" alt="Dado d20" class="icono-d20-img" onerror="reintentarImagen(this)">
+        <img src="icono-d20.png" alt="Dado d20" class="icono-d20-img" data-fallback="Icono-d20.png.png" onerror="reintentarImagen(this)">
         <div class="dado-d20-valor"><small>TIRADA</small><strong id="valorD20Arena">d20</strong></div>
        </div>
       </div>
@@ -706,23 +716,193 @@ const BALANCE_RITMO = {
 const ROSTER_GENERO = {
   mezcla: {
     nota: "Mezcla: conserva a la Arquera Invernal junto a Guardián del Escudo y Explorador de la Aurora.",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    combate: "pj-combate-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  combate: "pj-combate-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     combate: "pj-combate-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   masculino: {
-    nota: "Masculino: toda la party en variante masculina (usa base si aún no subiste -m).",
-    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",   chibi: "pj-chibi-arquero-m.gif",   fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    nota: "Masculino: toda la party en variante masculina.",
+    guardian:   { nombre: "Guardián del Escudo",      corto: "Guardián Escudo", rol: "Compañero · Defensa y Escudo",   img: "pj-guardian.gif",    combate: "pj-combate-guardian.gif",    chibi: "pj-chibi-guardian.gif",    fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Explorador de la Aurora",  corto: "Explorador",      rol: "Compañero · Rutas y Hallazgos",  img: "pj-explorador.gif",  combate: "pj-combate-explorador.gif",  chibi: "pj-chibi-explorador.gif",  fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquero Invernal",         corto: "Arquero Invernal",rol: "Compañero · Precisión y Aurora", img: "pj-arquero-m.gif",   combate: "pj-combate-arquero-m.gif",   chibi: "pj-chibi-arquero-m.gif",   fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   },
   femenino: {
-    nota: "Femenino: toda la party en variante femenina (usa base si aún no subiste -f).",
-    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",  chibi: "pj-chibi-guardian-f.gif",  fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
-    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-explorador-f.gif",chibi: "pj-chibi-explorador-f.gif",fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
-    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
+    nota: "Femenino: toda la party en variante femenina.",
+    guardian:   { nombre: "Guardiana del Escudo",     corto: "Guardiana Escudo",rol: "Compañera · Defensa y Escudo",   img: "pj-guardian-f.gif",  combate: "pj-combate-guardian-f.gif",  chibi: "pj-chibi-guardian-f.gif",  fallbackImg: "pj-guardian.gif",    fallbackChibi: "pj-chibi-guardian.gif" },
+    explorador: { nombre: "Exploradora de la Aurora", corto: "Exploradora",     rol: "Compañera · Rutas y Hallazgos",  img: "pj-explorador-f.gif",combate: "pj-combate-explorador-f.gif",chibi: "pj-chibi-explorador-f.gif",fallbackImg: "pj-explorador.gif",  fallbackChibi: "pj-chibi-explorador.gif" },
+    arquero:    { nombre: "Arquera Invernal",         corto: "Arquera Invernal",rol: "Compañera · Precisión y Aurora", img: "pj-arquero.gif",     combate: "pj-combate-arquero.gif",     chibi: "pj-chibi-arquero.gif",     fallbackImg: "pj-arquero.gif",     fallbackChibi: "pj-chibi-arquero.gif" }
   }
 };
+
+const SUBESCENAS_SALA = {
+  posada: [
+    {
+      id: "brindis",
+      label: "🍻 Brindis con la guardia",
+      img: "posada-brindis.gif",
+      fallbackImg: "interior-posada.gif",
+      hablante: "Guardia de la Aurora",
+      retrato: "pj-guardian-f.gif",
+      dialogo: "«¡Por las Dos Coronas! Levantá la copa y calentá los huesos antes de volver a la nieve.»",
+      hotspots: [
+        { id: "posada_brindis", label: "🍻 Brindar con la guardia", x: 52, y: 62, recompensa: { alimentos: 4, xp: 12 }, respuesta: "Compartiste el brindis con la guardia. La moral sube y te dejan raciones extra (+4 🍞, +12 XP)." },
+        { id: "posada_hogar", label: "🔥 Fogón del brindis", x: 24, y: 54, recompensa: { energia: 1, xp: 8 }, respuesta: "El calor del brindis recarga tu aliento (+1 ⚡, +8 XP)." },
+        { id: "posada_nota", label: "📜 Tablón de avisos", x: 78, y: 44, recompensa: { cristales: 1, xp: 8 }, respuesta: "Encontraste un cristal de señal clavado en el tablón (+1 💎, +8 XP)." }
+      ]
+    },
+    {
+      id: "salon",
+      label: "🍺 Salón de la posada",
+      img: "interior-posada.gif",
+      fallbackImg: "posada-brindis.gif",
+      hablante: "Explorador de la Aurora",
+      retrato: "pj-explorador-f.gif",
+      dialogo: "«Acá guardan las conservas selladas con cera azul; nadie las revisó desde el último temporal.»",
+      hotspots: [
+        { id: "posada_barril", label: "🛢️ Barril sellado", x: 45, y: 68, recompensa: { alimentos: 5, madera: 2 }, respuesta: "Recuperaste provisiones intactas (+5 🍞, +2 🪵)." },
+        { id: "posada_linterna", label: "🏮 Linterna de viaje", x: 74, y: 48, recompensa: { cristales: 1, xp: 10 }, respuesta: "Ajustaste el aceite de la linterna (+1 💎, +10 XP)." }
+      ]
+    }
+  ],
+  taller: [
+    {
+      id: "mesa",
+      label: "✨ Mesa de forja",
+      img: "taller-mesa.gif",
+      fallbackImg: "interior-taller.gif",
+      hablante: "Arquera Invernal",
+      retrato: "pj-arquero-m.gif",
+      dialogo: "«Los engarces de aurora vibran suave cuando acercás las piezas del pedestal sobre la mesa.»",
+      hotspots: [
+        { id: "taller_yunque", label: "⚒️ Mesa de reliquias", x: 50, y: 63, recompensa: { cristales: 2, xp: 14 }, respuesta: "Puliste una esquirla de aurora en la mesa (+2 💎, +14 XP)." },
+        { id: "taller_cajon", label: "🧰 Cajón de herramientas", x: 25, y: 68, recompensa: { piedra: 4, madera: 3 }, respuesta: "Juntaste remaches y piedra tallada (+4 🪨, +3 🪵)." },
+        { id: "taller_plano", label: "📐 Plano de las coronas", x: 76, y: 42, recompensa: { xp: 16 }, respuesta: "Estudiaste los grabados del infinito (+16 XP)." }
+      ]
+    },
+    {
+      id: "interior",
+      label: "🏛️ Sala del taller",
+      img: "interior-taller.gif",
+      fallbackImg: "taller-mesa.gif",
+      hablante: "Maestre Braulio",
+      retrato: "heraldo-aurora.gif",
+      dialogo: "«Cada encastre limpio reduce el temblor de la mazmorra.»",
+      hotspots: [
+        { id: "taller_vitrina", label: "🔮 Prisma menor", x: 52, y: 46, recompensa: { cristales: 2, piedra: 2 }, respuesta: "Rescataste un prisma menor del estante (+2 💎, +2 🪨)." }
+      ]
+    }
+  ],
+  cabana: [
+    {
+      id: "hogar",
+      label: "🔥 Hogar de la cabaña",
+      img: "cabaña-hogar.gif",
+      fallbackImg: "interior-cabana.gif",
+      hablante: "Explorador de la Aurora",
+      retrato: "pj-explorador.gif",
+      dialogo: "«Si ordenamos las bolsas junto al hogar, el cierre del día no nos toma desprevenidos.»",
+      hotspots: [
+        { id: "cabana_pan", label: "🍞 Cesta de pan", x: 48, y: 64, recompensa: { alimentos: 5, xp: 8 }, respuesta: "Guardaste pan recién horneado (+5 🍞, +8 XP)." },
+        { id: "cabana_lena", label: "🪵 Atado de leña", x: 77, y: 58, recompensa: { madera: 5 }, respuesta: "Separaste leña seca para el campamento (+5 🪵)." }
+      ]
+    },
+    {
+      id: "interior_cabana",
+      label: "🏠 Despensa",
+      img: "interior-cabana.gif",
+      fallbackImg: "cabaña-hogar.gif",
+      hablante: "Guardián del Escudo",
+      retrato: "pj-guardian.gif",
+      dialogo: "«Las alacenas resistieron la escarcha.»",
+      hotspots: [
+        { id: "cabana_frasco", label: "🫙 Frasco de miel", x: 35, y: 58, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "Sumaste reservas de invierno (+3 🍞, +1 💎)." }
+      ]
+    }
+  ],
+  torre: [
+    {
+      id: "mirador",
+      label: "🔭 Mirador de la torre",
+      img: "mirador-torre.gif",
+      fallbackImg: "interior-torre.gif",
+      hablante: "Guardián del Escudo",
+      retrato: "pj-guardian.gif",
+      dialogo: "«Desde el mirador se vigila el paso de las bestias; revisá el armero antes de bajar.»",
+      hotspots: [
+        { id: "torre_armero", label: "⚔️ Arcón de guardia", x: 54, y: 62, recompensa: { piedra: 4, xp: 10 }, respuesta: "Aseguraste placas de refuerzo (+4 🪨, +10 XP)." },
+        { id: "torre_cuerno", label: "📯 Cuerno de aviso", x: 26, y: 45, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "La guardia responde al llamado con víveres (+3 🍞, +1 💎)." }
+      ]
+    },
+    {
+      id: "interior_torre",
+      label: "🛡️ Sala interior",
+      img: "interior-torre.gif",
+      fallbackImg: "mirador-torre.gif",
+      hablante: "Arquera Invernal",
+      retrato: "pj-arquero.gif",
+      dialogo: "«Los estandartes siguen firmes.»",
+      hotspots: [
+        { id: "torre_aljaba", label: "🏹 Aljaba de escarcha", x: 68, y: 56, recompensa: { cristales: 2, xp: 8 }, respuesta: "Recolectaste puntas cristalinas (+2 💎, +8 XP)." }
+      ]
+    }
+  ],
+  arbol: [
+    {
+      id: "cerca",
+      label: "🎄 Raíces del Árbol",
+      img: "árbol-cerca.gif",
+      fallbackImg: "árbol-reina.gif",
+      hablante: "Maestre Braulio",
+      retrato: "heraldo-aurora.gif",
+      dialogo: "«Las cartas de la Reina reposan cerca de las raíces más altas.»",
+      hotspots: [
+        { id: "arbol_estrella", label: "⭐ Adorno caído", x: 50, y: 44, recompensa: { cristales: 2, xp: 12 }, respuesta: "Recogiste un adorno luminoso del suelo (+2 💎, +12 XP)." },
+        { id: "arbol_cofre", label: "💌 Sobre lacrado", x: 72, y: 68, recompensa: { alimentos: 2, xp: 10 }, respuesta: "Hallaste una nota cálida entre las agujas (+2 🍞, +10 XP)." }
+      ]
+    },
+    {
+      id: "reina",
+      label: "👑 Altar de la Reina",
+      img: "árbol-reina.gif",
+      fallbackImg: "árbol-cerca.gif",
+      hablante: "Arquera Invernal",
+      retrato: "pj-arquero.gif",
+      dialogo: "«La luz del altar responde a cada carta desbloqueada.»",
+      hotspots: [
+        { id: "arbol_gema", label: "💠 Escarcha de aurora", x: 45, y: 55, recompensa: { cristales: 2, xp: 14 }, respuesta: "El altar te cede una esquirla pura (+2 💎, +14 XP)." }
+      ]
+    }
+  ],
+  castillo: [
+    {
+      id: "salon_real",
+      label: "👑∞👑 Trono de la Aurora",
+      img: "interior-castillo.gif",
+      fallbackImg: "castillo-pedestal.gif",
+      hablante: "Maestre Braulio",
+      retrato: "heraldo-aurora.gif",
+      dialogo: "«Aquí se sellan los decretos y se custodían las Dos Coronas.»",
+      hotspots: [
+        { id: "castillo_sello", label: "🏵️ Sello del archivo", x: 32, y: 58, recompensa: { cristales: 2, xp: 15 }, respuesta: "Registraste el sello en el archivo real (+2 💎, +15 XP)." },
+        { id: "castillo_mesa", label: "🍷 Mesa del consejo", x: 68, y: 64, recompensa: { alimentos: 4, madera: 3 }, respuesta: "Tomaste raciones del consejo (+4 🍞, +3 🪵)." }
+      ]
+    },
+    {
+      id: "pedestal",
+      label: "🔮 Pedestal del Infinito",
+      img: "castillo-pedestal.gif",
+      fallbackImg: "reliquia-completa.gif",
+      hablante: "Guardián del Escudo",
+      retrato: "pj-guardian.gif",
+      dialogo: "«El pedestal guarda el eco de las cinco reliquias.»",
+      hotspots: [
+        { id: "castillo_pedestal_eco", label: "✨ Eco de coronas", x: 50, y: 52, recompensa: { cristales: 2, xp: 12 }, respuesta: "Recogiste el eco dorado del pedestal (+2 💎, +12 XP)." }
+      ]
+    }
+  ]
+};
+
+let subescenaActiva = {};
 
 function asignarSpriteSeguro(img, src, fallback){
  if(!img)return;
@@ -884,11 +1064,13 @@ const estadoInicial={
  edificios:{arbol:false,posada:false,cabana:false,torre:false,taller:false},
  ejercito:{guardias:5,arqueros:3,exploradores:2},
  bestiasVencidas:{oso:false,muneco:false,jefeBestia:false},
- recuerdoActual:"r1"
+ recuerdoActual:"r1",
+ hallazgosSala:{}
 };
 let juego;
 try{juego={...estadoInicial,...JSON.parse(localStorage.getItem("auroraCampanaV1")||"{}")};}catch(e){juego=JSON.parse(JSON.stringify(estadoInicial));}
 if(!juego.ultimaRecargaEnergia)juego.ultimaRecargaEnergia=Date.now();
+if(!juego.hallazgosSala||typeof juego.hallazgosSala!=="object")juego.hallazgosSala={};
 
 const datosPersonajes={guardian:{nombre:"Guardián del Escudo"},explorador:{nombre:"Explorador de la Aurora"},arquero:{nombre:"Arquera Invernal"}};
 const rivales=[
@@ -965,7 +1147,7 @@ function aplicarGeneroCompaneros(){
  document.querySelectorAll("#bandoAliado .silueta-guardian-equipo").forEach((box,i)=>{
   const id=orden[i];if(!id)return;
   const cfg=roster[id];
-  asignarSpriteSeguro(box.querySelector("img"),cfg.img,cfg.fallbackImg);
+  asignarSpriteSeguro(box.querySelector("img"),cfg.combate||cfg.img,cfg.fallbackImg);
   const tagB=box.querySelector(".etiqueta-mini");
   if(tagB)tagB.textContent=cfg.corto.split(" ")[0];
  });
@@ -1076,21 +1258,78 @@ function aplicarVista(){
  else{document.body.classList.remove("en-mapa");e.style.display="flex";a.style.display="none";volverPortadaReino();sincronizarMusicaPorContexto();}
 }
 
+function seleccionarSubescena(salaId, subId){
+ subescenaActiva[salaId]=subId;
+ abrirInterior(salaId);
+}
+
+function recolectarHotspot(salaId, hotspotId){
+ const lista=SUBESCENAS_SALA[salaId]||[];
+ const sub=lista.find(s=>s.id===(subescenaActiva[salaId]||lista[0]?.id))||lista[0];
+ const hs=sub&&sub.hotspots.find(h=>h.id===hotspotId);
+ if(!hs)return;
+ juego.hallazgosSala=juego.hallazgosSala||{};
+ if(juego.hallazgosSala[hotspotId]){
+  flotar("Ya recolectaste ese rincón");
+  return;
+ }
+ juego.hallazgosSala[hotspotId]=true;
+ const r=hs.recompensa||{};
+ const partes=[];
+ if(r.madera){juego.madera+=r.madera;partes.push("+"+r.madera+" 🪵");}
+ if(r.piedra){juego.piedra+=r.piedra;partes.push("+"+r.piedra+" 🪨");}
+ if(r.alimentos){juego.alimentos+=r.alimentos;partes.push("+"+r.alimentos+" 🍞");}
+ if(r.cristales){juego.cristales+=r.cristales;partes.push("+"+r.cristales+" 💎");}
+ if(r.energia){juego.energia=Math.min(BALANCE_RITMO.maxEnergia,juego.energia+r.energia);partes.push("+"+r.energia+" ⚡");}
+ if(r.xp){ganarXP(r.xp);partes.push("+"+r.xp+" XP");}
+ guardarJuego();
+ actualizarHUD();
+ logJuego("✨ "+sub.label+" · "+hs.label+": "+hs.respuesta);
+ flotar(partes.join(" · ")||"Hallazgo registrado");
+ abrirInterior(salaId);
+ const vn=document.getElementById("dialogoVnActual");
+ if(vn)vn.innerHTML="<strong>"+hs.label+"</strong><p>"+hs.respuesta+"</p>";
+}
+
 function abrirInterior(id){
  if(id!=="castillo"&&!juego.edificios[id]){flotar("Activá el edificio primero");irSeccion("reinado");return;}
  edificioAbierto=id;
  const racion=racionDiariaNecesaria(),tropas=tropasEfectivas(),totalT=totalEjercito(),luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
  const cfg={
-  arbol:{img:"arbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá la reliquia de la aurora."},
-  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Descansá con Ración Rápida (3 🍞 + 1 💎 -> +4 ⚡) si tenés enfriamiento libre."},
-  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
-  torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
-  taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Forjá mejoras de campaña o consultá tus reliquias encastradas."},
+  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá las subescenas del Árbol."},
+  posada:{img:"posada-brindis.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Tocá los puntos de la escena para brindar con la guardia o usar Ración Rápida."},
+  cabana:{img:"cabaña-hogar.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
+  torre:{img:"mirador-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
+  taller:{img:"taller-mesa.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Inspeccioná la mesa de forja y los estantes antes de decretar."},
   castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias del infinito y reclutamiento."}
  };
  const s=cfg[id]||cfg.castillo;
  document.getElementById("interiorTitulo").textContent=s.titulo;
  document.getElementById("interiorEstado").textContent=s.estado;
+
+ const subs=SUBESCENAS_SALA[id]||[];
+ const subActual=subs.find(x=>x.id===subescenaActiva[id])||subs[0];
+ const barraSubHtml=subs.length>1
+  ?"<div class='barra-subescenas'>"+subs.map(x=>"<button type='button' class='btn-subescena"+(subActual&&x.id===subActual.id?" activa":"")+"' onclick=\"seleccionarSubescena('"+id+"','"+x.id+"')\">"+x.label+"</button>").join("")+"</div>"
+  :"";
+
+ const hotspotsHtml=subActual
+  ?subActual.hotspots.map(h=>{
+    const done=!!(juego.hallazgosSala&&juego.hallazgosSala[h.id]);
+    return"<button type='button' class='hotspot-sala"+(done?" recolectado":"")+"' style='left:"+h.x+"%;top:"+h.y+"%' onclick=\"recolectarHotspot('"+id+"','"+h.id+"')\">"+(done?"✓ ":"")+h.label+"</button>";
+   }).join("")
+  :"";
+
+ const fondoSala=subActual?subActual.img:s.img;
+ const fallbackSala=subActual&&subActual.fallbackImg?subActual.fallbackImg:s.img;
+ const salaHtml="<div class='sala-interior' style='background-image:url(\""+fondoSala+"\"),url(\""+fallbackSala+"\")'>"+hotspotsHtml+"</div>";
+
+ const dialogoVnHtml=subActual
+  ?"<div class='caja-dialogo-vn'>"+
+     "<img class='retrato-vn' src='"+subActual.retrato+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'>"+
+     "<div class='texto-vn' id='dialogoVnActual'><strong>"+subActual.hablante+"</strong><p>"+subActual.dialogo+"</p></div>"+
+   "</div>"
+  :"";
 
  let extraHtml="";
  if(id==="arbol"){
@@ -1115,8 +1354,7 @@ function abrirInterior(id){
   extraHtml=coronaHtml+"<div class='botones' style='margin-bottom:12px'>"+btnsHtml+"</div><div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
  }
 
- const salaHtml="<div class='sala-interior' style='--sala-img:url(\""+s.img+"\")'></div>";
- document.getElementById("contenidoInterior").innerHTML=salaHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
+ document.getElementById("contenidoInterior").innerHTML=barraSubHtml+salaHtml+dialogoVnHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
