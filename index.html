@@ -191,7 +191,32 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-position:center;background-size:100% 100%;background-repeat:no-repeat;background-color:#060e19;margin-bottom:12px;overflow:hidden}
+@keyframes povEntrar{
+ 0%{opacity:.35;transform:scale(1.1) translate3d(0,8px,0)}
+ 100%{opacity:1;transform:scale(1.02) translate3d(0,0,0)}
+}
+@keyframes povRespirar{
+ 0%,100%{transform:scale(1.02) translate3d(-1%,0,0)}
+ 50%{transform:scale(1.05) translate3d(1%,-1.2%,0)}
+}
+
+.sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-color:#060e19;margin-bottom:12px;overflow:hidden}
+.sala-interior::before{
+ content:"";
+ position:absolute;
+ inset:-12px;
+ background-image:var(--sala-img);
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ transform-origin:center;
+ will-change:transform;
+ animation:povEntrar .95s cubic-bezier(.22,1,.36,1) forwards,povRespirar 16s ease-in-out .95s infinite;
+}
+@media (prefers-reduced-motion:reduce){
+ .sala-interior::before{animation:none;transform:none}
+}
+
 .banner-sala-seccion{position:relative;min-height:220px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
 .banner-sala-seccion.castillo-vista{background-image:url("interior-castillo.gif")}
 .banner-sala-seccion.arbol-vista{background-image:url("arbol-cerca.gif")}
@@ -1090,7 +1115,8 @@ function abrirInterior(id){
   extraHtml=coronaHtml+"<div class='botones' style='margin-bottom:12px'>"+btnsHtml+"</div><div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
  }
 
- document.getElementById("contenidoInterior").innerHTML="<div class='sala-interior' style='background-image:url(\""+s.img+"\")'></div><div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
+ const salaHtml="<div class='sala-interior' style='--sala-img:url(\""+s.img+"\")'></div>";
+ document.getElementById("contenidoInterior").innerHTML=salaHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
