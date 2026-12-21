@@ -202,9 +202,30 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .aviso-sala{background:linear-gradient(90deg,#09172ce8,#071222e8);border:1px solid var(--borde-suave);border-left:3px solid var(--oro);border-radius:10px;padding:10px 14px;font-size:13px;color:#f5efe0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 .objetivo-camino{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid var(--oro-luz);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;z-index:5}
-.personaje-movil{position:absolute;z-index:6;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.objetivo-camino.pulso{animation:pulsoCamino .65s ease-out}
+@keyframes pulsoCamino{0%{opacity:.95;transform:translate(-50%,-50%) scale(.35)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}
+
+.huella-paso{
+ position:absolute;z-index:5;width:16px;height:10px;border-radius:50%;
+ transform:translate(-50%,-50%);pointer-events:none;
+ background:radial-gradient(circle,#fff0bdcc 0%,#38bdf866 60%,transparent 100%);
+ border:1px solid #fff0bd88;
+ animation:huellaDesvanece .95s ease-out forwards;
+}
+@keyframes huellaDesvanece{
+ 0%{opacity:.92;transform:translate(-50%,-50%) scale(.75)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+}
+
+.personaje-movil{position:absolute;z-index:6;transform:translate(-50%,-50%);text-align:center;pointer-events:none;transition:left .32s ease,top .32s ease}
 .personaje-movil.seleccionado .marco-sprite{filter:drop-shadow(0 0 14px #fff0bdcc);transform:scale(1.06)}
-.marco-sprite{width:74px;height:82px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;position:relative}
+.personaje-movil.caminando .marco-sprite{animation:pasoChibi .34s ease-in-out 2}
+@keyframes pasoChibi{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 35%{transform:translateY(-6px) rotate(-4deg)}
+ 70%{transform:translateY(-3px) rotate(4deg)}
+}
+.marco-sprite{width:74px;height:82px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;position:relative;transition:transform .2s ease}
 .marco-sprite img{max-width:100%;max-height:100%;object-fit:contain}
 .nombre-pj{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:9px;background:#071120d9;border:1px solid var(--borde-suave);font-size:10px;color:#fff;white-space:nowrap}
 
@@ -216,17 +237,75 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .pad-direcciones button{padding:6px;font-size:12px}
 .vacio-pad{visibility:hidden}
 
-.escena-combate{position:relative;min-height:430px;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center bottom/cover no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
+.escena-combate{position:relative;min-height:460px;border-radius:14px;border:1.5px solid var(--oro);overflow:hidden;margin-top:12px;padding:14px 18px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#040a1466 0%,#06112233 55%,#040a1288 100%),url("escena-batalla.gif") center bottom/cover no-repeat,linear-gradient(180deg,#09172b 0%,#142d4a 72%,#264566 100%)}
 .cinta-batalla{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#081426f0,#0d1f38f0);border:1px solid var(--oro);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--oro-luz)}
-.arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr auto 1fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:18px}
+.arena-luchadores{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr auto 1.15fr;align-items:flex-end;gap:14px;margin-top:auto;padding-top:18px}
 .fila-escuadron{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:8px}
 .bando-visual{text-align:center;position:relative;z-index:2}
 .bando-visual.sin-combate .barra-hp{opacity:.32}
 .silueta-guardian-equipo{width:118px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 2px}
 .silueta-guardian-equipo img{width:100%;height:128px;object-fit:contain;object-position:bottom center;transform:scale(1.14);transform-origin:bottom center}
 .silueta-guardian-equipo span.etiqueta-mini{font-size:9.5px;color:var(--oro-luz);background:#060e1ae6;border:1px solid #e6c27877;border-radius:8px;padding:1px 6px;margin-top:4px;white-space:nowrap}
-.silueta-combate{width:165px;height:185px;margin:0 auto 6px;display:flex;align-items:flex-end;justify-content:center}
-.silueta-combate img{width:100%;height:100%;object-fit:contain;object-position:bottom center;transform:scale(1.12);transform-origin:bottom center}
+
+.silueta-combate{
+ --escala-base:1.26;
+ --escala-golpe:1.38;
+ width:225px;
+ height:245px;
+ margin:0 auto 6px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+}
+.silueta-combate.es-jefe{
+ --escala-base:1.34;
+ --escala-golpe:1.48;
+ width:260px;
+ height:280px;
+}
+.silueta-combate img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:bottom center;
+ transform:scale(var(--escala-base));
+ transform-origin:bottom center;
+ transition:transform .2s ease;
+}
+
+@keyframes golpeSacudida{
+ 0%,100%{transform:translateX(0) rotate(0deg)}
+ 20%{transform:translateX(-11px) rotate(-2deg)}
+ 45%{transform:translateX(10px) rotate(2deg)}
+ 70%{transform:translateX(-6px)}
+}
+@keyframes impactoEnemigo{
+ 0%{transform:scale(var(--escala-base));filter:brightness(1)}
+ 35%{transform:scale(var(--escala-golpe));filter:brightness(2.2) drop-shadow(0 0 18px #fff0bd)}
+ 100%{transform:scale(var(--escala-base));filter:brightness(1)}
+}
+@keyframes destelloAurora{
+ 0%{opacity:0;transform:scale(.6)}
+ 35%{opacity:1;transform:scale(1.12)}
+ 100%{opacity:0;transform:scale(1.4)}
+}
+.sacudir-aliado{animation:golpeSacudida .36s ease}
+.impacto-enemigo{animation:impactoEnemigo .4s ease}
+.escudo-activo-arena{box-shadow:0 0 24px #38bdf8cc,inset 0 0 16px #38bdf866;border-radius:14px}
+.destello-mazmorra{
+ position:absolute;inset:0;pointer-events:none;z-index:5;
+ background:radial-gradient(circle at 68% 58%,#fff0bd88 0%,#38bdf844 35%,transparent 70%);
+ animation:destelloAurora .48s ease-out forwards;
+}
+.dano-flotante{
+ position:absolute;top:24%;z-index:7;pointer-events:none;
+ font-weight:bold;font-size:18px;color:#fff0bd;
+ text-shadow:0 2px 10px #000,0 0 12px #e6c278;
+ animation:flotanteSubir .95s ease forwards;
+}
+.dano-flotante.enemigo-dmg{right:18%}
+.dano-flotante.aliado-dmg{left:18%;color:#ff9b9b}
+
 #nombreBatallaEnemigo{display:inline-block;color:#fff0bd !important;background:#071222d9;border:1px solid #e6c27855;border-radius:8px;padding:2px 9px}
 
 .nucleo-centro-arena{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:96px;z-index:4}
@@ -281,6 +360,13 @@ button:disabled{background:linear-gradient(135deg,#253852,#18263b);border-color:
 @keyframes flotanteSubir{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1;transform:translate(-50%,-8px)}100%{opacity:0;transform:translate(-50%,-48px)}}
 
 footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
+
+@media (max-width:640px){
+ .arena-luchadores{grid-template-columns:1fr;align-items:center;gap:10px}
+ .silueta-combate,.silueta-combate.es-jefe{width:165px;height:180px}
+ .silueta-guardian-equipo{width:88px;height:126px}
+ .silueta-guardian-equipo img{height:94px}
+}
 </style>
 </head>
 
@@ -464,7 +550,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <p id="estadoReliquiaCompleta" style="margin:0;font-size:13px">Reliquias encastradas: 0 / 5</p>
      </div>
      <div class="marco-corona-completa">
-      <img id="imgReliquiaCompleta" src="reliquia-completa.gif" alt="Dos Coronas del Infinito" onerror="reintentarImagen(this)">
+      <img id="imgReliquiaCompleta" src="castillo-pedestal.gif" data-fallback="reliquia-completa.gif" alt="Pedestal de las Dos Coronas del Infinito" onerror="reintentarImagen(this)">
      </div>
     </div>
    </div>
@@ -635,6 +721,12 @@ function asignarSpriteSeguro(img, src, fallback){
 }
 
 function reintentarImagen(img){
+ const fb=img.dataset.fallback;
+ if(fb&&img.dataset.fbApplied!=="1"&&img.getAttribute("src")!==fb){
+  img.dataset.fbApplied="1";
+  img.src=fb;
+  return;
+ }
  const base=(img.dataset.baseSrc||img.getAttribute("src")||"").split("?")[0];
  if(!base)return;
  img.dataset.baseSrc=base;
@@ -665,7 +757,16 @@ function actualizarBotonMusica(){
 }
 function toggleMusica(){musicaActiva=!musicaActiva;pausadoPorVideo=false;reproducirTemaActual(false);}
 function cambiarTemaMusica(){indiceTema=(indiceTema+1)%temasMusicales.length;musicaActiva=true;pausadoPorVideo=false;reproducirTemaActual(true);}
-function activarTemaPorId(id){const i=temasMusicales.findIndex(t=>t.id===id);if(i!==-1&&i!==indiceTema){indiceTema=i;if(musicaActiva&&!pausadoPorVideo)reproducirTemaActual(true);else actualizarBotonMusica();}}
+function activarTemaPorId(id){
+ const i=temasMusicales.findIndex(t=>t.id===id);
+ if(i===-1)return;
+ const cambio=i!==indiceTema;
+ indiceTema=i;
+ if(musicaActiva&&!pausadoPorVideo){
+  if(cambio||!audioElemento||audioElemento.paused)reproducirTemaActual(cambio);
+  else actualizarBotonMusica();
+ }else{actualizarBotonMusica();}
+}
 function sincronizarMusicaPorContexto(){
  if(pausadoPorVideo)return;
  if(!juego.entradaCompletada)return activarTemaPorId("inicio");
@@ -698,6 +799,15 @@ function reintentarVideoIntro(){
  }
 }
 
+function finalizarVideoYSeleccionar(){
+ cerrarInterior();
+ irPasoSeleccion();
+ musicaActiva=true;
+ pendienteDesbloqueo=false;
+ indiceTema=0;
+ reproducirTemaActual(true);
+}
+
 function abrirCinematicaIntro(){
  edificioAbierto=null;
  if(musicaActiva&&audioElemento&&!audioElemento.paused){audioElemento.pause();pausadoPorVideo=true;}
@@ -713,14 +823,15 @@ function abrirCinematicaIntro(){
    "<div><strong>No se pudo reproducir intro-aurora.mp4</strong><div id='motivoFallbackVideo' style='font-size:12px;color:var(--muted)'>Verificá que el archivo exista junto a index.html y esté codificado en H.264/AAC.</div></div>"+
    "<div style='display:flex;gap:8px;flex-wrap:wrap'>"+
     "<button type='button' class='secundario-btn' onclick='reintentarVideoIntro()'>🔁 REINTENTAR</button>"+
-    "<button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ INICIAR CAMPAÑA</button>"+
+    "<button type='button' onclick='finalizarVideoYSeleccionar()'>⚔️ INICIAR CAMPAÑA</button>"+
    "</div>"+
   "</div>"+
-  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ INICIAR CAMPAÑA</button></div>";
+  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='finalizarVideoYSeleccionar()'>⚔️ INICIAR CAMPAÑA</button></div>";
  document.getElementById("modalInterior").classList.add("abierto");
 
  const vid=document.getElementById("videoIntroAurora");
  if(vid){
+  vid.addEventListener("ended",()=>{finalizarVideoYSeleccionar();});
   vid.addEventListener("error",()=>{
    if(vid.dataset.retry!=="1"){
     vid.dataset.retry="1";
@@ -910,7 +1021,13 @@ function llamarBotinAereo(){
  ganarXP(16);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo doble!");
 }
 
-function irPasoSeleccion(){document.getElementById("pasoPortadaReino").style.display="none";document.getElementById("pasoSeleccionPersonaje").style.display="block";aplicarGeneroCompaneros();actualizarSeleccionVisual();}
+function irPasoSeleccion(){
+ document.getElementById("pasoPortadaReino").style.display="none";
+ document.getElementById("pasoSeleccionPersonaje").style.display="block";
+ aplicarGeneroCompaneros();
+ actualizarSeleccionVisual();
+ activarTemaPorId("inicio");
+}
 function volverPortadaReino(){document.getElementById("pasoSeleccionPersonaje").style.display="none";document.getElementById("pasoPortadaReino").style.display="block";}
 function elegirSexoCompaneros(m){juego.generoCompaneros=ROSTER_GENERO[m]?m:"mezcla";aplicarGeneroCompaneros();guardarJuego();actualizarHUD();}
 function elegirEntrada(id){juego.pjActivo=id;actualizarSeleccionVisual();guardarJuego();}
@@ -966,7 +1083,7 @@ function abrirInterior(id){
    "<div class='botones' style='margin-bottom:12px'><button type='button' class='jefe-btn' onclick='combateRapidoTorre()'>🎲 "+(listo?"PELEAR AHORA":"VER MAZMORRA")+"</button><button type='button' onclick='reclutarRefuerzos();abrirInterior(\"torre\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"guardia\");abrirInterior(\"torre\")'>🛡️ DECRETO GUARDIA</button></div>";
  }else if(id==="taller"||id==="castillo"){
   const piezasHtml=piezas.map(p=>{const ok=p.ok();return"<div class='tarjeta"+(ok?" completa":"")+"' style='padding:10px'><strong>"+p.nombre+"</strong><span style='font-size:12px;color:var(--muted)'>"+p.desc+"</span><span style='font-size:12px;color:"+(ok?"var(--pino)":"var(--oro)")+"'>"+(ok?"✓ Encastrada ("+p.bonus+")":"Pendiente · "+p.bonus)+"</span></div>";}).join("");
-  const coronaHtml=id==="castillo"?"<div class='corona-reliquia-box' style='margin-top:0;margin-bottom:12px'><div style='flex:1;min-width:200px'><strong>👑∞👑 Dos Coronas del Infinito</strong><span style='font-size:12.5px;color:var(--muted)'>Reliquias encastradas: "+piezas.filter(p=>p.ok()).length+" / "+piezas.length+"</span></div><div class='marco-corona-completa'><img src='reliquia-completa.gif' alt='Dos Coronas del Infinito' onerror='reintentarImagen(this)'></div></div>":"";
+  const coronaHtml=id==="castillo"?"<div class='corona-reliquia-box' style='margin-top:0;margin-bottom:12px'><div style='flex:1;min-width:200px'><strong>👑∞👑 Dos Coronas del Infinito</strong><span style='font-size:12.5px;color:var(--muted)'>Reliquias encastradas: "+piezas.filter(p=>p.ok()).length+" / "+piezas.length+"</span></div><div class='marco-corona-completa'><img src='castillo-pedestal.gif' data-fallback='reliquia-completa.gif' alt='Pedestal del Castillo' onerror='reintentarImagen(this)'></div></div>":"";
   const btnsHtml=id==="castillo"
    ?"<button type='button' onclick='reclutarRefuerzos();abrirInterior(\"castillo\")'>⚔️ RECLUTAR (+6 TROPAS)</button><button type='button' class='secundario-btn' onclick='promulgarDecreto(\"fiesta\");abrirInterior(\"castillo\")'>✨ DECRETO FIESTA</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>🏰 VER PANEL COMPLETO</button><button type='button' class='secundario-btn' onclick='irACartasDeLaReina()'>💌 CARTAS DE LA REINA</button>"
    :"<button type='button' onclick='promulgarDecreto(\"expedicion\");abrirInterior(\"taller\")'>✨ DECRETO EXPEDICIÓN</button><button type='button' class='secundario-btn' onclick='cerrarInterior();irSeccion(\"reinado\")'>👑 CÁMARA DE RELIQUIAS</button>";
@@ -1005,33 +1122,103 @@ function construirEdificio(id){
  for(const [k,v] of Object.entries(ed.costo))juego[k]-=v;
  juego.edificios[id]=true;ed.accion();guardarJuego();actualizarHUD();flotar(ed.nombre+" activado");
 }
-function moverPersonajeHacia(x,y){const p=juego.personajes[juego.pjActivo];p.x=x;p.y=y;juego.pasos+=3;guardarJuego();actualizarHUD();}
+function emitirPasosChibi(xDesde,yDesde,xHacia,yHacia){
+ const mundo=document.getElementById("mundoJuego");
+ const pjEl=document.getElementById("pj-"+juego.pjActivo);
+ if(!mundo)return;
+ const pasosHuella=3;
+ for(let i=1;i<=pasosHuella;i++){
+  const t=i/pasosHuella;
+  const hx=xDesde+(xHacia-xDesde)*t;
+  const hy=yDesde+(yHacia-yDesde)*t;
+  const h=document.createElement("span");
+  h.className="huella-paso";
+  h.style.left=hx+"%";
+  h.style.top=(hy+5.5)+"%";
+  h.style.animationDelay=((i-1)*85)+"ms";
+  mundo.appendChild(h);
+  setTimeout(()=>h.remove(),1150);
+ }
+ const obj=document.getElementById("objetivoCamino");
+ if(obj){
+  obj.style.left=xHacia+"%";
+  obj.style.top=yHacia+"%";
+  obj.classList.remove("pulso");
+  void obj.offsetWidth;
+  obj.classList.add("pulso");
+ }
+ if(pjEl){
+  pjEl.classList.remove("caminando");
+  void pjEl.offsetWidth;
+  pjEl.classList.add("caminando");
+  setTimeout(()=>pjEl.classList.remove("caminando"),720);
+ }
+}
+function moverPersonajeHacia(x,y){
+ const p=juego.personajes[juego.pjActivo];
+ const prevX=p.x,prevY=p.y;
+ p.x=x;p.y=y;juego.pasos+=3;
+ emitirPasosChibi(prevX,prevY,x,y);
+ guardarJuego();actualizarHUD();
+}
 function moverPorClic(ev){const r=document.getElementById("mundoJuego").getBoundingClientRect();moverPersonajeHacia(Math.max(12,Math.min(88,((ev.clientX-r.left)/r.width)*100)),Math.max(76,Math.min(89,((ev.clientY-r.top)/r.height)*100)));}
 function moverPaso(dx,dy){const p=juego.personajes[juego.pjActivo];moverPersonajeHacia(Math.max(12,Math.min(88,p.x+dx)),Math.max(76,Math.min(89,p.y+dy)));}
 function promulgarDecreto(t){juego.decretos++;if(t==="fiesta"){juego.prosperidad=Math.min(100,juego.prosperidad+9);juego.alimentos+=7;juego.cristales+=2;}if(t==="guardia")juego.madera+=9;if(t==="expedicion")juego.piedra+=9;ganarXP(24);guardarJuego();actualizarHUD();}
 function calcularPoder(){const t=tropasEfectivas();return{atk:17+juego.decretos*3+juego.reinadoNivel*2+(juego.edificios.taller?6:0)+Math.floor(t*1.05),def:10+juego.decretos*2+juego.reinadoNivel*2+(juego.edificios.torre?5:0)+Math.floor(t*0.85)};}
 
+function animarEfectoArena(selector,clase,texto,claseDmg){
+ const arena=document.querySelector(".escena-combate");
+ const el=document.querySelector(selector);
+ if(el){el.classList.remove(clase);void el.offsetWidth;el.classList.add(clase);setTimeout(()=>el.classList.remove(clase),460);}
+ if(arena&&texto){
+  const tag=document.createElement("div");
+  tag.className="dano-flotante "+(claseDmg||"");
+  tag.textContent=texto;
+  arena.appendChild(tag);
+  setTimeout(()=>tag.remove(),980);
+ }
+}
+function dispararDestelloAurora(){
+ const arena=document.querySelector(".escena-combate");
+ if(!arena)return;
+ const fx=document.createElement("div");
+ fx.className="destello-mazmorra";
+ arena.appendChild(fx);
+ setTimeout(()=>fx.remove(),520);
+}
+
 function iniciarPelea(k){
  const r=rivales.find(x=>x.key===k);if(!r||juego.dia<r.diaRequerido||tropasEfectivas()<r.tropasRequeridas)return;
  const p=calcularPoder();
  pelea={activa:true,rivalKey:k,hpAliado:115+p.def*2,hpAliadoMax:115+p.def*2,escudoAliado:40+p.def,hpEnemigo:r.hp,hpEnemigoMax:r.hp,escudoTurno:false,cdEspecial:0,ultimoD20:"d20"};
+ dispararDestelloAurora();
  actualizarPeleaUI();renderizarBotonesBestias();
 }
 function turnoAtaque(modo){
  if(!pelea.activa)return;
  const r=rivales.find(x=>x.key===pelea.rivalKey),p=calcularPoder(),d20=1+Math.floor(Math.random()*20);
  pelea.ultimoD20=String(d20);
- if(modo==="defensiva"){pelea.escudoTurno=true;pelea.escudoAliado+=22;}
- if(modo==="especial"){if(pelea.cdEspecial>0)return;pelea.cdEspecial=2;}
+ if(modo==="defensiva"){
+  pelea.escudoTurno=true;pelea.escudoAliado+=22;
+  const bando=document.getElementById("bandoAliado");
+  if(bando){bando.classList.add("escudo-activo-arena");setTimeout(()=>bando.classList.remove("escudo-activo-arena"),900);}
+ }
+ if(modo==="especial"){if(pelea.cdEspecial>0)return;pelea.cdEspecial=2;dispararDestelloAurora();}
  else if(pelea.cdEspecial>0)pelea.cdEspecial--;
  const mult=modo==="especial"?1.5:(modo==="defensiva"?0.65:1);
- pelea.hpEnemigo=Math.max(0,pelea.hpEnemigo-Math.max(10,Math.round(p.atk*mult+(d20-10))));
+ const dmgEnemigo=Math.max(10,Math.round(p.atk*mult+(d20-10)));
+ pelea.hpEnemigo=Math.max(0,pelea.hpEnemigo-dmgEnemigo);
+ animarEfectoArena("#imgBatallaEnemigo","impacto-enemigo","-"+dmgEnemigo,"enemigo-dmg");
  logBatalla("d20 ["+d20+"] · "+r.nombre+" HP: "+pelea.hpEnemigo);
- if(pelea.hpEnemigo<=0){pelea.activa=false;juego.victorias++;juego.bestiasVencidas[r.key]=true;juego.recuerdoActual=r.recuerdoId;juego.cristales+=r.cristales;juego.madera+=r.madera;ganarXP(r.xp);guardarJuego();actualizarHUD();}
- else{
+ if(pelea.hpEnemigo<=0){
+  pelea.activa=false;juego.victorias++;juego.bestiasVencidas[r.key]=true;juego.recuerdoActual=r.recuerdoId;juego.cristales+=r.cristales;juego.madera+=r.madera;ganarXP(r.xp);
+  dispararDestelloAurora();
+  guardarJuego();actualizarHUD();
+ }else{
   let dmg=Math.max(10,r.atk-(pelea.escudoTurno?22:0));pelea.escudoTurno=false;
   const absor=Math.min(pelea.escudoAliado,dmg);pelea.escudoAliado-=absor;dmg-=absor;
   pelea.hpAliado=Math.max(0,pelea.hpAliado-dmg);
+  animarEfectoArena("#bandoAliado","sacudir-aliado","-"+dmg,"aliado-dmg");
   if(pelea.hpAliado<=0){pelea.activa=false;juego.tropasFatigadas=Math.min(totalEjercito(),juego.tropasFatigadas+1);logBatalla("💀 Party replegada (+1 fatiga).");}
  }
  actualizarPeleaUI();renderizarBotonesBestias();
@@ -1049,6 +1236,8 @@ function renderizarBotonesBestias(){
 function actualizarPeleaUI(){
  const r=pelea.rivalKey?rivales.find(x=>x.key===pelea.rivalKey):null;
  const imgE=document.getElementById("imgBatallaEnemigo");
+ const cajaE=imgE?imgE.closest(".silueta-combate"):null;
+ if(cajaE)cajaE.classList.toggle("es-jefe",pelea.rivalKey==="jefeBestia");
  if(r){imgE.src=r.img;document.getElementById("nombreBatallaEnemigo").textContent=r.nombre;document.getElementById("bandoEnemigo").classList.remove("sin-combate");document.getElementById("bandoAliado").classList.remove("sin-combate");document.getElementById("hpTextoAliado").textContent=pelea.hpAliado+" / "+pelea.hpAliadoMax+" HP · ESC "+pelea.escudoAliado;document.getElementById("hpTextoEnemigo").textContent=pelea.hpEnemigo+" / "+pelea.hpEnemigoMax+" HP";}
  document.getElementById("valorD20Arena").textContent=pelea.ultimoD20||"d20";
  document.getElementById("barraHpAliado").style.width=((pelea.hpAliado/Math.max(1,pelea.hpAliadoMax))*100)+"%";
@@ -1078,6 +1267,8 @@ function actualizarPiezas(){
  piezas.forEach(p=>{const ok=p.ok();if(ok)okCount++;const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><div class='ilustracion-pieza'><img src='"+p.img+"' alt='"+p.nombre+"' onerror='reintentarImagen(this)'></div><h3>"+p.nombre+"</h3><p>"+p.desc+"</p><p style='color:var(--oro)'>"+p.bonus+"</p></div><div style='font-size:12px;color:"+(ok?"var(--pino)":"var(--muted)")+"'>"+(ok?"En el castillo":"Pendiente")+"</div>";g.appendChild(c);});
  document.getElementById("hudReliquias").textContent=okCount+"/"+piezas.length;
  document.getElementById("estadoReliquiaCompleta").textContent="Reliquias encastradas: "+okCount+" / "+piezas.length;
+ const pedestal=document.getElementById("imgReliquiaCompleta");
+ if(pedestal)asignarSpriteSeguro(pedestal,"castillo-pedestal.gif","reliquia-completa.gif");
 }
 
 function actualizarHUD(){
