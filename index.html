@@ -66,6 +66,10 @@ body{
  padding:0;margin:0;border-radius:12px;opacity:0.01;cursor:pointer;z-index:3;
 }
 
+.acciones-portada-extra{
+ margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+
 .caja-entrada small{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--oro-luz);border:1px solid #e6c27888;background:#091526e6;padding:4px 14px;border-radius:20px}
 .caja-entrada h1{margin:14px 0 8px;font-size:clamp(28px,5.2vw,46px);color:var(--oro-luz);letter-spacing:1.5px}
 .caja-entrada .subtitulo-entrada{max-width:640px;margin:0 auto 20px;color:var(--muted);font-style:italic;line-height:1.65;font-size:15px}
@@ -168,6 +172,13 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .caja-interior{width:100%;max-width:840px;max-height:92vh;overflow-y:auto;border-radius:16px;border:1.5px solid var(--oro);padding:20px;background:linear-gradient(180deg,#142640 0%,#08101c 100%)}
 .encabezado-interior{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--borde-suave);padding-bottom:10px;margin-bottom:12px}
 .encabezado-interior h3{margin:0;font-size:21px;color:var(--oro-luz)}
+
+.video-cinematica-box{
+ width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912;
+}
+.video-cinematica-box video{
+ width:100%;max-height:64vh;display:block;background:#000;
+}
 
 .sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-position:center;background-size:100% 100%;background-repeat:no-repeat;background-color:#060e19;margin-bottom:12px;overflow:hidden}
 .banner-sala-seccion{position:relative;min-height:220px;border-radius:14px;border:1px solid var(--oro);overflow:hidden;margin-top:12px;display:flex;align-items:flex-end;padding:14px 16px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#071222}
@@ -277,6 +288,10 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
    <img src="cartel-portada-aurora.png" alt="El Reino de la Última Aurora" class="imagen-cartel-portada" onerror="reintentarImagen(this)">
    <button type="button" class="btn-iniciar-sobre-cartel" onclick="irPasoSeleccion()">INICIAR CAMPAÑA</button>
   </div>
+  <div class="acciones-portada-extra">
+   <button type="button" class="secundario-btn" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
+   <button type="button" onclick="irPasoSeleccion()">🎲 ELEGIR GUARDIÁN</button>
+  </div>
  </div>
 
  <div class="caja-entrada" id="pasoSeleccionPersonaje" style="display:none">
@@ -358,6 +373,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
       <p id="textoHistoria">Meta Día 1: activá 1 edificio, caminá 15 pasos y administrá tu energía.</p>
      </div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="secundario-btn" onclick="abrirCinematicaIntro()">🎬 CINEMÁTICA</button>
       <button class="secundario-btn" onclick="abrirGuiaRapida()">❓ GUÍA</button>
       <button class="secundario-btn" id="btnDescansoPosada" onclick="descansoPosada()">🍺 RACIÓN RÁPIDA (+2 ⚡)</button>
       <button onclick="avanzarDia()">🌅 PASAR AL DÍA SIGUIENTE</button>
@@ -529,6 +545,7 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  <footer>
   <div>EL REINO DE LA ÚLTIMA AURORA · DOS CORONAS (∞)</div>
   <div style="margin-top:8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+   <button class="secundario-btn" style="padding:7px 12px;font-size:11.5px" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
    <button class="secundario-btn" style="padding:7px 12px;font-size:11.5px" onclick="volverEntrada()">🛡️ CAMBIAR GUARDIÁN</button>
    <button class="secundario-btn" style="padding:7px 12px;font-size:11.5px" onclick="reiniciarJuego()">🔄 REINICIAR</button>
   </div>
@@ -581,7 +598,7 @@ const temasMusicales=[
  {id:"arbol",nombre:"Gran Árbol",archivo:"musica-arbol.mp3"},
  {id:"batalla",nombre:"Mazmorra",archivo:"musica-batalla.mp3"}
 ];
-let musicaActiva=true,indiceTema=0,audioElemento=null,archivoActualSrc="",pendienteDesbloqueo=false,edificioAbierto=null;
+let musicaActiva=true,indiceTema=0,audioElemento=null,archivoActualSrc="",pendienteDesbloqueo=false,edificioAbierto=null,pausadoPorVideo=false;
 function reproducirTemaActual(forzar=false){
  const tema=temasMusicales[indiceTema]||temasMusicales[0];
  if(!musicaActiva){if(audioElemento)audioElemento.pause();actualizarBotonMusica();return;}
@@ -595,17 +612,29 @@ function actualizarBotonMusica(){
  ["btnToggleMusica","btnToggleMusicaEntrada"].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent="🎵 "+(musicaActiva?"ON":"OFF");});
  ["lblTemaMusica","lblTemaMusicaEntrada"].forEach(id=>{const l=document.getElementById(id);if(l)l.textContent=tema.nombre;});
 }
-function toggleMusica(){musicaActiva=!musicaActiva;reproducirTemaActual(false);}
-function cambiarTemaMusica(){indiceTema=(indiceTema+1)%temasMusicales.length;musicaActiva=true;reproducirTemaActual(true);}
-function activarTemaPorId(id){const i=temasMusicales.findIndex(t=>t.id===id);if(i!==-1&&i!==indiceTema){indiceTema=i;if(musicaActiva)reproducirTemaActual(true);else actualizarBotonMusica();}}
+function toggleMusica(){musicaActiva=!musicaActiva;pausadoPorVideo=false;reproducirTemaActual(false);}
+function cambiarTemaMusica(){indiceTema=(indiceTema+1)%temasMusicales.length;musicaActiva=true;pausadoPorVideo=false;reproducirTemaActual(true);}
+function activarTemaPorId(id){const i=temasMusicales.findIndex(t=>t.id===id);if(i!==-1&&i!==indiceTema){indiceTema=i;if(musicaActiva&&!pausadoPorVideo)reproducirTemaActual(true);else actualizarBotonMusica();}}
 function sincronizarMusicaPorContexto(){
+ if(pausadoPorVideo)return;
  if(!juego.entradaCompletada)return activarTemaPorId("inicio");
  if(edificioAbierto==="castillo")return activarTemaPorId("castillo");
  if(edificioAbierto==="arbol")return activarTemaPorId("arbol");
  const m={reino:"reino",reinado:"castillo",recuerdos:"arbol",combate:"batalla"};
  activarTemaPorId(m[juego.seccionActiva]||"reino");
 }
-["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(musicaActiva&&pendienteDesbloqueo)reproducirTemaActual(false);},{passive:true}));
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(musicaActiva&&!pausadoPorVideo&&pendienteDesbloqueo)reproducirTemaActual(false);},{passive:true}));
+
+function abrirCinematicaIntro(){
+ edificioAbierto=null;
+ if(musicaActiva&&audioElemento&&!audioElemento.paused){audioElemento.pause();pausadoPorVideo=true;}
+ document.getElementById("interiorTitulo").textContent="🎬 Estreno · El Reino de la Última Aurora";
+ document.getElementById("interiorEstado").textContent="Archivo: intro-aurora.mp4";
+ document.getElementById("contenidoInterior").innerHTML=
+  "<div class='video-cinematica-box'><video id='videoIntroAurora' src='intro-aurora.mp4' controls autoplay playsinline preload='metadata'></video></div>"+
+  "<div class='aviso-sala' style='margin-top:12px'><span>Si el video no carga, verificá que <strong>intro-aurora.mp4</strong> esté en la misma carpeta que <code>index.html</code>.</span><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
+ document.getElementById("modalInterior").classList.add("abierto");
+}
 
 const estadoInicial={
  entradaCompletada:false,seccionActiva:"reino",dia:1,
@@ -758,7 +787,14 @@ function abrirInterior(id){
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
-function cerrarInterior(){edificioAbierto=null;document.getElementById("modalInterior").classList.remove("abierto");sincronizarMusicaPorContexto();}
+function cerrarInterior(){
+ const v=document.getElementById("videoIntroAurora");
+ if(v){v.pause();v.currentTime=0;}
+ edificioAbierto=null;
+ document.getElementById("modalInterior").classList.remove("abierto");
+ if(pausadoPorVideo){pausadoPorVideo=false;if(musicaActiva)reproducirTemaActual(false);}
+ else{sincronizarMusicaPorContexto();}
+}
 function abrirZoomCarta(){const i=document.getElementById("recuerdoImg");if(!i.src||i.style.display==="none")return;document.getElementById("imgZoomCarta").src=i.src;document.getElementById("modalCartaZoom").classList.add("abierto");}
 function cerrarZoomCarta(){document.getElementById("modalCartaZoom").classList.remove("abierto");}
 
