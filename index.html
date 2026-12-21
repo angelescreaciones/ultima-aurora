@@ -311,11 +311,10 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
  <div class="caja-entrada caja-portada-bienvenida" id="pasoPortadaReino">
   <div class="envoltorio-cartel-portada">
    <img src="cartel-portada-aurora.png" alt="El Reino de la Última Aurora" class="imagen-cartel-portada" onerror="reintentarImagen(this)">
-   <button type="button" class="btn-iniciar-sobre-cartel" onclick="irPasoSeleccion()">INICIAR CAMPAÑA</button>
+   <button type="button" class="btn-iniciar-sobre-cartel" onclick="entrarAlReino()">INICIAR CAMPAÑA</button>
   </div>
   <div class="acciones-portada-extra">
    <button type="button" class="btn-pop-cinematica" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
-   <button type="button" class="secundario-btn" onclick="irPasoSeleccion()">🎲 ELEGIR GUARDIÁN</button>
   </div>
  </div>
 
@@ -657,7 +656,7 @@ function abrirCinematicaIntro(){
  document.getElementById("interiorEstado").textContent="Archivo: intro-aurora.mp4";
  document.getElementById("contenidoInterior").innerHTML=
   "<div class='video-cinematica-box'><video id='videoIntroAurora' src='intro-aurora.mp4' controls autoplay playsinline preload='metadata'></video></div>"+
-  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
+  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();entrarAlReino();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
  document.getElementById("modalInterior").classList.add("abierto");
 }
 
@@ -782,7 +781,6 @@ function llamarBotinAereo(){
  ganarXP(8);guardarJuego();actualizarHUD();flotar("¡Botín Aéreo!");
 }
 
-function irPasoSeleccion(){document.getElementById("pasoPortadaReino").style.display="none";document.getElementById("pasoSeleccionPersonaje").style.display="block";}
 function volverPortadaReino(){document.getElementById("pasoSeleccionPersonaje").style.display="none";document.getElementById("pasoPortadaReino").style.display="block";}
 function elegirSexoCompaneros(m){juego.generoCompaneros=m;["mezcla","masculino","femenino"].forEach(x=>document.getElementById("sexo-"+x).classList.toggle("activo",x===m));guardarJuego();}
 function elegirEntrada(id){juego.pjActivo=id;guardarJuego();}
