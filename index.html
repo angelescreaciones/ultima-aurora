@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070e1a">
-<title>Campaña de la Última Aurora · Mazmorras Navideñas y Dos Coronas </title>
+<title>Campaña de la Última Aurora · Mazmorras Navideñas y Dos Coronas (∞)</title>
 
 <style>
 :root{
@@ -67,7 +67,32 @@ body{
 }
 
 .acciones-portada-extra{
- margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+ margin-top:16px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+}
+
+@keyframes popRebote{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-4px) scale(1.04)}
+}
+
+.btn-pop-cinematica{
+ position:relative;
+ animation:popRebote 2.2s ease-in-out infinite;
+ box-shadow:0 0 18px #e6c27866,0 8px 20px #00000099;
+}
+
+.btn-pop-cinematica::after{
+ content:"ESTRENO";
+ position:absolute;
+ top:-9px;
+ right:-8px;
+ background:var(--rojo);
+ color:#fff;
+ font-size:9px;
+ letter-spacing:1px;
+ padding:2px 6px;
+ border-radius:999px;
+ border:1px solid var(--oro-luz);
 }
 
 .caja-entrada small{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--oro-luz);border:1px solid #e6c27888;background:#091526e6;padding:4px 14px;border-radius:20px}
@@ -289,8 +314,8 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
    <button type="button" class="btn-iniciar-sobre-cartel" onclick="irPasoSeleccion()">INICIAR CAMPAÑA</button>
   </div>
   <div class="acciones-portada-extra">
-   <button type="button" class="secundario-btn" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
-   <button type="button" onclick="irPasoSeleccion()">🎲 ELEGIR GUARDIÁN</button>
+   <button type="button" class="btn-pop-cinematica" onclick="abrirCinematicaIntro()">🎬 VER CINEMÁTICA</button>
+   <button type="button" class="secundario-btn" onclick="irPasoSeleccion()">🎲 ELEGIR GUARDIÁN</button>
   </div>
  </div>
 
@@ -632,7 +657,7 @@ function abrirCinematicaIntro(){
  document.getElementById("interiorEstado").textContent="Archivo: intro-aurora.mp4";
  document.getElementById("contenidoInterior").innerHTML=
   "<div class='video-cinematica-box'><video id='videoIntroAurora' src='intro-aurora.mp4' controls autoplay playsinline preload='metadata'></video></div>"+
-  "<div class='aviso-sala' style='margin-top:12px'><span>Si el video no carga, verificá que <strong>intro-aurora.mp4</strong> esté en la misma carpeta que <code>index.html</code>.</span><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
+  "<div class='aviso-sala' style='margin-top:12px'><button type='button' onclick='cerrarInterior();irPasoSeleccion();'>⚔️ ENTRAR A LA CAMPAÑA</button></div>";
  document.getElementById("modalInterior").classList.add("abierto");
 }
 
