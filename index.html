@@ -154,7 +154,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 
 .cartel-coronacion{display:none;margin-top:14px;background:linear-gradient(135deg,#264166 0%,#122238 55%,#0b1526 100%);border:1.5px solid var(--oro-luz);border-radius:14px;padding:18px;text-align:center}
 .cartel-coronacion.visible{display:block;animation:fadeSeccion .35s ease}
-.escena-final-img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;border:1px solid var(--oro);margin:0 auto 12px;display:block}
+.escena-final-img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1px solid var(--oro);margin:0 auto 12px;display:block}
 
 .selector-personajes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .btn-pj{flex:1;min-width:120px;padding:6px 10px;border-radius:8px;border:1px solid var(--borde-suave);background:linear-gradient(180deg,#142742,#0d192c);color:var(--texto);font-family:Georgia,serif;font-weight:bold;font-size:12px;cursor:pointer}
@@ -191,11 +191,8 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 .video-cinematica-box{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--oro);background:#040912}
 .video-cinematica-box video{width:100%;min-height:240px;max-height:64vh;display:block;background:#000}
 
-/* Subescenas interactivas estilo Corazón de Melón (sin efecto POV) */
+/* Escena principal + botón a escena secundaria */
 .sala-interior{position:relative;min-height:360px;border-radius:14px;border:1px solid var(--oro);background-position:center;background-size:100% 100%;background-repeat:no-repeat;background-color:#060e19;margin-bottom:10px;overflow:hidden}
-.barra-subescenas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.btn-subescena{padding:6px 11px;border-radius:8px;border:1px solid var(--borde-suave);background:linear-gradient(180deg,#142742,#0c1728);color:var(--muted);font-family:Georgia,serif;font-weight:bold;font-size:12px;cursor:pointer}
-.btn-subescena.activa{border-color:var(--oro-luz);background:linear-gradient(135deg,#e6c278 0%,#ba8b43 60%,#92692c 100%);color:#060c16}
 
 .hotspot-sala{
  position:absolute;z-index:4;transform:translate(-50%,-50%);
@@ -215,7 +212,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
 }
 
 .caja-dialogo-vn{
- display:flex;gap:12px;align-items:center;
+ display:flex;gap:12px;align-items:center;flex-wrap:wrap;
  background:linear-gradient(90deg,#0b1b32f5,#071120f5);
  border:1px solid var(--oro);border-left:4px solid var(--oro-luz);
  border-radius:12px;padding:12px 14px;margin-bottom:12px;
@@ -224,6 +221,7 @@ p{color:var(--muted);line-height:1.6;margin:6px 0}
  width:68px;height:68px;border-radius:10px;object-fit:cover;object-position:50% 18%;
  border:1px solid var(--oro);background:#071222;flex:0 0 auto;
 }
+.texto-vn{flex:1;min-width:200px}
 .texto-vn strong{display:block;color:var(--oro-luz);font-size:13.5px;margin-bottom:3px}
 .texto-vn p{margin:0;font-size:13px;color:#f2f6fb;line-height:1.5}
 
@@ -660,10 +658,12 @@ footer{text-align:center;color:#8c9daf;padding:12px 14px 20px;font-size:12px}
     </div>
 
     <div class="cartel-coronacion" id="cartelCoronacion">
-     <img src="escena-final.gif" alt="Escena final" class="escena-final-img" onerror="reintentarImagen(this)">
-     <h3>¡LAS DOS CORONAS DEL INFINITO BRILLAN SOBRE LA MAZMORRA!</h3>
+     <img src="escena-final.gif" alt="Escena final de la mazmorra" class="escena-final-img" onerror="reintentarImagen(this)">
+     <h3>¡LA MAZMORRA FUE COMPLETADA · LAS DOS CORONAS DEL INFINITO BRILLAN!</h3>
+     <p style="color:#eef5fc;max-width:600px;margin:0 auto 10px">El Coloso de la Bestia Invernal ha caído. La 4.ª luz del Gran Árbol ya está encendida y la escena final queda guardada en tu campaña.</p>
      <div class="botones">
       <button onclick="irACartasDeLaReina()">💌 VER CARTAS DE LA REINA</button>
+      <button class="secundario-btn" onclick="irSeccion('reino')">🗺️ SEGUIR EN EL REINO</button>
       <button class="secundario-btn" onclick="reiniciarJuego()">🔄 NUEVA CAMPAÑA</button>
      </div>
     </div>
@@ -734,40 +734,53 @@ const ROSTER_GENERO = {
   }
 };
 
+/* Orden: [0] Escena principal · [1] Escena secundaria */
 const SUBESCENAS_SALA = {
   posada: [
     {
+      id: "salon",
+      label: "Salón de la posada",
+      img: "interior-posada.gif",
+      fallbackImg: "posada-brindis.gif",
+      hablante: "Explorador de la Aurora",
+      retrato: "pj-explorador-f.gif",
+      dialogo: "«Acá guardan las conservas selladas con cera azul; si querés brindar con la guardia, pasá a la escena secundaria.»",
+      hotspots: [
+        { id: "posada_barril", label: "🛢️ Barril sellado", x: 45, y: 68, recompensa: { alimentos: 5, madera: 2 }, respuesta: "Recuperaste provisiones intactas (+5 🍞, +2 🪵)." },
+        { id: "posada_linterna", label: "🏮 Linterna de viaje", x: 74, y: 48, recompensa: { cristales: 1, xp: 10 }, respuesta: "Ajustaste el aceite de la linterna (+1 💎, +10 XP)." }
+      ]
+    },
+    {
       id: "brindis",
-      label: "🍻 Brindis con la guardia",
+      label: "Brindis con la guardia",
       img: "posada-brindis.gif",
       fallbackImg: "interior-posada.gif",
       hablante: "Guardia de la Aurora",
       retrato: "pj-guardian-f.gif",
       dialogo: "«¡Por las Dos Coronas! Levantá la copa y calentá los huesos antes de volver a la nieve.»",
       hotspots: [
-        { id: "posada_brindis", label: "🍻 Brindar con la guardia", x: 52, y: 62, recompensa: { alimentos: 4, xp: 12 }, respuesta: "Compartiste el brindis con la guardia. La moral sube y te dejan raciones extra (+4 🍞, +12 XP)." },
+        { id: "posada_brindis", label: "🍻 Brindar con la guardia", x: 52, y: 62, recompensa: { alimentos: 4, xp: 12 }, respuesta: "Compartiste el brindis con la guardia (+4 🍞, +12 XP)." },
         { id: "posada_hogar", label: "🔥 Fogón del brindis", x: 24, y: 54, recompensa: { energia: 1, xp: 8 }, respuesta: "El calor del brindis recarga tu aliento (+1 ⚡, +8 XP)." },
         { id: "posada_nota", label: "📜 Tablón de avisos", x: 78, y: 44, recompensa: { cristales: 1, xp: 8 }, respuesta: "Encontraste un cristal de señal clavado en el tablón (+1 💎, +8 XP)." }
-      ]
-    },
-    {
-      id: "salon",
-      label: "🍺 Salón de la posada",
-      img: "interior-posada.gif",
-      fallbackImg: "posada-brindis.gif",
-      hablante: "Explorador de la Aurora",
-      retrato: "pj-explorador-f.gif",
-      dialogo: "«Acá guardan las conservas selladas con cera azul; nadie las revisó desde el último temporal.»",
-      hotspots: [
-        { id: "posada_barril", label: "🛢️ Barril sellado", x: 45, y: 68, recompensa: { alimentos: 5, madera: 2 }, respuesta: "Recuperaste provisiones intactas (+5 🍞, +2 🪵)." },
-        { id: "posada_linterna", label: "🏮 Linterna de viaje", x: 74, y: 48, recompensa: { cristales: 1, xp: 10 }, respuesta: "Ajustaste el aceite de la linterna (+1 💎, +10 XP)." }
       ]
     }
   ],
   taller: [
     {
+      id: "interior",
+      label: "Sala del taller",
+      img: "interior-taller.gif",
+      fallbackImg: "taller-mesa.gif",
+      hablante: "Maestre Braulio",
+      retrato: "heraldo-aurora.gif",
+      dialogo: "«Cada encastre limpio reduce el temblor de la mazmorra. La mesa de forja está en la escena secundaria.»",
+      hotspots: [
+        { id: "taller_vitrina", label: "🔮 Prisma menor", x: 52, y: 46, recompensa: { cristales: 2, piedra: 2 }, respuesta: "Rescataste un prisma menor del estante (+2 💎, +2 🪨)." }
+      ]
+    },
+    {
       id: "mesa",
-      label: "✨ Mesa de forja",
+      label: "Mesa de forja",
       img: "taller-mesa.gif",
       fallbackImg: "interior-taller.gif",
       hablante: "Arquera Invernal",
@@ -778,24 +791,24 @@ const SUBESCENAS_SALA = {
         { id: "taller_cajon", label: "🧰 Cajón de herramientas", x: 25, y: 68, recompensa: { piedra: 4, madera: 3 }, respuesta: "Juntaste remaches y piedra tallada (+4 🪨, +3 🪵)." },
         { id: "taller_plano", label: "📐 Plano de las coronas", x: 76, y: 42, recompensa: { xp: 16 }, respuesta: "Estudiaste los grabados del infinito (+16 XP)." }
       ]
-    },
-    {
-      id: "interior",
-      label: "🏛️ Sala del taller",
-      img: "interior-taller.gif",
-      fallbackImg: "taller-mesa.gif",
-      hablante: "Maestre Braulio",
-      retrato: "heraldo-aurora.gif",
-      dialogo: "«Cada encastre limpio reduce el temblor de la mazmorra.»",
-      hotspots: [
-        { id: "taller_vitrina", label: "🔮 Prisma menor", x: 52, y: 46, recompensa: { cristales: 2, piedra: 2 }, respuesta: "Rescataste un prisma menor del estante (+2 💎, +2 🪨)." }
-      ]
     }
   ],
   cabana: [
     {
+      id: "interior_cabana",
+      label: "Despensa de la cabaña",
+      img: "interior-cabana.gif",
+      fallbackImg: "cabaña-hogar.gif",
+      hablante: "Guardián del Escudo",
+      retrato: "pj-guardian.gif",
+      dialogo: "«Las alacenas resistieron la escarcha. Si querés calor junto al fuego, pasá a la escena secundaria.»",
+      hotspots: [
+        { id: "cabana_frasco", label: "🫙 Frasco de miel", x: 35, y: 58, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "Sumaste reservas de invierno (+3 🍞, +1 💎)." }
+      ]
+    },
+    {
       id: "hogar",
-      label: "🔥 Hogar de la cabaña",
+      label: "Hogar de la cabaña",
       img: "cabaña-hogar.gif",
       fallbackImg: "interior-cabana.gif",
       hablante: "Explorador de la Aurora",
@@ -805,24 +818,24 @@ const SUBESCENAS_SALA = {
         { id: "cabana_pan", label: "🍞 Cesta de pan", x: 48, y: 64, recompensa: { alimentos: 5, xp: 8 }, respuesta: "Guardaste pan recién horneado (+5 🍞, +8 XP)." },
         { id: "cabana_lena", label: "🪵 Atado de leña", x: 77, y: 58, recompensa: { madera: 5 }, respuesta: "Separaste leña seca para el campamento (+5 🪵)." }
       ]
-    },
-    {
-      id: "interior_cabana",
-      label: "🏠 Despensa",
-      img: "interior-cabana.gif",
-      fallbackImg: "cabaña-hogar.gif",
-      hablante: "Guardián del Escudo",
-      retrato: "pj-guardian.gif",
-      dialogo: "«Las alacenas resistieron la escarcha.»",
-      hotspots: [
-        { id: "cabana_frasco", label: "🫙 Frasco de miel", x: 35, y: 58, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "Sumaste reservas de invierno (+3 🍞, +1 💎)." }
-      ]
     }
   ],
   torre: [
     {
+      id: "interior_torre",
+      label: "Sala interior de la torre",
+      img: "interior-torre.gif",
+      fallbackImg: "mirador-torre.gif",
+      hablante: "Arquera Invernal",
+      retrato: "pj-arquero.gif",
+      dialogo: "«Los estandartes siguen firmes. Subí al mirador desde la escena secundaria para vigilar el norte.»",
+      hotspots: [
+        { id: "torre_aljaba", label: "🏹 Aljaba de escarcha", x: 68, y: 56, recompensa: { cristales: 2, xp: 8 }, respuesta: "Recolectaste puntas cristalinas (+2 💎, +8 XP)." }
+      ]
+    },
+    {
       id: "mirador",
-      label: "🔭 Mirador de la torre",
+      label: "Mirador de la torre",
       img: "mirador-torre.gif",
       fallbackImg: "interior-torre.gif",
       hablante: "Guardián del Escudo",
@@ -832,24 +845,12 @@ const SUBESCENAS_SALA = {
         { id: "torre_armero", label: "⚔️ Arcón de guardia", x: 54, y: 62, recompensa: { piedra: 4, xp: 10 }, respuesta: "Aseguraste placas de refuerzo (+4 🪨, +10 XP)." },
         { id: "torre_cuerno", label: "📯 Cuerno de aviso", x: 26, y: 45, recompensa: { alimentos: 3, cristales: 1 }, respuesta: "La guardia responde al llamado con víveres (+3 🍞, +1 💎)." }
       ]
-    },
-    {
-      id: "interior_torre",
-      label: "🛡️ Sala interior",
-      img: "interior-torre.gif",
-      fallbackImg: "mirador-torre.gif",
-      hablante: "Arquera Invernal",
-      retrato: "pj-arquero.gif",
-      dialogo: "«Los estandartes siguen firmes.»",
-      hotspots: [
-        { id: "torre_aljaba", label: "🏹 Aljaba de escarcha", x: 68, y: 56, recompensa: { cristales: 2, xp: 8 }, respuesta: "Recolectaste puntas cristalinas (+2 💎, +8 XP)." }
-      ]
     }
   ],
   arbol: [
     {
       id: "cerca",
-      label: "🎄 Raíces del Árbol",
+      label: "Raíces del Gran Árbol",
       img: "árbol-cerca.gif",
       fallbackImg: "árbol-reina.gif",
       hablante: "Maestre Braulio",
@@ -862,7 +863,7 @@ const SUBESCENAS_SALA = {
     },
     {
       id: "reina",
-      label: "👑 Altar de la Reina",
+      label: "Altar de la Reina",
       img: "árbol-reina.gif",
       fallbackImg: "árbol-cerca.gif",
       hablante: "Arquera Invernal",
@@ -876,7 +877,7 @@ const SUBESCENAS_SALA = {
   castillo: [
     {
       id: "salon_real",
-      label: "👑∞👑 Trono de la Aurora",
+      label: "Trono de la Aurora",
       img: "interior-castillo.gif",
       fallbackImg: "castillo-pedestal.gif",
       hablante: "Maestre Braulio",
@@ -889,7 +890,7 @@ const SUBESCENAS_SALA = {
     },
     {
       id: "pedestal",
-      label: "🔮 Pedestal del Infinito",
+      label: "Pedestal del Infinito",
       img: "castillo-pedestal.gif",
       fallbackImg: "reliquia-completa.gif",
       hablante: "Guardián del Escudo",
@@ -1258,14 +1259,18 @@ function aplicarVista(){
  else{document.body.classList.remove("en-mapa");e.style.display="flex";a.style.display="none";volverPortadaReino();sincronizarMusicaPorContexto();}
 }
 
-function seleccionarSubescena(salaId, subId){
- subescenaActiva[salaId]=subId;
+function alternarSubescena(salaId){
+ const lista=SUBESCENAS_SALA[salaId]||[];
+ if(lista.length<2)return;
+ const actualIdx=Math.max(0,lista.findIndex(s=>s.id===subescenaActiva[salaId]));
+ subescenaActiva[salaId]=lista[(actualIdx+1)%lista.length].id;
  abrirInterior(salaId);
 }
 
 function recolectarHotspot(salaId, hotspotId){
  const lista=SUBESCENAS_SALA[salaId]||[];
- const sub=lista.find(s=>s.id===(subescenaActiva[salaId]||lista[0]?.id))||lista[0];
+ const idx=Math.max(0,lista.findIndex(s=>s.id===subescenaActiva[salaId]));
+ const sub=lista[idx]||lista[0];
  const hs=sub&&sub.hotspots.find(h=>h.id===hotspotId);
  if(!hs)return;
  juego.hallazgosSala=juego.hallazgosSala||{};
@@ -1296,11 +1301,11 @@ function abrirInterior(id){
  edificioAbierto=id;
  const racion=racionDiariaNecesaria(),tropas=tropasEfectivas(),totalT=totalEjercito(),luces=recuerdos.filter(r=>recuerdoDesbloqueado(r.id)).length;
  const cfg={
-  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o revisá las subescenas del Árbol."},
-  posada:{img:"posada-brindis.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Tocá los puntos de la escena para brindar con la guardia o usar Ración Rápida."},
-  cabana:{img:"cabaña-hogar.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
-  torre:{img:"mirador-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
-  taller:{img:"taller-mesa.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Inspeccioná la mesa de forja y los estantes antes de decretar."},
+  arbol:{img:"árbol-cerca.gif",titulo:"🎄 Gran Árbol",estado:"Luces encendidas: "+luces+"/4 · +2 💎 diario",nota:"Encendé luces con las Cartas de la Reina o pasá a la escena secundaria del Árbol."},
+  posada:{img:"interior-posada.gif",titulo:"🍺 Posada del Reino",estado:"Energía: "+juego.energia+"/"+BALANCE_RITMO.maxEnergia+" · Enfriamiento -30% (42 s)",nota:"Escena principal de la posada. Tocá un punto o pasá a la escena secundaria."},
+  cabana:{img:"interior-cabana.gif",titulo:"🏠 Cabaña de Provisiones",estado:"Despensa: "+juego.alimentos+" 🍞 · +8 🍞 extra al pasar el día",nota:"Ración diaria estimada: -"+racion+" 🍞 para evitar fatiga."},
+  torre:{img:"interior-torre.gif",titulo:"🛡️ Torre Guardia",estado:"Tropas: "+tropas+"/"+totalT+" · Guardias: "+(juego.ejercito.guardias||0)+" · -1 ración",nota:"Reforzá el frente o entrá directo al encuentro de la mazmorra del día."},
+  taller:{img:"interior-taller.gif",titulo:"✨ Taller de Reliquias",estado:"Cristales: "+juego.cristales+" 💎 · Arqueros: "+(juego.ejercito.arqueros||0)+" · +6 ATK",nota:"Inspeccioná la sala o pasá a la mesa de forja en la escena secundaria."},
   castillo:{img:"interior-castillo.gif",titulo:"👑∞👑 Castillo de las Dos Coronas",estado:"Nivel "+juego.reinadoNivel+" · "+juego.decretos+" decretos · Tropas "+tropas+"/"+totalT,nota:"Salón real, reliquias del infinito y reclutamiento."}
  };
  const s=cfg[id]||cfg.castillo;
@@ -1308,9 +1313,11 @@ function abrirInterior(id){
  document.getElementById("interiorEstado").textContent=s.estado;
 
  const subs=SUBESCENAS_SALA[id]||[];
- const subActual=subs.find(x=>x.id===subescenaActiva[id])||subs[0];
- const barraSubHtml=subs.length>1
-  ?"<div class='barra-subescenas'>"+subs.map(x=>"<button type='button' class='btn-subescena"+(subActual&&x.id===subActual.id?" activa":"")+"' onclick=\"seleccionarSubescena('"+id+"','"+x.id+"')\">"+x.label+"</button>").join("")+"</div>"
+ const idxActual=Math.max(0,subs.findIndex(x=>x.id===subescenaActiva[id]));
+ const subActual=subs[idxActual]||subs[0];
+ const esSecundaria=subs.length>1&&idxActual>0;
+ const btnSubescenaHtml=subs.length>1
+  ?"<button type='button' class='secundario-btn' onclick=\"alternarSubescena('"+id+"')\">"+(esSecundaria?"↩️ ESCENA PRINCIPAL":"🔀 ESCENA SECUNDARIA")+"</button>"
   :"";
 
  const hotspotsHtml=subActual
@@ -1328,6 +1335,7 @@ function abrirInterior(id){
   ?"<div class='caja-dialogo-vn'>"+
      "<img class='retrato-vn' src='"+subActual.retrato+"' alt='"+subActual.hablante+"' onerror='reintentarImagen(this)'>"+
      "<div class='texto-vn' id='dialogoVnActual'><strong>"+subActual.hablante+"</strong><p>"+subActual.dialogo+"</p></div>"+
+     btnSubescenaHtml+
    "</div>"
   :"";
 
@@ -1354,7 +1362,7 @@ function abrirInterior(id){
   extraHtml=coronaHtml+"<div class='botones' style='margin-bottom:12px'>"+btnsHtml+"</div><div class='grid-tarjetas' style='margin-top:0'>"+piezasHtml+"</div>";
  }
 
- document.getElementById("contenidoInterior").innerHTML=barraSubHtml+salaHtml+dialogoVnHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
+ document.getElementById("contenidoInterior").innerHTML=salaHtml+dialogoVnHtml+"<div class='aviso-sala' style='margin-bottom:12px'><span>"+s.nota+"</span></div>"+extraHtml;
  document.getElementById("modalInterior").classList.add("abierto");
  sincronizarMusicaPorContexto();
 }
@@ -1509,7 +1517,13 @@ function actualizarPeleaUI(){
  document.getElementById("btnGolpeBasico").disabled=!pelea.activa;
  document.getElementById("btnGolpeEscudo").disabled=!pelea.activa;
  document.getElementById("btnGolpeEspecial").disabled=!pelea.activa||pelea.cdEspecial>0;
- document.getElementById("cartelCoronacion").classList.toggle("visible",!!juego.bestiasVencidas.jefeBestia);
+ const cartel=document.getElementById("cartelCoronacion");
+ const fin=!!juego.bestiasVencidas.jefeBestia;
+ cartel.classList.toggle("visible",fin);
+ if(fin){
+  const imgFinal=cartel.querySelector(".escena-final-img");
+  if(imgFinal)asignarSpriteSeguro(imgFinal,"escena-final.gif","castillo-pedestal.gif");
+ }
 }
 function recuerdoDesbloqueado(id){return id==="r1"||(id==="r2"&&juego.bestiasVencidas.oso)||(id==="r3"&&juego.bestiasVencidas.muneco)||(id==="r4"&&juego.bestiasVencidas.jefeBestia);}
 function abrirRecuerdo(id){if(!recuerdoDesbloqueado(id))return;juego.recuerdoActual=id;guardarJuego();actualizarRecuerdos();}
