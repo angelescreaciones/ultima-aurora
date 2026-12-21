@@ -1330,6 +1330,28 @@ function combateRapidoTorre(){
  cerrarInterior();irSeccion("combate");iniciarPelea(rival.key);flotar("¡Encuentro iniciado: "+rival.nombre+"!");
 }
 
+function actualizarBannerHistoria(){
+ const titulo=document.getElementById("tituloHistoria");
+ const texto=document.getElementById("textoHistoria");
+ if(!titulo||!texto)return;
+
+ const d=Number(juego.dia||1);
+ const metas={
+  1:{acto:"Acto I · La Primera Escarcha",meta:"Meta Día 1: activá 1 edificio, caminá 15 pasos y administrá tu energía."},
+  2:{acto:"Acto II · Huellas en el Norte",meta:"Meta Día 2: reuní 15 tropas, reforzá tus provisiones y enfrentá al Oso Gigante."},
+  3:{acto:"Acto III · Viento de Cristal",meta:"Meta Día 3: alcanzá 21 tropas, encendé luces del Gran Árbol y enfrentá al Muñeco Terrorífico."},
+  4:{acto:"Acto IV · La Última Aurora",meta:"Meta Día 4: reuní 29 tropas, completá reliquias y enfrentá al Coloso Invernal."}
+ };
+
+ if(metas[d]){
+  titulo.textContent=metas[d].acto;
+  texto.textContent=metas[d].meta;
+ }else{
+  titulo.textContent="Crónica Infinita · Día "+d;
+  texto.textContent="Meta Día "+d+": mantené las raciones, rotá guardias y consolidá el reino.";
+ }
+}
+
 function actualizarHeraldo(){
  const el=document.getElementById("textoHeraldo");
  if(!el)return;
@@ -1794,7 +1816,7 @@ function actualizarHUD(){
  document.getElementById("gridDecretos").innerHTML=["fiesta","guardia","expedicion"].map(t=>"<article class='tarjeta'><div><h3>Decreto · "+t.toUpperCase()+"</h3><p>Potencia tu reino y tropas.</p></div><button onclick=\"promulgarDecreto('"+t+"')\">PROMULGAR</button></article>").join("");
  const ge=document.getElementById("gridEdificios");ge.innerHTML="";
  catalogoEdificios.forEach(ed=>{const ok=!!juego.edificios[ed.id];const m=document.getElementById(ed.mapaId);if(m)m.classList.toggle("activo",ok);const c=document.createElement("article");c.className="tarjeta"+(ok?" completa":"");c.innerHTML="<div><h3>"+ed.nombre+"</h3><p>"+ed.desc+"</p><div class='costo-txt'>"+ed.costoTxt+"</div></div><button onclick=\"construirEdificio('"+ed.id+"')\" "+(ok?"disabled":"")+">"+(ok?"ACTIVADO":"CONSTRUIR")+"</button><button class='secundario-btn' onclick=\"abrirInterior('"+ed.id+"')\" "+(ok||ed.id==="arbol"?"":"disabled")+">ENTRAR</button>";ge.appendChild(c);});
- actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarHeraldo();
+ actualizarPiezas();actualizarRecuerdos();actualizarPeleaUI();renderizarBotonesBestias();actualizarBannerHistoria();actualizarHeraldo();
 }
 function reiniciarJuego(){
  try{
